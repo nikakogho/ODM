@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${spansReplay()}
       ${bendsReplay()}
       ${gripReplay()}
       ${elbowReplay()}
@@ -2505,6 +2506,33 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function spansReplay(){
+  const d=data['nine-spans'];
+  if(!d)return '';
+  const [moved,kept]=d.options;
+  const labels=['Earlier drawing','Hand turns only','Wrist midpoint only','Both changes'];
+  const rows=labels.map((s,i)=>{
+    const y=44+i*29;
+    return `<text x="3" y="${y}">${s}</text>
+      <text x="224" y="${y}" text-anchor="end">${d.before[i]}</text>
+      <text x="319" y="${y}" text-anchor="end" font-weight="bold">${kept.totals[i]}</text>`;
+  }).join('');
+  return `<details id="nine-spans" class="source-list">
+    <summary>How many positions are still blocked?</summary>
+    <p>We tested ${d.candidates.toLocaleString('en-US')} combinations of upper and lower paths. Changing both helped more than changing either one alone.</p>
+    <figure class="twist-chart">
+      <figcaption>Blocked positions across two climbs, including wall crossings</figcaption>
+      <svg viewBox="0 0 332 145" role="img" aria-label="${labels.map((s,i)=>s+' from '+d.before[i]+' to '+kept.totals[i]).join('. ')}">
+        <g text-anchor="end" font-weight="bold"><text x="224" y="16">Before</text><text x="319" y="16">Revised</text></g>
+        <path d="M2 25H330M2 54H330M2 83H330M2 112H330" stroke="#d9e2ea"/>${rows}
+      </svg>
+    </figure>
+    <p>We kept the upper connection in place. Moving it gave a lower count but put a bend ${(-moved.margin).toFixed(1)} mm through the virtual wall in one case.</p>
+    <p>These supports have no thickness in the drawing. The next check gives them width to see which conflicts return.</p>
+    ${source('nine-spans.md','See both alternatives and their limits')}
+  </details>`;
+}
+
 function bendsReplay(){
   const d=data['nine-bends'];
   if(!d)return '';

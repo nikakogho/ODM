@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Rerouting the supports reduced the worst count from 403 to 130.",
-  "brief": "We tested 60 paths on two recorded climbs. The best one adds about 50 g in the model. It still blocks some reaches, so the next test will change the upper and lower supports separately.",
+  "focus": "The revised paths cut the worst count from 130 blocked positions to six.",
+  "brief": "This comparison uses supports with no thickness. We kept the upper connection in place because moving it put a bend through the virtual wall. Next, give the supports width and check how many reaches they block.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,44 @@
   ],
   "tasks": [
     {
+      "id": 472,
+      "title": "How much arm clearance remains when the supports have thickness?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-spans.md",
+      "ask": "",
+      "finding": "The revised paths have only been checked as centrelines. Two upper conflicts and several wall crossings remain.",
+      "next": "Measure arm clearance along each span for both endpoint conventions. Preserve the same poses, count lost wall clearance separately and check sensitivity to the mesh. Stop at a reproducible change in the conflict pattern."
+    },
+    {
+      "id": 471,
+      "title": "Does the improvement hold after rebalancing?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-spans.md",
+      "ask": "",
+      "finding": "Keeping the upper connection in place left at most six blocked positions across the four reconstructions. Moving the connection put an intermediate bend up to 4.0 mm through the wall.",
+      "next": "Keep the original connection and revised paths as the next comparison. No real thickness or loaded motion has been verified."
+    },
+    {
+      "id": 470,
+      "title": "Do the two path changes work together?",
+      "owner": 1,
+      "state": "Done",
+      "source": "nine-spans.md",
+      "ask": "",
+      "finding": "On the fixed stance, changing the lower path alone left a worst count of 110. Changing the upper path alone left 80. The best combination of 2,401 left two.",
+      "next": "Recalculate mass, balance, intermediate wall clearance and arm crossings before retaining any option."
+    },
+    {
       "id": 469,
       "title": "Can separate changes to each support clear more reaches?",
       "owner": 1,
-      "state": "Next",
-      "source": "nine-bends.md",
+      "state": "Done",
+      "source": "nine-spans.md",
       "ask": "",
-      "finding": "The longer path left 78 lower conflicts and one wall crossing on the second climb with both hand changes. The earlier hand drawing still shows upper conflicts.",
-      "next": "Compare moving the upper connection with a second bend on the lower support. Hold the sample fixed. Stop at a reproducible reduction after balance and mass checks, or identify the obstruction that prevents one."
+      "finding": "The first span crossed the left forearm and the upper span crossed the hands. The portion from the bend to the lower wall point cleared the matched sample.",
+      "next": "Test changes to the two obstructed spans separately and together."
     },
     {
       "id": 468,
@@ -4714,6 +4744,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 471,
+      "text": "Keeping the upper connection in place left at most six blocked positions across the four reconstructions. Moving the connection put an intermediate bend up to 4.0 mm through the wall."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 470,
+      "text": "On the fixed stance, changing the lower path alone left a worst count of 110. Changing the upper path alone left 80. The best combination of 2,401 left two."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 469,
+      "text": "The first span crossed the left forearm and the upper span crossed the hands. The portion from the bend to the lower wall point cleared the matched sample."
+    },
     {
       "date": "2026-12-15",
       "id": 468,

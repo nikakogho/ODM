@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Rerouting the supports reduced the worst count from 403 to 130](docs/nine-bends.md)** across four ways of drawing the hands. The longer route adds about 50 g to the model. Next, compare separate changes to the two supports.
+**[Changing both paths reduced the worst count from 130 blocked positions to six](docs/nine-spans.md)** across four ways of drawing the hands. A competing route crossed the virtual wall. Next, test the retained path with finite support thickness.
+
+[The previous comparison reduced the worst count from 403 to 130](docs/nine-bends.md).
 
 [The earlier lower supports blocked the same 391 positions across all nine layouts](docs/nine-grip.md) on the second climb when using the wrist midpoint and recorded hand direction.
 
