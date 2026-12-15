@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The short 60 kg model finished the half-metre climb and return with a changed approach](docs/nine-reverse.md).** Both equipment weights reached nearly the starting foot load at the end. The feet still lost contact twice after landing. The change was only about 0.028 mm in the simulated request, so sensitivity remains open.
+**[Where the equipment sits changes standing balance](docs/nine-depth.md).** Moving the boxes back 10 mm from the original drawing cost the short 60 kg model its flat start. That makes clearance and balance a joint design question.
+
+[All 16 nearby return simulations finished](docs/nine-near.md). Feet lost contact twice in every run. The [priced equipment and the simulation](docs/nine-scope.md) still use different drives and batteries.
 
 [The original approach stopped with sliding feet](docs/nine-weighted.md). [Waiting longer](docs/nine-dwell.md) and [changing the heel drawing](docs/nine-heel.md) did not fix that result.
 

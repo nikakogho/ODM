@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The short 60 kg model finished the climb and return with both equipment weights.",
-  "brief": "All runs still lost foot contact twice after landing. A change of just 0.028 mm in the simulated request made the difference between stopping and finishing. Next, check how sensitive that result is.",
+  "focus": "Moving the gear back can make the short 60 kg model lose balance.",
+  "brief": "We need room for the harness without shifting weight too far back. Moving the boxes 10 mm farther back cost the short model its flat start. We are comparing a fixed position with adjustment when putting the rig on.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 494,
+      "title": "Can a standing adjustment clear the equipment across more body shapes?",
+      "owner": 1,
+      "state": "Next",
+      "source": "nine-depth.md",
+      "ask": "",
+      "finding": "The earlier 13 body drawings used seven different equipment positions. The short model alone cannot represent the larger group.",
+      "next": "Compare 155 mm with an individual setting on 64 survey drawings while standing, stepping and turning. Check both meshes and count existing harness problems separately. Stop when all drawings are accounted for."
+    },
+    {
+      "id": 493,
+      "title": "How far can the nine boxes move before the model loses its flat start?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-depth.md",
+      "ask": "",
+      "finding": "The same short 60 kg drawing stood flat at 155 and 160 mm but failed at 165 and 175 mm. All seven direct tensioned poses balanced. No frame intersections appeared at the loaded endpoints.",
+      "next": "Compare actual drawing-specific spacing against a fixed position. Keep the single-body sensitivity separate from the survey."
+    },
+    {
       "id": 492,
       "title": "Does the changed return still work at nearby settings?",
       "owner": 2,
-      "state": "Next",
-      "source": "nine-reverse.md",
+      "state": "Done",
+      "source": "nine-near.md",
       "ask": "",
-      "finding": "The working simulated return differed from the stopped comparison by about 0.028 mm in requested length. Actual precision and drive response remain unknown.",
-      "next": "Compare neighbouring reverse steps with the same control and both equipment weights. Keep the two time steps, earlier stops and all contact interruptions. Stop if the control changes or after identifying which neighbours finish and how much foot support varies. In parallel, check whether a less sensitive approach has already been tested."
+      "finding": "All 16 nearby requests finished. Every run lost contact twice. The lowest support during the last second was 88% of starting load with the revised weight. No physical precision is established.",
+      "next": "End the timing comparison. Return to the full-body adjustment and balance question."
     },
     {
       "id": 491,
@@ -4944,6 +4964,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 493,
+      "text": "Checked the same short model at seven equipment positions. The two farthest positions removed its flat start. Updated the overview with the current partial equipment budget."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 492,
+      "text": "All 16 nearby requests completed the virtual return with two interruptions each. The original four stops remain visible."
+    },
     {
       "date": "2026-12-15",
       "id": 491,

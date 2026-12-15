@@ -35,22 +35,21 @@ function activity(list) {
   return `<div class="timeline">${list.map(e=>`<button data-id="${e.id}"><time>${date(e.date)}</time>${esc(e.text)}</button>`).join('')}</div>`;
 }
 function spend(){
-  const prices=data['line-inventory'].rows;
-  const range=key=>{
-    const values=prices.map(p=>p[key]);
-    return money(Math.min(...values))+' to '+money(Math.max(...values));
-  };
+  const {preferredTotal,stretchTotal}=data['budget-preferences'];
+  const gear=data['nine-ledger'].rows.find(r=>r.drive==='replacement');
+  const difference=target=>money(Math.abs(gear.withPaidUsd-target))+
+    (gear.withPaidUsd>target?' over':' below');
   return `<div class="spend"><div class="line"><h2>Budget</h2><a href="#budget" aria-label="Open budget">${icon('out')}</a></div>
     <div class="amount">${money(c.paid)} <span>spent</span></div>
-    <progress max="${c.target}" value="${c.paid}" aria-label="Spent compared with preferred total"></progress>
-    <div class="line fine"><span>Preferred total</span><b>${money(c.target)} USD</b></div>
-    <div class="line fine"><span>Stretch total</span><b>About ${money(data['budget-preferences'].stretchTotal)}</b></div>
-    <div class="line fine"><span>Cost to finish</span><b>${money(c.remaining)}</b></div>
-    <div class="basket-note"><b>Compact drive examples · 50 m</b>
-      <p>${range('twoStockNewUsd')} in priced items, or ${range('twoStockWithPaidUsd')} including past spending.</p>
-      <p>These partial estimates include one harness and two stock lengths. Power, controls and other costs remain open.</p>
-      <p>Stocking three harnesses would put every example over the preferred total.</p>
-      <a href="#budget" class="link">See the calculation ${icon('arrow')}</a></div></div>`;
+    <progress max="${preferredTotal}" value="${c.paid}" aria-label="Spent compared with preferred total"></progress>
+    <div class="line fine"><span>Preferred total</span><b>${money(preferredTotal)} USD</b></div>
+    <div class="line fine"><span>Stretch for planning</span><b>About ${money(stretchTotal)}</b></div>
+    <div class="basket-note"><b>RobStride estimate</b>
+      <div class="line fine"><span>Additional priced items</span><b>${money(gear.listedNewUsd)}</b></div>
+      <div class="line fine"><span>Including past spending</span><b>${money(gear.withPaidUsd)}</b></div>
+      <p>That’s ${difference(preferredTotal)} the preferred total and ${difference(stretchTotal)} the stretch figure.</p>
+      <p>The full cost is unknown. The harness, frame, controls, protection, tests, taxes and delivery still need prices.</p>
+      ${source('nine-scope.md','What the estimate covers')}</div></div>`;
 }
 function surveyChart(grid){
   const rows=data['current-survey'][grid],all=rows.either,n=x=>x.toLocaleString('en-GB');
@@ -1078,11 +1077,11 @@ function mountReturn(){
 }
 function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
-    <li><b>1 · Fit model</b><span>13 virtual builds. Adjustment under load is unverified.</span></li>
-    <li><b>2 · Climb</b><span>The wider frame climbed half a metre on two virtual bodies at 60 and 120 kg with 30 kg of assumed gear.</span></li>
-    <li><b>3 · Return</b><span>The feet regained support with an exact reading. A 2 mm error stopped one simulated return.</span></li>
-    <li class="now"><b>4 · Next test</b><span>${esc(sorted().find(t=>['Active','Next'].includes(t.state))?.title||'Review remaining constraints')}</span></li>
-    <li><b>5 · Decide</b><span>Check carry weight, cost and recovery before choosing a design. No human testing.</span></li>
+    <li><b>Fit goal</b><span>Wearers in the 60–120 kg range should be able to adjust the full-body rig as they put it on.</span></li>
+    <li><b>Climb</b><span>Virtual bodies at 60, 90 and 120 kg climbed half a metre with 30 kg of gear.</span></li>
+    <li><b>Return</b><span>The feet briefly lost contact after landing. Small changes to the approach affected which runs finished.</span></li>
+    <li><b>Equipment</b><span>The simulation uses Flipsky motors. The RobStride cost estimate assumes different drives and a different battery.</span></li>
+    <li class="now"><b>Next</b><span>${esc(sorted().find(t=>['Active','Next'].includes(t.state))?.title||'Review remaining constraints')}</span></li>
   </ol>`;
 }
 function turnChart(key){
@@ -1684,6 +1683,8 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${depthBalance()}
+      ${nearReturn()}
       ${reverseReturn()}
       ${weightedReturn()}
       ${brakeBalance()}
@@ -2545,6 +2546,55 @@ function heelComparison(kg,shape,pack='nine-load'){
     <p>The ${shape} ${kg} kg model reached full line support in <strong>${complete} of 3</strong> static checks. These checks do not test a moving climb.</p>
     ${flatStop?`<p>The flat-foot failures occurred before the lines took any load. The simulated climb starts with tension already on the lines. The separate ${source('nine-stance.md','balance check under tension')} leaves the transition into that stance untested.</p>`:''}`;
 }
+function depthBalance(){
+  const rows=data['nine-depth'];
+  if(!rows?.length)return '';
+  const signed=x=>(x<0?'−':'+')+Math.abs(x).toFixed(2)+' mm';
+  return `<details id="nine-depth" class="source-list">
+    <summary>How does moving the pack affect standing balance?</summary>
+    <p>We kept the short 60 kg model and its 30.51 kg of equipment the same. Only the position of the nine boxes changed. Each setting comes from an earlier body drawing.</p>
+    <div class="comparison-card"><table>
+      <thead><tr><th>Position</th><th>No pull</th><th>With tension</th></tr></thead>
+      <tbody>${rows.map(r=>`<tr><th scope="row">${r.back} mm${r.back===155?' · Original':''}</th>
+        <td class="${r.heel<0?'tilted':''}">${signed(r.heel)}</td><td>${signed(r.loaded)}</td></tr>`).join('')}</tbody>
+    </table></div>
+    <p>A larger position moves the boxes farther back. Negative numbers mean the floor would need to push behind the heel. The model cannot stand flat in those cases without help. The tensioned poses were checked separately.</p>
+    ${source('nine-depth.md','Compare the seven drawings')}
+  </details>`;
+}
+function nearReturn(){
+  const rows=data['nine-near'];
+  if(!Array.isArray(rows)||rows.length!==16)return '';
+  const groups=[1,2,3,4].map(k=>rows.filter(r=>r.k===k));
+  if(groups.some(g=>g.length!==4||g.some(r=>!Number.isFinite(r.deltaMm))))return '';
+  const finished=r=>r.stop==null&&Number.isFinite(r.finalPercent);
+  const count=rows.filter(finished).length;
+  const reasons=r=>r.stop==='No stationary contact'&&r.mode==='slide'?'Feet still sliding':
+    r.stop==='No stationary contact'?'No steady foot contact':r.stop||'Missing final reading';
+  const row=(g,i)=>{
+    const done=g.filter(finished);
+    const stops=g.filter(r=>!finished(r)).map(reasons);
+    const note=[...new Set(stops)].map(s=>esc(s)+' ('+stops.filter(x=>x===s).length+')').join(' · ');
+    const change=g.reduce((sum,r)=>sum+r.deltaMm,0)/g.length;
+    const low=done.length&&done.every(r=>Number.isFinite(r.lowPercent))?
+      Math.min(...done.map(r=>r.lowPercent)).toFixed(2)+'%':'—';
+    const off=done.length&&done.every(r=>Number.isFinite(r.freeMs))?
+      Math.max(...done.map(r=>r.freeMs)).toFixed(2)+' ms':'—';
+    return `<tr><th scope="row">${['Half','Original','1.5×','Double'][i]}<br>+${change.toFixed(3)} mm</th>
+      <td><strong>${done.length} of 4</strong></td><td>${low}</td><td>${off}</td></tr>
+      ${note?`<tr><td colspan="4"><b>Stopped</b> · ${note}</td></tr>`:''}`;
+  };
+  return `<details id="nine-near" class="source-list">
+    <summary>How much does the return depend on the requested line length?</summary>
+    <p><strong>${count} of 16 simulations finished.</strong> For the short 60 kg model, we varied the extra line length requested during descent. Each change covers two gear weights and two time steps.</p>
+    <div class="comparison-card"><table>
+      <thead><tr><th>Added length</th><th>Finished</th><th>Lowest foot load</th><th>Most time off floor</th></tr></thead>
+      <tbody>${groups.map(row).join('')}</tbody>
+    </table></div>
+    <p>Added lengths are averages. For completed runs, we show the lowest foot load in the last second as a percentage of starting load, and the longest total time without contact after touchdown.</p>
+    ${source('nine-near.md','Compare the returns')} · ${source('nine-return-review.md','What else changed the result?')}
+  </details>`;
+}
 function reverseReturn(){
   const rows=data['nine-reverse'];
   if(!Array.isArray(rows)||rows.length!==4)return '';
@@ -2560,7 +2610,7 @@ function reverseReturn(){
       <thead><tr><th>Gear</th><th>Time step</th><th>Foot load at 22 s</th><th>At end</th></tr></thead>
       <tbody>${rows.map(row).join('')}</tbody>
     </table></div>
-    <p>The last column compares the final load on the feet with the starting load. All four runs still lost contact twice after landing. The simulated request changed by only 0.028 mm. We have yet to check nearby values or the priced drive.</p>
+    <p>The last column compares the final load on the feet with the starting load. All four runs still lost contact twice after landing. The simulated request changed by only 0.028 mm. The priced drive remains untested.</p>
     ${source('nine-reverse.md','Return comparison')} · ${source('nine-dwell.md','Waiting longer')} · ${source('nine-heel.md','Heel position')}
   </details>`;
 }
