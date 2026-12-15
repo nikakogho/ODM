@@ -24,7 +24,7 @@ These results are optimistic bounds. Independent target lengths may be impossibl
 
 With a single upper scale set using the upright drawing, the largest error across upright and motion was **27.17%** with 7.01 kg below and **26.72%** with 8.041 kg below. Choosing a single scale after seeing all poses lowered those values to 21.01% and 20.72%. One scale also has to account for the differences in shape between each drawing and the reference. These percentages describe geometry only. They do not measure fabric strain or fit.
 
-**Next decision.** Compare a scale chosen upright against one chosen from the first simulated stance, then keep each fixed. Score both during the recorded motion and back at upright. Check whether any improvement depends on giving up the upright fit before considering a change to the drawing.
+The [fixed adjustment comparison](stance-scale.md) chose a scale from either upright or the first simulated stance. The tilted choice reduced errors in motion but increased them upright on every drawing.
 
 ## Checks and limits
 

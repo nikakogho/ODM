@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The virtual wearer already leans about 13° at lift-off](docs/entry-panels.md).** On all 13 drawings, the gap between upright and the simulated start mattered more to fixed upper-panel lengths than the next three seconds of motion. Next, compare when to set the adjustment and check what happens back at upright.
+**[The tilted setting improved motion but made upright agreement worse](docs/stance-scale.md)** on all 13 drawings. With the original weight split, the largest panel error in motion fell from 27.17% to 21.40%. Upright it rose from 11.58% to 20.41%. The next comparison changes the drawing’s proportions.
+
+**[The virtual wearer already leans about 13° at lift-off](docs/entry-panels.md).** On all 13 drawings, the gap between upright and the simulated start mattered more to fixed upper-panel lengths than the next three seconds of motion. The simulated motion begins after that initial change in pose.
 
 **[Both moving models left the floor from the front edge](docs/split-motion.md).** A change of contact seen in static balance disappeared in motion. Moving 1.03 kg lower changed the first unloaded sample by at most one time step. The upper-panel comparison uses these same motion traces.
 

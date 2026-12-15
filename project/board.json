@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The simulation starts with the torso already tilted about 13 degrees.",
-  "brief": "On all 13 drawings, the difference between upright and the starting pose mattered more for panel lengths than the next three seconds of motion. Next, compare when to set the adjustment.",
+  "focus": "The tilted setting reduced panel error in motion but increased it upright.",
+  "brief": "All 13 drawings showed this tradeoff. With the original weight split, the worst error fell from 27% to 21% in motion and rose from 12% to 20% upright. Next, compare width and length adjustments.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 410,
+      "title": "Can changing panel proportions reduce the error in both poses?",
+      "owner": 1,
+      "state": "Next",
+      "source": "stance-scale.md",
+      "ask": "",
+      "finding": "On the short drawing one front edge runs across the panel and another runs lengthwise. Giving them the same scale leaves at least 21.01% worst error with the original weight split, even with hindsight.",
+      "next": "Compare one uniform scale with separate width and length changes to the reference drawing. Derive diagonal targets from the same geometry. Use only the chosen starting pose for adjustment. Check motion and upright agreement on the same 13 drawings, preserving reversals. Stop after both splits and a grid check or a geometry inconsistency."
+    },
+    {
       "id": 409,
       "title": "Does setting the upper panels in the starting pose help?",
       "owner": 1,
-      "state": "Next",
-      "source": "entry-panels.md",
+      "state": "Done",
+      "source": "stance-scale.md",
       "ask": "",
-      "finding": "One uniform scale chosen upright leaves up to 27.17% error across the drawing and the recorded motion. The best single scale chosen with hindsight leaves 21.01%. Neither establishes fit.",
-      "next": "On the same 13 drawings, choose one upper scale using only upright or only the first simulated stance. Freeze each through the transfer. Compare paired changes during motion and back at upright, keeping failures visible. Stop after both splits and a grid check. No physical adjustment advice."
+      "finding": "Choosing one upper scale at the tilted start improved the combined maximum on all 13 drawings but increased upright error on all 13. A separate back scale cannot lower the worst 21.01% bound because both limiting edges are in front.",
+      "next": "Keep both settings as controls. Compare width and length together, including the diagonal edges. This is a drawing comparison with no observed move from upright to the starting stance."
     },
     {
       "id": 408,
@@ -4114,6 +4124,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 409,
+      "text": "Compared two single-pose choices fixed through the transfer on 13 drawings. Both grids and both equipment splits showed the same tradeoff. The short drawing placed both limiting edges in front, with different directions."
+    },
     {
       "date": "2026-12-15",
       "id": 408,

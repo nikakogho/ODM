@@ -390,6 +390,20 @@ function startPanel(){
     ${source('start-floor.md','See the floor and balance checks')}
   </section>`;
 }
+function stanceScale(layout){
+  const c=data['stance-scale'][layout];
+  return `<div id="stance-scale" class="stock-check">
+    <h3>When should the drawing be adjusted?</h3>
+    <p>We chose one scale for the upper panels and kept it fixed. Choosing it in the tilted starting pose reduced motion error on ${c.moving.improved} drawings and increased upright error on ${c.upright.worse}.</p>
+    <table aria-label="Largest panel edge error across 13 drawings">
+      <thead><tr><th scope="col">Worst error</th><th scope="col">Set upright</th><th scope="col">Set tilted</th></tr></thead>
+      <tbody>${[['Upright',c.upright],['In motion',c.moving]].map(([label,row])=>`<tr>
+        <th scope="row">${label}</th><td>${row.worstUprightChoice.toFixed(2)}%</td><td>${row.worstStartChoice.toFixed(2)}%</td>
+      </tr>`).join('')}</tbody>
+    </table>
+    ${source('stance-scale.md','See what each adjustment changes')}
+  </div>`;
+}
 function entryResult(layout){
   const r=data['entry-panels'].find(c=>c.layout===layout);
   const points=r.tiltDeg.map((deg,i)=>`${(300*i/(r.count-1)).toFixed(2)},${(85-5*deg).toFixed(2)}`).join(' ');
@@ -412,12 +426,11 @@ function entryResult(layout){
       ${bars.map(([label,s],i)=>`<div class="scope-row"><span>${label}</span>
         <svg viewBox="0 0 10 1" preserveAspectRatio="none" aria-hidden="true"><rect width="${s.local.worst}" height="1" fill="${i===1?'#167568':'#5c7891'}"/></svg>
         <b>${s.local.worst.toFixed(2)}%</b></div>`).join('')}
-      <p>One scale set upright instead gives <b>${r.combined.standingChoice.worst.toFixed(2)}%</b> across all poses shown.</p>
     </div>
-  </div>`;
+  </div>${stanceScale(layout)}`;
 }
 function entryStudy(){
-  return `<details class="source-list" id="entry-study"><summary>Why the starting pose matters for fit</summary>
+  return `<details class="source-list" id="entry-study"><summary>Compare upright and tilted adjustments</summary>
     <section>
       <label>Gear below the waist
         <select id="entry-layout">${data['entry-panels'].map(r=>`<option value="${esc(r.layout)}">${Number(r.lowerKg.toFixed(3))} kg</option>`).join('')}</select>
