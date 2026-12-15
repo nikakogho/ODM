@@ -32,7 +32,7 @@ The 553 samples from the original match the earlier trace exactly. Both cases us
 
 The original failed its energy check after floor contact. The faster case met the numerical checks on one grid. Its small clearance has no allowance for geometry uncertainty, brake delay, size differences or model error. Neither case establishes real stopping performance. The result gives no landing force or basis for choosing equipment.
 
-**Next decision.** At 21 seconds the [active return](../project/second-reading.json) has only 5.13 mm of clearance and is moving down. Test the same two responses there. If the faster case makes contact, check whether it keeps tension and how long the calculation remains valid. Check step sensitivity before relying on small predicted clearances.
+**Follow-up.** At 21 seconds the [active return](../project/second-reading.json) has only 5.13 mm of clearance and is moving down. [Both responses](late-floor.md) then reached the floor and stopped at zero simulated pull. Check step sensitivity before relying on small predicted clearances.
 
 ## Reproduce
 

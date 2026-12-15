@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Faster braking kept the model just above the floor.",
-  "brief": "With 10.05 mm underfoot, the faster response left only 1.25 mm at the closest point. Line pull increased. The feet never touched down, so recovery after contact remains open.",
+  "focus": "Faster braking did not prevent loss of tension during the final descent.",
+  "brief": "With 5.13 mm underfoot, both simulations ended just after touchdown. Both missed the energy limit before line pull reached zero. We need to check whether the model can follow the transfer of weight to the feet.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 402,
+      "title": "Can the model follow the transfer of weight to the feet as the lines unload?",
+      "owner": 2,
+      "state": "Next",
+      "source": "late-floor.md",
+      "ask": "",
+      "finding": "Both energy checks failed with more than 500 N per line still showing. The later loss of traction cannot explain that earlier error by itself. Neither run demonstrates stable foot support.",
+      "next": "Use the saved 21 s states to separate the work discrepancy at contact from the later traction exit. Check whether the earlier articulated slip reference covers either transition. Test one change to the body integration or identify the missing state. Keep the original stop and energy bound. Stop after a matched comparison or the existing time limit."
+    },
+    {
       "id": 401,
       "title": "Does faster braking still help with only 5 mm underfoot?",
       "owner": 2,
-      "state": "Next",
-      "source": "floor-ramp.md",
+      "state": "Done",
+      "source": "late-floor.md",
       "ask": "",
-      "finding": "At 21 seconds the same active return has 5.13 mm left and is still moving down. That leaves less room than the previous stop used.",
-      "next": "Reproduce the active approach at 21 s. Compare the same two virtual responses, retaining the original limits and early exits. Check contact, payout, tension and energy. Stop after this pair, a mismatch or the existing time cap. Check numerical sensitivity before relying on small clearances."
+      "finding": "The faster response avoided the floor during the earlier pause. One second later, with the model moving down, both runs touched down and lost simulated pull. They stopped after 88.5 and 98 ms. Neither completed the energy or landing checks.",
+      "next": "Keep the earlier result specific to that pause. The speed and clearance both changed. Pause brake timing comparisons until the model can distinguish contact, lost traction and recovery."
     },
     {
       "id": 400,
@@ -4034,6 +4044,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 401,
+      "text": "Repeated both braking responses during the final descent at 5.13 mm clearance. Both touched down, exceeded the energy bound and stopped at zero simulated pull. The earlier result depended on the approach."
+    },
     {
       "date": "2026-12-15",
       "id": 400,

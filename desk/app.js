@@ -705,6 +705,7 @@ function stopComparison(){
   const [early,late]=data['floor-interrupt'].rows,refined=data['floor-refine'];
   const {original,trial}=data['floor-line'];
   const {faster,original:slower,commonS}=data['floor-ramp'];
+  const moving=data['late-floor'];
   const end=Math.round(1/study.displayStepS);
   const labels=['Original',...rows.slice(1).map(r=>r.limitNm+' Nm')];
   const styles=['pulse-shared','pulse-separate','pulse-mid'];
@@ -717,7 +718,12 @@ function stopComparison(){
   return `<details class="source-list" id="stop-comparison">
     <summary>How far did the model drop after interruption?</summary>
     <p>The 120 kg model carried 30 kg of simulated equipment. Electrical power stayed on.</p>
-    <p><strong>Near the floor</strong> · The original response lost tension after touchdown. With a faster response the feet stayed above the floor for three seconds. We still need to see what happens when they touch down.</p>
+    <p><strong>Moving down with ${moving.original.start.gapMm.toFixed(2)} mm underfoot</strong> · Both runs reached the floor. The simulation stopped when line pull reached zero.</p>
+    <div class="line fine"><span>Original · time to zero pull</span><b>${(1000*moving.original.end.afterS).toFixed(1)} ms</b></div>
+    <div class="line fine"><span>Faster · time to zero pull</span><b>${(1000*moving.faster.end.afterS).toFixed(1)} ms</b></div>
+    <p>Both runs failed the energy check before they stopped. We cannot tell whether the feet would regain stable support.</p>
+    ${source('late-floor.md','See what happened after touchdown')}
+    <p><strong>Nearly stationary one second earlier</strong> · The original response lost tension after touchdown. With a faster response the feet stayed above the floor for three seconds.</p>
     <div class="line fine"><span>Starting clearance</span><b>${faster.start.gapMm.toFixed(2)} mm</b></div>
     <div class="line fine"><span>Closest with faster braking</span><b>${faster.closest.gapMm.toFixed(2)} mm</b></div>
     <p>Peak pull per line increased from ${Math.round(slower.commonPeakN)} to ${Math.round(faster.commonPeakN)} N over the first ${Math.round(1000*commonS)} ms. The original run ended there.</p>
