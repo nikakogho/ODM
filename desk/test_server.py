@@ -15,7 +15,7 @@ class DeskTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.folder = Path(tmp.name)
-        for name in ('board', 'nine-high-view', 'nine-position-view', 'nine-reserve-view', 'nine-named-views', 'nine-turn-view', 'motion-replay', 'tilt-replay', 'span-replay', *server.TABLES):
+        for name in ('board', 'nine-box-view', 'nine-high-view', 'nine-position-view', 'nine-reserve-view', 'nine-named-views', 'nine-turn-view', 'motion-replay', 'tilt-replay', 'span-replay', *server.TABLES):
             path = server.DATA / (name + '.json')
             (self.folder / path.name).write_bytes(path.read_bytes())
         override = patch.object(server, 'DATA', self.folder)
@@ -85,6 +85,27 @@ class DeskTests(unittest.TestCase):
             self.assertEqual(len(cells),volume)
             self.assertAlmostEqual(box['litres'],volume*data['cellMm']**3/1e6)
             earlier = excluded
+
+    def test_lighter_motion(self):
+        rows = self.data['stockMotion']
+        self.assertEqual([r['endS'] for r in rows],[22,22,24,24])
+        self.assertEqual([round(r['gearKg'],2) for r in rows],[30.51,30.51,27.23,27.23])
+        self.assertEqual([r['stepMs'] for r in rows],[.25,.50,.25,.50])
+        self.assertTrue(all(r['minWallN'] is None and r['stop'] for r in rows[:2]))
+        self.assertTrue(all(1.65 < r['minWallN'] < 1.68 and r['stop'] is None for r in rows[2:]))
+        self.assertTrue(all(r['freeMs']>53 for r in rows[2:]))
+
+    def test_storage_overlay(self):
+        asset = json.loads(self.request('/api/box-view')[1])
+        self.assertEqual(set(asset['variants']),{'short','middle','tall'})
+        for poses in asset['variants'].values():
+            self.assertEqual([p['id'] for p in poses],['stand','left-turn','right-turn','hand'])
+            for pose in poses:
+                mesh, = pose['meshes']
+                self.assertEqual(mesh['group'],'reserve')
+        missed = asset['conflict']
+        self.assertEqual((missed['clip'],missed['frame']),('01_02',790))
+        self.assertEqual(sum(m['group']=='reserve' for m in missed['meshes']),1)
 
     def test_position_overlay(self):
         position = json.loads(self.request('/api/position-view')[1])['variants']

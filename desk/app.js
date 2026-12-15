@@ -1077,10 +1077,10 @@ function mountReturn(){
 }
 function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
-    <li><b>Fit goal</b><span>Across 60–120 kg, ${data['nine-turn-joint'].all.right} of 128 drawings passed the fit and balance checks. Adjustment when putting it on is still unproven.</span></li>
+    <li><b>Fit goal</b><span>Across 60–120 kg, ${data['nine-turn-joint'].all.right} of 128 drawings passed before we added storage. Adjustment when putting it on is still unproven.</span></li>
     <li><b>Climb</b><span>Virtual bodies at 60, 90 and 120 kg climbed half a metre with 30 kg of gear.</span></li>
-    <li><b>Return</b><span>With 30.51 kg of gear, both short models finished. The tall model finished at 60 and 90 kg, then stopped in the 120 kg runs. ${source('nine-mid.md','Compare returns')}</span></li>
-    <li><b>Equipment</b><span>The priced drive lacks ${source('nine-low-speed.md','loaded power data')}. A shorter inventory could ${source('nine-line-cost.md','save $65')} but would change the simulated load.</span></li>
+    <li><b>Return</b><span>At 120 kg the tall model stopped with 30.51 kg of gear. Both simulations finished with 27.23 kg. ${source('nine-stock-return.md','Why it changed')}</span></li>
+    <li><b>Equipment</b><span>The priced drive lacks ${source('nine-low-speed.md','loaded power data')}. Even the lower ${source('nine-stock-budget.md','$2,420 subtotal')} leaves the custom harness unpriced.</span></li>
     <li class="now"><b>Next</b><span>${esc(sorted().find(t=>['Active','Next'].includes(t.state))?.title||'Review remaining constraints')}</span></li>
   </ol>`;
 }
@@ -1682,7 +1682,8 @@ function overview(){
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
-      <div class="motion-links"><a class="link" href="#chest-space">See the space left ${icon('arrow')}</a><a class="link" href="#turn-view">See the storage clash ${icon('arrow')}</a><a class="link" href="#rig-view">Explore earlier harnesses ${icon('arrow')}</a><a class="link" href="#motion">Play the climb ${icon('arrow')}</a><a class="link" href="#budget">Compare costs ${icon('arrow')}</a></div>
+      <div class="motion-links"><a class="link" href="#chest-space">See the space left ${icon('arrow')}</a><a class="link" href="#turn-view">See the missed reach ${icon('arrow')}</a><a class="link" href="#rig-view">Explore earlier harnesses ${icon('arrow')}</a><a class="link" href="#motion">Play the climb ${icon('arrow')}</a><a class="link" href="#budget">Compare costs ${icon('arrow')}</a></div>
+      ${stockMotion()}
       ${returnMatrix()}
       ${landingStudy()}
       ${rowMotion()}
@@ -2582,7 +2583,7 @@ function chestSpace(){
         ${data.chestSpace.views.map((v,i)=>`<button type="button" data-sample="${i}" aria-pressed="${i===2}">${v.samples} samples</button>`).join('')}
       </div>
       <div class="space-stats" aria-live="polite"></div>
-      <p class="turn-note">Purple shows a slice through one of the largest boxes made of whole cubes. A finer check lets the edges fall between grid lines. Even then, the short drawing limits a single box aligned with this grid to at most 3.77 L. The line needs an estimated 4.24 L in this comparison.</p>
+      <p class="turn-note">Purple marks the largest block of open cubes. The guard around each cube can exclude empty space. A finer check lets the edges fall between grid lines. Even then, the short drawing limits a single box aligned with this grid to at most 3.77 L. The original 50 m comparison needs 4.24 L.</p>
       <div class="motion-links">${source('nine-map-transfer.md','Read comparison')}${source('nine-map-adjust.md','Adjustment limits')}</div>
     </div>
     <div class="space-slice">
@@ -2617,7 +2618,7 @@ function mountChestSpace(){
     map.setAttribute('aria-label',msg);
     root.querySelector('.space-layer').textContent=msg;
     const total=(nx*ny*nz-blocked.size)*cellMm**3/1e6;
-    root.querySelector('.space-stats').innerHTML=`<span><b>${total.toFixed(2)} L</b>All open cubes</span><span><b>${box.litres.toFixed(2)} L</b>Largest box</span>`;
+    root.querySelector('.space-stats').innerHTML=`<span><b>${total.toFixed(2)} L</b>All open cubes</span><span><b>${box.litres.toFixed(2)} L</b>Largest grid box</span>`;
   }
   buttons.forEach(button=>button.onclick=()=>{
     current=Number(button.dataset.sample);
@@ -2633,10 +2634,11 @@ function turnPreview(){
     <div>
       <div class="eyebrow">Full-body model &middot; Fit study</div>
       <h2 id="turn-heading">Where could the line go?</h2>
-      <p>Compare six ways to set aside 4.24 litres for the line. Watch the left hand during the reach. Hiding a part changes the view only.</p>
+      <p>The teal box cleared 730 poses. Between samples, the right hand crossed it. Rotate the drawing to see the hand in orange.</p>
       <label class="turn-profile">Storage test
         <select id="turn-position">
-          <option value="raised">Chest · follows torso</option>
+          <option value="small">Chest · 2.16 L</option>
+          <option value="raised">Chest · 4.24 L</option>
           <option value="front-compact">Front · compact</option>
           <option value="front-wide">Front · wide</option>
           <option value="sides">Both sides</option>
@@ -2646,14 +2648,15 @@ function turnPreview(){
       </label>
       <label class="turn-profile">Body drawing
         <select id="turn-shape">${data['nine-profile-link'].map(p=>
-          `<option value="${p.shape}" ${p.shape==='tall'?'selected':''}>${p.shape[0].toUpperCase()+p.shape.slice(1)} · ${p.statureMm/10} cm</option>`).join('')}
+          `<option value="${p.shape}" ${p.shape==='short'?'selected':''}>${p.shape[0].toUpperCase()+p.shape.slice(1)} · ${p.statureMm/10} cm</option>`).join('')}
         </select>
       </label>
       <div class="turn-poses" role="group" aria-label="Model pose">
-        ${['Standing','Left turn','Right turn','Reach'].map((label,i)=>`<button type="button" data-pose="${i}" aria-pressed="${i===3}">${label}</button>`).join('')}
+        ${['Standing','Left turn','Right turn','Reach'].map((label,i)=>`<button type="button" data-pose="${i}" aria-pressed="false">${label}</button>`).join('')}
       </div>
+      <button class="missed-reach" type="button" data-pose="4" aria-pressed="true">Missed reach · short model</button>
       <div class="turn-controls">
-        <label>Rotate view <input type="range" min="-180" max="180" value="-140" aria-label="Rotate view in degrees"></label>
+        <label>Rotate view <input type="range" min="-180" max="180" value="160" aria-label="Rotate view in degrees"></label>
         <label><input id="turn-equipment" type="checkbox" checked> Show equipment</label>
         <label><input id="turn-reserve" type="checkbox" checked> Show storage test</label>
       </div>
@@ -2690,21 +2693,22 @@ async function mountTurnPreview(){
     const shape=section.querySelector('#turn-shape');
     const reading=section.querySelector('#turn-reading'),where=section.querySelector('#turn-position');
     const notice=section.querySelector('#turn-clash');
-    turnAssets??=Promise.all(['/api/turn-view','/api/named-views','/api/reserve-view','/api/position-view','/api/high-view'].map(async url=>{
+    turnAssets??=Promise.all(['/api/turn-view','/api/named-views','/api/reserve-view','/api/position-view','/api/high-view','/api/box-view'].map(async url=>{
       const r=await fetch(url);
       if(!r.ok)throw new Error('Unavailable turn data');
       return r.json();
     }));
-    const [middle,others,storage,layouts,raised]=await turnAssets;
-    const variants={sides:storage,...layouts.variants,raised};
+    const [middle,others,storage,layouts,raised,small]=await turnAssets;
+    const variants={sides:storage,...layouts.variants,raised,small:small.variants};
     const views={middle,...others};
     if(!section.isConnected)return;
-    let selected=3;
+    let selected=4;
     function paint(){
       const reach=raised[shape.value][3],key=where.value;
-      const pose=selected===3?reach:views[shape.value].poses[selected],w=canvas.width,h=canvas.height;
+      const pose=selected===4?small.conflict:selected===3?reach:views[shape.value].poses[selected],w=canvas.width,h=canvas.height;
       const meshes=pose.meshes.filter(m=>m.group!=='reserve'&&(gear.checked||m.group!=='gear'));
-      const blocks=selected!==3?variants[key][shape.value][selected].meshes:
+      const blocks=selected===4?pose.meshes.filter(m=>m.group==='reserve'):
+        selected!==3||key==='small'?variants[key][shape.value][selected].meshes:
         key==='raised'?reach.meshes.filter(m=>m.group==='reserve'):reach.alternatives[key];
       if(reserve.checked)meshes.push(...blocks);
       const pixels=fitRender.draw(meshes,w,h,Number(angle.value)*Math.PI/180,.05);
@@ -2714,6 +2718,8 @@ async function mountTurnPreview(){
                           ', storage test '+(reserve.checked?'visible':'hidden'));
     }
     function changeShape(){
+      if(selected===4&&(where.value!=='small'||shape.value!=='short'))selected=3;
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.pose)===selected)));
       const p=data['nine-profile-link'].find(r=>r.shape===shape.value);
       const clear=!p.geometry.harness.length&&!p.geometry.gear.length;
       const summary=(shape.value==='tall'?[60,90,120]:[60,120]).map(kg=>{
@@ -2726,19 +2732,28 @@ async function mountTurnPreview(){
           'Finished with wall support':runs.every(r=>r.endS===22)?'Stopped at 22 s':'Checks incomplete';
         return `<tr><th scope="row">${kg} kg wearer</th><td class="${runs.every(r=>r.combined)?'finished':'stopped'}">${result}</td></tr>`;
       }).join('');
-      const result=data['nine-location-link'][p.shape][where.value],hits=result.hits[selected];
-      const parts=[...new Set(hits.map(label=>{
-        const [,kind,name]=label.split(' / ');
-        if(kind==='gear')return 'equipment';
-        if(kind==='harness')return 'harness';
-        return name==='Trunk'?'torso':name.replace(/^L /,'left ').replace(/^R /,'right ');
-      }))];
-      const visible=parts.length?'Overlap with '+parts.join(', ')+'.':'No overlap in this pose.';
-      const limit=result.minimumKg>60?' The standing test also failed at 60 kg.':
-        result.frameMm!==null&&result.frameMm<=0?' The rigid frame also overlaps.':'';
-      notice.innerHTML=reserve.checked?
-        `<strong>Storage conflicts in ${result.poses} of 51 poses</strong><br>${esc(visible+limit)} ${source(where.value==='raised'?'nine-elevation.md':'nine-place.md','See test')}`:
-        `Storage is hidden. The original tests counted the weight without reserving ${source('nine-volume.md','space for the line')}.`;
+      if(where.value==='small'){
+        const explanation=selected===4?
+          '<strong>Right hand and thumb overlap the box</strong><br>Frame 790 fell between the original samples. The wall does not explain this overlap.':
+          '<strong>No overlap in this pose</strong><br>On the short drawing, a reach between samples still rules out this placement.';
+        notice.innerHTML=reserve.checked?
+          explanation+' '+source('nine-box-frames.md','See the missed frames'):
+          'Storage is hidden. The recorded conflict still counts.';
+      }else{
+        const result=data['nine-location-link'][p.shape][where.value],hits=result.hits[selected];
+        const parts=[...new Set(hits.map(label=>{
+          const [,kind,name]=label.split(' / ');
+          if(kind==='gear')return 'equipment';
+          if(kind==='harness')return 'harness';
+          return name==='Trunk'?'torso':name.replace(/^L /,'left ').replace(/^R /,'right ');
+        }))];
+        const visible=parts.length?'Overlap with '+parts.join(', ')+'.':'No overlap in this pose.';
+        const limit=result.minimumKg>60?' The standing test also failed at 60 kg.':
+          result.frameMm!==null&&result.frameMm<=0?' The rigid frame also overlaps.':'';
+        notice.innerHTML=reserve.checked?
+          `<strong>Storage conflicts in ${result.poses} of 51 poses</strong><br>${esc(visible+limit)} ${source(where.value==='raised'?'nine-elevation.md':'nine-place.md','See test')}`:
+          `Storage is hidden. The original tests counted the weight without reserving ${source('nine-volume.md','space for the line')}.`;
+      }
       reading.innerHTML=`<h3>Without storage</h3>
         <p>${clear?'No crossings in 51 poses.':'Crossings found.'} ${p.minimumKg.both===60?'Standing balance passed from 60 to 120 kg at both equipment weights.':'Standing balance needs review.'}</p>
         ${p.runs.length?`<table aria-label="Return with 30.51 kg of equipment"><tbody>${summary}</tbody></table>
@@ -2748,7 +2763,12 @@ async function mountTurnPreview(){
     }
     buttons.forEach(btn=>btn.onclick=()=>{
       selected=Number(btn.dataset.pose);
-      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+      if(selected===4){
+        shape.value='short';
+        where.value='small';
+        reserve.checked=true;
+        angle.value=160;
+      }
       changeShape();
     });
     angle.oninput=gear.onchange=paint;
@@ -2766,6 +2786,22 @@ async function mountTurnPreview(){
     status.textContent='Model unavailable. The comparison is still shown.';
   }
 }
+function stockMotion(){
+  const rows=data.stockMotion;
+  const compact=run=>run.stop?'Stopped at '+run.endS+' s':'Finished at '+run.endS+' s';
+  const pair=list=>list.every(r=>compact(r)===compact(list[0]))?compact(list[0]):'Steps disagree';
+  const first=rows.slice(0,2),second=rows.slice(2);
+  const metric=list=>`<li><b>${list[0].gearKg.toFixed(2)} kg of gear</b><span>${pair(list)}</span></li>`;
+  const wall=Math.min(...second.map(r=>r.minWallN));
+  return `<details class="source-list" id="lighter-trip">
+    <summary>What changed for the tall 120 kg model?</summary>
+    <p>We kept the same half-metre climb and compared 50 m of line with 10 m. Each case ran twice.</p>
+    <ul class="return-results">${metric(first)}${metric(second)}</ul>
+    <p>With less gear, the model kept contact with the wall in the final second. The force fell as low as ${wall.toFixed(2)} N. The feet lost contact twice after landing.</p>
+    <p>Both runs place line mass on the lower body. They cannot tell us how the chest box affects the return. The 10 m case only tests the short climb.</p>
+    ${source('nine-stock-motion.md','Compare the runs')} · ${source('nine-stock-return.md','Check the landing')}
+  </details>`;
+}
 function returnMatrix(){
   const runs=[...data['nine-return-matrix'].rows,...data['nine-mid']];
   const line=(shape,kg,diagnostic=false)=>{
@@ -2779,7 +2815,7 @@ function returnMatrix(){
     return `<li><b>${label} · ${kg} kg${diagnostic?' · Separate test':''}</b><span>${result}</span></li>`;
   };
   return `<details id="return-matrix" class="source-list">
-    <summary>Which models finished the return?</summary>
+    <summary>Which models finished with 30.51 kg of gear?</summary>
     <p>Each model carried 30.51 kg of equipment. We ran each case twice with different time steps. Both runs agreed on the final second.</p>
     <ul class="return-results">${line('short',60)}${line('short',120)}${line('tall',60)}${line('tall',90)}${line('tall',120)}${line('tall',120,true)}</ul>
     <p>The original check required the wall to keep supporting the model. We let the tall 120 kg model continue separately with its feet flat. It lost wall pressure while both edges of its feet stayed loaded in the final second. The earlier landing interruptions remain.</p>

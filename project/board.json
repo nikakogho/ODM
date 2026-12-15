@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "One chest box is too small on the shortest model.",
-  "brief": "The 50 m comparison needs at least 4.24 litres. Across 730 poses, even a box adjusted just for the short drawing is limited to 3.77 litres in the orientation and space tested. Next we will compare split storage and check how much inventory the simulated trip actually uses.",
+  "focus": "A lighter model finished the return. The storage box still catches a hand.",
+  "brief": "The tall 120 kg model finished with 3.28 kg less equipment, but a fraction of a millimetre decided wall contact. The simulation keeps that weight on the lower body. We still need a place to carry everything without blocking movement.",
   "roles": [
     {
       "name": "Project lead",
@@ -31,24 +31,144 @@
   ],
   "tasks": [
     {
-      "id": 574,
+      "id": 586,
+      "owner": 4,
+      "state": "Active",
+      "ask": "",
+      "source": "nine-inventory-scope.md",
+      "title": "Does the return still work with 32 m of line?",
+      "finding": "The lighter simulation carried 10 m. That covers the local exercise but misses the earlier provisional distance.",
+      "next": "Run both time steps with the same lower-body model and the intermediate mass. Preserve any stop."
+    },
+    {
+      "id": 587,
       "owner": 5,
       "state": "Next",
       "ask": "",
-      "source": "nine-inventory-runs.md",
+      "source": "nine-stock-moments.md",
+      "title": "Can the same mass distribution work for motion and fit?",
+      "finding": "The motion solver carries the line mass on the lower body. The tested chest volume would move with the torso.",
+      "next": "Use the recorded mass split and lower-body model to check whether any previously tested region remains viable. Stop before replaying incompatible geometry."
+    },
+    {
+      "id": 585,
+      "owner": 1,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-box-trim.md",
+      "title": "Does a 1.90 litre box clear the hand?",
+      "finding": "The right forearm, hand and thumb crossed it in a different recording. Both mesh resolutions agreed.",
+      "next": "Stop shrinking this box. Reassess where the inventory sits."
+    },
+    {
+      "id": 584,
+      "owner": 5,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-stock-return.md",
+      "title": "Why did the lighter model finish?",
+      "finding": "A 0.298 mm shift restored contact with the wall. Two floor interruptions remained and peak floor forces differed across time steps.",
+      "next": "Check the entire landing across time steps before interpreting force peaks."
+    },
+    {
+      "id": 583,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-box-view.md",
+      "title": "Can we see the missed reach?",
+      "finding": "The dashboard shows frame 790 with the hand and thumb highlighted. The displayed geometry reproduces both crossings.",
+      "next": "Keep the earlier poses as comparisons."
+    },
+    {
+      "id": 582,
+      "owner": 3,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-stock-scope.md",
+      "title": "Does the earlier range change the storage estimate?",
+      "finding": "At 32 m even the smallest catalogue estimate is 7.04 litres before extra reserve. Only that estimate is below the two-box ceiling.",
+      "next": "Keep label estimates separate from measured capacity."
+    },
+    {
+      "id": 581,
+      "owner": 1,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-box-frames.md",
+      "title": "What happened between the sampled poses?",
+      "finding": "The short drawing caught the box with the right hand and thumb at frame 790. Both surrounding samples missed the crossing.",
+      "next": "Reject this placement. Check whether a smaller volume has the same problem."
+    },
+    {
+      "id": 580,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-box-witness.md",
+      "title": "Can a whole box clear the 730 selected poses?",
+      "finding": "The 2.16 litre box cleared every sampled pose at both resolutions. The original box reproduced all earlier conflicts.",
+      "next": "Check omitted frames from the same recordings."
+    },
+    {
+      "id": 579,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-map-consistency.md",
+      "title": "Why did the finer grid lose space?",
+      "finding": "Surface hits reproduce the earlier map exactly. The smaller cells are easier to enclose inside a body part bounding box.",
+      "next": "Check containment for a whole volume."
+    },
+    {
+      "id": 578,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-inventory-scope.md",
+      "title": "Does 10 m cover the original goal?",
+      "finding": "The preattached half-metre trip uses less than 10 m. An earlier study assumed 16 m per side plus reserve. Neither length came from the user.",
+      "next": "Retain 50 m as a control and restrict the 10 m result to the short trip."
+    },
+    {
+      "id": 577,
+      "owner": 3,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-stock-budget.md",
+      "title": "Can shorter stock cover the missing costs?",
+      "finding": "The $65 saving leaves $2,004.05 additional and $2,420.34 including past spending. The custom harness and integration remain unpriced.",
+      "next": "Keep the incomplete subtotal separate from any complete design."
+    },
+    {
+      "id": 576,
+      "owner": 4,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-stock-motion.md",
+      "title": "Can the lighter model finish the rejected return?",
+      "finding": "Both tall 120 kg simulations finished at 24 seconds with 27.23 kg of equipment. Both lost floor contact twice after landing.",
+      "next": "Explain why the result changed before crediting the lighter case."
+    },
+    {
+      "id": 574,
+      "owner": 5,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-stock-moments.md",
       "title": "What changes if the wearer carries less inventory?",
-      "finding": "The simulated trip changes only part of the inventory. We still lack a fixed reserve requirement.",
-      "next": "Reproduce the original mass and moments, then compare lighter virtual cases across the recorded trips. Keep drives and power on the wearer and preserve stopped runs."
+      "finding": "All ten original records match. Reducing gear from 30.51 to 27.23 kg preserved standing balance at five starting positions.",
+      "next": "Replay the original tall 120 kg failure with this mass change."
     },
     {
       "id": 575,
       "owner": 1,
-      "state": "Next",
+      "state": "Done",
       "ask": "",
-      "source": "nine-map-adjust.md",
+      "source": "nine-map-split.md",
       "title": "Could two separate spaces recover the missing volume?",
-      "finding": "One rectangular box fails on the short drawing. Other shapes and split volumes remain open.",
-      "next": "Bound two disjoint boxes using the same fine grid and 730 samples. Compare to the original ideal volume and the catalogue estimates."
+      "finding": "Two boxes allow 0.99 litres in whole cells under conservative exclusions. The fractional ceiling is too loose to settle the 4.24 litre question.",
+      "next": "Check the conservative exclusions directly and compare other packing estimates."
     },
     {
       "id": 573,
@@ -5782,6 +5902,66 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 585,
+      "text": "The right forearm, hand and thumb crossed it in a different recording. Both mesh resolutions agreed."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 584,
+      "text": "A 0.298 mm shift restored contact with the wall. Two floor interruptions remained and peak floor forces differed across time steps."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 583,
+      "text": "The dashboard shows frame 790 with the hand and thumb highlighted. The displayed geometry reproduces both crossings."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 582,
+      "text": "At 32 m even the smallest catalogue estimate is 7.04 litres before extra reserve. Only that estimate is below the two-box ceiling."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 581,
+      "text": "The short drawing caught the box with the right hand and thumb at frame 790. Both surrounding samples missed the crossing."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 580,
+      "text": "The 2.16 litre box cleared every sampled pose at both resolutions. The original box reproduced all earlier conflicts."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 579,
+      "text": "Surface hits reproduce the earlier map exactly. The smaller cells are easier to enclose inside a body part bounding box."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 578,
+      "text": "The preattached half-metre trip uses less than 10 m. An earlier study assumed 16 m per side plus reserve. Neither length came from the user."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 577,
+      "text": "The $65 saving leaves $2,004.05 additional and $2,420.34 including past spending. The custom harness and integration remain unpriced."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 576,
+      "text": "Both tall 120 kg simulations finished at 24 seconds with 27.23 kg of equipment. Both lost floor contact twice after landing."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 575,
+      "text": "Two boxes allow 0.99 litres in whole cells under conservative exclusions. The fractional ceiling is too loose to settle the 4.24 litre question."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 574,
+      "text": "All ten original records match. Reducing gear from 30.51 to 27.23 kg preserved standing balance at five starting positions."
+    },
     {
       "date": "2026-12-15",
       "id": 573,
