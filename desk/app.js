@@ -1683,6 +1683,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#turn-view">See the current model ${icon('arrow')}</a><a class="link" href="#rig-view">Explore earlier harnesses ${icon('arrow')}</a><a class="link" href="#motion">Play the climb ${icon('arrow')}</a><a class="link" href="#budget">Compare costs ${icon('arrow')}</a></div>
+      ${returnMatrix()}
       ${landingStudy()}
       ${rowMotion()}
       ${combinedFit()}
@@ -2635,6 +2636,26 @@ async function mountTurnPreview(){
     turnAssets=null;
     status.textContent='Model unavailable. The comparison is still shown.';
   }
+}
+function returnMatrix(){
+  const runs=data['nine-return-matrix'].rows;
+  const line=(shape,kg,diagnostic=false)=>{
+    const pair=runs.filter(r=>r.shape===shape&&r.kg===kg&&r.diagnostic===diagnostic);
+    const label=shape==='short'?'Short':'Tall';
+    const wall=pair.map(r=>r.minWallN);
+    const result=pair.length!==2?'Incomplete pair':
+      wall.every(n=>n===null)&&pair.every(r=>r.endS===22)?'Stopped at 22 s':
+      wall.every(n=>n>0)?'Wall and floor':
+      diagnostic&&wall.every(n=>n===0)?'Floor only':'Review runs';
+    return `<li><b>${label} · ${kg} kg${diagnostic?' · Separate test':''}</b><span>${result}</span></li>`;
+  };
+  return `<details id="return-matrix" class="source-list">
+    <summary>Which models finished the return?</summary>
+    <p>Each model carried 30.51 kg of equipment. We ran each case twice with different time steps. Both runs agreed on the final second.</p>
+    <ul class="return-results">${line('short',60)}${line('short',120)}${line('tall',60)}${line('tall',120)}${line('tall',120,true)}</ul>
+    <p>The original check required the wall to keep supporting the model. We let the tall 120 kg model continue separately with its feet flat. It lost wall pressure while both edges of its feet stayed loaded in the final second. The earlier landing interruptions remain.</p>
+    <div class="motion-links">${source('nine-return-matrix.md','Compare all runs')}${source('nine-tall-flat.md','Last two seconds')}</div>
+  </details>`;
 }
 function landingStudy(){
   const samples=data['nine-contact'];

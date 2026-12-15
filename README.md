@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The tall model climbed at both wearer weights but only completed the return at 60 kg.](docs/nine-tall.md)** With 30.51 kg of equipment, the 120 kg case reached the floor. At 22 seconds it could no longer predict a resting pose with wall support. Both time steps agreed. The [short model](docs/nine-row-motion.md) finished at both weights. We are checking whether the wall requirement explains the stop.
+**[The tall model climbed at both wearer weights but only completed the return at 60 kg.](docs/nine-tall.md)** With 30.51 kg of equipment, the 120 kg case reached the floor. At 22 seconds it could no longer predict a resting pose with wall support. Both time steps agreed. The [short model](docs/nine-row-motion.md) finished at both weights. A [separate replay](docs/nine-tall-flat.md) finished with the feet flat and no wall pressure in the final second. [Compare all ten runs](docs/nine-return-matrix.md).
 
 **[Explore the revised model](http://127.0.0.1:8765/#turn-view)** in three poses. The [right hip curve](docs/nine-turn-joint.md) retained its five-drawing gain across all 51 poses and the 60–120 kg wearer range. Adding the opposite curve gained nothing. Of 128 drawings, 108 cleared the combined checks, 12 had harness conflicts and eight more missed a standing check. [How the model was drawn](docs/nine-turn-view.md)
 

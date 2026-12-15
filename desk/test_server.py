@@ -45,6 +45,27 @@ class DeskTests(unittest.TestCase):
         return self.request('/api/task', dict(revision=self.data['revision'], task=self.task),
                             **kwargs)[0]
 
+    def test_return_matrix(self):
+        rows = self.data['nine-return-matrix']['rows']
+        self.assertEqual(len(rows),10)
+        for dt in (.25,.5):
+            cases = {(r['shape'],r['kg'],r['diagnostic']):r for r in rows if r['stepMs']==dt}
+            self.assertEqual(len(cases),5)
+            for shape,kg in [('short',60),('short',120),('tall',60)]:
+                row = cases[shape,kg,False]
+                self.assertEqual(row['endS'],24)
+                self.assertGreater(row['minWallN'],0)
+            stop = cases['tall',120,False]
+            self.assertEqual(stop['endS'],22)
+            self.assertIsNone(stop['minWallN'])
+            self.assertIsNone(stop['minFloorPercent'])
+            held = cases['tall',120,True]
+            self.assertEqual(held['minWallN'],0)
+            self.assertEqual(held['endS'],24)
+            self.assertGreater(held['minFloorPercent'],99)
+            self.assertEqual(stop['freeMs'],held['freeMs'])
+        self.assertEqual({round(r['gearKg'],2) for r in rows},{30.51})
+
     def test_turn_view(self):
         for group in ('old','all'):
             self.assertEqual(self.data['nine-turn-joint'][group],dict(baseline=103,right=108,paired=108))

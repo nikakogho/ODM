@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The tall model climbed at 120 kg but could not finish the return.",
-  "brief": "Both simulations stopped at 22 seconds. The feet had reached the floor, but neither predicted resting pose kept pressure on the wall. We are checking whether that requirement alone explains the stop.",
+  "focus": "Three of four models finished with wall support.",
+  "brief": "The tall 120 kg model reached the floor but failed the wall support check. In a separate replay its feet stayed loaded for the final second with no wall pressure. Every model briefly lost floor contact after landing.",
   "roles": [
     {
       "name": "Project lead",
@@ -31,14 +31,34 @@
   ],
   "tasks": [
     {
+      "id": 541,
+      "owner": 4,
+      "state": "Next",
+      "ask": "",
+      "source": "nine-return-matrix.md",
+      "title": "Does the tall model also lose wall support at 90 kg?",
+      "finding": "The tall drawing finished at 60 kg and stopped at 120 kg with the same equipment.",
+      "next": "Check the unchanged return at 90 kg at both time steps. Keep the wall requirement and compare floor and wall contact separately."
+    },
+    {
+      "id": 540,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-return-matrix.md",
+      "title": "Which models finished with support from the wall?",
+      "finding": "Ten recordings confirmed that the short model at both weights and the tall 60 kg model kept wall pressure in the final second. All had earlier landing interruptions.",
+      "next": "Compare intermediate weights on the tall drawing before assuming any weight boundary."
+    },
+    {
       "id": 537,
       "owner": 5,
-      "state": "Active",
+      "state": "Done",
       "ask": "",
-      "source": "nine-tall.md",
+      "source": "nine-tall-flat.md",
       "title": "Did the wall requirement alone stop the tall return?",
-      "finding": "At 120 kg the final pose check rejected both options despite a valid floor reading.",
-      "next": "Compare the final two seconds using only the flat pose as a diagnostic. Keep the original wall-supported result separate."
+      "finding": "The tall 120 kg model finished both separate replays with both foot edges loaded and no wall force in the last second. The original stops remain.",
+      "next": "Report floor contact and wall pressure separately."
     },
     {
       "id": 539,
@@ -5422,6 +5442,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 540,
+      "text": "Ten recordings confirmed that the short model at both weights and the tall 60 kg model kept wall pressure in the final second. All had earlier landing interruptions."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 537,
+      "text": "The tall 120 kg model finished both separate replays with both foot edges loaded and no wall force in the last second. The original stops remain."
+    },
     {
       "date": "2026-12-15",
       "id": 538,
