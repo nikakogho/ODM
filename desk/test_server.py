@@ -15,7 +15,7 @@ class DeskTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.folder = Path(tmp.name)
-        for name in ('board', 'nine-box-view', 'nine-high-view', 'nine-position-view', 'nine-reserve-view', 'nine-named-views', 'nine-turn-view', 'motion-replay', 'tilt-replay', 'span-replay', *server.TABLES):
+        for name in ('board', 'nine-lower-view', 'nine-box-view', 'nine-high-view', 'nine-position-view', 'nine-reserve-view', 'nine-named-views', 'nine-turn-view', 'motion-replay', 'tilt-replay', 'span-replay', *server.TABLES):
             path = server.DATA / (name + '.json')
             (self.folder / path.name).write_bytes(path.read_bytes())
         override = patch.object(server, 'DATA', self.folder)
@@ -99,6 +99,26 @@ class DeskTests(unittest.TestCase):
         self.assertTrue(all(r['minWallN'] is None and r['stop'] for r in rows[:2]))
         self.assertTrue(all(1.65 < r['minWallN'] < 1.68 and r['stop'] is None for r in rows[2:]))
         self.assertTrue(all(r['freeMs']>53 for r in rows[2:]))
+
+    def test_wall_transfer(self):
+        rows = self.data['wallTransfer']
+        self.assertEqual([r['stepMs'] for r in rows],[.25,.5])
+        self.assertEqual([r['zeroMs'] for r in rows],[74.75,56.5])
+        for r in rows:
+            gaps = r['gapsMs']
+            self.assertEqual(len(gaps),3)
+            self.assertTrue(all(650<=a<b<=950 for a,b in gaps))
+            self.assertEqual(sum(b-a for a,b in gaps),r['zeroMs'])
+            hits = [t for t in range(0,1000,100) if any(a<=t<b for a,b in gaps)]
+            self.assertEqual(hits,[800] if r['stepMs']==.25 else [])
+
+    def test_lower_overlay(self):
+        asset = json.loads(self.request('/api/lower-view')[1])
+        self.assertEqual(set(asset['variants']),{'short','middle','tall'})
+        for poses in asset['variants'].values():
+            self.assertEqual([p['id'] for p in poses],['stand','left-turn','right-turn','hand'])
+            for pose in poses:
+                self.assertEqual([m['group'] for m in pose['meshes']],['reserve','reserve'])
 
     def test_storage_overlay(self):
         asset = json.loads(self.request('/api/box-view')[1])

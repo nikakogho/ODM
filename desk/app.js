@@ -1682,8 +1682,9 @@ function overview(){
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
-      <div class="motion-links"><a class="link" href="#chest-space">See the space left ${icon('arrow')}</a><a class="link" href="#turn-view">See the missed reach ${icon('arrow')}</a><a class="link" href="#rig-view">Explore earlier harnesses ${icon('arrow')}</a><a class="link" href="#motion">Play the climb ${icon('arrow')}</a><a class="link" href="#budget">Compare costs ${icon('arrow')}</a></div>
+      <div class="motion-links"><a class="link" href="#chest-space">See the space left ${icon('arrow')}</a><a class="link" href="#turn-view">Compare storage on the body ${icon('arrow')}</a><a class="link" href="#rig-view">Explore earlier harnesses ${icon('arrow')}</a><a class="link" href="#motion">Play the climb ${icon('arrow')}</a><a class="link" href="#budget">Compare costs ${icon('arrow')}</a></div>
       ${stockMotion()}
+      ${transferView()}
       ${returnMatrix()}
       ${landingStudy()}
       ${rowMotion()}
@@ -2634,9 +2635,10 @@ function turnPreview(){
     <div>
       <div class="eyebrow">Full-body model &middot; Fit study</div>
       <h2 id="turn-heading">Where could the line go?</h2>
-      <p>The teal box cleared 730 poses. Between samples, the right hand crossed it. Rotate the drawing to see the hand in orange.</p>
+      <p>The two gold boxes sit behind the hips. Select the missed reach to see why the earlier chest box failed.</p>
       <label class="turn-profile">Storage test
         <select id="turn-position">
+          <option value="lower">Behind hips · 1.90 L</option>
           <option value="small">Chest · 2.16 L</option>
           <option value="raised">Chest · 4.24 L</option>
           <option value="front-compact">Front · compact</option>
@@ -2652,11 +2654,11 @@ function turnPreview(){
         </select>
       </label>
       <div class="turn-poses" role="group" aria-label="Model pose">
-        ${['Standing','Left turn','Right turn','Reach'].map((label,i)=>`<button type="button" data-pose="${i}" aria-pressed="false">${label}</button>`).join('')}
+        ${['Standing','Left turn','Right turn','Reach'].map((label,i)=>`<button type="button" data-pose="${i}" aria-pressed="${i===0}">${label}</button>`).join('')}
       </div>
-      <button class="missed-reach" type="button" data-pose="4" aria-pressed="true">Missed reach · short model</button>
+      <button class="missed-reach" type="button" data-pose="4" aria-pressed="false">Missed reach · short model</button>
       <div class="turn-controls">
-        <label>Rotate view <input type="range" min="-180" max="180" value="160" aria-label="Rotate view in degrees"></label>
+        <label>Rotate view <input type="range" min="-180" max="180" value="20" aria-label="Rotate view in degrees"></label>
         <label><input id="turn-equipment" type="checkbox" checked> Show equipment</label>
         <label><input id="turn-reserve" type="checkbox" checked> Show storage test</label>
       </div>
@@ -2677,7 +2679,7 @@ function turnPreview(){
       <p>We added 24 right-turn poses to the original checks. Each drawing must clear every pose and pass the standing balance test at both gear weights.</p>
       <p>A separate chest change recovered one more drawing. It remains experimental. ${source('nine-chest-turn.md','Chest study')}</p>
       ${source('nine-turn-joint.md','Compare panel shapes')}</details>
-      <div class="motion-links">${source('nine-location-link.md','Compare storage')}${source('nine-turn-view.md','Model details')}</div>
+      <div class="motion-links">${source('nine-lower-view.md','About the gold boxes')}${source('nine-location-link.md','Earlier storage tests')}</div>
     </div>
   </section>`;
 }
@@ -2693,22 +2695,22 @@ async function mountTurnPreview(){
     const shape=section.querySelector('#turn-shape');
     const reading=section.querySelector('#turn-reading'),where=section.querySelector('#turn-position');
     const notice=section.querySelector('#turn-clash');
-    turnAssets??=Promise.all(['/api/turn-view','/api/named-views','/api/reserve-view','/api/position-view','/api/high-view','/api/box-view'].map(async url=>{
+    turnAssets??=Promise.all(['/api/turn-view','/api/named-views','/api/reserve-view','/api/position-view','/api/high-view','/api/box-view','/api/lower-view'].map(async url=>{
       const r=await fetch(url);
       if(!r.ok)throw new Error('Unavailable turn data');
       return r.json();
     }));
-    const [middle,others,storage,layouts,raised,small]=await turnAssets;
-    const variants={sides:storage,...layouts.variants,raised,small:small.variants};
+    const [middle,others,storage,layouts,raised,small,lower]=await turnAssets;
+    const variants={sides:storage,...layouts.variants,raised,small:small.variants,lower:lower.variants};
     const views={middle,...others};
     if(!section.isConnected)return;
-    let selected=4;
+    let selected=0;
     function paint(){
       const reach=raised[shape.value][3],key=where.value;
       const pose=selected===4?small.conflict:selected===3?reach:views[shape.value].poses[selected],w=canvas.width,h=canvas.height;
       const meshes=pose.meshes.filter(m=>m.group!=='reserve'&&(gear.checked||m.group!=='gear'));
       const blocks=selected===4?pose.meshes.filter(m=>m.group==='reserve'):
-        selected!==3||key==='small'?variants[key][shape.value][selected].meshes:
+        selected!==3||key==='small'||key==='lower'?variants[key][shape.value][selected].meshes:
         key==='raised'?reach.meshes.filter(m=>m.group==='reserve'):reach.alternatives[key];
       if(reserve.checked)meshes.push(...blocks);
       const pixels=fitRender.draw(meshes,w,h,Number(angle.value)*Math.PI/180,.05);
@@ -2732,7 +2734,11 @@ async function mountTurnPreview(){
           'Finished with wall support':runs.every(r=>r.endS===22)?'Stopped at 22 s':'Checks incomplete';
         return `<tr><th scope="row">${kg} kg wearer</th><td class="${runs.every(r=>r.combined)?'finished':'stopped'}">${result}</td></tr>`;
       }).join('');
-      if(where.value==='small'){
+      if(where.value==='lower'){
+        notice.innerHTML=reserve.checked?
+          '<strong>Two boxes, 1.90 litres in total</strong><br>The boxes cleared the body in 7,910 recorded frames. Their centre sits 14 cm behind the original weight position. '+source('nine-lower-offset.md','See the movement check'):
+          'Storage is hidden. The weight comparison is unchanged.';
+      }else if(where.value==='small'){
         const explanation=selected===4?
           '<strong>Right hand and thumb overlap the box</strong><br>Frame 790 fell between the original samples. The wall does not explain this overlap.':
           '<strong>No overlap in this pose</strong><br>On the short drawing, a reach between samples still rules out this placement.';
@@ -2773,7 +2779,7 @@ async function mountTurnPreview(){
     });
     angle.oninput=gear.onchange=paint;
     where.onchange=()=>{
-      angle.value=where.value.startsWith('rear')||where.value==='sides'?36:-140;
+      angle.value=where.value==='lower'?20:where.value.startsWith('rear')||where.value==='sides'?36:-140;
       reserve.checked=true;
       changeShape();
     };
@@ -2785,6 +2791,28 @@ async function mountTurnPreview(){
     turnAssets=null;
     status.textContent='Model unavailable. The comparison is still shown.';
   }
+}
+function transferView(){
+  const row=r=>{
+    const pos=t=>100*(t-650)/300;
+    const id='zero-stripes-'+Math.round(r.stepMs*1000);
+    const bars=r.gapsMs.map(([a,b])=>`<rect x="${pos(a)}%" width="${pos(b)-pos(a)}%" height="22" fill="url(#${id})"/>`).join('');
+    const dots=[700,800,900].map(t=>`<circle cx="${pos(t)}%" cy="11" r="5" stroke="white" stroke-width="2" fill="#112b42"/>`).join('');
+    return `<div class="transfer-label"><span>Step ${r.stepMs.toFixed(2)} ms</span><b>${r.zeroMs} ms at zero</b></div>
+            <svg class="transfer-strip" width="100%" height="22" aria-hidden="true">
+              <defs><pattern id="${id}" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(30)">
+                <path fill="#a33536" d="M0 0h7v7H0z"/><path fill="#cf5752" d="M0 0h3v7H0z"/>
+              </pattern></defs>${bars}${dots}</svg>`;
+  };
+  return `<details class="source-list" id="wall-transfer">
+    <summary>How did the log miss a break in wall pressure?</summary>
+    <p>In both 32 m runs, wall pressure fell to zero three times as the feet took the weight. The floor stayed loaded. Pressure returned before the final hold.</p>
+    <div class="transfer-key"><span>Positive force</span><span>Zero force</span><span>Log sample</span></div>
+    ${data.wallTransfer.map(row).join('')}
+    <div class="transfer-axis"><span>22.7 s</span><span>22.8 s</span><span>22.9 s</span></div>
+    <p>The log saved one reading every 100 ms. It caught the middle break in the first run at 22.8 s and missed all three in the second. Zero force alone does not tell us if a gap opened.</p>
+    ${source('nine-range-landing.md','Full replay')} · ${source('nine-wall-hold.md','Check the log')}
+  </details>`;
 }
 function stockMotion(){
   const rows=data.stockMotion;

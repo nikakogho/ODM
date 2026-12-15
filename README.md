@@ -12,6 +12,14 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
+**[Two small volumes behind the hips cleared the body in all 7,910 valid recorded frames.](docs/nine-lower-offset.md)** [Rotate the drawing](http://127.0.0.1:8765/#turn-view) to see both gold boxes. The three drawings use the same performer's movements. The pair totals 1.90 L and sits 14 cm behind the weight position used in the earlier climb. Its [mass and inertia](docs/nine-offset-shift.md) need their own return simulation.
+
+The [32 m return](docs/nine-range-landing.md) lost wall pressure three times while the feet took the weight. Pressure recovered before the final second. The [100 ms log](docs/nine-wall-hold.md) missed all three interruptions on one run. Completion alone cannot establish continuous contact.
+
+[Leg movement coverage](docs/nine-leg-coverage.md) · [Different box shapes](docs/nine-lower-pair.md) · [Sliding the edges](docs/nine-lower-limit.md) · [Dividing the space](docs/nine-lower-capacity.md) · [Split costs](docs/nine-split-budget.md)
+
+## Earlier weight comparison
+
 **[None of the 15 tested pelvis layouts matches the motion simulation.](docs/nine-lower-match.md)** Even the lowest surface in those drawings sits more than 45 mm above the point where the model puts the line weight. Every layout also overlaps moving parts. The next comparison will check space near the hips and upper legs, then account for how much line is stored and how much is deployed.
 
 On the [tall 120 kg model](docs/nine-range-motion.md), the 32 m comparison with 29.04 kg of gear finished twice. The minimum wall force in the final second was only 0.41 to 0.44 N. The model still lost floor contact twice after landing. All inventory comparisons cover the same half-metre trip.

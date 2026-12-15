@@ -440,3 +440,15 @@ summary span{display:block;float:none}
 
 .missed-reach{width:100%;justify-content:center;color:var(--blue);background:var(--soft);padding:10px 4px;margin-top:6px;border-radius:8px;font-size:14px}
 .missed-reach[aria-pressed=true]{color:white;background:var(--blue)}
+
+.transfer-label,.transfer-axis,.transfer-key{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px}
+.transfer-key{justify-content:flex-start;gap:6px 18px;flex-wrap:wrap;color:var(--muted)}
+.transfer-key span:before{content:"";display:inline-block;width:11px;height:11px;background:#137669;margin-right:5px;border-radius:2px;vertical-align:-1px}
+.transfer-key span:nth-child(2):before{background:repeating-linear-gradient(120deg,#a33536 0 4px,#cf5752 4px 7px)}
+.transfer-key span:last-child:before{background:var(--ink);border-radius:50%}
+.transfer-label{margin:14px 0 5px}
+.transfer-strip{display:block;background:#137669;height:22px;border-radius:5px;overflow:hidden;width:100%}
+.transfer-axis{margin-top:4px;gap:0;color:var(--muted)}
+.transfer-axis span{flex:1;text-align:center}
+#turn-clash:has(strong){overflow-wrap:anywhere}
+#turn-view:has(#turn-position option[value=lower]:checked) #turn-clash{border-color:#9d6916;background:#fff9e9;color:#634815}

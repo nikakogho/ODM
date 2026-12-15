@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The simulation puts the line weight below every layout we tested.",
-  "brief": "The tall 120 kg model finished with 29.04 kg and 27.23 kg of gear. It stopped with 30.51 kg. All 15 storage layouts near the pelvis also blocked movement. Next we will check the space around the hips and upper legs.",
+  "focus": "Two small boxes behind the hips cleared every recorded body pose.",
+  "brief": "The boxes represent 1.90 litres in total. We checked 7,910 frames from one performer on three body drawings. The weight moves 14 cm farther back, so we are rerunning the return with that change. Actual packing and fit remain open.",
   "roles": [
     {
       "name": "Project lead",
@@ -31,24 +31,164 @@
   ],
   "tasks": [
     {
+      "id": 602,
+      "owner": 5,
+      "state": "Active",
+      "ask": "",
+      "source": "nine-offset-shift.md",
+      "title": "Does the return still finish with the boxes behind the hips?",
+      "finding": "The lighter model finished with the mass at its earlier position.",
+      "next": "Move only the stored portion in the virtual model. Check the original gates and the transition in both runs."
+    },
+    {
+      "id": 601,
+      "owner": 2,
+      "state": "Active",
+      "ask": "",
+      "source": "nine-lower-offset.md",
+      "title": "Do the boxes clear the harness and equipment?",
+      "finding": "The original 734 poses include the gear. The extra 7,178 frames still need a separate check.",
+      "next": "Test the additional frames with the same boxes and gear."
+    },
+    {
+      "id": 600,
+      "owner": 4,
+      "state": "Active",
+      "ask": "",
+      "source": "nine-range-landing.md",
+      "title": "Does the 10 m case also lose wall pressure?",
+      "finding": "The earlier log is too sparse to settle this.",
+      "next": "Reproduce both runs with force recorded on every solver tick."
+    },
+    {
+      "id": 603,
+      "owner": 3,
+      "state": "Active",
+      "ask": "",
+      "source": "nine-stock-scope.md",
+      "title": "How much space remains for the enclosure?",
+      "finding": "The largest 10 m estimate almost fills 1.90 litres.",
+      "next": "Compare the remaining space on each side and retain the unknown reserve."
+    },
+    {
+      "id": 599,
+      "owner": 5,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-offset-shift.md",
+      "title": "How much does the new location move the overall weight?",
+      "finding": "Moving the stored portion of the 10 m case shifts the combined centre back by 0.313 mm at 22 seconds. The inertia changes too.",
+      "next": "Replay the same inventory with its mass frozen at the 22 second split."
+    },
+    {
+      "id": 598,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-lower-view.md",
+      "title": "Where do the two storage volumes sit?",
+      "finding": "The dashboard shows both gold boxes behind the hips in four poses and on all three drawings.",
+      "next": "Retain the chest collision for comparison."
+    },
+    {
+      "id": 597,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-wall-hold.md",
+      "title": "Did the stored readings capture every interruption?",
+      "finding": "Logging every 100 ms missed all three breaks in the coarser 32 m replay. The finer log captured just one.",
+      "next": "Keep the transition separate from the final second."
+    },
+    {
+      "id": 596,
+      "owner": 1,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-lower-offset.md",
+      "title": "Does moving the boxes behind the hips help?",
+      "finding": "Two boxes totalling 1.90 litres cleared the body in all 7,910 valid frames on three drawings. Their centre moved 14 cm back.",
+      "next": "Verify the harness and other equipment on the additional frames."
+    },
+    {
+      "id": 595,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-lower-limit.md",
+      "title": "Can the two boxes fit between grid lines?",
+      "finding": "The upper limit for two equally loaded boxes with opposite centres is 5.652 litres even with separate adjustments for each model.",
+      "next": "Let the common centre move and reassess the motion model."
+    },
+    {
+      "id": 594,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-lower-capacity.md",
+      "title": "Could disconnected pockets preserve the weight position?",
+      "finding": "Even irregular shared volumes in the most generous cell model reach only 6.839 litres. The smallest 32 m estimate is 7.036 litres.",
+      "next": "Check the effect of a separate position for each drawing."
+    },
+    {
+      "id": 593,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-lower-pair.md",
+      "title": "Would different shapes on opposite sides help?",
+      "finding": "Different shapes with opposite centres raise the shared surface result to 0.706 litres. Even the smallest 10 m catalogue estimate is higher.",
+      "next": "Allow partial cells and irregular volumes as separate checks."
+    },
+    {
+      "id": 592,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-leg-coverage.md",
+      "title": "Do the recorded poses cover leg motion?",
+      "finding": "The 734 samples miss thigh directions by up to 17.53 degrees. Marker variation may account for part of the difference.",
+      "next": "Use every valid recorded frame before accepting a location for more study."
+    },
+    {
+      "id": 591,
+      "owner": 3,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-split-budget.md",
+      "title": "What would two enclosures add?",
+      "finding": "At 32 m one catalogue comparison adds 1.47 kg, leaving just 6 g of the simulated saving. The subtotal reaches $2,590.24 before a harness.",
+      "next": "Keep actual enclosure mass and cost unknown."
+    },
+    {
+      "id": 590,
+      "owner": 4,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-range-landing.md",
+      "title": "Does the wall keep supporting the model throughout the return?",
+      "finding": "In both 32 m runs the wall force fell to zero three times while the feet were loaded. It recovered before the final hold.",
+      "next": "Check whether the lighter case has the same interruptions."
+    },
+    {
       "id": 588,
       "owner": 1,
-      "state": "Next",
+      "state": "Done",
       "ask": "",
-      "source": "nine-lower-match.md",
+      "source": "nine-lower-map.md",
       "title": "Where can the wearer carry the line without blocking movement?",
-      "finding": "The five original placements and ten other pelvis layouts all overlap moving parts. The smaller chest box also failed between samples.",
-      "next": "Map open space around the pelvis and upper legs on the three drawings. Include the missed reaches and the existing equipment. Test whether space on both sides could reproduce the simulated mass centre before choosing a shape."
+      "finding": "At the simulated weight position, two matching boxes share only 0.53 litres across the drawings even when possible body interiors are ignored.",
+      "next": "Test different proportions on each side and check whether the weight needs to move."
     },
     {
       "id": 589,
       "owner": 5,
-      "state": "Next",
+      "state": "Done",
       "ask": "",
-      "source": "nine-range-motion.md",
+      "source": "nine-lower-shift.md",
       "title": "How sensitive is the return to where the weight sits?",
-      "finding": "Even the 32 m case relies on very little wall contact. The motion model keeps all line weight at one point.",
-      "next": "Separate deployed and stored mass in the archived records. Bound the shift in centre and inertia from moving the stored portion. Keep the 50 m control and avoid retuning the model."
+      "finding": "The 32 m case stores 2.13 to 2.21 kg. Placing this portion at earlier positions shifts the lower centre by 7 to 22 mm.",
+      "next": "Recalculate mass and inertia at the next candidate position."
     },
     {
       "id": 586,
@@ -5922,6 +6062,66 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 599,
+      "text": "Moving the stored portion of the 10 m case shifts the combined centre back by 0.313 mm at 22 seconds. The inertia changes too."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 598,
+      "text": "The dashboard shows both gold boxes behind the hips in four poses and on all three drawings."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 597,
+      "text": "Logging every 100 ms missed all three breaks in the coarser 32 m replay. The finer log captured just one."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 596,
+      "text": "Two boxes totalling 1.90 litres cleared the body in all 7,910 valid frames on three drawings. Their centre moved 14 cm back."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 595,
+      "text": "The upper limit for two equally loaded boxes with opposite centres is 5.652 litres even with separate adjustments for each model."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 594,
+      "text": "Even irregular shared volumes in the most generous cell model reach only 6.839 litres. The smallest 32 m estimate is 7.036 litres."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 593,
+      "text": "Different shapes with opposite centres raise the shared surface result to 0.706 litres. Even the smallest 10 m catalogue estimate is higher."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 592,
+      "text": "The 734 samples miss thigh directions by up to 17.53 degrees. Marker variation may account for part of the difference."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 591,
+      "text": "At 32 m one catalogue comparison adds 1.47 kg, leaving just 6 g of the simulated saving. The subtotal reaches $2,590.24 before a harness."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 590,
+      "text": "In both 32 m runs the wall force fell to zero three times while the feet were loaded. It recovered before the final hold."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 589,
+      "text": "The 32 m case stores 2.13 to 2.21 kg. Placing this portion at earlier positions shifts the lower centre by 7 to 22 mm."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 588,
+      "text": "At the simulated weight position, two matching boxes share only 0.53 litres across the drawings even when possible body interiors are ignored."
+    },
     {
       "date": "2026-12-15",
       "id": 587,
