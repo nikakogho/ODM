@@ -2139,6 +2139,8 @@ function jointPanel(){
     <div class="line"><h2>What would the whole project cost?</h2>${source('joint-cost.md','Sources')}</div>
     <p><strong>Prefer ${money(c.target)} or less.</strong> Consider up to about ${money(data['budget-preferences'].stretchTotal)} only for clear benefits. Both figures include ${money(c.paid)} already spent. The full cost is unknown.</p>
     <p>Two robot actuators and one battery cost <strong>${money(j.pairUsd+j.packUsd)}</strong> at listed prices. Neither the drive nor the battery has been verified for this use.</p>
+    <label for="joint-harness">Full-body harness reference</label>
+    <select id="joint-harness"><option value="TECHNIC">TECHNIC standard</option><option value="EXPERT">EXPERT 3D standard</option></select>
     <label for="joint-price">Rope price for the same 50 m inventory</label>
     <select id="joint-price"><option value="regular">200 ft · regular</option><option value="sale">200 ft · sale</option><option value="twoShort">2 × 150 ft · earlier</option></select>
     <div id="joint-result" aria-live="polite">${jointResult('regular')}</div>
@@ -2146,12 +2148,12 @@ function jointPanel(){
     ${source('stop-cost.md','Why holding and stopping differ')}
   </section>`;
 }
-function fitBudget(key){
-  const rows=data['fit-budget'].rows.filter(r=>r.rope===key&&r.family==='EXPERT');
+function fitBudget(rows){
+  const family=rows[0].family;
   const stretch=money(data['budget-preferences'].stretchTotal);
   return `<div class="system-screen" id="fit-budget">
     <h3>What if we need more sizes?</h3>
-    <p>The EXPERT harnesses share one drive pair and battery. Prices exclude brakes. “Outside” counts how many of the 5,428 measured heights fall outside all sizes in that row.</p>
+    <p>The ${esc(family)} harnesses share one drive pair and battery. Prices exclude brakes. “Outside” counts how many of the 5,428 measured heights fall outside all sizes in that row.</p>
     <table><thead><tr><th>Sizes</th><th>Outside</th><th>New</th><th>With paid</th></tr></thead>
     <tbody>${rows.map(r=>`<tr><th scope="row">${r.count}</th><td>${r.outside.toLocaleString('en-US')}</td><td>${money(r.listedNewUsd)}</td><td>${money(r.listedWithPaidUsd)}</td></tr>`).join('')}</tbody></table>
     <h3>Including the holding pair and past spending</h3>
@@ -2161,22 +2163,30 @@ function fitBudget(key){
       return `<tr><th scope="row">${r.count}</th><td>${money(r.withHoldingPaidUsd)}</td><td>${gap.preferred}</td><td>${gap.stretch}</td></tr>`;
     }).join('')}</tbody></table>
     <p>Any room left must cover all unpriced work. The extra sizes reduce height exclusions. Fit under load and stopping remain unverified.</p>
-    ${source('fit-budget.md','See both harness families and assumptions')}
+    ${source('technic-budget.md','Compare TECHNIC and EXPERT')}
+    ${source('fit-budget.md','See the earlier cost assumptions')}
   </div>`;
 }
-function jointResult(key){
-  const j=data['joint-cost'],r=j.rows[key];
-  const examples=data['stop-cost'].options,hold=examples.staticExample,price=hold.prices[key];
-  return `<div class="line fine"><span>Rope included below</span><b>${money(r.ropeUsd)}</b></div>
-    <div class="line fine"><span>Listed new costs</span><b>${money(r.newUsd)}</b></div>
-    <div class="line fine"><span>Including ${money(j.paidUsd)} paid</span><b>${money(r.withPaidUsd)}</b></div>
-    <p><strong>${budgetPosition(r.withPaidUsd).preferred} the preferred total. ${budgetPosition(r.withPaidUsd).stretch} to the stretch figure.</strong> Counts one example harness and two limiter allowances. Partial weight above ${j.partialOverKg.toFixed(2)} kg.</p>
+function jointResult(key,family='TECHNIC'){
+  const j=data['joint-cost'],price=data['stop-cost'].options.staticExample.prices[key];
+  const examples=data['stop-cost'].options,hold=examples.staticExample;
+  const select=name=>data[name].rows.filter(r=>r.rope===key);
+  const expert=select('fit-budget').filter(r=>r.family==='EXPERT'),tech=select('technic-budget');
+  const rows=family==='TECHNIC'?tech:expert;
+  const [r]=rows,kg=j.partialOverKg+(r.wornGrams['M/L']-expert[0].wornGrams['M/L'])/1000;
+  const difference=expert[1].withHoldingPaidUsd-tech[2].withHoldingPaidUsd;
+  return `<p><strong>Three TECHNIC sizes cost ${money(difference)} less than two EXPERT sizes.</strong> They exclude 11 surveyed heights instead of 403. Actual fit is unknown.</p>
+    <h3>One ${esc(family)} M/L harness</h3>
+    <div class="line fine"><span>Rope included below</span><b>${money(j.rows[key].ropeUsd)}</b></div>
+    <div class="line fine"><span>Listed new costs</span><b>${money(r.listedNewUsd)}</b></div>
+    <div class="line fine"><span>Including ${money(j.paidUsd)} paid</span><b>${money(r.listedWithPaidUsd)}</b></div>
+    <p><strong>${budgetPosition(r.listedWithPaidUsd).preferred} the preferred total. ${budgetPosition(r.listedWithPaidUsd).stretch} to the stretch figure.</strong> Counts one harness and two limiter allowances. Partial weight above ${(Math.floor(kg*100)/100).toFixed(2)} kg.</p>
     <h3>What if we add two holding brakes?</h3>
     <div class="line fine"><span>Pair at listed prices</span><b>+${money(price.pairUsd)}</b></div>
-    <div class="line fine"><span>Revised new costs</span><b>${money(price.newUsd)}</b></div>
-    <div class="line fine"><span>Including prior spending</span><b>${money(price.withPaidUsd)}</b></div>
-    <p><strong>${budgetPosition(price.withPaidUsd).preferred} the preferred total. ${budgetPosition(price.withPaidUsd).stretch} to the stretch figure.</strong> This adds ${hold.pairKg} kg. The price covers a static rating only. A separate example with a moving load rating adds ${examples.serviceExample.pairKg} kg instead. Its price is unknown.</p>
-    ${fitBudget(key)}`;
+    <div class="line fine"><span>Revised new costs</span><b>${money(r.withHoldingNewUsd)}</b></div>
+    <div class="line fine"><span>Including prior spending</span><b>${money(r.withHoldingPaidUsd)}</b></div>
+    <p><strong>${budgetPosition(r.withHoldingPaidUsd).preferred} the preferred total. ${budgetPosition(r.withHoldingPaidUsd).stretch} to the stretch figure.</strong> This adds ${hold.pairKg} kg. The price covers a static rating only. A separate example with a moving load rating adds ${examples.serviceExample.pairKg} kg instead. Its price is unknown.</p>
+    ${fitBudget(rows)}`;
 }
 function budget(){
   const options=data['cost-options'];
@@ -2305,7 +2315,9 @@ function render(){
       if($('#window-result'))$('#window-result').innerHTML=driveWindow($('#geared-choice').value,$('#window-share').value);
     };
     if($('#window-share'))$('#window-share').onchange=refreshWindow;
-    $('#joint-price').onchange=e=>$('#joint-result').innerHTML=jointResult(e.target.value);
+    $('#joint-price').onchange=$('#joint-harness').onchange=()=>{
+      $('#joint-result').innerHTML=jointResult($('#joint-price').value,$('#joint-harness').value);
+    };
     $('#geared-choice').onchange=e=>{
       $('#geared-result').innerHTML=gearedResult(e.target.value);
       refreshWindow();

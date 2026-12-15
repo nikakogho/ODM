@@ -1,5 +1,7 @@
 # What commercial full-body harnesses establish
 
+The [15 December update](technic-budget.md) adds TECHNIC standard as a lower-price comparison with the same size intervals as EXPERT.
+
 Checked 13 December 2026. **All three families offer multiple sizes and separate adjustments.** None of these charts establishes that one size covers everyone weighing 60–120 kg. A person’s mass alone does not determine stature, waist or leg measurements.
 
 ## Published sizes

@@ -27,7 +27,7 @@ The 5,428 records come from a military sample filtered to wearer masses of 60–
 
 At regular prices, counting the holding pair and prior spending, the first EXPERT size brings the subtotal to $2,232.28. It leaves $767.72 before the stretch figure. A second size costs another $319.99 and reduces height exclusions by 992, leaving $447.73 for missing costs. A third costs another $319.99 and removes 392 more exclusions, leaving only $127.74. None of these subtotals includes a verified solution for all the missing functions.
 
-Keep the second size as a comparison while looking for a cheaper adjustable design. The third size is hard to justify before we know the cost of the other functions. The [dashboard](http://127.0.0.1:8765/#budget) compares all three rope prices.
+The [TECHNIC comparison](technic-budget.md) found three sizes for less than the cost of two EXPERT sizes. The figures on this page preserve the earlier alternatives. The [dashboard](http://127.0.0.1:8765/#budget) compares all three rope prices.
 
 ## Would reusing the Flipsky parts solve this?
 
@@ -35,7 +35,7 @@ Keep the second size as a comparison while looking for a cheaper adjustable desi
 
 This subtraction identifies the cost of the remaining items. It does not assume the owned parts provide a complete drive, assign missing prices a zero value or credit any saving. There is no verified total. The static holding price does not cover demonstrated stopping, and the other incomplete items include protection, cooling, interfaces, site and review. The figures above compare the preferred total. Exceeding it does not automatically rule out a design.
 
-**Next decision.** Check whether another documented adjustable full-body reference materially improves the height and cost tradeoff before spending more simulation time on individual settings. Preserve the separate goal of a design from scratch. No purchase or change in recorded spending.
+**Follow-up.** The [new price reference](technic-budget.md) improves the height and cost tradeoff. Preserve the separate goal of a design from scratch. No purchase or change in recorded spending.
 
 ## Reproduce
 

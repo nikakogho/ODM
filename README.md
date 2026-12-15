@@ -12,11 +12,11 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Prefer a total of $2,000 or less](docs/fit-budget.md).** Every increase needs a clear benefit. About $3,000 is a stretch, including $416.29 already spent. At regular prices two EXPERT sizes and the holding example bring the partial project cost to $2,552.27. That leaves $447.73 for all missing costs. Next we will check whether another adjustable reference improves the tradeoff.
+**[Prefer a total of $2,000 or less](docs/fit-budget.md).** Every increase needs a clear benefit. About $3,000 is a stretch, including $416.29 already spent. [Three TECHNIC sizes](docs/technic-budget.md) cost $115.01 less than two EXPERT sizes and reduce height exclusions from 403 to 11 of 5,428. With regular rope pricing and the holding example, that brings the subtotal to $2,437.26. The remaining $562.74 must cover all unpriced work. Actual fit and stopping remain open.
 
 We paused landing refinements. A [setting based on wearer mass](docs/mass-trip.md) reduced initial landing impulse at 120 kg and increased it at 60 kg compared with one shared setting. All eight simulations finished. The models still pressed against the wall.
 
-The [separate interruption test](docs/limited-stop.md) is incomplete. The [partial price with holding brakes](docs/stop-cost.md) is still $2,232.28.
+The [separate interruption test](docs/limited-stop.md) is incomplete. The [holding pair](docs/stop-cost.md) serves only as a price comparison.
 
 | Major step | Where it stands |
 | --- | --- |
