@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${boxShift()}
       ${secondRecording()}
       ${chestTurn()}
       ${chestEntry()}
@@ -2479,6 +2480,24 @@ function nineDrawings(){
     </div>`;
   }
   return {card,palette};
+}
+function boxShift(){
+  const rows=data['nine-shift'];
+  if(!rows)return '';
+  const labels={base:'Unchanged',up5:'Up 5 mm',back5:'Back 5 mm',up10:'Up 10 mm',back10:'Back 10 mm'};
+  return `<details id="nine-shift" class="source-list">
+    <summary>What difference did 10 mm make?</summary>
+    <p>We revisited five moments when the boxes caught the harness. Each moment was tested on 13 virtual body shapes. We counted a drawing if either waist estimate or mesh showed a crossing.</p>
+    <div class="stock-check">
+      <table aria-label="Drawings with equipment crossings by position">
+        <thead><tr><th scope="col">Move</th><th scope="col">5 moments</th><th scope="col">17 poses</th></tr></thead>
+        <tbody>${rows.map(({key,recorded,reference})=>`<tr><th scope="row">${labels[key]}</th>
+          <td>${recorded} / 65</td><td>${reference} / 221</td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <p>Flat and Stack gave identical counts. Moving back shifts the mass of all nine boxes farther behind the wearer. These selected moments alone cannot establish clearance through a whole climb.</p>
+    ${source('nine-shift.md','Compare the positions and tradeoffs')}
+  </details>`;
 }
 function secondRecording(){
   const r=data['nine-second'];

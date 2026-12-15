@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Both layouts caught the belt in the same place.",
-  "brief": "In the second recording, the bottom right box crossed the waist belt in all 127 affected drawings. Next, compare moving the boxes up with moving them farther behind the wearer.",
+  "focus": "Moving the boxes back worked better than raising them.",
+  "brief": "A 10 mm shift back cleared the five problem moments in the simulation. Raising the boxes by the same amount left 13 drawings with crossings. Next, check the rest of both climbs without changing the setting.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 425,
+      "title": "Does the 10 mm shift clear the other recorded conflicts?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-shift.md",
+      "ask": "",
+      "finding": "The shifted boxes passed 65 selected drawings and 221 reference poses per layout. The earlier recordings contain other conflicts and gaps in waist marker coverage.",
+      "next": "Use the unchanged left turn and the five selected instants as controls. Compare each prior conflict on both recordings with a fixed 10 mm rear shift and no height change. Keep both meshes and available marker estimates separate. Stop if a control fails or after accounting for all old failures. Test previously clear drawings separately before drawing a conclusion for the full clips."
+    },
+    {
       "id": 424,
       "title": "Does raising the boxes help more than moving them back?",
       "owner": 1,
-      "state": "Next",
-      "source": "nine-second.md",
+      "state": "Done",
+      "source": "nine-shift.md",
       "ask": "",
-      "finding": "The first recording has nine conflicts at five instants under both waist estimates. Both layouts also caught the belt in the second recording.",
-      "next": "Compare the unchanged layouts with 5 and 10 mm shifts up or back. Keep the upright settings and gaps fixed. Use all 13 shapes at the five instants with both waist estimates, plus the 17 reference poses on both meshes. Track new conflicts, rear projection and the shift in equipment mass. Stop at a failed control or a paired result. Freeze a candidate before replaying both clips."
+      "finding": "Moving back 10 mm cleared all 18 affected drawings at five selected moments and the one reference turn. A 5 mm rear shift left four crossings and raising by 10 mm left 13. Neither layout gained a new crossing. The centre of all nine boxes moves 10 mm farther back.",
+      "next": "Hold the 10 mm rear shift fixed for both layouts through the recording checks. Keep the original standing setting for each virtual body."
     },
     {
       "id": 423,
@@ -4264,6 +4274,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 424,
+      "text": "Compared 5 and 10 mm upward and rear shifts. Only 10 mm back cleared all selected cases on both layouts. Froze that candidate for replay and recorded the additional rear projection and mass offset."
+    },
     {
       "date": "2026-12-15",
       "id": 423,
