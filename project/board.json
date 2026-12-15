@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The harness and gear cleared 43 of 64 virtual bodies.",
-  "brief": "Lowering the chest band at the sides cleared all 34 arm conflicts. That raised the number of bodies with no crossings from 37 to 43. The other 21 still have conflicts at the waist, hips or thighs. Standing balance remains sensitive to weight and heel position.",
+  "focus": "112 of 128 virtual bodies cleared three checks.",
+  "brief": "With 30.51 kg of gear and each body’s survey weight, 55 of the first 64 and 57 of the next 64 cleared the equipment, harness and standing tests. The heavier estimate still costs eight starts when every body weighs 60 kg. Loaded movement remains untested for this layout.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,104 @@
   ],
   "tasks": [
     {
+      "id": 512,
+      "owner": 2,
+      "title": "Can the revised pack stay clear through a full simulated climb and return?",
+      "source": "nine-system-gaps.md",
+      "ask": "",
+      "state": "Next",
+      "finding": "The old motion replay and the new layout use different mass centres. The priced hardware also differs from the replay.",
+      "next": "Start with the short 60 kg model and the simpler 10 mm placement. Compare an unchanged motion reference and the revised centres at both time steps. Retain all stops, foot contact losses and minimum frame gaps. Keep the drive mismatch explicit."
+    },
+    {
+      "id": 511,
+      "owner": 2,
+      "title": "Do the swapped rows clear the frame at the loaded endpoints?",
+      "source": "nine-row-choice.md",
+      "ask": "",
+      "state": "Done",
+      "finding": "All 42 static endpoints on the short model cleared the frame comparison. Moving between them and clearance on other shapes are untested.",
+      "next": "Recompute the moving model with the changed centres before trusting the old replay."
+    },
+    {
+      "id": 510,
+      "owner": 2,
+      "title": "Does a second pack setting help on new body shapes?",
+      "source": "nine-row-choice.md",
+      "ask": "",
+      "state": "Done",
+      "finding": "The extra choice saved one 60 kg start in the original group and none in the new group at 30.51 kg equipment. 57 of 64 new drawings passed all three checks at survey weights.",
+      "next": "Keep the simpler comparison. Preserve both equipment masses and the eight heavier-case failures."
+    },
+    {
+      "id": 509,
+      "owner": 1,
+      "title": "Do the new waist and thigh contours work together?",
+      "source": "nine-bands-together.md",
+      "ask": "",
+      "state": "Done",
+      "finding": "55 of the original 64 drawings cleared the surface checks with both changes. Closer arms still left 11 drawings flagged in standing.",
+      "next": "Check both changes on another group with new pack positions."
+    },
+    {
+      "id": 508,
+      "owner": 1,
+      "title": "Can the waist give the forearms more room?",
+      "source": "nine-bands-together.md",
+      "ask": "",
+      "state": "Done",
+      "finding": "Lowering the top edge at the sides reduced waist and arm conflicts from 15 to seven poses. All 30 panel attachment vertices stayed fixed.",
+      "next": "Combine with the thigh change and keep the closer-arm check."
+    },
+    {
+      "id": 507,
+      "owner": 1,
+      "title": "Can the two upper rows sit closer?",
+      "source": "nine-row-choice.md",
+      "ask": "",
+      "state": "Done",
+      "finding": "Moving the swapped rows inward by 10 mm cleared equipment on all 64 drawings with one missed 60 kg start. At 20 mm gear crossed 46 drawings.",
+      "next": "Test a standing choice on separate survey rows."
+    },
+    {
+      "id": 506,
+      "owner": 2,
+      "title": "Can reordering the three equipment rows restore balance?",
+      "source": "nine-row-choice.md",
+      "ask": "",
+      "state": "Done",
+      "finding": "At 60 kg all six row orders failed at least once. Swapping the two upper rows cut seven failed starts to two at the earlier spacing.",
+      "next": "Move the upper rows independently of the waist."
+    },
+    {
+      "id": 505,
+      "owner": 1,
+      "title": "What if only the inside upper thigh edges change?",
+      "source": "nine-bands-together.md",
+      "ask": "",
+      "state": "Done",
+      "finding": "The inner curve cleared all eight pelvis conflicts and reduced flagged drawings from 21 to 15. Drawn band area fell by about 7%.",
+      "next": "Preserve the original reference and check both curves together."
+    },
+    {
+      "id": 504,
+      "owner": 2,
+      "title": "Which of the 21 remaining drawings have independent conflicts?",
+      "source": "nine-remaining.md",
+      "ask": "",
+      "state": "Done",
+      "finding": "Arms crossed the waist on nine drawings, the only issue on six. Eight other drawings had conflicts only when the thighs overlapped.",
+      "next": "Separate waist and thigh changes before testing them together."
+    },
+    {
       "id": 503,
       "owner": 1,
       "title": "Does the new chest band still help when arm positions change?",
-      "source": "nine-chest-dip.md",
+      "source": "nine-remaining.md",
       "ask": "",
-      "state": "Next",
-      "finding": "The previous standing comparison was sensitive to five degrees of arm movement. The deeper side curve has only been checked at the original angles.",
-      "next": "Compare both side curves with the earlier closer and wider arm positions on the same 64 standing drawings. Preserve mannequin overlaps and any new issues. Then prioritize the remaining waist and thigh conflicts."
+      "state": "Done",
+      "finding": "With arms five degrees closer, the deeper chest sides reduced arm crossings from 14 to one standing drawing. Other areas still conflicted on 15 drawings overall.",
+      "next": "Keep the deeper sides and test the belt."
     },
     {
       "id": 502,
@@ -5054,6 +5144,51 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 511,
+      "text": "All 42 static endpoints on the short model cleared the frame comparison. Moving between them and clearance on other shapes are untested."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 510,
+      "text": "The extra choice saved one 60 kg start in the original group and none in the new group at 30.51 kg equipment. 57 of 64 new drawings passed all three checks at survey weights."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 509,
+      "text": "55 of the original 64 drawings cleared the surface checks with both changes. Closer arms still left 11 drawings flagged in standing."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 508,
+      "text": "Lowering the top edge at the sides reduced waist and arm conflicts from 15 to seven poses. All 30 panel attachment vertices stayed fixed."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 507,
+      "text": "Moving the swapped rows inward by 10 mm cleared equipment on all 64 drawings with one missed 60 kg start. At 20 mm gear crossed 46 drawings."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 506,
+      "text": "At 60 kg all six row orders failed at least once. Swapping the two upper rows cut seven failed starts to two at the earlier spacing."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 505,
+      "text": "The inner curve cleared all eight pelvis conflicts and reduced flagged drawings from 21 to 15. Drawn band area fell by about 7%."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 504,
+      "text": "Arms crossed the waist on nine drawings, the only issue on six. Eight other drawings had conflicts only when the thighs overlapped."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 503,
+      "text": "With arms five degrees closer, the deeper chest sides reduced arm crossings from 14 to one standing drawing. Other areas still conflicted on 15 drawings overall."
+    },
     {
       "date": "2026-12-15",
       "id": 502,

@@ -52,6 +52,10 @@
 .decision .study-library>details[open]>summary{background:#e2eff1}
 .study-library>details>details>summary{padding-left:12px}
 #rig-view,#motion{scroll-margin-top:85px}
+.fit-progress{display:grid;grid-template-columns:1.5fr 2fr 54px;align-items:center;gap:12px;margin:12px 0;font-size:14px}
+.fit-progress progress{width:100%;accent-color:#127871;height:13px}
+.fit-progress b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+@media(max-width:520px){.fit-progress{grid-template-columns:1fr 54px;gap:0 10px}.fit-progress progress{grid-row:2;grid-column:1/-1}}
 .chest-curve{display:block;width:100%;max-width:510px;margin:12px auto;background:#f3f7f9;border-radius:9px}
 .roadmap{width:100%;padding:0;list-style:none;counter-reset:phase;margin:6px 0 10px}
 .roadmap li{display:grid;grid-template-columns:26px 102px 1fr;align-items:baseline;gap:9px;padding:8px 6px;color:#44576b;border-top:1px solid #dfe7ec;font-size:14px;line-height:1.42}

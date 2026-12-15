@@ -1683,10 +1683,11 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#rig-view">Explore earlier harnesses ${icon('arrow')}</a><a class="link" href="#motion">Play the climb ${icon('arrow')}</a><a class="link" href="#budget">Compare costs ${icon('arrow')}</a></div>
-      ${sideDip()}
-      ${depthStance()}
+      ${combinedFit()}
       <details class="source-list study-library"><summary>Browse earlier simulations and design comparisons</summary>
       <details class="source-list"><summary>Pack fit and standing balance</summary>
+      ${sideDip()}
+      ${depthStance()}
       ${depthFit()}
       ${depthBalance()}
       </details>
@@ -2566,6 +2567,52 @@ function heelComparison(kg,shape,pack='nine-load'){
     <p>The ${shape} ${kg} kg model reached full line support in <strong>${complete} of 3</strong> static checks. These checks do not test a moving climb.</p>
     ${flatStop?`<p>The flat-foot failures occurred before the lines took any load. The simulated climb starts with tension already on the lines. The separate ${source('nine-stance.md','balance check under tension')} leaves the transition into that stance untested.</p>`:''}`;
 }
+function combinedFit(){
+  const d=data['nine-bands-together'];
+  if(!d)return '';
+  const labels=['Chest change alone','Also reshape waist','Also reshape thighs','All three changes'];
+  return `<details id="nine-bands-together" class="source-list">
+    <summary>Which harness changes helped?</summary>
+    <p>We checked the same ${d.drawings} virtual bodies in 27 poses each. A body counts once if every pose clears the harness and gear on both meshes.</p>
+    ${labels.map((name,i)=>`<div class="fit-progress"><span>${name}</span><progress aria-label="${name}" value="${d.drawings-d.misses[i]}" max="${d.drawings}"></progress><b>${d.drawings-d.misses[i]} / ${d.drawings}</b></div>`).join('')}
+    <p>The new waist and thigh contours keep the panel joins in place. The thigh band loses about 7% of its drawn area. With arms five degrees closer, ${d.closer} bodies still have conflicts while standing.</p>
+    ${source('nine-bands-together.md','Compare both changes')} · ${source('nine-remaining.md','Where the conflicts started')}
+  </details>
+  <details id="nine-row-choice" class="source-list">
+    <summary>Does one adjustment work on different bodies?</summary>
+    <p>We swapped the upper two rows of equipment and checked two positions while standing. When the closer position cleared the body and harness, it stayed there for the whole movement.</p>
+    <div class="heel-select"><label>Wearer weight<select id="row-mass">
+      <option value="paired">Survey weights</option><option value="60">All at 60 kg</option><option value="120">All at 120 kg</option>
+    </select></label><label>Equipment estimate<select id="row-pack">
+      <option value="nominal">30.51 kg</option><option value="allowance">31.56 kg</option>
+    </select></label></div>
+    <div id="row-result" aria-live="polite">${rowResult('nominal','paired')}</div>
+    <p>Each group has 64 different virtual bodies. Balance uses a drawn foot at the start. These counts do not test powered motion or physical fit.</p>
+    ${source('nine-row-choice.md','See the model and results')} · ${source('nine-system-gaps.md','Weight and cost limits')}
+  </details>`;
+}
+function rowResult(pack,mass){
+  const d=data['nine-row-choice'];
+  const groups=[['First group',d.original.standing],['New group',d.next.standing]];
+  return `<div class="comparison-card"><table>
+    <thead><tr><th>Sample</th><th>Gear hits</th><th>Failed starts</th><th>Passed all three</th></tr></thead>
+    <tbody>${groups.map(([name,g])=>`<tr><th scope="row">${name}</th><td>${g.gear}</td><td>${g.counts[pack][mass][0]}</td><td>${g.counts[pack][mass][1]}</td></tr>`).join('')}</tbody>
+    </table></div>
+    <p>Passing requires clear gear, a clear harness and standing balance together. Harness crossings affected ${groups[0][1].harness} bodies in the first group and ${groups[1][1].harness} in the new one.</p>`;
+}
+function armAngles(){
+  const d=data['nine-remaining'];
+  if(!d)return '';
+  const angles=['5° closer','Original','5° wider'];
+  return `<h3>What if the arms hang closer to the body?</h3>
+    <p>We changed only the standing arm angle. Each column counts drawings where the chest band crossed the arms, out of 64.</p>
+    <div class="comparison-card"><table>
+      <thead><tr><th>Arms</th><th>Earlier</th><th>Lower sides</th></tr></thead>
+      <tbody>${d.angles.map((r,i)=>`<tr><th scope="row">${angles[i]}</th><td>${r.chest[0]}</td><td>${r.chest[1]}</td></tr>`).join('')}</tbody>
+    </table></div>
+    <p>In the original movement sequence the arms crossed the waist on ${d.waist.total} drawings. That was the only issue on ${d.waist.alone}. Another ${d.overlap} drawings had conflicts only when the mannequin’s own thighs overlapped.</p>
+    ${source('nine-remaining.md','Where the conflicts remained')}`;
+}
 function sideDip(){
   const d=data['nine-chest-dip'];
   if(!d)return '';
@@ -2591,6 +2638,7 @@ function sideDip(){
     </table></div>
     <p>In ${d.overlap} of the ${d.arm[0]} original arm conflicts, the mannequin’s arm also crossed its torso at the height of the band. Those poses need a separate check.</p>
     ${source('nine-chest-dip.md','How we checked the band')}
+    ${armAngles()}
   </details>`;
 }
 function stanceResult(pack,mass){
@@ -4031,6 +4079,8 @@ function toast(text){
 $('#log').innerHTML=icon('history')+' History';
 $('#log').onclick=()=>{if(b)historyPanel()};
 document.addEventListener('change',e=>{
+  if(['row-pack','row-mass'].includes(e.target.id))
+    $('#row-result').innerHTML=rowResult($('#row-pack').value,$('#row-mass').value);
   if(['stance-pack','stance-mass'].includes(e.target.id))
     $('#stance-result').innerHTML=stanceResult($('#stance-pack').value,$('#stance-mass').value);
   if(['heel-kg','heel-shape','heel-pack'].includes(e.target.id))
