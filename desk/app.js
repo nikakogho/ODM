@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${pullReplay()}
       ${divideReplay()}
       ${pairReplay()}
       ${smallerStop()}
@@ -2491,6 +2492,19 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function pullReplay(){
+  const p=data['nine-pull'];
+  if(!p||p.flat.clear||p.stack.clear)return '';
+  return `<details id="nine-pull" class="source-list">
+    <summary>What changed when the lines pulled farther back?</summary>
+    <p>We tested three body shapes at 60, 90 and 120 kg each. Both rear layouts could balance with the lines carrying all the weight. Starting with the feet flat made a difference.</p>
+    <p><strong>Flat</strong> balanced through the transfer in ${p.flat.paths} of 9 cases. <strong>Stack</strong> managed ${p.stack.paths} of 9. These are stationary poses, with 30 kg of equipment.</p>
+    <p>The closest Flat case had just ${p.flat.margin.toFixed(1)} mm to spare at the heel. Putting the unplaced 3.69 kg farther back left only ${p.flat.rear} of 9 cases.</p>
+    <p>In both layouts the rear supports pass through equipment. We need a new path around the boxes.</p>
+    ${source('nine-pull.md','See the results and limits')}
+  </details>`;
+}
+
 function divideReplay(){
   const d=data['nine-divide'];
   if(!d||!d.excluded||d.upper>=75||d.mirrored>=27)return '';

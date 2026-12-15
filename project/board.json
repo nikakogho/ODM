@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "One brake still needs more space beside the battery.",
-  "brief": "The model balanced with one brake at the torso and one lower down. On the short body, the upper brake needed 75 mm beside the battery and had at most 38 mm. Next, revisit the rear layouts that cleared both climbs and test whether changing where the lines pull restores balance.",
+  "focus": "The rear layout can balance. Its supports cross the equipment.",
+  "brief": "Moving where the lines pull let the model balance with all nine boxes on the back. The shallower layout worked from a flat stance in all nine baseline cases. Next, test whether the supports can go around the boxes without losing that balance.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 444,
+      "title": "Can a different rear support path clear the boxes and still balance?",
+      "owner": 1,
+      "state": "Next",
+      "source": "nine-pull.md",
+      "ask": "",
+      "finding": "The existing rear link crosses equipment. On the short 60 kg case, moving the unresolved 3.69 kg only 19.2 mm rearward consumes the flat-start margin. The frame contributes to this mass.",
+      "next": "Reproduce the rear intersections first. Test a revised virtual support path against the Flat boxes and the body through the sampled transfer. Recompute the frame mass centre and bound the remaining allowance against the standing margin. Stop on a conflict, a candidate worth a movement check or a failed control."
+    },
+    {
+      "id": 443,
+      "title": "Can the old frame share space with the rear equipment?",
+      "owner": 1,
+      "state": "Done",
+      "source": "nine-pull.md",
+      "ask": "",
+      "finding": "Both rear support lines passed through equipment on both layouts in all nine baseline cases. Even moving the electronics alone would leave drive conflicts on Flat.",
+      "next": "Keep Flat for the next comparison and change the rear path. The earlier body-only clearance result still applies to its original scope."
+    },
+    {
       "id": 442,
       "title": "Could the rear layouts balance if the lines pulled from a different point?",
       "owner": 2,
-      "state": "Next",
-      "source": "nine-balance.md",
+      "state": "Done",
+      "source": "nine-pull.md",
       "ask": "",
-      "finding": "Both rear layouts cleared the recorded movements on all 13 shapes. All 18 static cases failed with the original pull geometry. The front alternatives repeatedly crossed the arms.",
-      "next": "Reproduce the original failures. In the virtual model vary the paired pull point depth while retaining the same far endpoints and wall criterion. Recompute line directions and compare required changes across all nine cases with the previous frame geometry. Stop at exclusion, a candidate for a clearance check or a failed control."
+      "finding": "Both rear layouts balanced at full support with the paired line origins 80 mm farther back in the virtual model. From a flat stance, Flat balanced through 201 static states in all nine baseline cases and Stack in eight. The smallest Flat heel margin was 1.3 mm.",
+      "next": "Check rear supports against the nine boxes before movement simulation. Keep the other 3.69 kg position open."
     },
     {
       "id": 441,
@@ -4444,6 +4464,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 443,
+      "text": "Checked the rear supports against the boxes at both endpoints. Both layouts overlap on all three mass assumptions. Keep the shallower layout for a revised virtual support path."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 442,
+      "text": "Both rear layouts recovered full-support balance with changed pull geometry. From a flat start the shallower layout completed all nine baseline static transfers, but only five with the unplaced upper mass rearward."
+    },
     {
       "date": "2026-12-15",
       "id": 441,

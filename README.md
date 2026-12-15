@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Moving one brake down restores static balance but leaves too little space beside the battery](docs/nine-divide.md).** The short virtual body allowed at most 38 mm where the remaining brake needs 75 mm. Next, revisit the [rear layouts that cleared both recordings](docs/nine-regression.md) and test how strongly their balance depends on where the lines pull.
+**[Changing where the lines pull recovered static balance with all nine boxes behind the torso](docs/nine-pull.md).** Flat balanced through the transfer in nine baseline cases, with only 1.3 mm to spare at the heel in the closest case. The old rear supports crossed the equipment in both layouts. Next, test a new support path in the virtual model.
+
+[Moving one brake down leaves too little space beside the battery](docs/nine-divide.md). The short virtual body allowed at most 38 mm where the remaining brake needs 75 mm.
 
 [The two brakes alone cleared the recorded movements on the short shape, then failed a left-right reflection test](docs/nine-pair.md). No fixed pair in the same front space could clear both.
 
