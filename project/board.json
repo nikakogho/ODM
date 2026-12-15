@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "All 64 drawings reached chest height with two settings. Gaps remained.",
-  "brief": "The farthest panel tip sat 5.80 drawing mm from the chest band. On 31 drawings a panel crossed the band beyond the last row. Next, compare an edge-to-edge join with the current overlap during motion.",
+  "focus": "A shared chest edge cleared crossings during virtual entry.",
+  "brief": "With a shared edge, the largest length change fell in millimetres in 254 of 256 replays. It rose as a percentage because the starting lengths changed. Next, check the full harness during a step and turn.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 417,
+      "title": "Does the shared chest edge introduce problems during a step or turn?",
+      "owner": 1,
+      "state": "Next",
+      "source": "chest-entry.md",
+      "ask": "",
+      "finding": "An earlier right step exposed belt crossings with Direct. A separate thigh-band comparison found hip issues in left turns. The entry study kept both legs in their standing directions and cannot resolve those cases.",
+      "next": "Recover the earlier right-step belt exceptions as controls. Compare resampled overlap and Direct on the same 64 survey drawings in the right step and 25 sampled left turns. Hold the standing lower-body choice fixed. Track chest, belt, body, hip and thigh conflicts separately, distinguishing mannequin self-overlap and testing mesh sensitivity. Stop after the paired screen or a failed control. Publish aggregates only."
+    },
+    {
       "id": 416,
       "title": "What does a shared chest edge cost during entry?",
       "owner": 1,
-      "state": "Next",
-      "source": "panel-chest.md",
+      "state": "Done",
+      "source": "chest-entry.md",
       "ask": "",
-      "finding": "The earlier Direct join cleared chest crossings in two other climbs but increased local edge errors and added belt crossings in some right steps. The current four entry motions use different poses.",
-      "next": "Compare the original overlap, resampled overlap and Direct chest join on the same 64 drawings and four entry replays. Isolate motion by freezing each version’s own upright edge lengths. Verify the shared points, count chest and belt crossings separately, compare peak edge errors and keep failures. Stop after the paired comparison or failed controls. Use aggregates only. Keep the position of a free edge and physical fit unresolved."
+      "finding": "Direct had no chest or upper-panel belt crossings across 256 replays. Its largest local change in drawing millimetres fell in 254 replays, while the percentage rose in all 256. Using the same divisor brought the worst percentages within 0.004 points on each motion.",
+      "next": "Keep Direct and the overlap control. Each uses its own upright lengths. This comparison leaves the resized free ends unresolved. Check the known right-step belt problem and lower-body interactions before changing the main drawing."
     },
     {
       "id": 415,
@@ -4184,6 +4194,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 416,
+      "text": "Compared three chest layouts across 30,976 moving samples each. The shared edge removed chest crossings in these entries. Normalising by the same upright overlap lengths changed the comparison from 256 larger percentage peaks to 160 larger and 96 smaller. The earlier right-step failures remain open."
+    },
     {
       "date": "2026-12-15",
       "id": 415,

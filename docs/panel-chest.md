@@ -30,7 +30,7 @@ We repeated the checks on the [resampled chest band](../desk/chest-rim.js), hold
 
 The two settings still gave the smaller overall maximum. Their worst distance on an individual drawing changed by up to 0.89 mm when we resampled. These measurements describe zero-thickness virtual surfaces. We tested the five tip vertices per panel for height and distance and the complete panel triangles for crossings. We have no physical tolerance, attachment model or observed motion of a free upper edge.
 
-**Next comparison.** Check the existing edge-to-edge Direct join during the same four entry motions. Compare against both versions of the overlap and track belt crossings and changes in edge lengths separately.
+The [entry comparison](chest-entry.md) checked the existing edge-to-edge Direct join against both overlap versions and tracked belt crossings and length changes separately.
 
 ## Reproduce
 

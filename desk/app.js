@@ -440,6 +440,33 @@ function panelEndResult(id){
     ${source('panel-ends.md','Check the geometry and limits')}
     </details>`;
 }
+function chestEntryResult(index){
+  const trial=data['chest-entry'][index],rows=trial.methods;
+  const options=[['Overlap','original'],['Resampled','resampled'],['Shared edge','direct']];
+  return `<div class="stock-check">
+    <table aria-label="Upper panel crossings and largest edge changes during entry">
+      <thead><tr><th scope="col">Chest join</th><th scope="col">Crossed</th><th scope="col">Peak %</th><th scope="col">Peak mm</th></tr></thead>
+      <tbody>${options.map(([label,k])=>`<tr><th scope="row">${label}</th>
+        <td>${rows[k].drawings.beyond}/64</td><td>${rows[k].worstPeak.toFixed(2)}%</td>
+        <td>${rows[k].worstMm.toFixed(2)}</td></tr>`).join('')}</tbody>
+    </table>
+    <p>With the shared edge, the largest change in millimetres fell on ${trial.paired.peakMm.improved} of 64 drawings. The percentage rose on all 64 because the join changes the starting lengths.</p>
+    <p>For comparison, using the same starting lengths to divide both changes gives peaks of ${rows.original.worstCommon.toFixed(2)}% for overlap and ${rows.direct.worstCommon.toFixed(2)}% for the shared edge.</p>
+  </div>`;
+}
+function chestEntry(){
+  return `<details class="source-list" id="chest-entry"><summary>How did a shared chest edge change the first three seconds?</summary>
+    <section>
+      <p>Joining the panels directly to the chest band cleared the simulated crossings. We compared each drawing with its own upright shape, with 30 kg of equipment in each motion.</p>
+      <label>Wearer and sole <select id="chest-entry-choice">${data['chest-entry'].map((c,i)=>
+        `<option value="${i}" ${i===2?'selected':''}>${c.kg} kg · ${c.profile==='short'?'Short':'Long'} sole</option>`).join('')}</select></label>
+      <div id="chest-entry-result" aria-live="polite">${chestEntryResult(2)}</div>
+      <p>Crossed counts drawings where a panel passed through the chest band beyond its final row of triangles. Resampling changed only the band mesh. No upper panel crossed the belt in these replays.</p>
+      <p>These are changes in drawn edge lengths. Physical fit and material behaviour remain untested.</p>
+      ${source('chest-entry.md','Compare all four movements')}
+    </section>
+  </details>`;
+}
 function chestResult(mesh){
   const rows=data['panel-chest'][mesh];
   const options=[['Original','original'],['One scale','uniform'],['Width + length','separate']];
@@ -1618,6 +1645,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${chestEntry()}
       ${panelChest()}
       ${panelEnds()}
       ${entryStudy()}
@@ -2747,6 +2775,7 @@ document.addEventListener('change',e=>{
   if(['slip-mass','slip-mu'].includes(e.target.id))$('#slip-result').innerHTML=slipResult($('#slip-mass').value,$('#slip-mu').value);
   if(['transfer-mass','transfer-shape'].includes(e.target.id))$('#transfer-bars').innerHTML=transferResult($('#transfer-mass').value,$('#transfer-shape').value);
   if(e.target.id==='floor-kg')$('#floor-bars').innerHTML=startGaps(e.target.value);
+  if(e.target.id==='chest-entry-choice')$('#chest-entry-result').innerHTML=chestEntryResult(Number(e.target.value));
   if(e.target.id==='panel-chest-mesh')$('#panel-chest-result').innerHTML=chestResult(e.target.value);
   if(e.target.id==='ends-drawing')$('#ends-result').innerHTML=panelEndResult(e.target.value);
   if(e.target.id==='entry-layout')$('#entry-result').innerHTML=entryResult(e.target.value);
