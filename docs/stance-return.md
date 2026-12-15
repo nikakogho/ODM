@@ -1,10 +1,31 @@
-# Back on the floor with too much weight still on the lines
+# Can the simulated feet take the weight back?
 
-**All six adjusted simulations finished. The 120 kg case still fell short.** Each line started at 40 N and finished near 159 N. The feet regained only 83% of their original support. Every run still pressed against the wall at the end, unlike at the start.
+**With two readings from the same return, the feet regained nearly all their starting support at 60, 90 and 120 kg.** At 120 kg the share rose from 83% to 99.9% at the end. This comparison uses the middle drawing with 30 kg of assumed gear, an active drive and ideal observations.
 
-[Compare returns on the dashboard](http://127.0.0.1:8765/#overview) · [Eight replays](../project/stance-return.json) · [Original failures](floor-return.md)
+[Compare returns on the dashboard](http://127.0.0.1:8765/#overview) · [Two readings](../project/second-reading.json) · [Earlier replays](../project/stance-return.json) · [Original failures](floor-return.md)
 
-## What changed in the last two seconds
+## One reading versus two
+
+At 22 s estimate the new target as before. At 22.8 s take another perfect reading of current line length and tension. Use the same static estimate again, even though the line is still moving. Add the difference between the two targets smoothly over the remaining 0.2 s. This leaves the original 23–24 s pause intact. Both readings come from the ongoing run. No prior landing position enters the request.
+
+We checked all 229 recorded points through the second reading against the single-reading run for each mass and time step. At 120 kg the floor carried about 4 N at 22 s and over 1,060 N by 22.8 s, compared with 1,392 N initially. The later reading sees more of the transfer. The earlier loss of floor contact still lasts about 56 ms. At the end the body still presses against the wall. Regaining vertical support alone does not restore the starting posture.
+
+The table compares the **largest absolute difference from starting floor force** over every step of the last second, including both endpoints. The last column gives the range of tension per line over the same period. The lines started at 40 N each.
+
+| Wearer | Time step | One reading | Two readings | Hindsight | Two readings, per line |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 60 kg | 0.50 ms | 3.71 N | 0.82 N | — | 40.14–40.41 N |
+| 60 kg | 0.25 ms | 3.87 N | 0.99 N | — | 40.41–40.48 N |
+| 90 kg | 0.50 ms | 5.05 N | 1.16 N | 0.53 N | 40.23–40.57 N |
+| 90 kg | 0.25 ms | 5.31 N | 1.44 N | 0.28 N | 40.58–40.70 N |
+| 120 kg | 0.50 ms | 235.15 N | 1.13 N | 1.30 N | 39.51–40.56 N |
+| 120 kg | 0.25 ms | 234.96 N | 1.70 N | 0.26 N | 40.40–40.83 N |
+
+There was no hindsight run at 60 kg. At 120 kg the extra reading added about 0.265 mm to the request. Its final floor force was within 1.2 N of the starting value on both grids, but the worst difference over the pause increased on the finer grid. The feet had moved about 9.8 mm along the floor and the wall still carried about 117 N horizontally. The earlier gap was below 0.008 mm. The rigid contact model cannot establish whether real feet would leave the floor.
+
+**Next comparison.** Use the [shorter and taller ascents](continuous-climb.md) to check the 120 kg return before refining this estimate further. Even if the result transfers, measurement error, fit under load and recovery remain open.
+
+## Original single-reading comparison
 
 The motors ran continuously through standing, the half-metre rise, a pause, descent and touchdown. All runs matched the original ascent at 481 saved points and reproduced the earlier return through 22 seconds at 0.1 s intervals. The initial touchdown time and 50 ms floor impulse matched as well.
 
@@ -43,7 +64,7 @@ As before, use the line tension less the assumed 40 N tail tension, times the mo
 
 The [50 m inventory](line-inventory.md) already counts 25.45 and 25.53 kg for the two examples with a stated rating. They leave 4.55 and 4.47 kg within the simulated 30 kg. The listed purchases would add $1,133.65 and $1,132.38 respectively, bringing the partial project cost to $1,549.94 and $1,548.67 including the $416.29 already spent. That leaves about $450 against the historical $2,000 comparison. Neither amount includes all power, control, protection, site or review costs. Mass includes placeholders for power and electronics. Neither weight nor price is complete.
 
-**Decision.** Pause refinement of this idealised landing. The [robot joint comparison](joint-cost.md) checks published drive and power data against this motion, weight and cost. If the available evidence falls short, identify which constraint forces a redesign before extending the motion study to more body shapes and disturbances. Keep startup from slack and interrupted returns open.
+**Earlier cost decision.** We paused work on this idealised landing to check the drive assumptions. The [robot joint comparison](joint-cost.md) checks published drive and power data against this motion, weight and cost. If the available evidence falls short, identify which constraint forces a redesign before extending the motion study to more body shapes and disturbances. Keep startup from slack and interrupted returns open.
 
 ## Reproduce
 
@@ -52,5 +73,6 @@ Use the [same dependencies](posture-path.md) and a fresh path. Tests check the t
 ```sh
 python -B -m scripts.stance_return --output tmp/check-stance-return.json
 python -B -m scripts.heavy_return --output tmp/check-heavy.json
-python -B -m unittest scripts.test_stance_return scripts.test_floor_return scripts.test_line_inventory scripts.test_geared_screen
+python -B -m scripts.second_reading --output tmp/check-second-reading.json
+python -B -m unittest scripts.test_second_reading scripts.test_stance_return scripts.test_floor_return scripts.test_line_inventory scripts.test_geared_screen
 ```

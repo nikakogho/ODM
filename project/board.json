@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "At 120 kg the feet took the weight back with help from a previous landing",
-  "brief": "Using the earlier foot position brought each line back to its starting load. With one reading during the return, each still carried nearly four times that load. We are testing whether the model can correct this without advance knowledge.",
+  "focus": "At 120 kg the simulated feet took back 99.9% of their starting load",
+  "brief": "One more reading during landing raised that figure from 83%. The feet briefly lost contact earlier and the body still pressed on the wall. We will check whether the result holds on shorter and taller drawings.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 383,
+      "title": "Can the shorter and taller drawings also take the weight back at 120 kg?",
+      "owner": 2,
+      "state": "Next",
+      "source": "stance-return.md",
+      "ask": "",
+      "finding": "All three foot geometries reached the top. Only the middle one has a simulated return.",
+      "next": "Compare one and two readings on the two other drawings at both time steps. Check against their saved ascents. Stop at the first model limit or after the final pause. Report floor force, contact loss and wall pressure before any further tuning."
+    },
+    {
+      "id": 382,
+      "title": "Does foot geometry change the half-metre climb at 60 and 120 kg?",
+      "owner": 2,
+      "state": "Done",
+      "source": "continuous-climb.md",
+      "ask": "",
+      "finding": "All eight additional ascents finished. With a separate starting length for each case, changing sole geometry shifted the final rise by less than 0.8 mm. Torso and inertia stayed fixed at each mass.",
+      "next": "Use these ascents as references for the return. Finding the right starting lengths when putting on the rig remains open."
+    },
+    {
       "id": 381,
       "title": "Can the feet regain support using only readings from the current return?",
       "owner": 2,
-      "state": "Next",
-      "source": "limited-stop.md",
+      "state": "Done",
+      "source": "stance-return.md",
       "ask": "",
-      "finding": "The 120 kg case is sensitive to the final line length. The hindsight result needs information that a single reading misses.",
-      "next": "Test a correction based on later observations in the same virtual return. Compare the full final pause with the one-reading and hindsight controls on both grids. Preserve any loss of contact and residual wall force. Then test shorter and taller drawings before further refinement."
+      "finding": "On the middle drawing, a second reading cut the largest floor force difference over the final second from about 235 N to under 1.71 N at 120 kg on both grids. All six runs finished. Earlier contact loss and final wall pressure remain.",
+      "next": "Use the same timing on the other drawings. Keep the one-reading and hindsight results as controls."
     },
     {
       "id": 380,
@@ -3834,6 +3854,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 382,
+      "text": "Added eight ascents for the shorter and taller drawings at the endpoints. All finished, with individually prepared starting lengths."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 381,
+      "text": "Tested a second observation during six returns. At 120 kg the feet regained 99.9% of starting support without a previous landing position. Earlier contact loss and wall pressure remain."
+    },
     {
       "date": "2026-12-15",
       "id": 380,

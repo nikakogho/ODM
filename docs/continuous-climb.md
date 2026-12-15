@@ -1,10 +1,23 @@
 # The virtual climb starts on the floor
 
-**The simulation carried one evolving state from standing to about half a metre above its initial height.** Both lines already carried some load when it started. The motors stayed active through the final pause. The [return simulation](floor-return.md) then reaches the floor but stops before the final pause.
+**The simulation carried one evolving state from standing to about half a metre above its initial height.** Both lines already carried some load when it started. The motors stayed active through the final pause. The [original return](floor-return.md) reached the floor but stopped early. The [revised returns](stance-return.md) change the final two seconds.
 
 [Explore the climb](http://127.0.0.1:8765/#overview) · [90 kg simulation](../project/continuous-climb.json) · [60 and 120 kg simulations](../project/climb-range.json)
 
-## What moved
+## Does changing the feet change the climb?
+
+**All eight additional ascents finished.** With the same mass and different sole positions, the final rise varied by less than 0.8 mm. This assumes each drawing starts at its own balance point. The requested lengths at the end of the initial transfer differ by about 184 mm between the outer drawings. The simulation looks these lengths up in the [entry study](../project/entry-length.json). It leaves open how to find them when putting the rig on.
+
+| Wearer | Shorter drawing | Middle drawing | Taller drawing |
+| --- | ---: | ---: | ---: |
+| 60 kg | 505.93 mm | 506.30 mm | 506.67 mm |
+| 120 kg | 505.48 mm | 505.87 mm | 506.27 mm |
+
+These are final rises at 0.25 ms. We reused the middle runs. Across all six combinations at the common 25 ms samples, changing the step from 0.50 to 0.25 ms changed rise by less than 0.005 mm, clearance by less than 0.007 mm and line tension by less than 1.57 N. The weaker wall contact row carried at least 24.1% of the wall load after release on both grids.
+
+In the [underlying body model](../project/posture-path.json), the sole endpoints are the only fields that change between drawings at a given mass. Their vertical offset in the local frame ranges from about 919 to 1,104 mm in magnitude. The torso, inertia, attachment locations and frame stay fixed. These [extra runs](../project/shape-climb.json) end at the top. They provide a reference for the next return comparison. They cannot establish full-body fit or population coverage.
+
+## Original middle drawing
 
 The body model has two moving segments and one set of dimensions. The wearer masses are separate from 30 kg of assumed gear, distributed as 7.01 kg below and 22.99 kg above. Each run begins with the feet supporting most of the weight and with tension in both lines. The first three seconds follow the [short drive comparison](drive-transfer.md). At 90 kg we checked the full set of 121 recorded samples and cumulative energy values at three seconds against that earlier run at each resolution.
 
@@ -38,5 +51,6 @@ Use the [balance study dependencies](posture-path.md) and fresh output paths. Th
 ```sh
 python -B -m scripts.continuous_climb --output tmp/check-continuous-climb.json
 python -B -m scripts.climb_range --output tmp/check-climb-range.json
-python -B -m unittest scripts.test_continuous_climb scripts.test_drive_transfer
+python -B -m scripts.shape_climb --output tmp/check-shape-climb.json
+python -B -m unittest scripts.test_second_reading.ShapeClimb scripts.test_continuous_climb scripts.test_drive_transfer
 ```

@@ -590,9 +590,18 @@ class DeskTests(unittest.TestCase):
         climb = self.data['continuous-climb']
         returns = self.data['landing-check']
         adjusted = self.data['stance-return']
-        self.assertEqual(set(adjusted),{'60','90','120','hindsight','hindsight120'})
+        self.assertEqual(set(adjusted),{'60','90','120','hindsight','hindsight120',
+                                        'second-60','second-90','second-120'})
+        shapes = self.data['shape-climb']
+        self.assertEqual(len(shapes),6)
+        self.assertEqual({(r['kg'],r['profile']) for r in shapes},
+                         {(kg,p) for kg in (60,120) for p in ('short','middle','tall')})
         for key,r in adjusted.items():
-            base = returns[{'hindsight':'90','hindsight120':'120'}.get(key,key)]
+            base = returns[str(r['kg'])]
+            if key.startswith('second-'):
+                self.assertEqual(r['method'],'second')
+                self.assertEqual(r['trace'][:229],adjusted[str(r['kg'])]['trace'][:229])
+                self.assertEqual(r['airMs']>0,r['kg']==120)
             self.assertEqual([{k:x[k] for k in base['trace'][0]} for x in r['trace'][:221]],
                              base['trace'][:221])
             self.assertEqual(r['trace'][-1]['s'],r['end'])
