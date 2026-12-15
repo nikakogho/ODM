@@ -440,6 +440,31 @@ function panelEndResult(id){
     ${source('panel-ends.md','Check the geometry and limits')}
     </details>`;
 }
+function chestResult(mesh){
+  const rows=data['panel-chest'][mesh];
+  const options=[['Original','original'],['One scale','uniform'],['Width + length','separate']];
+  return `<div class="stock-check">
+    <table aria-label="Chest band geometry across 64 upright drawings">
+      <thead><tr><th scope="col">Panel</th><th scope="col">In range</th><th scope="col">Farthest tip</th><th scope="col">Crossed</th></tr></thead>
+      <tbody>${options.map(([label,k])=>`<tr><th scope="row">${label}</th>
+        <td>${rows[k].allInHeight}/64</td><td>${rows[k].worstMm.toFixed(2)} mm</td>
+        <td>${rows[k].beyond}/64</td></tr>`).join('')}</tbody>
+    </table>
+    <p>With separate settings, all tips lined up in height. The farthest was ${rows.separate.worstMm.toFixed(2)} mm from the band surface in the drawing.</p>
+  </div>`;
+}
+function panelChest(){
+  return `<details class="source-list" id="panel-ends-chest"><summary>Do the upper panels reach the chest band?</summary>
+    <section>
+      <p>We checked 20 points at the tops of four panels on each of 64 standing drawings. A point can reach the right height and still sit away from the band.</p>
+      <label>Band drawing <select id="panel-chest-mesh"><option value="standard">Original mesh</option><option value="resampled">Resampled mesh</option></select></label>
+      <div id="panel-chest-result" aria-live="polite">${chestResult('standard')}</div>
+      <p><b>In range</b> counts drawings where all tips stayed between the band edges in height. <b>Crossed</b> counts drawings where a panel crossed the band beyond the final row of triangles.</p>
+      <p>Resampling changes where the band’s triangles meet. The panels stay fixed. These checks cannot verify physical contact or fit.</p>
+      ${source('panel-chest.md','Check distances and crossings')}
+    </section>
+  </details>`;
+}
 function panelPilot(){
   const p=data['panel-pilot'], rows=p.comparisons;
   const options=[['One scale','uniform'],['Width + length','separate'],['Choose upright','upright']];
@@ -1593,6 +1618,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${panelChest()}
       ${panelEnds()}
       ${entryStudy()}
       ${pickupStudy()}
@@ -2721,6 +2747,7 @@ document.addEventListener('change',e=>{
   if(['slip-mass','slip-mu'].includes(e.target.id))$('#slip-result').innerHTML=slipResult($('#slip-mass').value,$('#slip-mu').value);
   if(['transfer-mass','transfer-shape'].includes(e.target.id))$('#transfer-bars').innerHTML=transferResult($('#transfer-mass').value,$('#transfer-shape').value);
   if(e.target.id==='floor-kg')$('#floor-bars').innerHTML=startGaps(e.target.value);
+  if(e.target.id==='panel-chest-mesh')$('#panel-chest-result').innerHTML=chestResult(e.target.value);
   if(e.target.id==='ends-drawing')$('#ends-result').innerHTML=panelEndResult(e.target.value);
   if(e.target.id==='entry-layout')$('#entry-result').innerHTML=entryResult(e.target.value);
   if(e.target.id==='lift-metric')$('#lift-bars').innerHTML=climbLengthBars(e.target.value);

@@ -1,6 +1,6 @@
 # Can a standing drawing predict the better setting in motion?
 
-**Sometimes. The choice made upright missed the better moving setting on 18 of 64 drawings.** Always using separate width and length settings missed on 12. Keep separate settings as the baseline for comparisons. Keep one scale for exceptions and check where the panels meet the chest before refining the rule.
+**Sometimes. The choice made upright missed the better moving setting on 18 of 64 drawings.** Always using separate width and length settings missed on 12. Keep separate settings as the baseline for comparisons. Keep one scale for exceptions. The [chest comparison](panel-chest.md) checks where the resized panels meet the band.
 
 [Dashboard](http://127.0.0.1:8765/#overview) · [Aggregate results](../project/panel-pilot.json) · [Frozen rule and calculation](../scripts/panel_pilot.py) · [Drawing replay](../scripts/panel_pilot.js)
 

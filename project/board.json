@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Standing still missed the better moving setting on 18 of 64 drawings.",
-  "brief": "Separate width and length gave the lowest average error. Choosing a setting while standing had a slightly smaller worst error. Next, check whether the resized panels still reach the chest band.",
+  "focus": "All 64 drawings reached chest height with two settings. Gaps remained.",
+  "brief": "The farthest panel tip sat 5.80 drawing mm from the chest band. On 31 drawings a panel crossed the band beyond the last row. Next, compare an edge-to-edge join with the current overlap during motion.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 416,
+      "title": "What does a shared chest edge cost during entry?",
+      "owner": 1,
+      "state": "Next",
+      "source": "panel-chest.md",
+      "ask": "",
+      "finding": "The earlier Direct join cleared chest crossings in two other climbs but increased local edge errors and added belt crossings in some right steps. The current four entry motions use different poses.",
+      "next": "Compare the original overlap, resampled overlap and Direct chest join on the same 64 drawings and four entry replays. Isolate motion by freezing each version’s own upright edge lengths. Verify the shared points, count chest and belt crossings separately, compare peak edge errors and keep failures. Stop after the paired comparison or failed controls. Use aggregates only. Keep the position of a free edge and physical fit unresolved."
+    },
+    {
       "id": 415,
       "title": "Do the resized panels still reach the chest band?",
       "owner": 1,
-      "state": "Next",
-      "source": "panel-pilot.md",
+      "state": "Done",
+      "source": "panel-chest.md",
       "ask": "",
-      "finding": "Matching the waist left the upper ends free. The earlier chest study used the original panel ends. Scoring edge lengths alone cannot show whether the resized ends overlap the band or cross it.",
-      "next": "Compare original, one-scale and two-scale targets on the same 64 drawings, starting upright. Check coverage along the chest band separately from surface separation and triangle crossings. Keep the original geometry as a control, report failures and publish aggregates only. Stop at a broken interface or paired comparison before assuming how a free edge moves. Keep this virtual."
+      "finding": "With separate width and length all 20 tips stayed within the projected band height on all 64 upright drawings. The farthest tip was 5.80 drawing mm from the surface. Crossings extended beyond the last row on 31 drawings. One scale overshot the top on three drawings.",
+      "next": "A height match cannot establish contact. Check an explicit shared chest rim against the existing overlap before assuming the panel ends follow the torso. Keep distance, crossings and edge error separate."
     },
     {
       "id": 414,
@@ -4174,6 +4184,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 415,
+      "text": "Checked 20 upper tips per upright drawing with two chest meshes. Two settings kept all tips within the band height, but increased the farthest tip distance versus one scale on 29 drawings. Resampling changed one of the 64 two-setting crossing classifications beyond the last row."
+    },
     {
       "date": "2026-12-15",
       "id": 414,

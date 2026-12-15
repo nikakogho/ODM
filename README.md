@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Choosing upright missed the better moving setting on 18 of 64 survey drawings](docs/panel-pilot.md).** Separate width and length gave the lowest average error. Choosing upright had a slightly lower worst error. Next, check whether the panels still reach the chest band.
+**[All 64 upright drawings reached chest height with separate width and length settings](docs/panel-chest.md).** The farthest tip was still 5.80 drawing mm from the band. Next, compare a shared chest edge with the current overlap during motion.
+
+**[Choosing upright missed the better moving setting on 18 of 64 survey drawings](docs/panel-pilot.md).** Separate width and length gave the lowest average error. Choosing upright had a slightly lower worst error. The comparison above checks the chest band.
 
 **[The same panel choices helped at 60 and 120 kg](docs/panel-range.md).** With 30 kg of gear, separate width and length settings reduced moving edge errors on 11 of 13 drawings. The broad-chest drawing favoured one scale. The pilot above tests this on individual sets of measurements.
 
