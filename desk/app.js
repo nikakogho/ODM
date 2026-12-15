@@ -2426,6 +2426,34 @@ function budgetPosition(total){
 function roomExamples(){
   return [...data['harness-room'].examples,...data['brake-options'].examples];
 }
+function boxAudit(example){
+  const audit=data['box-audit'];
+  if(example.name!==audit.brake)return '';
+  const face=mm=>mm.slice().sort((a,b)=>b-a);
+  const outline=(mm,style)=>{
+    const [w,h]=face(mm);
+    return `<rect x="${(180-w)/2}" y="${(166-h)/2}" width="${w}" height="${h}" ${style}/>`;
+  };
+  const cards=[['Drive','drive','gear','gearbox'],['Brake body','brake','brake','brake'],['Battery','power','power','battery']];
+  return `<details id="box-audit">
+    <summary>Can we keep the old equipment layout?</summary>
+    <p><strong>The two brake boxes need new space.</strong> Each has a 150 mm square face. The old brake space was 120 mm across. The drives could use those old slots individually.</p>
+    <p>Dashed outlines show the old spaces. Solid outlines show the new boxes at the same scale, largest face forward. The fit check compares all three dimensions.</p>
+    <div class="box-faces">${cards.map(([label,k,slot,old])=>{
+      const box=audit.boxes[k],fits=box.oldFits.includes(slot),color=fits?'#137462':'#ab4516';
+      return `<div><strong>${label}</strong>
+        <svg viewBox="0 0 180 166" aria-hidden="true">
+          ${outline(box.mm,`fill="${color}" fill-opacity=".14" stroke="${color}" stroke-width="2.5"`)}
+          ${outline(audit.oldSlots[slot],'fill="none" stroke="#243f57" stroke-width="2" stroke-dasharray="6 4"')}
+        </svg>
+        <b>${fits?'Fits':'Too large for'} old ${old} slot</b>
+        <span>${face(box.mm).join(' × ')} mm</span>
+      </div>`;
+    }).join('')}</div>
+    <p>${audit.boxCount} boxes total ${audit.boxLitres.toFixed(2)} L, down from ${audit.oldLitres.toFixed(2)} L. Of that, ${audit.assumedLitres.toFixed(2)} L still uses assumed sizes for the limiters and electronics. The frame, rollers, line and harness are outside these boxes.</p>
+    ${source('box-audit.md','Check sources and what is missing')}
+  </details>`;
+}
 function layoutSplit(example,room){
   const {ledger,trials}=data['layout-split'];
   const rows=ledger.cases.filter(r=>r.name===example.name);
@@ -2491,6 +2519,7 @@ function harnessRoom(key,index){
     </div></div>
     ${example.sellerUnitKg!=null?`<p>Compared with ${esc(data['brake-options'].reference)}, this pair lists for ${money(example.savingUsd)} less and adds ${example.extraKg.toFixed(2)} kg by catalogue weight. The seller’s ${example.sellerUnitKg} kg per brake conflicts with the manufacturer’s table.</p>`:
       index===0?'<p>Two cheaper listings exceed the weight allowance above the waist before adding a harness. Select a BFK457 example to compare.</p>':''}
+    ${boxAudit(example)}
     ${layoutSplit(example,room)}
     ${source('brake-options.md','Compare the cheaper listings')} · ${source('harness-room.md','Cost and weight assumptions')}
   </div>`;

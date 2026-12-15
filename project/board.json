@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Lower bands helped in turns. One hip crossing appeared.",
-  "brief": "Across 64 virtual bodies, the number with turn issues on both meshes fell from 49 to 19 when the thighs stayed apart. Next, check whether the boxes in the earlier drawings have room for the equipment in the 30 kg simulation.",
+  "focus": "The gear takes less space on paper, but the brakes need a new layout.",
+  "brief": "The new boxes total 8.05 litres. Each brake box is too wide for the old slots. Next, test where the nine boxes can sit without crossing each other, the body or the harness. The frame, rollers and line still need space.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 420,
+      "title": "Where can the nine boxes sit without crossing the body or each other?",
+      "owner": 1,
+      "state": "Next",
+      "source": "box-audit.md",
+      "ask": "",
+      "finding": "The two drives fit the old brake spaces individually. The battery fits its earlier slot. The two larger brake bodies have no matching slots. The old layout crossed 12 of 13 synthetic shapes.",
+      "next": "Recover the earlier shape failures. Compare at least two symmetric placements of the same nine fixed-size boxes on the 13 shapes. Count box collisions separately from body and harness crossings, with no scaling of hardware by stature. Stop after the standing and representative pose comparison or a failed control. Keep the unplaced items and both mass estimates explicit before moving to recorded turns."
+    },
+    {
       "id": 419,
       "title": "Do the earlier equipment boxes represent the current carried inventory?",
       "owner": 3,
-      "state": "Next",
-      "source": "layout-split.md",
+      "state": "Done",
+      "source": "box-audit.md",
       "ask": "",
-      "finding": "The 30 kg motion model assigns 22.99 kg above and 7.01 kg below. The earlier eleven boxes used a different inventory and crossed the body or harness on 12 of 13 shapes.",
-      "next": "Match each item in the current mass split to the earlier boxes by function, count and dimensions. Separate sourced dimensions from provisional estimates, missing items and superseded parts. Retain both brake mass cases. Stop at a reproducible inventory comparison that identifies what can be reused for a new clearance study."
+      "finding": "Nine upper boxes total 8.05 L versus 10.24 L previously. The brake boxes fit none of the old slots with their axes aligned. The battery fits its old slot. Limiter and electronics sizes remain assumptions, and 7.56 kg plus the harness has no assigned space.",
+      "next": "Keep the earlier layouts as controls. Compare new placements before replaying motion. Keep both brake mass estimates and the unknown installed size separate."
     },
     {
       "id": 418,
@@ -4214,6 +4224,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 419,
+      "text": "Checked product dimensions and both brake mass estimates against all eleven old slots. The new nine boxes need a different layout even though their total volume fell. Added a scale comparison on the budget dashboard."
+    },
     {
       "date": "2026-12-15",
       "id": 418,

@@ -1,0 +1,216 @@
+{
+  "sources": {
+    "scripts/box_audit.py": "75ced1702cfb7fa664c509864963257f733b2d99251417819a53ba5017d46865",
+    "project/box-audit-inputs.json": "6ed2c899baee2a498ff86ea9a81cd1d893178490d12453392d8e443a69b17459",
+    "project/layout-split.json": "5aa9dc4501c879f40a1f8b59242a6380fd0ea7826fa31898db424690024e8d4b",
+    "project/harness-room.json": "2a61bebc0a83fbe58a930b7e8f0fb331ea5bc30a58c1de06e099704ea51ad98a",
+    "project/packed-layout.json": "7aa3ac1426071d9ee28494514a29e156e6f3bda3423ffa637950fa8958ba8965",
+    "project/light-balance.json": "e119c0f5f941925eb707f2cc3d5b606d8f8f99d8b088cc41c92da2d8d1370b32",
+    "project/joint-inputs.json": "71ff0dbf8db2d25855f6e2dc34d463ab554d60bb521eaa3e708f4d389362a6eb",
+    "project/drive-inputs.json": "68540c8e897220ec880ea2054b6c91f540e28d9c74c76c33b70b8f0ea44fa797",
+    "project/stop-room-inputs.json": "0604dc9ed07442d31585833a3c5521f922e888f94e0dd9aa602ee53b221596ad",
+    "project/block-volume.json": "056ad3bb3a88f112339bc1a522f694281a412a18e68edfd6dd32df401268105a"
+  },
+  "checked": "2026-12-15",
+  "brake": "BFK458-12N",
+  "oldSlots": {
+    "motor": [
+      63,
+      100,
+      63
+    ],
+    "gear": [
+      150.5,
+      80.0,
+      80.0
+    ],
+    "limiter": [
+      80.0,
+      110.0,
+      110.0
+    ],
+    "brake": [
+      74.5,
+      120.0,
+      120.0
+    ],
+    "power": [
+      160.0,
+      140.0,
+      100.0
+    ],
+    "controller": [
+      60,
+      100,
+      100
+    ],
+    "other": [
+      60,
+      100,
+      100
+    ]
+  },
+  "oldKg": [
+    23.26,
+    23.46
+  ],
+  "oldLitres": 10.2418,
+  "oldCrossingProfiles": 12,
+  "viewerMm": [
+    140.4,
+    221.4,
+    91.8
+  ],
+  "viewerLitres": 5.70712522,
+  "boxes": {
+    "drive": {
+      "quantity": 2,
+      "mm": [
+        120,
+        120,
+        56
+      ],
+      "basis": "product",
+      "litres": 1.6128,
+      "replaces": [
+        "motor",
+        "gear"
+      ],
+      "oldFits": [
+        "brake",
+        "power"
+      ],
+      "viewerFit": true,
+      "oldByVolume": 7
+    },
+    "brake": {
+      "quantity": 2,
+      "mm": [
+        150,
+        150,
+        54.9
+      ],
+      "basis": "bodyOnly",
+      "litres": 2.4705,
+      "replaces": [
+        "brake"
+      ],
+      "oldFits": [],
+      "viewerFit": false,
+      "oldByVolume": 1
+    },
+    "power": {
+      "quantity": 1,
+      "mm": [
+        71.12,
+        76.2,
+        152.4
+      ],
+      "basis": "approximate",
+      "litres": 0.82590803,
+      "replaces": [
+        "power"
+      ],
+      "oldFits": [
+        "power"
+      ],
+      "viewerFit": true,
+      "oldByVolume": 7
+    },
+    "limiter": {
+      "quantity": 2,
+      "mm": [
+        80.0,
+        110.0,
+        110.0
+      ],
+      "basis": "assumed",
+      "litres": 1.936,
+      "replaces": [
+        "limiter"
+      ],
+      "oldFits": [
+        "limiter",
+        "power"
+      ],
+      "viewerFit": true,
+      "oldByVolume": 5
+    },
+    "controller": {
+      "quantity": 1,
+      "mm": [
+        60,
+        100,
+        100
+      ],
+      "basis": "assumed",
+      "litres": 0.6,
+      "replaces": [
+        "controller"
+      ],
+      "oldFits": [
+        "limiter",
+        "brake",
+        "power",
+        "controller",
+        "other"
+      ],
+      "viewerFit": true,
+      "oldByVolume": 9
+    },
+    "other": {
+      "quantity": 1,
+      "mm": [
+        60,
+        100,
+        100
+      ],
+      "basis": "assumed",
+      "litres": 0.6,
+      "replaces": [
+        "other"
+      ],
+      "oldFits": [
+        "limiter",
+        "brake",
+        "power",
+        "controller",
+        "other"
+      ],
+      "viewerFit": true,
+      "oldByVolume": 9
+    }
+  },
+  "productLitres": 4.90920803,
+  "assumedLitres": 3.136,
+  "boxLitres": 8.04520803,
+  "boxCount": 9,
+  "lineM": 50.0,
+  "nominalLineLitres": 4.75165889,
+  "cases": {
+    "catalogue": {
+      "brakePairKg": 7.0,
+      "boxedAllowanceKg": 19.3,
+      "beforeHarnessKg": 26.85934,
+      "upperRoomKg": 1.03066,
+      "withReferenceRoomKg": 1.41566
+    },
+    "listing": {
+      "brakePairKg": 12,
+      "boxedAllowanceKg": 24.3,
+      "beforeHarnessKg": 31.85934,
+      "upperRoomKg": -3.96934,
+      "withReferenceRoomKg": -3.58434
+    }
+  },
+  "unboxedKg": {
+    "frame": 2.65934,
+    "rollers": 0.8,
+    "line": 4.1,
+    "customHarness": null
+  },
+  "lineStorageLitres": null,
+  "installedLitres": null,
+  "installedKg": null,
+  "fitVerified": null
+}

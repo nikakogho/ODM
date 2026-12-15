@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Lower thigh bands cut the number of turn samples with issues on both meshes from 90 to 47](docs/band-turn.md).** One sample gained a hip crossing. Keep both settings for comparison. Next, check whether the earlier equipment boxes match the current inventory.
+**[The current equipment needs a different layout](docs/box-audit.md).** Nine boxes total 8.05 L, down from 10.24 L. Neither brake box fits an old slot in the six axis-aligned orientations. Next, compare new positions while keeping the frame, line, rollers and harness visible as missing space.
+
+[Lower thigh bands cut the number of turn samples with issues on both meshes from 90 to 47](docs/band-turn.md). One sample gained a hip crossing. Keep both settings for comparison.
 
 [The chest comparison](docs/chest-turn.md) found the original 45 band crossings with the pelvis. Both studies count mannequin thigh overlap separately.
 
