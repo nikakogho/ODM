@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${divideReplay()}
       ${pairReplay()}
       ${smallerStop()}
       ${smallerBrakes()}
@@ -2490,6 +2491,18 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function divideReplay(){
+  const d=data['nine-divide'];
+  if(!d||!d.excluded||d.upper>=75||d.mirrored>=27)return '';
+  return `<details id="nine-divide" class="source-list">
+    <summary>Why does one brake still get in the way?</summary>
+    <p>Moving one brake down let the model balance in all nine baseline cases. But the other brake still needs room in front of the torso.</p>
+    <p>On the short virtual body, the centre of the brake could get at most ${Math.ceil(d.upper)} mm from the battery outline during the recorded movements. It needs 75 mm.</p>
+    <p>Moving the battery might help for those recordings alone. When we also reversed left and right, even a movable upright battery allowed less than ${Math.ceil(d.mirrored)} mm. A sideways battery had no common position.</p>
+    ${source('nine-divide.md','See the balance and clearance checks')}
+  </details>`;
+}
+
 function pairReplay(){
   const p=data['nine-pair'];
   if(!p||p.hit||p.mirrored>=150)return '';

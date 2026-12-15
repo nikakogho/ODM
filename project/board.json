@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The front pair only cleared the climb one way.",
-  "brief": "Both recordings came from one person. The two brake shapes cleared those movements on the short virtual body but failed when we reversed left and right. Next, test balance with one brake mass near the pelvis and one on the torso.",
+  "focus": "One brake still needs more space beside the battery.",
+  "brief": "The model balanced with one brake at the torso and one lower down. On the short body, the upper brake needed 75 mm beside the battery and had at most 38 mm. Next, revisit the rear layouts that cleared both climbs and test whether changing where the lines pull restores balance.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 442,
+      "title": "Could the rear layouts balance if the lines pulled from a different point?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-balance.md",
+      "ask": "",
+      "finding": "Both rear layouts cleared the recorded movements on all 13 shapes. All 18 static cases failed with the original pull geometry. The front alternatives repeatedly crossed the arms.",
+      "next": "Reproduce the original failures. In the virtual model vary the paired pull point depth while retaining the same far endpoints and wall criterion. Recompute line directions and compare required changes across all nine cases with the previous frame geometry. Stop at exclusion, a candidate for a clearance check or a failed control."
+    },
+    {
+      "id": 441,
+      "title": "Can the upper brake share the front space with the battery?",
+      "owner": 1,
+      "state": "Done",
+      "source": "nine-divide.md",
+      "ask": "",
+      "finding": "All four checks excluded the fixed battery on the short body. Moving it remains open on the recordings alone. Adding a left-right reflection excluded both orientations even with independent movement in the front drawing.",
+      "next": "Park this split with the fixed battery. Keep the lower battery option open."
+    },
+    {
       "id": 440,
       "title": "Can the model balance with one brake mass on each segment?",
       "owner": 2,
-      "state": "Next",
-      "source": "nine-pair.md",
+      "state": "Done",
+      "source": "nine-divide.md",
       "ask": "",
-      "finding": "The upper pair depends on which side the performer used. The lower pair blocked the hands. A split between segments has not been tested.",
-      "next": "Keep the battery forward and six rear boxes fixed. Reproduce the previous static endpoints, then transfer one 3.5 kg proxy to the lower segment. Vary the upper height and the 3.69 kg position across the nine cases. Check required lower depth against wall reach before motion replay. Stop at an exclusion, a region worth checking, or a failed control. Keep the two segments and the actual transmission path separate."
+      "finding": "One 3.5 kg mass on each segment allowed static balance in all nine baseline cases. With 3.69 kg rearward, two cases ran out of wall space until the upper mass moved forward. All 27 earlier windows reproduced and 636 recalculations passed.",
+      "next": "Check the upper shape against the fixed battery before searching for the lower position."
     },
     {
       "id": 439,
@@ -4424,6 +4444,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 441,
+      "text": "The remaining upper brake needed 75 mm and had at most 38 mm beside the fixed battery. Reopen the all-rear balance assumption before searching more front positions."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 440,
+      "text": "Reproduced 27 static controls. Splitting the brake masses restored baseline balance in all nine cases before checking body clearance."
+    },
     {
       "date": "2026-12-15",
       "id": 439,

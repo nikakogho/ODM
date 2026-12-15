@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The two brakes alone cleared the recorded movements on the short shape, then failed a left-right reflection test](docs/nine-pair.md).** No fixed pair in the same front space could clear both. Next, check balance with one brake mass on each segment.
+**[Moving one brake down restores static balance but leaves too little space beside the battery](docs/nine-divide.md).** The short virtual body allowed at most 38 mm where the remaining brake needs 75 mm. Next, revisit the [rear layouts that cleared both recordings](docs/nine-regression.md) and test how strongly their balance depends on where the lines pull.
+
+[The two brakes alone cleared the recorded movements on the short shape, then failed a left-right reflection test](docs/nine-pair.md). No fixed pair in the same front space could clear both.
 
 [The 16 and 20 Nm simulations both crossed the model's 150 mm drop limit](docs/small-stop.md). The 16 Nm run later failed its energy check and aborted. The 32 Nm comparison remains the reference.
 
