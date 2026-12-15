@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The revised frame still fails the simulated return with a 2 mm foot reading error](docs/nine-revised.md).** The opposite error left the short 120 kg model at about 86% of starting foot support. Next, check whether the available force readings can distinguish the correct stance.
+**[The short 120 kg model recovered 99.70% of its starting foot support without a direct foot reading](docs/nine-observe.md).** The calculation depends on line length. A simulated +0.3 mm reading error moved the foot estimate by over 2 mm. Next, compare changes in line pull during successful and stopped returns.
+
+[The revised frame still fails the simulated return with a 2 mm foot reading error](docs/nine-revised.md).
 
 [Keeping both hands in place across all reaches left up to 20 blocked positions out of 46,311](docs/nine-both.md).
 

@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${estimatedReturn()}
       ${revisedReturn()}
       ${bothHands()}
       ${stanceLevels()}
@@ -2510,6 +2511,34 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function estimatedReturn(){
+  const d=data['nine-observe'];
+  if(!d)return '';
+  const e=d.estimates;
+  const pct=x=>x==null?'Stopped':(100*x).toFixed(1)+'%';
+  const labels=['Body balance','Floor reading'];
+  const values=[e.pitch,e.floor];
+  const rows=values.map((v,i)=>{
+    const y=45+i*33;
+    return `<text x="3" y="${y}">${labels[i]}</text>
+      <text x="221" y="${y}" text-anchor="end">${v.error.toFixed(3)} mm</text>
+      <text x="320" y="${y}" text-anchor="end" font-weight="bold">${pct(v.final)}</text>`;
+  }).join('');
+  return `<details id="nine-observe" class="source-list">
+    <summary>Can the simulation find the feet without measuring them?</summary>
+    <p>Force readings alone gave no consistent resting pose at 22 seconds. We added line length and compared two ways of estimating foot position on the short 120 kg model.</p>
+    <figure class="twist-chart">
+      <figcaption>Position error and final share of starting foot support</figcaption>
+      <svg viewBox="0 0 332 92" role="img" aria-label="${values.map((v,i)=>labels[i]+' '+v.error.toFixed(3)+' mm, '+pct(v.final)).join('. ')}">
+        <g font-weight="bold"><text x="3" y="16">Estimate</text><text x="221" y="16" text-anchor="end">Error</text><text x="320" y="16" text-anchor="end">Support</text></g>
+        <path d="M2 25H330M2 58H330" stroke="#d9e2ea"/>${rows}
+      </svg>
+    </figure>
+    <p>The better result used simulated body balance, line length and tension. Changing the length reading by just 0.3 mm shifted the foot estimate by over 2 mm. Real measurement accuracy is unknown.</p>
+    ${source('nine-observe.md','See the comparisons and where they fail')}
+  </details>`;
+}
+
 function revisedReturn(){
   const d=data['nine-revised'];
   if(!d)return '';

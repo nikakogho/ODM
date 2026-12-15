@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "A 2 mm foot reading error still stops the simulated return.",
-  "brief": "The short 120 kg model recovered nearly all its starting foot support with an exact reading. An error in the other direction left about 86%. Next, check whether the simulated forces can distinguish the correct stance.",
+  "focus": "The model returned 99.7% of the starting load to the feet without a direct foot reading.",
+  "brief": "The short 120 kg simulation used line length and tension to estimate stance. A 0.3 mm error in the length reading moved the foot estimate by over 2 mm. Next, check whether changes in line pull warn of an error during the return.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 479,
+      "title": "Can changes in line pull reveal a return error early enough?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-observe.md",
+      "ask": "",
+      "finding": "A +0.3 mm change in the line length reading gave a +2.18 mm foot position error. A -0.1 mm change left no candidate within the friction limit.",
+      "next": "Compare line pull and floor load at matching times before the first stop. Check for conflicting signs across readings and step sizes. Stop at a repeatable distinction or counterexample before running more motion cases."
+    },
+    {
+      "id": 478,
+      "title": "Can the return finish without a direct foot reading?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-observe.md",
+      "ask": "",
+      "finding": "The revised short 120 kg model recovered 99.70% of its starting foot support at both time steps using the balance estimate. Small line length errors still matter.",
+      "next": "Retain the earlier failures. Actual measurement accuracy remains unknown."
+    },
+    {
       "id": 477,
       "title": "Do the force readings identify the foot position?",
       "owner": 2,
-      "state": "Next",
-      "source": "nine-revised.md",
+      "state": "Done",
+      "source": "nine-observe.md",
       "ask": "",
-      "finding": "The revised frame still depends on an exact sole position in the return calculation. Actual measurement accuracy is unknown.",
-      "next": "Compare candidate stances using simulated line and floor readings at 22 seconds. Reserve the exact sole position for scoring. Stop at ambiguity or a reproducible estimate on both time steps before another moving replay."
+      "finding": "Force readings alone yielded no consistent resting pose at 22 seconds. Adding line length and solving for balance gave a position error below 0.041 mm in ten virtual readings.",
+      "next": "Compare two estimates on the moving return. Preserve the ambiguous stationary starts."
     },
     {
       "id": 476,
@@ -4794,6 +4814,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 478,
+      "text": "The revised short 120 kg model recovered 99.70% of its starting foot support at both time steps using the balance estimate. Small line length errors still matter."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 477,
+      "text": "Force readings alone yielded no consistent resting pose at 22 seconds. Adding line length and solving for balance gave a position error below 0.041 mm in ten virtual readings."
+    },
     {
       "date": "2026-12-15",
       "id": 476,
