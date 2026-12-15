@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${stanceLevels()}
       ${supportRadii()}
       ${spansReplay()}
       ${bendsReplay()}
@@ -2507,6 +2508,31 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function stanceLevels(){
+  const d=data['nine-levels'];
+  if(!d)return '';
+  const labels=['Original','Turn hand only','Move wrist only','Both changes'];
+  const rows=d.map(({blocked,remaining},i)=>{
+    const y=43+i*29;
+    return `<text x="3" y="${y}">${labels[i]}</text>
+      <text x="224" y="${y}" text-anchor="end">${blocked}</text>
+      <text x="318" y="${y}" text-anchor="end" font-weight="bold">${remaining}</text>`;
+  }).join('');
+  return `<details id="nine-levels" class="source-list">
+    <summary>Why did the hands go through the wall?</summary>
+    <p>As the torso moved, the drawing carried the hands with it. For arms that newly crossed the wall, we held the hands at their earlier positions and let the elbows move.</p>
+    <figure class="twist-chart">
+      <figcaption>Blocked positions at full simulated support</figcaption>
+      <svg viewBox="0 0 332 145" role="img" aria-label="${labels.map((s,i)=>s+' from '+d[i].blocked+' to '+d[i].remaining).join('. ')}">
+        <g text-anchor="end" font-weight="bold"><text x="224" y="16">Before</text><text x="318" y="16">After</text></g>
+        <path d="M2 25H330M2 54H330M2 83H330M2 112H330" stroke="#d9e2ea"/>${rows}
+      </svg>
+    </figure>
+    <p>The frame stayed the same. This check only revisited positions lost to the wall. In the last row, 20 right-hand conflicts with a lower support persisted across all five stances.</p>
+    ${source('nine-levels.md','See the five stances and remaining conflicts')}
+  </details>`;
+}
+
 function supportRadii(){
   const d=data['nine-radii'];
   if(!d)return '';

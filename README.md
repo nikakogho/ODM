@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Giving the supports a simulated 10 mm radius raised the worst count from six blocked positions to 24](docs/nine-radii.md)** out of 46,311. Six positions overlap the upper contact itself in some hand drawings. Next, check whether the conflicts persist across different stances.
+**[Most new wall conflicts came from moving the hands with the torso](docs/nine-levels.md).** At full simulated support, holding newly blocked hands at their earlier positions cut the worst count from 786 to 31 out of 46,311. The frame stayed unchanged. Next, apply the same rule to all reaches before checking for conflicts.
+
+[Giving the supports a simulated 10 mm radius raised the worst count at quarter support from six to 24](docs/nine-radii.md).
 
 [Changing both paths reduced the worst count from 130 to six with zero thickness](docs/nine-spans.md).
 

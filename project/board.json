@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Giving the supports thickness brought back hand conflicts.",
-  "brief": "At a simulated radius of 10 mm, the worst count rose from six to 24 blocked positions out of 46,311. Some drawings put the hand against the wall contact itself. Next, check how the result changes with stance.",
+  "focus": "Most new wall conflicts came from carrying the hands along with the torso.",
+  "brief": "At full simulated support, keeping newly blocked hands in place cut the worst count from 786 to 31 out of 46,311. The frame stayed unchanged. Next, check all reaches using the same rule.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 475,
+      "title": "Can the same hand targets work across the whole sample?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-levels.md",
+      "ask": "",
+      "finding": "The last test only moved arms that newly crossed the wall. It could miss conflicts introduced on other reaches.",
+      "next": "Keep both hands at their quarter-support positions for every frame at full support. Count unreachable targets, wall losses and span conflicts separately. Stop after comparing new and cleared failures against both previous drawings."
+    },
+    {
+      "id": 474,
+      "title": "Could the hands stay at their earlier positions?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-levels.md",
+      "ask": "",
+      "finding": "Holding newly blocked hands at their earlier positions reduced the worst count at full support from 786 to 31. We only changed poses that had already failed the wall check.",
+      "next": "Keep the path unchanged while checking for new failures outside that selected sample."
+    },
+    {
       "id": 473,
       "title": "Do the hand conflicts persist as the stance changes?",
       "owner": 2,
-      "state": "Next",
-      "source": "nine-radii.md",
+      "state": "Done",
+      "source": "nine-levels.md",
       "ask": "",
-      "finding": "The thickness comparison held the torso at one quarter support. Both recordings influenced the route choice.",
-      "next": "Replay the same poses at five support levels with the route fixed. Separate wall crossings from hand conflicts and track repeated frames. Stop when the comparison identifies whether the contact points or the intervening spans dominate."
+      "finding": "Twenty right-hand conflicts with the lower span persisted across five stances in one reconstruction. At full support the four drawings lost 82 to 774 positions to the wall.",
+      "next": "Separate the effect of moving the hands with the torso from actual support conflicts."
     },
     {
       "id": 472,
@@ -4754,6 +4774,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 474,
+      "text": "Holding newly blocked hands at their earlier positions reduced the worst count at full support from 786 to 31. We only changed poses that had already failed the wall check."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 473,
+      "text": "Twenty right-hand conflicts with the lower span persisted across five stances in one reconstruction. At full support the four drawings lost 82 to 774 positions to the wall."
+    },
     {
       "date": "2026-12-15",
       "id": 472,
