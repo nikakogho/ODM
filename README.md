@@ -12,13 +12,17 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The curved hip panel](docs/nine-hip-joint.md)** increased the combined count from 103 to 108 of 128 drawings across the 60–120 kg wearer range at both equipment estimates. The comparison keeps the pack placement fixed. Check the opposite turn before extending this result.
+**[The tall model climbed at both wearer weights but only completed the return at 60 kg.](docs/nine-tall.md)** With 30.51 kg of equipment, the 120 kg case reached the floor. At 22 seconds it could no longer predict a resting pose with wall support. Both time steps agreed. The [short model](docs/nine-row-motion.md) finished at both weights. We are checking whether the wall requirement explains the stop.
+
+**[Explore the revised model](http://127.0.0.1:8765/#turn-view)** in three poses. The [right hip curve](docs/nine-turn-joint.md) retained its five-drawing gain across all 51 poses and the 60–120 kg wearer range. Adding the opposite curve gained nothing. Of 128 drawings, 108 cleared the combined checks, 12 had harness conflicts and eight more missed a standing check. [How the model was drawn](docs/nine-turn-view.md)
+
+The lower-cost drive estimate still lacks [loaded electrical measurements at low speed](docs/nine-low-speed.md) and a [verified cooling solution](docs/nine-thermal.md). Its price cannot yet be paired with the motion results.
+
+## Earlier comparisons
 
 **[Checking every 5 ms](docs/nine-sample.md)** missed the first touch in every replay but still shortened the time the feet spent off the floor. A [20 ms delay](docs/nine-delay.md) lost most of the benefit at 60 kg. Neither test establishes a real measurement.
 
 [Drive load at low speed](docs/nine-duty.md) · [Room for a matched package](docs/nine-package.md) · [Why the cheaper reuse example needs a different layout](docs/nine-reuse-evidence.md)
-
-## Earlier comparisons
 
 **[Slowing after first contact](docs/nine-contact.md)** reduced time off the floor from 33–34 to 1–2.25 ms at 60 kg and from 58.5–59 to 38–38.25 ms at 120 kg. The first interruption remained. In the [separate fit comparison](docs/nine-donning.md), 105 of 128 virtual drawings cleared the static checks across the wearer range with either equipment estimate.
 

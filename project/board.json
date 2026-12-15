@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Five more virtual bodies cleared the fit and balance checks.",
-  "brief": "Curving one hip panel raised the result from 103 to 108 of 128 drawings across the 60-120 kg wearer range with both gear estimates. Twelve drawings still had harness conflicts and eight more missed a standing check. The opposite turn remains untested.",
+  "focus": "The tall model climbed at 120 kg but could not finish the return.",
+  "brief": "Both simulations stopped at 22 seconds. The feet had reached the floor, but neither predicted resting pose kept pressure on the wall. We are checking whether that requirement alone explains the stop.",
   "roles": [
     {
       "name": "Project lead",
@@ -31,24 +31,94 @@
   ],
   "tasks": [
     {
+      "id": 537,
+      "owner": 5,
+      "state": "Active",
+      "ask": "",
+      "source": "nine-tall.md",
+      "title": "Did the wall requirement alone stop the tall return?",
+      "finding": "At 120 kg the final pose check rejected both options despite a valid floor reading.",
+      "next": "Compare the final two seconds using only the flat pose as a diagnostic. Keep the original wall-supported result separate."
+    },
+    {
+      "id": 539,
+      "owner": 1,
+      "state": "Next",
+      "ask": "",
+      "source": "nine-turn-arm.md",
+      "title": "Can reshaping the upper chest band recover three drawings?",
+      "finding": "The remaining chest and arm crossings affect three drawings in the second group.",
+      "next": "Test the affected drawings first. Stop if the change creates a new torso conflict or disrupts a join."
+    },
+    {
+      "id": 538,
+      "owner": 1,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-turn-arm.md",
+      "title": "Which arm conflicts could a single panel change resolve?",
+      "finding": "All 15 chest and arm crossings occurred away from panel joins. Clearing them without introducing new conflicts could recover at most three drawings.",
+      "next": "Change only the upper chest edge on both sides and check for new torso conflicts."
+    },
+    {
+      "id": 536,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-turn-view.md",
+      "title": "Can we inspect the latest model in both turns?",
+      "finding": "The dashboard now shows the right hip change and nine equipment boxes on a middle drawing in three recorded poses.",
+      "next": "Keep the display separate from the clearance and motion results."
+    },
+    {
+      "id": 535,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-turn-joint.md",
+      "title": "Does the same hip change still help across all 51 poses?",
+      "finding": "The right curve kept all five recoveries with both gear estimates. 108 of 128 drawings passed, 12 had harness conflicts and eight more missed a standing check.",
+      "next": "Retain the fixed setting and both gear estimates."
+    },
+    {
+      "id": 534,
+      "owner": 3,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-thermal.md",
+      "title": "How much room is left for cooling?",
+      "finding": "An extra 100 g at the drives cost one drawing its standing pass. The alternative price leaves $363 below the stretch budget for cooling, harness and all other omissions.",
+      "next": "Keep the cooling mass and cost open. Compare only matched packages."
+    },
+    {
+      "id": 533,
+      "owner": 4,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-tall.md",
+      "title": "Can the tall model finish at both wearer weights?",
+      "finding": "With 30.51 kg of equipment the tall model finished twice at 60 kg. Both 120 kg runs stopped at 22 seconds because no predicted resting pose kept wall support.",
+      "next": "Test the flat pose separately while keeping both failed runs."
+    },
+    {
       "id": 531,
       "title": "Does the curved panel still help when turning the other way?",
       "owner": 1,
-      "state": "Next",
-      "source": "nine-hip-joint.md",
+      "state": "Done",
+      "source": "nine-turn-pair.md",
       "ask": "",
-      "finding": "The latest screen sampled left turns only. A right step does not test the opposite turn.",
-      "next": "Compare the original, right-side change and mirrored changes on paired turns. Count each body once and retain the fixed-placement standing controls."
+      "finding": "All five drawings with conflicts on the 24 new right turns already failed earlier poses. Adding a left hip curve changed no conflicts.",
+      "next": "Keep the right curve and locate the remaining arm conflicts."
     },
     {
       "id": 532,
       "title": "Can the priced drive reproduce the slow, loaded parts of the return?",
       "owner": 5,
-      "state": "Next",
-      "source": "nine-duty.md",
+      "state": "Done",
+      "source": "nine-low-speed.md",
       "ask": "",
-      "finding": "The current drive spends over five seconds under high load near zero speed. The priced comparison has no matched response there.",
-      "next": "Check published low-speed data against the signed duty measurements. Separate measured limits from extrapolation and stop if the evidence cannot distinguish candidates."
+      "finding": "Published tests cover low speeds, but none pairs the simulated loads with measured electrical power in both directions.",
+      "next": "Keep losses unknown until a source provides matching speed, load and electrical power."
     },
     {
       "id": 530,
@@ -5352,6 +5422,41 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 538,
+      "text": "All 15 chest and arm crossings occurred away from panel joins. Clearing them without introducing new conflicts could recover at most three drawings."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 536,
+      "text": "The dashboard now shows the right hip change and nine equipment boxes on a middle drawing in three recorded poses."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 535,
+      "text": "The right curve kept all five recoveries with both gear estimates. 108 of 128 drawings passed, 12 had harness conflicts and eight more missed a standing check."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 534,
+      "text": "An extra 100 g at the drives cost one drawing its standing pass. The alternative price leaves $363 below the stretch budget for cooling, harness and all other omissions."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 533,
+      "text": "With 30.51 kg of equipment the tall model finished twice at 60 kg. Both 120 kg runs stopped at 22 seconds because no predicted resting pose kept wall support."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 532,
+      "text": "Published tests cover low speeds, but none pairs the simulated loads with measured electrical power in both directions."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 531,
+      "text": "All five drawings with conflicts on the 24 new right turns already failed earlier poses. Adding a left hip curve changed no conflicts."
+    },
     {
       "date": "2026-12-15",
       "id": 530,

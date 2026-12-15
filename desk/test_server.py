@@ -15,7 +15,7 @@ class DeskTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.folder = Path(tmp.name)
-        for name in ('board', 'motion-replay', 'tilt-replay', 'span-replay', *server.TABLES):
+        for name in ('board', 'nine-turn-view', 'motion-replay', 'tilt-replay', 'span-replay', *server.TABLES):
             path = server.DATA / (name + '.json')
             (self.folder / path.name).write_bytes(path.read_bytes())
         override = patch.object(server, 'DATA', self.folder)
@@ -44,6 +44,24 @@ class DeskTests(unittest.TestCase):
     def save(self, **kwargs):
         return self.request('/api/task', dict(revision=self.data['revision'], task=self.task),
                             **kwargs)[0]
+
+    def test_turn_view(self):
+        for group in ('old','all'):
+            self.assertEqual(self.data['nine-turn-joint'][group],dict(baseline=103,right=108,paired=108))
+        code,body = self.request('/api/turn-view')
+        self.assertEqual(code,200)
+        model = json.loads(body)
+        self.assertEqual((model['profile'],model['planeMm'],model['stepMm']),('middle',155,10))
+        self.assertEqual([p['id'] for p in model['poses']],['stand','left-turn','right-turn'])
+        for pose in model['poses']:
+            meshes = pose['meshes']
+            self.assertEqual(sum(m['group']=='gear' for m in meshes),9)
+            self.assertEqual({m['name'] for m in meshes if m['group']=='hip'},{'R hip'})
+            for mesh in meshes:
+                self.assertEqual(len(mesh['positions']),len(mesh['normals']))
+                self.assertEqual(len(mesh['indices'])%3,0)
+                self.assertGreaterEqual(min(mesh['indices']),0)
+                self.assertLess(max(mesh['indices'])*3,len(mesh['positions']))
 
     def test_department_ownership(self):
         board = self.data['board']

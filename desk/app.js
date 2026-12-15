@@ -1077,10 +1077,10 @@ function mountReturn(){
 }
 function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
-    <li><b>Fit goal</b><span>Wearers in the 60–120 kg range should be able to adjust the full-body rig as they put it on.</span></li>
+    <li><b>Fit goal</b><span>Across 60–120 kg, ${data['nine-turn-joint'].all.right} of 128 drawings passed the fit and balance checks. Adjustment when putting it on is still unproven.</span></li>
     <li><b>Climb</b><span>Virtual bodies at 60, 90 and 120 kg climbed half a metre with 30 kg of gear.</span></li>
-    <li><b>Return</b><span>The feet briefly lost contact after landing. Small changes to the approach affected which runs finished.</span></li>
-    <li><b>Equipment</b><span>The simulation uses Flipsky motors. The RobStride cost estimate assumes different drives and a different battery.</span></li>
+    <li><b>Return</b><span>With 30.51 kg of gear, both short models finished. The tall model finished at 60 kg and stopped at 120 kg. ${source('nine-tall.md','See why')}</span></li>
+    <li><b>Equipment</b><span>The priced alternative still lacks ${source('nine-low-speed.md','loaded power data')} and ${source('nine-thermal.md','cooling costs')}. The climb uses the earlier drive model.</span></li>
     <li class="now"><b>Next</b><span>${esc(sorted().find(t=>['Active','Next'].includes(t.state))?.title||'Review remaining constraints')}</span></li>
   </ol>`;
 }
@@ -1682,7 +1682,7 @@ function overview(){
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
-      <div class="motion-links"><a class="link" href="#rig-view">Explore earlier harnesses ${icon('arrow')}</a><a class="link" href="#motion">Play the climb ${icon('arrow')}</a><a class="link" href="#budget">Compare costs ${icon('arrow')}</a></div>
+      <div class="motion-links"><a class="link" href="#turn-view">See the current model ${icon('arrow')}</a><a class="link" href="#rig-view">Explore earlier harnesses ${icon('arrow')}</a><a class="link" href="#motion">Play the climb ${icon('arrow')}</a><a class="link" href="#budget">Compare costs ${icon('arrow')}</a></div>
       ${landingStudy()}
       ${rowMotion()}
       ${combinedFit()}
@@ -1817,6 +1817,7 @@ function overview(){
       </div>
       <div class="survey-chart" aria-live="polite">${surveyChart(28)}</div>
     </section>`:''}
+    ${turnPreview()}
     <section class="card wide" id="rig-view" aria-label="Full-body design comparison"></section>
     <section class="card wide" id="motion" aria-label="Climb replay"></section>
     <details class="card wide"><summary class="inset">Earlier step comparison · 7 builds</summary><section id="system-view"></section></details>
@@ -2568,6 +2569,72 @@ function heelComparison(kg,shape,pack='nine-load'){
     </div>
     <p>The ${shape} ${kg} kg model reached full line support in <strong>${complete} of 3</strong> static checks. These checks do not test a moving climb.</p>
     ${flatStop?`<p>The flat-foot failures occurred before the lines took any load. The simulated climb starts with tension already on the lines. The separate ${source('nine-stance.md','balance check under tension')} leaves the transition into that stance untested.</p>`:''}`;
+}
+function turnPreview(){
+  const counts=data['nine-turn-joint'];
+  return `<section class="card wide turn-view" id="turn-view" aria-labelledby="turn-heading">
+    <div>
+      <div class="eyebrow">Full-body model &middot; Fit study</div>
+      <h2 id="turn-heading">What changes when you turn?</h2>
+      <p>Choose a pose to see where the harness runs. Orange marks the curved hip panel. The teal boxes show where the equipment sits.</p>
+      <div class="turn-poses" role="group" aria-label="Model pose">
+        ${['Standing','Left turn','Right turn'].map((label,i)=>`<button type="button" data-pose="${i}" aria-pressed="${i===0}">${label}</button>`).join('')}
+      </div>
+      <div class="turn-controls">
+        <label>Rotate view <input type="range" min="-180" max="180" value="36" aria-label="Rotate view in degrees"></label>
+        <label><input type="checkbox" checked> Show equipment</label>
+      </div>
+    </div>
+    <div class="turn-model">
+      <canvas width="570" height="700" role="img" aria-label="Model with curved right hip panel" hidden></canvas>
+      <span role="status">Loading model…</span>
+    </div>
+    <div>
+      <h3>How many of 128 drawings passed?</h3>
+      <table><thead><tr><th>Panel shape</th><th>First 27 poses</th><th>All 51</th></tr></thead>
+      <tbody>${[['baseline','Original'],['right','Right curved'],['paired','Both curved']].map(([k,label])=>
+        `<tr><th scope="row">${label}</th><td>${counts.old[k]}</td><td>${counts.all[k]}</td></tr>`).join('')}</tbody></table>
+      <p>We added 24 right-turn poses to the original checks. Each drawing must clear every pose and pass the standing balance test at both gear weights.</p>
+      <p class="turn-note">The model shows one simulated body with the right panel curved. These checks cannot establish safe use.</p>
+      <div class="motion-links">${source('nine-turn-joint.md','Compare results')}${source('nine-turn-view.md','Model details')}</div>
+    </div>
+  </section>`;
+}
+let turnAssets;
+async function mountTurnPreview(){
+  const section=$('#turn-view');
+  if(!section)return;
+  const canvas=section.querySelector('canvas'),status=section.querySelector('[role=status]');
+  const angle=section.querySelector('[type=range]'),gear=section.querySelector('[type=checkbox]');
+  const buttons=section.querySelectorAll('[data-pose]');
+  try{
+    turnAssets??=fetch('/api/turn-view').then(r=>{
+      if(!r.ok)throw new Error('Unavailable turn data');
+      return r.json();
+    });
+    const {poses}=await turnAssets;
+    if(!section.isConnected)return;
+    let selected=0;
+    function paint(){
+      const pose=poses[selected],w=canvas.width,h=canvas.height;
+      const meshes=pose.meshes.filter(m=>gear.checked||m.group!=='gear');
+      const pixels=fitRender.draw(meshes,w,h,Number(angle.value)*Math.PI/180,.05);
+      canvas.getContext('2d').putImageData(new ImageData(pixels,w,h),0,0);
+      canvas.setAttribute('aria-label',pose.label+', right hip panel curved, equipment '+(gear.checked?'visible':'hidden'));
+    }
+    buttons.forEach(btn=>btn.onclick=()=>{
+      selected=Number(btn.dataset.pose);
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+      paint();
+    });
+    angle.oninput=gear.onchange=paint;
+    paint();
+    canvas.hidden=false;
+    status.hidden=true;
+  }catch{
+    turnAssets=null;
+    status.textContent='Model unavailable. The comparison is still shown.';
+  }
 }
 function landingStudy(){
   const samples=data['nine-contact'];
@@ -3943,6 +4010,7 @@ function render(){
   main.innerHTML=`<div class="heading"><div><h1>${title[page]}</h1><div class="sub">${esc(b.mission)} <span>·</span> Updated ${date(b.updated)}</div></div>
     ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Fit:fit,Evidence:evidence,Budget:budget,Team:team}[page])();
   if(page==='Overview'){
+    mountTurnPreview();
     drawRoutes();
     mountEqual();
     mountReturn();
@@ -4000,7 +4068,7 @@ function render(){
     if(sizing||panels)requestAnimationFrame(()=>$(panels?'#panels':'#sizing')?.scrollIntoView({block:'center'}));
     const releaseMap=systemView.mount($('#system-view'),data);
     const releaseClimb=climbPlayer.mount($('#motion'));
-    if(['#motion','#rig-view'].includes(location.hash)){
+    if(['#motion','#rig-view','#turn-view'].includes(location.hash)){
       const target=$(location.hash);
       requestAnimationFrame(()=>target?.scrollIntoView({block:'start'}));
     }
