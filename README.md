@@ -16,7 +16,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 We paused landing refinements. A [setting based on wearer mass](docs/mass-trip.md) reduced initial landing impulse at 120 kg and increased it at 60 kg compared with one shared setting. All eight simulations finished. The models still pressed against the wall.
 
-In a [separate interruption test](docs/lower-stop.md), the 120 kg model stopped after dropping up to 96.1 mm at the lower simulated limit. The original response gave 78.4 mm. This comparison uses one time step and assumes electrical power remains available. The [holding pair](docs/stop-cost.md) serves only as a price comparison.
+In a [separate interruption test](docs/lower-stop.md), the 120 kg model stopped after dropping up to 96.1 mm at the lower simulated limit. The original response gave 78.4 mm. Halving the time step changed the lower-limit drop by 0.09 mm. Electrical power remained available. The next test concerns the [return near the floor](docs/return-clearance.md), where the feet can be 10 mm above the ground while the lines still carry load. The [holding pair](docs/stop-cost.md) serves only as a price comparison.
 
 | Major step | Where it stands |
 | --- | --- |

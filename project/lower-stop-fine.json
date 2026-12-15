@@ -1,0 +1,136 @@
+{
+  "sources": {
+    "scripts/limited_stop_cases.py": "d1cacfea5b0e4284e5ff78ab5fcbba4bf6df3ed880b35fa26ea725ad772dd1e0",
+    "project/return-energy.json": "3bdd26a3d70f4190b091f4fa6b6cb72f02a4742a2fce3d9395bdfc0694d0cab3",
+    "project/descent-loss.json": "db91ebaecd2cc13eab34d30d09106d2f6ec92cbf48789d6d0a6b08669aa92abe",
+    "project/stop-cost.json": "52c44b7a85e56341cb3b770a00ca745a507560550eeeefeb435ccdc22b0a4a2f",
+    "scripts/limited_stop.py": "206200bd657702e368e8b45f1cda5e97288f8d8df829055545d27de18c8ab2ed",
+    "scripts/lower_stop_cases.py": "4ced0818bc7d8e0e5ceae11868e0d716340989f23a2b3f1f5b28aa08489a3b1c",
+    "project/limited-stop.json": "7d2d384b6830a91a8400848a16e26c608268cdf49ce810d223f4aa859e67bd32",
+    "project/stop-room.json": "26fd06c6940682be632d16f096bf198d567715fcff4287d0944b9a950e1f1ed7",
+    "scripts/lower_stop.py": "6d33e216b03282cf11dcdf0136a499f21ad43387c4f79c3aebe63de7fcc1dd4a",
+    "project/lower-stop.json": "21b1ea2bda5454360a4b1af2079fb0a61620f05b83493c5cc5a566b33b381e9b",
+    "scripts/lower_stop_fine_cases.py": "5d84fe0eec529d39bd899f5250208c158da6dfddb0c433c29186116557a80576",
+    "scripts/lower_stop_fine.py": "284980be45b6622e3908c40a28b9acc7e807f647920577fc20dc4f6deaca72be"
+  },
+  "dt": 0.000125,
+  "limitNm": 32.0,
+  "elapsedS": 535.6923842999968,
+  "timeout": null,
+  "row": {
+    "kg": 120,
+    "dt": 0.000125,
+    "triggerS": 14.735,
+    "startMm": 245.86451136476794,
+    "startDownSpeed": 0.1357201599392581,
+    "endS": 17.735,
+    "minimumHeightMm": 149.84173321334927,
+    "dropMm": 96.02277815141869,
+    "dropAtS": 0.9041250000000005,
+    "finalDropMm": 95.60065637414539,
+    "finalSpeed": 6.32862718906052e-05,
+    "finalSpin": 0.00048021488906589823,
+    "peakSpeed": 0.30525762271307033,
+    "terminal": "I2_2C_FAULT_BRAKE_HELD",
+    "fault": "DRIVE_POWER_LOSS",
+    "energy": {
+      "maximum_interface_mismatch_j": 0.007635016399062088,
+      "maximum_rotor_residual_j": 2.0619950191758107e-11,
+      "maximum_body_residual_j": 2.8553573429235257e-05
+    },
+    "peakTensionN": 853.4642403356207,
+    "firstExcessS": {},
+    "minPointN": 31.98366485546611,
+    "minRowShare": 0.436263664597391,
+    "evaluations": 709401,
+    "prefixHash": "73b51d93f6cdd7c70767a137e406c4950ab8e18ad8482965cfde4812e60fb268",
+    "framesHash": "384121461972f707c03b2b3e48b635bfd0468886d3b36673335380768c08195b",
+    "postHash": "a006b7d71dd9dcdf4a92211fe26e47903474d47517954cf18c029c9fe63664ba",
+    "checks": {
+      "matched_start": true,
+      "mission": true,
+      "initial_wrench": true,
+      "complete_audit": true,
+      "both_loaded": true,
+      "row_share": true,
+      "power": true,
+      "utilization": true,
+      "span": true,
+      "completed": true,
+      "terminal_brakes": true,
+      "numerical": true,
+      "expected_outcome": true,
+      "final_speed": true,
+      "final_angular_speed": true,
+      "no_ground": true,
+      "no_brace": true,
+      "retained_wall": true,
+      "fault_descent": true,
+      "points": true,
+      "duration": true,
+      "quietLastSecond": true
+    },
+    "passed": true,
+    "firstLow": {
+      "timeS": 0.509500000000001,
+      "dropMm": 95.90554056330092
+    },
+    "oldFirstLow": {
+      "timeS": 0.35612500000000047,
+      "dropMm": 78.27090634970935
+    },
+    "requestFullS": 0.7500000000000018,
+    "unchangedSteps": 119720,
+    "firstLimitAfterS": 0.23000000000000043,
+    "traceHash": "a2b6755750f7706c7a57c578922137c837df18902bfd5c421b32d87d3362f084",
+    "originalHash": "0bb76337b6adca1387eacc80372c82c17e62e68e34b7a9053ad9fa6e30646cf8",
+    "auditError": 2.4783730623312294e-11,
+    "sides": {
+      "left": {
+        "workJ": 63.88718735968597,
+        "angleRad": 3.14339138022318,
+        "lastMotionS": 0.50825,
+        "maxStepErrorJ": 0.0
+      },
+      "right": {
+        "workJ": 63.887187359682954,
+        "angleRad": 3.143391380223145,
+        "lastMotionS": 0.50825,
+        "maxStepErrorJ": 0.0
+      }
+    },
+    "oldBrakeJ": 105.07079678918454,
+    "brakeJ": 127.77437471936895,
+    "batteryJ": 29.795301710954817,
+    "changes": {
+      "dropMm": 17.672224005783832,
+      "finalDropMm": 17.88190772863186,
+      "dropAtS": 0.46924999999999883,
+      "peakTensionN": -184.57675827741684,
+      "peakSpeed": 0.0,
+      "minPointN": 3.7217564201963427
+    }
+  },
+  "pair": {
+    "kg": 120.0,
+    "agreement": true,
+    "checks": {
+      "same_inputs": true,
+      "same_outcome": true,
+      "numerical": true,
+      "rise": true,
+      "peak": true
+    },
+    "rise_difference_m": 8.570106025040936e-05,
+    "peak_difference_n": 0.366104270009032,
+    "both_missions_passed": true,
+    "steps": [
+      0.00025,
+      0.000125
+    ],
+    "dropDifferenceMm": 0.090481682051049,
+    "passed": true
+  },
+  "gridAgreement": true,
+  "hardwareVerified": null
+}

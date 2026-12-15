@@ -30,7 +30,13 @@ The archives contain traces and rendered samples without a complete restart stat
 
 The [40 Nm replay](limited-stop.md) timed out at 0.125 ms before interruption. The original 0.50 ms energy failure also remains in the record. All three 0.25 ms runs met the existing checks. For 32 Nm, the first limit took effect after 0.230 s. The model stayed above the original support height by at least 149.76 mm. The 0.02 J interface mismatch threshold was unchanged. This single time step cannot establish convergence.
 
-**Next decision.** Repeat only the 32 Nm intervention at 0.125 ms. The 0.25 ms solver took 269 seconds this time, compared with 444 seconds in the earlier 40 Nm case. A finer run may now fit within the same ten-minute limit. Keep a timeout or disagreement visible.
+## Checking the result at half the time step
+
+The [32 Nm repeat at 0.125 ms](../project/lower-stop-fine.json) completed within the original ten-minute solver limit. The solver took 536 seconds, compared with 269 seconds at 0.25 ms. The maximum drop was **96.02 mm**, a change of 0.09 mm. On this finer grid the original response gave 78.35 mm, so the difference between responses persisted at 17.67 mm. The 40 Nm timeout still prevents a three-way comparison at this step.
+
+Both 32 Nm runs met the original numerical and outcome checks. Final centre-of-mass rise differed by 0.086 mm and peak line tension by 0.37 N, within the existing 2 mm and 2 N comparison limits. Maximum interface mismatch fell to 0.00764 J. Combined equivalent brake work was 127.77 J. This is agreement between two discretizations of one unoccupied model. Timing, geometry, contact assumptions and physical braking remain unverified.
+
+**Next decision.** The [return with a floor](return-clearance.md) has two distinct moments worth testing. The interval ending at 16 seconds has the fastest sampled downward motion of the centre of mass. At 20 seconds the body is nearly still but the floor still carries no weight. The overhead interruption does not answer what happens in either state.
 
 ## Reproduce
 
@@ -40,4 +46,9 @@ Start with the quiet [roll archive](roll-response.md), the [energy traces](retur
 python -B -m scripts.lower_stop_cases --original tmp/roll-cases-299 --folder tmp/check-32
 python -B -m scripts.lower_stop --folder tmp/check-32 --control tmp/check-cap --archive tmp/check-energy --output tmp/check-32.json
 python -B -m unittest scripts.test_lower_stop scripts.test_limited_stop scripts.test_descent_loss
+
+# After checking the tracked first-grid result, run the separate half-step comparison.
+python -B -m scripts.lower_stop_fine_cases --original tmp/roll-cases-299 --folder tmp/check-32-fine
+python -B -m scripts.lower_stop_fine --folder tmp/check-32-fine --previous tmp/check-32 --archive tmp/check-energy --output tmp/check-32-fine.json
+python -B -m unittest scripts.test_lower_stop_fine
 ```

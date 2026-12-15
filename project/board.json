@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The 120 kg model stopped after a 9.6 cm drop.",
-  "brief": "With the lower braking limit it dropped 1.8 cm farther than the original. Peak tension fell but braking absorbed more energy. We are checking the result at a finer time step. No hardware has been verified.",
+  "focus": "The simulated stop held up at a finer time step.",
+  "brief": "The 120 kg model dropped 9.6 cm, about 1.8 cm farther than with the original response. The next test includes the floor. In the normal return, the lines still carry load with just 1 cm under the feet.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 397,
+      "title": "How does an interruption change the return near the floor?",
+      "owner": 2,
+      "state": "Next",
+      "source": "return-clearance.md",
+      "ask": "",
+      "finding": "The active return includes foot contact but no interruption. The separate stopping result has no floor. Neither gives contact forces during recovery.",
+      "next": "Start with the unoccupied 120 kg middle model. Check the drive and energy assumptions against the earlier interruption, then reproduce the active approach before changing it at 16 and 20 seconds. Compare floor contact, motion, wall load and numerical errors. Stop on a mismatch, failed checks or existing time limits."
+    },
+    {
+      "id": 396,
+      "title": "Which parts of the active return need a separate interruption test?",
+      "owner": 2,
+      "state": "Done",
+      "source": "return-clearance.md",
+      "ask": "",
+      "finding": "In 14 traces the fastest downward 100 ms interval ended at 16 s. At 20 s the centre of mass was almost still and foot clearance was about 10 mm, yet the floor carried no load.",
+      "next": "Use both states as comparisons. Do not subtract the earlier centre-of-mass drop from foot clearance."
+    },
+    {
       "id": 395,
       "title": "Does the longer drop persist at half the time step?",
       "owner": 2,
-      "state": "Active",
+      "state": "Done",
       "source": "lower-stop.md",
       "ask": "",
-      "finding": "The 32 Nm replay took 269 seconds. A half-step check may now fit within the original ten-minute limit.",
-      "next": "Compare with the 0.25 ms case using the existing numerical, outcome, height and tension checks. Stop after this single run. Record a timeout or disagreement without substituting other results."
+      "finding": "At 0.125 ms the 32 Nm drop was 96.02 mm, only 0.09 mm different from the first grid. Final height and peak tension agreed within the original limits. The 40 Nm timeout remains open.",
+      "next": "Keep the two-grid result limited to this virtual floor-free interruption. Check how close the active return comes to the floor while still loaded."
     },
     {
       "id": 394,
@@ -3974,6 +3994,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 396,
+      "text": "Checked 14 uninterrupted return traces and identified two distinct states to test with the floor present."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 395,
+      "text": "The 32 Nm stop completed on both time grids. Maximum drop differed by 0.09 mm. Retained the 40 Nm timeout."
+    },
     {
       "date": "2026-12-15",
       "id": 394,
