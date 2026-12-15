@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The model keeps feeding out line after touchdown.",
-  "brief": "Both calculations lost tension 11.25 ms after contact. The line was still slightly stretched. The new calculation reduced the peak energy error, but both missed the limit. We will test whether earlier braking changes the outcome.",
+  "focus": "Faster braking kept the model just above the floor.",
+  "brief": "With 10.05 mm underfoot, the faster response left only 1.25 mm at the closest point. Line pull increased. The feet never touched down, so recovery after contact remains open.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 401,
+      "title": "Does faster braking still help with only 5 mm underfoot?",
+      "owner": 2,
+      "state": "Next",
+      "source": "floor-ramp.md",
+      "ask": "",
+      "finding": "At 21 seconds the same active return has 5.13 mm left and is still moving down. That leaves less room than the previous stop used.",
+      "next": "Reproduce the active approach at 21 s. Compare the same two virtual responses, retaining the original limits and early exits. Check contact, payout, tension and energy. Stop after this pair, a mismatch or the existing time cap. Check numerical sensitivity before relying on small clearances."
+    },
+    {
       "id": 400,
       "title": "Can earlier braking keep the model from paying out line after touchdown?",
       "owner": 2,
-      "state": "Next",
-      "source": "floor-line.md",
+      "state": "Done",
+      "source": "floor-ramp.md",
       "ask": "",
-      "finding": "When the simulated feet met the floor, the drive continued feeding out line. The earlier tests changed the maximum braking effort, which had no effect before this exit.",
-      "next": "Use the matched 20 s restart. Compare one faster virtual response with the original at the same ceiling and time step. Check clearance, line pull, motion, energy and all stops over the same three seconds. Stop at the first limit, a completed pair or the existing time cap. Keep hardware selection open."
+      "finding": "Halving the simulated brake rise time avoided floor contact for three seconds in one 120 kg replay. The peak energy error stayed within the limit. Peak pull per line rose from 743 to 881 N over the shared first 138 ms.",
+      "next": "Keep this as a narrow example of avoiding contact. It cannot establish recovery after contact or justify hardware selection."
     },
     {
       "id": 399,
@@ -4024,6 +4034,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 400,
+      "text": "A faster virtual brake response kept the feet 1.25 mm clear in one near-floor replay. Checked the exact control and higher peak pull over the shared interval. Recovery after touchdown remains untested by the faster case."
+    },
     {
       "date": "2026-12-15",
       "id": 399,

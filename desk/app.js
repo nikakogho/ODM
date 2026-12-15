@@ -704,6 +704,7 @@ function stopComparison(){
     'The 32 Nm comparison failed at least one check across time steps.';
   const [early,late]=data['floor-interrupt'].rows,refined=data['floor-refine'];
   const {original,trial}=data['floor-line'];
+  const {faster,original:slower,commonS}=data['floor-ramp'];
   const end=Math.round(1/study.displayStepS);
   const labels=['Original',...rows.slice(1).map(r=>r.limitNm+' Nm')];
   const styles=['pulse-shared','pulse-separate','pulse-mid'];
@@ -715,7 +716,13 @@ function stopComparison(){
   });
   return `<details class="source-list" id="stop-comparison">
     <summary>How far did the model drop after interruption?</summary>
-    <p>Each run interrupted the same descent. The 120 kg model carried 30 kg of simulated equipment. Ground contact was disabled and electrical power stayed on.</p>
+    <p>The 120 kg model carried 30 kg of simulated equipment. Electrical power stayed on.</p>
+    <p><strong>Near the floor</strong> · The original response lost tension after touchdown. With a faster response the feet stayed above the floor for three seconds. We still need to see what happens when they touch down.</p>
+    <div class="line fine"><span>Starting clearance</span><b>${faster.start.gapMm.toFixed(2)} mm</b></div>
+    <div class="line fine"><span>Closest with faster braking</span><b>${faster.closest.gapMm.toFixed(2)} mm</b></div>
+    <p>Peak pull per line increased from ${Math.round(slower.commonPeakN)} to ${Math.round(faster.commonPeakN)} N over the first ${Math.round(1000*commonS)} ms. The original run ended there.</p>
+    ${source('floor-ramp.md','Compare the braking times')}
+    <p><strong>Farther from the floor</strong> · These separate runs changed the braking limit during descent. Ground contact was disabled.</p>
     <figure class="pulse-chart">
       <figcaption>Drop in the first second (mm)</figcaption>
       <svg viewBox="0 0 334 157" role="img" aria-label="Drop in millimetres over one second. Downward on the chart means farther below the starting height.">
@@ -732,7 +739,7 @@ function stopComparison(){
     ${rows.map((r,i)=>`<div class="line fine"><span>${labels[i]}</span><b>${r.dropMm.toFixed(1)} mm</b></div>`).join('')}
     <p>${rows.every(r=>r.passed)?'All three settled in this simulation.':'One or more runs failed the model checks.'} ${result} The finer 40 Nm run timed out before interruption. These results cannot verify real braking.</p>
     ${source('lower-stop.md','See motion, forces and limitations')}
-    <p><strong>With the floor present, both runs failed the energy check.</strong> The earlier interruption started with ${early.start.gapMm.toFixed(0)} mm under the feet. The later one started with ${late.start.gapMm.toFixed(1)} mm. The later run ended ${((late.endS-late.eventS)*1000).toFixed(0)} ms after interruption when line pull reached zero. Neither run gives a reliable landing force.</p>
+    <p><strong>With the original timing and the floor present, both runs failed the energy check.</strong> The earlier interruption started with ${early.start.gapMm.toFixed(0)} mm under the feet. The later one started with ${late.start.gapMm.toFixed(1)} mm. The later run ended ${((late.endS-late.eventS)*1000).toFixed(0)} ms after interruption when line pull reached zero. Neither run gives a reliable landing force.</p>
     <p>Halving the time step roughly halved both errors. The model still lost tension on the finer grid.</p>
     <div class="line fine"><span>Energy error limit</span><b>${refined.bodyLimitJ.toFixed(3)} J</b></div>
     ${refined.rows.map((r,i)=>`<div class="line fine"><span>${i?'Near the floor':'Earlier in descent'}</span><b>${r.bodyErrorJ.toFixed(5)} J</b></div>`).join('')}

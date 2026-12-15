@@ -1,0 +1,294 @@
+{
+  "sources": {
+    "project/second-reading.json": "5fc3601e7057b3588020e85dd044d30a247940eb8b3e47e1994139cde79ef57a",
+    "simulation/scenarios/integration_i2_supported_ascent_3d.json": "8958baa5df85f959f1cd5ee0b8ea2309e95f4514a21a5d3ebcbb45f140f5b4c2",
+    "project/return-clearance.json": "1cdf05b3223d9317d8b6ceab0f6faaa7cf469b304e7f8d84eb67321eb3ef598c",
+    "project/lower-stop.json": "21b1ea2bda5454360a4b1af2079fb0a61620f05b83493c5cc5a566b33b381e9b",
+    "scripts/floor_interrupt_cases.py": "4de5a6b607e6201f6cc83fc6340682f6cb50af2f44d5c40598f03819d3df6914",
+    "scripts/landing_check.py": "d7af47fd5017163dc014381f7a9cddad66967db188615c306fd78a6d801cb32c",
+    "simulation/src/odm_sim/stage12a2_energy_ports.py": "9d0ba2293502cfad7cab8a98da657b8d5881c8c2977a1165a3386941e8c41c04",
+    "simulation/src/odm_sim/stage12a2_owned_kernel.py": "74efe336e01219d33fd491dcc517b6d8d4ef4c21c82698f677b2d4ac3f3f07ba",
+    "project/floor-interrupt.json": "1616daa5d04ebc6a7dd5799aef739e166af26cca74be9a51b256434bb481b664",
+    "scripts/floor_restart.py": "4717a42356c417fdc8744d736a785456215171db66a19ea287271cde98ab2385",
+    "scripts/timed_floor.py": "9d1b1a8f01a0a12cbffd005f27a24c7046d14e562100d6777deff9836a769333",
+    "scripts/floor_return.py": "4c34989231a311b8af986fb6de17cb96908489ab96b61230d649d2f2f09b0b0d",
+    "scripts/continuous_climb.py": "8e11fed2110dc6685dd9c7324982fd48a015197e066df1076d02e32b479e7171",
+    "simulation/src/odm_sim/stage09b3_changed_geometry_motion_3d.py": "cc892f1e541b35853fe4263b1b2153b31c00c11d8b264d1e941f67828cfae01f",
+    "scripts/floor_line_step.py": "599ba298ec1c95abf8fa59ae5e187647f0276e8e0e7eb0b4bc7e39d7ed03a865",
+    "scripts/floor_line.py": "6239441e27222d5c6b988bf1ccea9c9a4d7153aabd7ca1da719b47bd406428dc",
+    "simulation/src/odm_sim/stage10b_guides_terminations_capstan_storage.py": "f8d4bc636f4a42221c64a38fd4c7b7f3a9e7f54eca08197a631615c4a85ba0cb",
+    "project/floor-line.json": "51b02defcfe643a01d5cd82d5dbc0823c768a6fbe6119274de4c77712bbdb478",
+    "scripts/floor_ramp_cases.py": "35f83094643aff188fd25dda705a972685fa73eb2fae7086f10aac47b3d3fcca",
+    "scripts/floor_ramp.py": "bdd0e380301469025944159da155dd507c47330ba07d9afd7c842cb97837b1f3"
+  },
+  "stateHash": "8f84434f1e6a4b8c6fa9f4901f0858c7ca54d4027a26be90af6d811f1cd0b51b",
+  "plan": {
+    "kg": 120,
+    "gearKg": 30,
+    "profile": "middle",
+    "events": [
+      16,
+      20
+    ],
+    "observeS": 3,
+    "capNm": 32,
+    "step": 0.00025,
+    "period": 0.005,
+    "ramp": 0.75,
+    "caseSeconds": 600
+  },
+  "eventS": 20,
+  "bodyLimitJ": 0.003,
+  "commonS": 0.138,
+  "firstChangeS": 0.005,
+  "original": {
+    "rampS": 0.75,
+    "traceHash": "cc381e144c0cabb3d433d844c8b68d3c280c7b0ce57fb01d598c7975d5123dbe",
+    "samples": 553,
+    "stop": "traction or line force",
+    "checks": {
+      "duration": false,
+      "body": false,
+      "drive": true,
+      "depth": true,
+      "acceleration": true,
+      "rotor": true
+    },
+    "passed": false,
+    "firstContactS": 0.12675,
+    "contactWindowS": 0.01125,
+    "firstCapS": null,
+    "stationaryFromS": null,
+    "peakBodyErrorJ": 0.019331329583543777,
+    "peakDriveErrorJ": 1.687538997430238e-14,
+    "peakBodyErrorS": 0.138,
+    "maxRotorErrorJ": 1.061650767297806e-15,
+    "maxAccelError": 2.2737367544323206e-13,
+    "maxCapacityNm": 12.339081216000004,
+    "brakeJ": 4.704448813535043,
+    "minPullN": 0.0,
+    "maxPullN": 743.2472838792077,
+    "minWallN": 117.86977284985679,
+    "maxPayoutMps": 0.14276803841650876,
+    "start": {
+      "afterS": 0.0,
+      "gapMm": 10.051580286861983,
+      "pullN": 743.2472838792077,
+      "payoutMps": -0.00012719973047210906,
+      "dropMm": 0.0
+    },
+    "end": {
+      "afterS": 0.138,
+      "gapMm": 1.6493829045616248e-07,
+      "pullN": 0.0,
+      "payoutMps": 0.13661044246953322,
+      "dropMm": 10.014267937388022
+    },
+    "closest": {
+      "afterS": 0.127,
+      "gapMm": 2.7717324962983625e-09,
+      "pullN": 665.1333606280123,
+      "payoutMps": 0.14219724530214933,
+      "dropMm": 9.83068455887759
+    },
+    "lowest": {
+      "afterS": 0.138,
+      "gapMm": 1.6493829045616248e-07,
+      "pullN": 0.0,
+      "payoutMps": 0.13661044246953322,
+      "dropMm": 10.014267937388022
+    },
+    "common": [
+      {
+        "afterS": 0.0,
+        "gapMm": 10.051580286861983,
+        "pullN": 743.2472838792077,
+        "payoutMps": -0.00012719973047210906,
+        "dropMm": 0.0
+      },
+      {
+        "afterS": 0.005,
+        "gapMm": 10.052427578477436,
+        "pullN": 737.5335706499204,
+        "payoutMps": 0.0045717193252906565,
+        "dropMm": -0.0010801544840788324
+      },
+      {
+        "afterS": 0.025,
+        "gapMm": 9.935331273597754,
+        "pullN": 599.3106754441148,
+        "payoutMps": 0.03508210794948189,
+        "dropMm": 0.10676823895328091
+      },
+      {
+        "afterS": 0.05,
+        "gapMm": 8.697929437900179,
+        "pullN": 588.1526431798908,
+        "payoutMps": 0.06387626430289083,
+        "dropMm": 1.2804109514759077
+      },
+      {
+        "afterS": 0.075,
+        "gapMm": 6.308693710892861,
+        "pullN": 737.2481547133098,
+        "payoutMps": 0.09653039357921601,
+        "dropMm": 3.596832425965424
+      },
+      {
+        "afterS": 0.1,
+        "gapMm": 3.698845255895672,
+        "pullN": 638.0296614505751,
+        "payoutMps": 0.1252516621942436,
+        "dropMm": 6.178760547066009
+      },
+      {
+        "afterS": 0.125,
+        "gapMm": 0.31196310812056305,
+        "pullN": 654.303870841816,
+        "payoutMps": 0.14112975443059042,
+        "dropMm": 9.522428070833255
+      },
+      {
+        "afterS": 0.12675,
+        "gapMm": 0.03804653325779027,
+        "pullN": 665.1051172677386,
+        "payoutMps": 0.14206009569505995,
+        "dropMm": 9.792439640670558
+      },
+      {
+        "afterS": 0.138,
+        "gapMm": 1.6493829045616248e-07,
+        "pullN": 0.0,
+        "payoutMps": 0.13661044246953322,
+        "dropMm": 10.014267937388022
+      }
+    ],
+    "commonPeakN": 743.2472838792077
+  },
+  "faster": {
+    "rampS": 0.375,
+    "traceHash": "09d6366c2c41489b77775408e784b9f6b9c340513dfef6cb84b6d59bc2bbfd28",
+    "samples": 12001,
+    "stop": null,
+    "checks": {
+      "duration": true,
+      "body": true,
+      "drive": true,
+      "depth": true,
+      "acceleration": true,
+      "rotor": true
+    },
+    "passed": true,
+    "firstContactS": null,
+    "contactWindowS": null,
+    "firstCapS": 0.115,
+    "stationaryFromS": 0.1845,
+    "peakBodyErrorJ": 0.002203965330825556,
+    "peakDriveErrorJ": 7.773054961565391e-12,
+    "peakBodyErrorS": 0.16375,
+    "maxRotorErrorJ": 2.7582103268031233e-16,
+    "maxAccelError": 7.505107646466058e-14,
+    "maxCapacityNm": 32.0,
+    "brakeJ": 11.036841323388858,
+    "minPullN": 553.33848057115,
+    "maxPullN": 898.3804874425,
+    "minWallN": 129.24726816600173,
+    "maxPayoutMps": 0.08135182683410182,
+    "start": {
+      "afterS": 0.0,
+      "gapMm": 10.051580286861983,
+      "pullN": 743.2472838792077,
+      "payoutMps": -0.00012719973047210906,
+      "dropMm": 0.0
+    },
+    "end": {
+      "afterS": 3.0,
+      "gapMm": 1.267588305251092,
+      "pullN": 742.9858389966348,
+      "payoutMps": -0.0,
+      "dropMm": 8.745405857572441
+    },
+    "closest": {
+      "afterS": 0.77025,
+      "gapMm": 1.2485070229300097,
+      "pullN": 744.0048212126417,
+      "payoutMps": -0.0,
+      "dropMm": 8.765115517164634
+    },
+    "lowest": {
+      "afterS": 0.60775,
+      "gapMm": 1.2586845893615832,
+      "pullN": 744.739003302293,
+      "payoutMps": -0.0,
+      "dropMm": 8.76692122464906
+    },
+    "common": [
+      {
+        "afterS": 0.0,
+        "gapMm": 10.051580286861983,
+        "pullN": 743.2472838792077,
+        "payoutMps": -0.00012719973047210906,
+        "dropMm": 0.0
+      },
+      {
+        "afterS": 0.005,
+        "gapMm": 10.052427578477436,
+        "pullN": 737.5335706499204,
+        "payoutMps": 0.0045717193252906565,
+        "dropMm": -0.0010801544840788324
+      },
+      {
+        "afterS": 0.025,
+        "gapMm": 9.935898604077535,
+        "pullN": 601.2743708967619,
+        "payoutMps": 0.03434850594874658,
+        "dropMm": 0.1062421498474464
+      },
+      {
+        "afterS": 0.05,
+        "gapMm": 8.730656399421667,
+        "pullN": 610.2329171132913,
+        "payoutMps": 0.05764608743571065,
+        "dropMm": 1.2496810054569707
+      },
+      {
+        "afterS": 0.075,
+        "gapMm": 6.57894657282377,
+        "pullN": 796.3614618473557,
+        "payoutMps": 0.07633053470159183,
+        "dropMm": 3.3411288187001897
+      },
+      {
+        "afterS": 0.1,
+        "gapMm": 4.719153321892768,
+        "pullN": 734.6452354363449,
+        "payoutMps": 0.07899387597379753,
+        "dropMm": 5.21163767676347
+      },
+      {
+        "afterS": 0.125,
+        "gapMm": 2.91777089904457,
+        "pullN": 796.4962416778224,
+        "payoutMps": 0.05537881051157411,
+        "dropMm": 7.0387483715372845
+      },
+      {
+        "afterS": 0.12675,
+        "gapMm": 2.795515410601012,
+        "pullN": 809.5033803297472,
+        "payoutMps": 0.05360158486140334,
+        "dropMm": 7.16305678406437
+      },
+      {
+        "afterS": 0.138,
+        "gapMm": 2.1014717431327834,
+        "pullN": 881.1714818184068,
+        "payoutMps": 0.043570894220894406,
+        "dropMm": 7.876279667349495
+      }
+    ],
+    "commonPeakN": 881.1714818184068
+  },
+  "gridAgreement": null,
+  "hardwareVerified": null
+}
