@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "A sharp drop in line pull did not reliably predict a stopped return.",
-  "brief": "The short 120 kg model stopped while a tall 60 kg model finished despite a larger drop. Next, test the revised frame and foot position estimate on the tall 60 kg and middle 90 kg models.",
+  "focus": "Three simulated bodies rose half a metre and returned nearly all the weight to their feet.",
+  "brief": "All three briefly lost floor contact after landing. Next, check whether the full harness and equipment fit the same 30 kg allowance and budget.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 482,
+      "title": "Do the simulated equipment and budget describe the same rig?",
+      "owner": 3,
+      "state": "Next",
+      "source": "nine-expand.md",
+      "ask": "",
+      "finding": "The revised frame leaves as little as 0.20 kg unassigned within 30 kg. The priced comparisons exclude the custom harness and other work.",
+      "next": "Match the current mass and cost records item by item. Separate missing items from overlaps and mismatched variants. Report what remains for the harness under 30 kg and at $2,000 and $3,000 including prior spending. Stop at the first irreconcilable assumption or a complete accounting."
+    },
+    {
       "id": 481,
       "title": "Does the revised return work on two more body models?",
       "owner": 2,
-      "state": "Next",
-      "source": "nine-warning.md",
+      "state": "Done",
+      "source": "nine-expand.md",
       "ask": "",
-      "finding": "The revised frame and balance estimate have only completed the moving return together on the short 120 kg model.",
-      "next": "Transfer the revised geometry to the tall 60 kg and middle 90 kg cases. Verify the static reference and replay the same estimate at both time steps. Preserve early stops, ambiguous positions and the last second of foot support."
+      "finding": "The tall 60 kg and middle 90 kg models finished at both time steps with 99.87% and 99.81% of starting foot support. Both lost contact briefly. The middle model's peak in the first 50 ms changed from 374 to 1,330 N when the step halved.",
+      "next": "Keep peak forces unresolved. After the equipment check, compare short and tall at the same 90 kg to separate shape from weight."
     },
     {
       "id": 480,
@@ -4834,6 +4844,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 481,
+      "text": "Reproduced the short return and checked two more body models. All three regained at least 99.7% of starting foot support with ideal readings, after brief losses of contact. Landing forces remain uncertain."
+    },
     {
       "date": "2026-12-15",
       "id": 480,

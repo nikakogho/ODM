@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[A drop in line pull separated stops from completed returns only on the short 120 kg model](docs/nine-warning.md).** The tall 60 kg model completed a return with a larger drop. Next, test the revised frame and stance estimate on the tall 60 kg and middle 90 kg models.
+**[Three simulated bodies rose about half a metre and returned nearly all the starting load to their feet](docs/nine-expand.md).** All three temporarily lost contact after landing. The next check is whether the full harness and equipment can fit the assumed 30 kg and the budget together.
+
+[A drop in line pull separated stops from completed returns only on the short 120 kg model](docs/nine-warning.md). The tall 60 kg model completed a return with a larger drop.
 
 [The short 120 kg model recovered 99.70% of starting foot support without a direct foot reading](docs/nine-observe.md). Small line length errors still matter.
 

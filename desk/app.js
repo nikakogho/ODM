@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${expandedReturn()}
       ${pullWarning()}
       ${estimatedReturn()}
       ${revisedReturn()}
@@ -2512,6 +2513,33 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function expandedReturn(){
+  const d=data['nine-expand'];
+  if(!d)return '';
+  const pct=x=>x==null?'Stopped':(100*x).toFixed(2)+'%';
+  const name=v=>v.shape[0].toUpperCase()+v.shape.slice(1)+' '+v.kg+' kg';
+  const gap=v=>v.lateMs==null?'Unknown':Number(v.lateMs.toFixed(2))+' ms';
+  const rows=d.map((v,i)=>{
+    const y=44+i*28;
+    return `<text x="3" y="${y}">${name(v)}</text>
+      <text x="212" y="${y}" text-anchor="end">${gap(v)}</text>
+      <text x="325" y="${y}" text-anchor="end" font-weight="bold">${pct(v.final)}</text>`;
+  }).join('');
+  return `<details id="nine-expand" class="source-list">
+    <summary>Do the feet take the weight back?</summary>
+    <p>In three simulations the feet briefly lost contact after landing. By the end they carried nearly the same load as at the start.</p>
+    <figure class="twist-chart">
+      <figcaption>Time off the floor after the first 50 ms of landing and final foot support</figcaption>
+      <svg viewBox="0 0 332 115" role="img" aria-label="${d.map(v=>name(v)+', off floor '+gap(v)+', final support '+pct(v.final)).join('. ')}">
+        <g font-weight="bold"><text x="3" y="16">Model</text><text x="212" y="16" text-anchor="end">Off floor</text><text x="325" y="16" text-anchor="end">Support</text></g>
+        <path d="M2 25H330M2 53H330M2 81H330" stroke="#d9e2ea"/>${rows}
+      </svg>
+    </figure>
+    <p>All three assumed 30 kg of gear and ideal line readings. The force at touchdown changed with the simulation time step. Fit and landing forces remain unverified.</p>
+    ${source('nine-expand.md','See both time steps and the limits of the test')}
+  </details>`;
+}
+
 function pullWarning(){
   const d=data['nine-warning'];
   if(!d)return '';
