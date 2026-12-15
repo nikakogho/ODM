@@ -4,6 +4,8 @@
 
 [Try the comparison](http://127.0.0.1:8765/#budget) · [All results](../project/harness-room.json) · [Calculation](../scripts/harness_room.py)
 
+[Two lower listings](brake-options.md) reduce this subtotal but exceed the upper weight allowance at manufacturer masses.
+
 ## Where the money goes
 
 The regular example counts $416.29 already spent on Flipsky parts, $358.34 for two replacement drives, $304.99 for a battery, $258 for the limiter pair, $274.95 for line and $872.77 for the smaller service brake pair. Listed new costs are **$2,069.05**, bringing the partial project to **$2,485.34**. Past spending stays in the total even if none of those parts are used.

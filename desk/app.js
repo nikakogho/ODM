@@ -2193,8 +2193,11 @@ function budgetPosition(total){
   return {preferred:money(Math.abs(delta))+(delta>0?' over':delta<0?' under':' at target'),
           stretch:money(Math.abs(room))+(room<0?' over':' left')};
 }
+function roomExamples(){
+  return [...data['harness-room'].examples,...data['brake-options'].examples];
+}
 function harnessRoom(key,index){
-  const study=data['harness-room'],example=study.examples[index],row=example.costs[key],base=study.base[key];
+  const study=data['harness-room'],example=roomExamples()[index],row=example.costs[key],base=study.base[key];
   const room=kg=>Math.abs(kg).toFixed(2)+' kg '+(kg<0?'over':'left');
   const label=example.role==='holding'?'Holding only. This price does not cover stopping a moving load.':'Service example. Performance in this design is unknown.';
   const gap=row.withPaidUsd==null?null:budgetPosition(row.withPaidUsd);
@@ -2204,7 +2207,7 @@ function harnessRoom(key,index){
   let start=0;
   return `<div id="harness-room" class="system-screen">
     <div class="room-grid"><div><h3>Before adding a custom harness</h3>
-    <p>${label}</p>
+    <p>${label} ${example.sellerUnitKg!=null?'Both new listings show zero stock. Prices are indicative. The Basic listing also conflicts on size.':''}</p>
     ${gap?`<div class="room-summary">
       <div><b>${money(row.withPaidUsd)}</b> subtotal</div>
       <div><b>${gap.stretch}</b> ${money(study.stretchUsd)} stretch</div>
@@ -2234,7 +2237,9 @@ function harnessRoom(key,index){
     </div>`).join('')}
     <p>These are partial weights. ${example.weights.listing?'The two sources may weigh different parts of the assembly. ':''}Remaining space must also cover unmeasured equipment.</p>
     </div></div>
-    ${source('harness-room.md','Check all cost and weight assumptions')}
+    ${example.sellerUnitKg!=null?`<p>Compared with ${esc(data['brake-options'].reference)}, this pair lists for ${money(example.savingUsd)} less and adds ${example.extraKg.toFixed(2)} kg by catalogue weight. The seller’s ${example.sellerUnitKg} kg per brake conflicts with the manufacturer’s table.</p>`:
+      index===0?'<p>Two cheaper listings exceed the weight allowance above the waist before adding a harness. Select a BFK457 example to compare.</p>':''}
+    ${source('brake-options.md','Compare the cheaper listings')} · ${source('harness-room.md','Cost and weight assumptions')}
   </div>`;
 }
 function jointPanel(){
@@ -2248,7 +2253,7 @@ function jointPanel(){
     </div><div><label for="joint-price">Rope price for the same 50 m inventory</label>
     <select id="joint-price"><option value="regular">200 ft · regular</option><option value="sale">200 ft · sale</option><option value="twoShort">2 × 150 ft · earlier</option></select>
     </div><div id="room-choice"><label for="room-brake">Brake comparison</label>
-      <select id="room-brake">${data['harness-room'].examples.map((item,i)=>`<option value="${i}">${esc(item.name)} · ${item.role==='holding'?'holding only':'service'}</option>`).join('')}</select></div>
+      <select id="room-brake">${roomExamples().map((item,i)=>`<option value="${i}">${esc(item.name)} · ${item.role==='holding'?'holding only':'service'}</option>`).join('')}</select></div>
     </div><div id="joint-result" aria-live="polite">${harnessRoom('regular',0)}</div>
     <p>Stopping performance, cooling, integration, protection and review remain open. No purchase proposed.</p>
     ${source('stop-cost.md','Why holding and stopping differ')}

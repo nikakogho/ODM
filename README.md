@@ -12,6 +12,8 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
+**[Two cheaper brake listings both add weight](docs/brake-options.md).** The lower listing would bring the regular-rope subtotal to $2,140.63 before a custom harness. The partial gear would already exceed the simulated allowance above the waist by 1.37 kg. The listing conflicts on size and weight. Next, check the assumed weight split against the full-body layout.
+
 **[The custom harness and all remaining work share $514.66](docs/harness-room.md)** before the approximate $3,000 stretch figure in the regular rope and smaller service brake example. That example already includes $2,069.05 in listed new costs and $416.29 spent. Without any harness, partial gear weighs 26.86 or 31.86 kg depending on the brake weight source. Try the [budget comparison](http://127.0.0.1:8765/#budget).
 
 **[Prefer a total of $2,000 or less](docs/fit-budget.md).** Every increase needs a clear benefit. About $3,000 is a stretch, including $416.29 already spent. [Three TECHNIC sizes](docs/technic-budget.md) cost $115.01 less than two EXPERT sizes and reduce height exclusions from 403 to 11 of 5,428. With regular rope pricing and the holding example, that brings the subtotal to $2,437.26. [Replacing the holding pair with a service brake example](docs/stop-room.md) raises that to **$3,010.31** before shipping and unfinished work. The two published weights give 28.58 or 33.58 kg of partial gear. Actual fit and stopping remain open.

@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The current equipment example costs $2,485 before the harness.",
-  "brief": "That leaves about $515 to the stretch figure for the custom harness and all other gaps. Even the lighter brake weight leaves just 1.03 kg above the waist. The complete cost and weight are unknown.",
+  "focus": "Two cheaper brake examples both add weight.",
+  "brief": "The lower listing would bring the subtotal to $2,141 before a harness. That example already exceeds the upper weight allowance by 1.37 kg. Next, check how the full-body layout divides the weight.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 406,
+      "title": "Does the simulated weight split represent the full-body layout?",
+      "owner": 1,
+      "state": "Next",
+      "source": "brake-options.md",
+      "ask": "",
+      "finding": "The Basic example has 0.74 kg left overall. Moving weight alone cannot fit even the 1.725 kg commercial reference in that space. The 12N catalogue case has 3.14 kg left. Custom mass is unknown.",
+      "next": "Reconcile the item ledger with the simulated 22.99 kg above and 7.01 kg below. Compare one worn full-body reference and the unknown custom case. Separate the battery listing from the power allowance. Stop at the first defensible distribution for a virtual rerun or quantify the mass reduction still needed."
+    },
+    {
       "id": 405,
       "title": "Is there a lighter, lower-cost example for stopping a moving load?",
       "owner": 3,
-      "state": "Next",
-      "source": "harness-room.md",
+      "state": "Done",
+      "source": "brake-options.md",
       "ask": "",
-      "finding": "With regular rope, the existing non-brake items leave $387.43 to the preferred total and 8.03 kg above the waist for brakes and all other gaps. The holding-only price cannot answer this question.",
-      "next": "Check existing evidence first, then make one bounded search for a comparable service pair with a documented moving duty, mass and public price. Report conflicts and missing data. Stop after one comparable shortlist or a specific evidence gap. Keep this a virtual cost comparison and leave selection open."
+      "finding": "With regular rope, Basic and Compact list at $2,140.63 and $2,210.64 including prior spending, before a custom harness. Manufacturer weights put them 1.37 and 3.37 kg over the upper allocation. Seller weights conflict and the Basic size is unclear.",
+      "next": "Keep both prices indicative. Leave selection open. Revisit with matching configuration evidence or a different equipment budget."
     },
     {
       "id": 404,
@@ -4074,6 +4084,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 405,
+      "text": "Checked two lower operating brake listings across three rope prices. Neither reduced manufacturer weight or met the preferred total. Preserved the conflicting seller weights, size discrepancy and unknown configured prices."
+    },
     {
       "date": "2026-12-15",
       "id": 404,
