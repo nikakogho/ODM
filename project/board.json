@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The rear layout can balance. Its supports cross the equipment.",
-  "brief": "Moving where the lines pull let the model balance with all nine boxes on the back. The shallower layout worked from a flat stance in all nine baseline cases. Next, test whether the supports can go around the boxes without losing that balance.",
+  "focus": "The frame clears the boxes. One line nearly touches an arm.",
+  "brief": "All nine baseline cases balanced with the revised rear supports in the stationary poses. With elbows raised on the tall model, the right line came within 0.59 mm of the forearm. Next, include line width and check whether moving the lines apart helps.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 446,
+      "title": "Can the lines clear raised arms when their width is included?",
+      "owner": 1,
+      "state": "Next",
+      "source": "nine-detour.md",
+      "ask": "",
+      "finding": "The revised paths passed the centreline screen. The smallest gap is under 1 mm, and it occurs at the unloaded start.",
+      "next": "Recover the existing line diameter from the inventory and reproduce the closest frame. Separate unloaded from positive support. Compare lateral line origin spacing with fixed remote ends and account for the change in frame length and mass. Check all nine baseline cases against body and boxes. Stop at a conflict, a candidate for movement replay or a failed control."
+    },
+    {
+      "id": 445,
+      "title": "Where is the tightest arm gap?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-detour.md",
+      "ask": "",
+      "finding": "Three meshes located the closest approach on the tall 120 kg model at the unloaded start with elbows raised. Checking every triangle of the right forearm reproduced the 0.59 mm gap to the virtual line centre.",
+      "next": "Test the nominal line diameter and positive loads. A slack line could follow another path."
+    },
+    {
       "id": 444,
       "title": "Can a different rear support path clear the boxes and still balance?",
       "owner": 1,
-      "state": "Next",
-      "source": "nine-pull.md",
+      "state": "Done",
+      "source": "nine-detour.md",
       "ask": "",
-      "finding": "The existing rear link crosses equipment. On the short 60 kg case, moving the unresolved 3.69 kg only 19.2 mm rearward consumes the flat-start margin. The frame contributes to this mass.",
-      "next": "Reproduce the rear intersections first. Test a revised virtual support path against the Flat boxes and the body through the sampled transfer. Recompute the frame mass centre and bound the remaining allowance against the standing margin. Stop on a conflict, a candidate worth a movement check or a failed control."
+      "finding": "Passing the supports below the boxes removed the intersections. The frame mass now follows the lower segment. Nine baseline transfers balanced in the model. Moving the remaining 1.03 kg rearward cost the short 60 kg case its flat start.",
+      "next": "Investigate the smallest arm gap before simulating movement under load."
     },
     {
       "id": 443,
@@ -4464,6 +4484,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 445,
+      "text": "The smallest gap to the right forearm was 0.59 mm on the tall 120 kg model. An exhaustive triangle scan reproduced it. Check line width next."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 444,
+      "text": "The revised rear supports cleared the nine boxes. Redistributing the frame estimate preserved all nine baseline static transfers. One rearward mass case failed its flat start."
+    },
     {
       "date": "2026-12-15",
       "id": 443,

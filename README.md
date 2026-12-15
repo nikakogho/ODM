@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Changing where the lines pull recovered static balance with all nine boxes behind the torso](docs/nine-pull.md).** Flat balanced through the transfer in nine baseline cases, with only 1.3 mm to spare at the heel in the closest case. The old rear supports crossed the equipment in both layouts. Next, test a new support path in the virtual model.
+**[The revised rear supports cleared the equipment and the model balanced through all nine baseline transfers](docs/nine-detour.md).** With elbows raised the right line passed just 0.59 mm from the forearm on the tall 120 kg model. The next comparison needs to include line width.
+
+[The old rear supports crossed equipment in both layouts](docs/nine-pull.md). Changing where the lines pull restored static balance with the equipment behind the torso.
 
 [Moving one brake down leaves too little space beside the battery](docs/nine-divide.md). The short virtual body allowed at most 38 mm where the remaining brake needs 75 mm.
 

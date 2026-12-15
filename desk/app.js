@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${detourReplay()}
       ${pullReplay()}
       ${divideReplay()}
       ${pairReplay()}
@@ -2492,6 +2493,30 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function detourReplay(){
+  const d=data['nine-detour'];
+  if(!d||!d.preview)return '';
+  const picture=(x,label,points,color)=>`<g transform="translate(${x},0)">
+    <text x="74" y="15" font-weight="600" font-size="13" text-anchor="middle" fill="#253f56">${label}</text>
+    <rect x="3" y="25" width="142" height="161" rx="6" fill="#edf3f6"/>
+    <g transform="translate(161,160) scale(.29,-.29)">
+      ${d.preview.boxes.map(({centre:[z,y],size:[w,h]})=>`<rect x="${z-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="5" fill="#bed0dd" stroke="#54728a" stroke-width="3"/>`).join('')}
+      <polyline points="${points.map(v=>v.join(',')).join(' ')}" fill="none" stroke="${color}" stroke-width="10" stroke-linejoin="round"/>
+      ${points.map(([z,y])=>`<circle cx="${z}" cy="${y}" r="12" fill="${color}"/>`).join('')}
+    </g>
+  </g>`;
+  return `<details id="nine-detour" class="source-list">
+    <summary>How did the rear support change?</summary>
+    <svg viewBox="0 0 300 192" role="img" aria-label="Side view. The old path went through the lowest box. The revised path passes below it.">
+      ${picture(0,'Old path',d.preview.old,'#b84622')}${picture(152,'Revised path',d.preview.new,'#087362')}
+    </svg>
+    <p>Side view of one support and three boxes on the short virtual body. The simulation checked all nine boxes.</p>
+    <p>${d.clear} of 9 baseline cases balanced and cleared the sampled poses. Moving the remaining ${d.room.toFixed(2)} kg behind the torso left ${d.rear} of 9. These supports have no thickness yet.</p>
+    <p>With elbows raised, the line passed just ${d.gap.toFixed(2)} mm from the right forearm on the tall model. That gap could disappear once we include the line’s width.</p>
+    ${source('nine-detour.md','See the frame and balance checks')}
+  </details>`;
+}
+
 function pullReplay(){
   const p=data['nine-pull'];
   if(!p||p.flat.clear||p.stack.clear)return '';
