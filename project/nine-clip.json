@@ -1,0 +1,630 @@
+{
+  "sources": {
+    "scripts/box_audit.py": "75ced1702cfb7fa664c509864963257f733b2d99251417819a53ba5017d46865",
+    "project/box-audit-inputs.json": "6ed2c899baee2a498ff86ea9a81cd1d893178490d12453392d8e443a69b17459",
+    "project/layout-split.json": "5aa9dc4501c879f40a1f8b59242a6380fd0ea7826fa31898db424690024e8d4b",
+    "project/harness-room.json": "2a61bebc0a83fbe58a930b7e8f0fb331ea5bc30a58c1de06e099704ea51ad98a",
+    "project/packed-layout.json": "7aa3ac1426071d9ee28494514a29e156e6f3bda3423ffa637950fa8958ba8965",
+    "project/light-balance.json": "e119c0f5f941925eb707f2cc3d5b606d8f8f99d8b088cc41c92da2d8d1370b32",
+    "project/joint-inputs.json": "71ff0dbf8db2d25855f6e2dc34d463ab554d60bb521eaa3e708f4d389362a6eb",
+    "project/drive-inputs.json": "68540c8e897220ec880ea2054b6c91f540e28d9c74c76c33b70b8f0ea44fa797",
+    "project/stop-room-inputs.json": "0604dc9ed07442d31585833a3c5521f922e888f94e0dd9aa602ee53b221596ad",
+    "project/block-volume.json": "056ad3bb3a88f112339bc1a522f694281a412a18e68edfd6dd32df401268105a",
+    "scripts/nine_boxes.js": "2406b061ca6585be1921629c5d69224a9e9ead3c8cdb365f888d7a59c05f1a00",
+    "scripts/nine_boxes.py": "a0fda0a71bd981fb9f5f265f8ba31c3382373bc54735cd0608b2fa9e2c5bb88e",
+    "project/box-audit.json": "62c16ab16e45a53db2ffd74e77758ce338e8c289fde31a234d1a6cd64f91c8fe",
+    "project/band-turn.json": "ee3b9333c688fcbe1a735cb563348260745ddf49eab618680f037d92e2df9e18",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "project/rig-poses.json": "2cfe1f02e54ef9955798223e48d492aafc4ac06550b352c8fde7864e06a7d97a",
+    "project/belt-joint.json": "272fd9163d5e19fc0129893e62c1301c21865bbeb23cc63e7eb464477ff35719",
+    "scripts/divided_replay.js": "2bd9c414aeb8cbdf5dc7f29ea36577dc71e9bed5b37a19c3e247355cf04822f6",
+    "scripts/belt_front.js": "0b88c257aece33172f6d09f1a228a92f2a12fa5df62110805c6e551a3bfa6067",
+    "scripts/chest_turn.js": "34b24d27638e0c0ea91921ca26a5d4baa97bd7ca35c3cb265728fa78a5dba54f",
+    "scripts/thigh_choice.js": "6acb7c304e7a69c2674483e96d90bc33806386e3390792b5f2267476ac0afcac",
+    "scripts/light_balance.py": "0152f3c9a08aa8269c1d588053a973c3e9e9da7a8b10ad03f995c45d0c2e43ad",
+    "desk/carried.js": "e350201b1f4439fce7de568abd8fa498f931b7d874debc5ab5e617d250a8d15d",
+    "desk/divided-boxes.js": "475f4f8fe49621fd52824628679e76e80c105460268ae4dbde1f11b1b4f7ddb4",
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "desk/rig-bands.js": "1504171f0513bca526ac31a98c70f0bdd3c87c1513e05f31f2bff2d7760b2f3e",
+    "desk/rig-panels.js": "e23a17feb364667b940f710a275a36413defc33a4a9d5b5e493e5252cfb2b081",
+    "desk/belt-curve.js": "8ccb94c77c804a5c8f339ab4a2ccc55d65053a6f887d61229c6878718c18de47",
+    "desk/chest-rim.js": "19851b0d048a9a0664bdfcf80c5e398142e6c11deff47ec6bc6dd68e3ccdd087",
+    "desk/waist-rims.js": "e7c9ef84cb4f94570a6604ffef95a551bf99db1ab53975613d8989424a2ff268",
+    "desk/thigh-choice.js": "1b5d931947b182045403e45a1ebaf94fccc16fba49776ec91cac194291c0b724",
+    "desk/shoulder-shape.js": "462d54b7eff18c6963e86671c0b10d8c04abeb84d2f72407f06c93c4d1b803a8",
+    "desk/leg-audit.js": "deccbf34e06d1b7e7fa00a15b08500a6b86c660c9f5fbf086ba7acfe28234470",
+    "scripts/nine_motion.js": "9c9b4cfcfdc14cb8818c1de8e3008fef89eb8d734a368751e85dc72505edf4ff",
+    "scripts/nine_motion.py": "86d0c88137be7dae946c704ecd9cfb7e1993af906fb0c2197f47535c2abb2ea4",
+    "project/nine-boxes.json": "11346dcf47cdb44b85dc7bc5e9ab0cce03bcb5f0e83819d3bd524e655c5ee6e6",
+    "project/pack-markers.json": "78e3b9695fa9544ef40561b5be500a992a58de0b0e9ca452c6c068fb03806944",
+    "scripts/nine_axes.py": "bcea85cf36184f3c72b37b2be206abaae206ab56ebc2b438f0fe6f3ebb98914d",
+    "project/nine-motion.json": "b65e7b6509f42d1a04faaa39870631bcbbe5b7a51a87c99b39afb1cb2f0b5ffe",
+    "scripts/nine_batches.py": "afc7b746904914ce304d10e39f89d2ac64116776144b156b73703dd1dbf6b61d",
+    "project/nine-axes.json": "6a989b81af7057e4f01c13a794014aa03ce1b191f27f9399f9d90a4fbdbfdcef",
+    "scripts/nine_clip.py": "6f307add7df6d2425ba40f73af515c3e98991764a7d675808c9edca31a6ddc30"
+  },
+  "clip": "01_02",
+  "totalTimes": 4346,
+  "incomplete": 618,
+  "matched": {
+    "original": {
+      "times": 3224,
+      "samples": 41912,
+      "flat": {
+        "28": {
+          "any": 154,
+          "pairs": {
+            "0 / R back": 1,
+            "0 / Waist": 13,
+            "1 / R back": 36,
+            "1 / Waist": 134
+          },
+          "body": 0,
+          "belt": 134,
+          "other": 36
+        },
+        "56": {
+          "any": 154,
+          "pairs": {
+            "0 / R back": 1,
+            "0 / Waist": 13,
+            "1 / R back": 36,
+            "1 / Waist": 134
+          },
+          "body": 0,
+          "belt": 134,
+          "other": 36
+        },
+        "both": 154,
+        "either": 154,
+        "times": 108,
+        "byShape": {
+          "chest-broad": 1,
+          "heavy": 107,
+          "hip-broad": 1,
+          "larger-longer": 1,
+          "larger-shorter": 12,
+          "larger-thigh": 9,
+          "light": 12,
+          "middle": 2,
+          "short": 1,
+          "smaller-longer": 1,
+          "smaller-shorter": 1,
+          "smaller-thigh": 1,
+          "tall": 5
+        }
+      },
+      "stack": {
+        "28": {
+          "any": 154,
+          "pairs": {
+            "0 / R back": 1,
+            "0 / Waist": 13,
+            "1 / R back": 36,
+            "1 / Waist": 134
+          },
+          "body": 0,
+          "belt": 134,
+          "other": 36
+        },
+        "56": {
+          "any": 154,
+          "pairs": {
+            "0 / R back": 1,
+            "0 / Waist": 13,
+            "1 / R back": 36,
+            "1 / Waist": 134
+          },
+          "body": 0,
+          "belt": 134,
+          "other": 36
+        },
+        "both": 154,
+        "either": 154,
+        "times": 108,
+        "byShape": {
+          "chest-broad": 1,
+          "heavy": 107,
+          "hip-broad": 1,
+          "larger-longer": 1,
+          "larger-shorter": 12,
+          "larger-thigh": 9,
+          "light": 12,
+          "middle": 2,
+          "short": 1,
+          "smaller-longer": 1,
+          "smaller-shorter": 1,
+          "smaller-thigh": 1,
+          "tall": 5
+        }
+      },
+      "28": {
+        "shared": 154,
+        "flatOnly": 0,
+        "stackOnly": 0
+      },
+      "56": {
+        "shared": 154,
+        "flatOnly": 0,
+        "stackOnly": 0
+      }
+    },
+    "alternative": {
+      "times": 3224,
+      "samples": 41912,
+      "flat": {
+        "28": {
+          "any": 20,
+          "pairs": {
+            "1 / R back": 3,
+            "1 / Waist": 19
+          },
+          "body": 0,
+          "belt": 19,
+          "other": 3
+        },
+        "56": {
+          "any": 20,
+          "pairs": {
+            "1 / R back": 3,
+            "1 / Waist": 19
+          },
+          "body": 0,
+          "belt": 19,
+          "other": 3
+        },
+        "both": 20,
+        "either": 20,
+        "times": 16,
+        "byShape": {
+          "heavy": 16,
+          "larger-shorter": 1,
+          "larger-thigh": 1,
+          "light": 1,
+          "tall": 1
+        }
+      },
+      "stack": {
+        "28": {
+          "any": 20,
+          "pairs": {
+            "1 / R back": 3,
+            "1 / Waist": 19
+          },
+          "body": 0,
+          "belt": 19,
+          "other": 3
+        },
+        "56": {
+          "any": 20,
+          "pairs": {
+            "1 / R back": 3,
+            "1 / Waist": 19
+          },
+          "body": 0,
+          "belt": 19,
+          "other": 3
+        },
+        "both": 20,
+        "either": 20,
+        "times": 16,
+        "byShape": {
+          "heavy": 16,
+          "larger-shorter": 1,
+          "larger-thigh": 1,
+          "light": 1,
+          "tall": 1
+        }
+      },
+      "28": {
+        "shared": 20,
+        "flatOnly": 0,
+        "stackOnly": 0
+      },
+      "56": {
+        "shared": 20,
+        "flatOnly": 0,
+        "stackOnly": 0
+      }
+    },
+    "paired": {
+      "flat": {
+        "28": {
+          "kept": 9,
+          "removed": 145,
+          "added": 11
+        },
+        "56": {
+          "kept": 9,
+          "removed": 145,
+          "added": 11
+        }
+      },
+      "stack": {
+        "28": {
+          "kept": 9,
+          "removed": 145,
+          "added": 11
+        },
+        "56": {
+          "kept": 9,
+          "removed": 145,
+          "added": 11
+        }
+      }
+    },
+    "agreement": {
+      "flat": {
+        "consistent": {
+          "drawings": 9,
+          "times": 5,
+          "byShape": {
+            "heavy": 5,
+            "larger-shorter": 1,
+            "larger-thigh": 1,
+            "light": 1,
+            "tall": 1
+          },
+          "sampled": 0,
+          "between": 9,
+          "runs": 7,
+          "missedRuns": 7,
+          "longest": 3
+        },
+        "any": {
+          "drawings": 165,
+          "times": 119,
+          "byShape": {
+            "chest-broad": 1,
+            "heavy": 118,
+            "hip-broad": 1,
+            "larger-longer": 1,
+            "larger-shorter": 12,
+            "larger-thigh": 9,
+            "light": 12,
+            "middle": 2,
+            "short": 1,
+            "smaller-longer": 1,
+            "smaller-shorter": 1,
+            "smaller-thigh": 1,
+            "tall": 5
+          },
+          "sampled": 9,
+          "between": 156,
+          "runs": 54,
+          "missedRuns": 48,
+          "longest": 39
+        },
+        "samePair": {
+          "drawings": 9,
+          "times": 5,
+          "byShape": {
+            "heavy": 5,
+            "larger-shorter": 1,
+            "larger-thigh": 1,
+            "light": 1,
+            "tall": 1
+          },
+          "sampled": 0,
+          "between": 9,
+          "runs": 7,
+          "missedRuns": 7,
+          "longest": 3
+        },
+        "pairs": {
+          "1 / R back": 3,
+          "1 / Waist": 8
+        },
+        "originalBoth": 154,
+        "alternativeBoth": 20,
+        "originalOnly": 145,
+        "alternativeOnly": 11
+      },
+      "stack": {
+        "consistent": {
+          "drawings": 9,
+          "times": 5,
+          "byShape": {
+            "heavy": 5,
+            "larger-shorter": 1,
+            "larger-thigh": 1,
+            "light": 1,
+            "tall": 1
+          },
+          "sampled": 0,
+          "between": 9,
+          "runs": 7,
+          "missedRuns": 7,
+          "longest": 3
+        },
+        "any": {
+          "drawings": 165,
+          "times": 119,
+          "byShape": {
+            "chest-broad": 1,
+            "heavy": 118,
+            "hip-broad": 1,
+            "larger-longer": 1,
+            "larger-shorter": 12,
+            "larger-thigh": 9,
+            "light": 12,
+            "middle": 2,
+            "short": 1,
+            "smaller-longer": 1,
+            "smaller-shorter": 1,
+            "smaller-thigh": 1,
+            "tall": 5
+          },
+          "sampled": 9,
+          "between": 156,
+          "runs": 54,
+          "missedRuns": 48,
+          "longest": 39
+        },
+        "samePair": {
+          "drawings": 9,
+          "times": 5,
+          "byShape": {
+            "heavy": 5,
+            "larger-shorter": 1,
+            "larger-thigh": 1,
+            "light": 1,
+            "tall": 1
+          },
+          "sampled": 0,
+          "between": 9,
+          "runs": 7,
+          "missedRuns": 7,
+          "longest": 3
+        },
+        "pairs": {
+          "1 / R back": 3,
+          "1 / Waist": 8
+        },
+        "originalBoth": 154,
+        "alternativeBoth": 20,
+        "originalOnly": 145,
+        "alternativeOnly": 11
+      },
+      "joint": {
+        "drawings": 9,
+        "times": 5,
+        "byShape": {
+          "heavy": 5,
+          "larger-shorter": 1,
+          "larger-thigh": 1,
+          "light": 1,
+          "tall": 1
+        },
+        "sampled": 0,
+        "between": 9,
+        "runs": 7,
+        "missedRuns": 7,
+        "longest": 3
+      },
+      "flatOnly": {
+        "consistent": {
+          "drawings": 0,
+          "times": 0,
+          "byShape": {},
+          "sampled": 0,
+          "between": 0,
+          "runs": 0,
+          "missedRuns": 0,
+          "longest": 0
+        },
+        "any": {
+          "drawings": 0,
+          "times": 0,
+          "byShape": {},
+          "sampled": 0,
+          "between": 0,
+          "runs": 0,
+          "missedRuns": 0,
+          "longest": 0
+        }
+      },
+      "stackOnly": {
+        "consistent": {
+          "drawings": 0,
+          "times": 0,
+          "byShape": {},
+          "sampled": 0,
+          "between": 0,
+          "runs": 0,
+          "missedRuns": 0,
+          "longest": 0
+        },
+        "any": {
+          "drawings": 0,
+          "times": 0,
+          "byShape": {},
+          "sampled": 0,
+          "between": 0,
+          "runs": 0,
+          "missedRuns": 0,
+          "longest": 0
+        }
+      }
+    }
+  },
+  "originalOnly": {
+    "times": 504,
+    "samples": 6552,
+    "flat": {
+      "28": {
+        "any": 0,
+        "pairs": {},
+        "body": 0,
+        "belt": 0,
+        "other": 0
+      },
+      "56": {
+        "any": 0,
+        "pairs": {},
+        "body": 0,
+        "belt": 0,
+        "other": 0
+      },
+      "both": 0,
+      "either": 0,
+      "times": 0,
+      "byShape": {}
+    },
+    "stack": {
+      "28": {
+        "any": 0,
+        "pairs": {},
+        "body": 0,
+        "belt": 0,
+        "other": 0
+      },
+      "56": {
+        "any": 0,
+        "pairs": {},
+        "body": 0,
+        "belt": 0,
+        "other": 0
+      },
+      "both": 0,
+      "either": 0,
+      "times": 0,
+      "byShape": {}
+    },
+    "28": {
+      "shared": 0,
+      "flatOnly": 0,
+      "stackOnly": 0
+    },
+    "56": {
+      "shared": 0,
+      "flatOnly": 0,
+      "stackOnly": 0
+    },
+    "agreement": {
+      "flat": {
+        "consistent": {
+          "drawings": 0,
+          "times": 0,
+          "byShape": {},
+          "sampled": 0,
+          "between": 0,
+          "runs": 0,
+          "missedRuns": 0,
+          "longest": 0
+        },
+        "any": {
+          "drawings": 0,
+          "times": 0,
+          "byShape": {},
+          "sampled": 0,
+          "between": 0,
+          "runs": 0,
+          "missedRuns": 0,
+          "longest": 0
+        },
+        "samePair": {
+          "drawings": 0,
+          "times": 0,
+          "byShape": {},
+          "sampled": 0,
+          "between": 0,
+          "runs": 0,
+          "missedRuns": 0,
+          "longest": 0
+        },
+        "pairs": {}
+      },
+      "stack": {
+        "consistent": {
+          "drawings": 0,
+          "times": 0,
+          "byShape": {},
+          "sampled": 0,
+          "between": 0,
+          "runs": 0,
+          "missedRuns": 0,
+          "longest": 0
+        },
+        "any": {
+          "drawings": 0,
+          "times": 0,
+          "byShape": {},
+          "sampled": 0,
+          "between": 0,
+          "runs": 0,
+          "missedRuns": 0,
+          "longest": 0
+        },
+        "samePair": {
+          "drawings": 0,
+          "times": 0,
+          "byShape": {},
+          "sampled": 0,
+          "between": 0,
+          "runs": 0,
+          "missedRuns": 0,
+          "longest": 0
+        },
+        "pairs": {}
+      },
+      "joint": {
+        "drawings": 0,
+        "times": 0,
+        "byShape": {},
+        "sampled": 0,
+        "between": 0,
+        "runs": 0,
+        "missedRuns": 0,
+        "longest": 0
+      },
+      "flatOnly": {
+        "consistent": {
+          "drawings": 0,
+          "times": 0,
+          "byShape": {},
+          "sampled": 0,
+          "between": 0,
+          "runs": 0,
+          "missedRuns": 0,
+          "longest": 0
+        },
+        "any": {
+          "drawings": 0,
+          "times": 0,
+          "byShape": {},
+          "sampled": 0,
+          "between": 0,
+          "runs": 0,
+          "missedRuns": 0,
+          "longest": 0
+        }
+      },
+      "stackOnly": {
+        "consistent": {
+          "drawings": 0,
+          "times": 0,
+          "byShape": {},
+          "sampled": 0,
+          "between": 0,
+          "runs": 0,
+          "missedRuns": 0,
+          "longest": 0
+        },
+        "any": {
+          "drawings": 0,
+          "times": 0,
+          "byShape": {},
+          "sampled": 0,
+          "between": 0,
+          "runs": 0,
+          "missedRuns": 0,
+          "longest": 0
+        }
+      }
+    }
+  },
+  "secondRecording": null,
+  "fitVerified": null,
+  "loadedMotion": null
+}

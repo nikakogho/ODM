@@ -2426,6 +2426,25 @@ function budgetPosition(total){
 function roomExamples(){
   return [...data['harness-room'].examples,...data['brake-options'].examples];
 }
+function nineClip(){
+  const clip=data['nine-clip'];
+  if(!clip)return '';
+  const rows=[['Three markers','original'],['Four markers','alternative'],['Both estimates','common'],
+    ['Same parts in both','pair']];
+  return `<div class="stock-check" id="nine-clip">
+    <h3>What did the sample miss?</h3>
+    <p>In the first recording, we compared two ways to estimate waist movement. We checked 3,224 instants on 13 shapes. Each crossing count requires agreement on both meshes.</p>
+    <table aria-label="Drawings with crossings out of 41,912 comparisons">
+      <thead><tr><th scope="col">Waist estimate</th><th scope="col">Flat</th><th scope="col">Stack</th></tr></thead>
+      <tbody>${rows.map(([label,key])=>`<tr><th scope="row">${label}</th>
+        <td>${clip.flat[key]}</td><td>${clip.stack[key]}</td></tr>`).join('')}
+      </tbody>
+    </table>
+    <p>Both estimates flagged the same drawing at ${clip.flat.times} distinct times for Flat and ${clip.stack.times} for Stack. Checking every twelfth frame missed all of them.</p>
+    <p>Another 504 instants had only three markers. We counted those separately. We could not check 618 incomplete instants.</p>
+    ${source('nine-clip.md','See the first recording and missed crossings')}
+  </div>`;
+}
 function nineBoxes(example){
   if(example.name!==data['box-audit'].brake)return '';
   const layouts=data['nine-boxes'],motion=data['nine-motion'],axes=data['nine-axes'];
@@ -2465,8 +2484,9 @@ function nineBoxes(example){
     <div class="box-key">${Object.values(palette).map(([label,color])=>`<span><svg viewBox="0 0 12 12" aria-hidden="true"><rect width="12" height="12" rx="3" fill="${color}"/></svg>${label}</span>`).join('')}</div>
     <div class="box-faces nine-layouts">${card('flat','Flat')}${card('stack','Stack')}</div>
     <p>The counts compare one fixed position with an adjustment made once while standing. We checked 13 body shapes in 17 poses each. With the adjustment, both layouts still crossed the waist belt in one left turn.</p>
+    ${nineClip()}
     <div class="stock-check" id="nine-motion">
-      <h3>What happened in recorded motion?</h3>
+      <h3>Earlier sample from both recordings</h3>
       <p>Both layouts crossed the same harness surfaces at the same times. Each count pairs one body shape with one recorded instant.</p>
       <table aria-label="Equipment crossings on both meshes">
         <thead><tr><th scope="col">Selection</th><th scope="col">Flat</th><th scope="col">Stack</th></tr></thead>

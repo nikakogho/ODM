@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Both layouts caught the belt in recorded turns.",
-  "brief": "The same 25 of 8,606 sampled drawings showed crossings. Changing how we estimated waist movement changed which drawings had problems. Next, compare both estimates throughout the first recording.",
+  "focus": "The earlier sample missed nine equipment crossings.",
+  "brief": "Both layouts caught the harness at five instants in the first recording. Checking every twelfth frame missed these conflicts. Next, replay the second recording, where only one waist estimate is available.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 423,
+      "title": "Does the second recording distinguish the equipment layouts?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-clip.md",
+      "ask": "",
+      "finding": "The first recording gave neither layout a clearance advantage. The second has 4,182 complete instants and lacks the fourth waist marker.",
+      "next": "Recover the scheduled counts for both recordings using the first clip results and the second clip schedule. Replay all complete times in the second clip on both meshes with identical upright settings. Keep its 116 incomplete instants separate. Stop after paired counts by layout and part or a failed control. Use the strongest surviving conflicts to choose the next placement comparison."
+    },
+    {
       "id": 422,
       "title": "Which equipment crossings persist between samples and across waist estimates?",
       "owner": 2,
-      "state": "Next",
-      "source": "nine-motion.md",
+      "state": "Done",
+      "source": "nine-clip.md",
       "ask": "",
-      "finding": "The 270 matched scheduled instants missed all five conflicts that persisted with both waist estimates at the three earlier problem times. The current geometry gave identical results with both thigh settings in the pilot.",
-      "next": "Recover the three earlier instants and 270 matched scheduled times, then compare Flat and Stack at all 3,224 common instants in the first recording on both meshes with the lower thigh position frozen. Separate the 504 complete instants without a fourth marker. Keep missing data and unique new failures visible. Use bounded batches and preserve progress. Stop after the paired comparison or a control or time limit. Then replay the second recording."
+      "finding": "In the first recording both layouts had the same nine crossings across waist estimates and meshes. All fell between scheduled frames. The waist estimate removed 145 other flags and added 11. Neither layout crossed in the 504 instants with only three markers.",
+      "next": "Keep both layouts, the nine shared conflict cases and the 156 sensitive cases. Check the second recording independently before deciding whether to change the lower box position."
     },
     {
       "id": 421,
@@ -4244,6 +4254,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 422,
+      "text": "Replayed every complete instant in the first recording. Both waist estimates and meshes agreed on nine equipment conflicts in seven short runs. The previous sampling missed all seven. No crossing was unique to one layout."
+    },
     {
       "date": "2026-12-15",
       "id": 421,

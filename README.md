@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Both layouts crossed the harness in the same 25 of 8,606 scheduled drawings](docs/nine-motion.md).** The waist estimate changed which poses showed crossings. Next, compare both estimates throughout the first recording.
+**[The first recording revealed nine crossings that every-twelfth-frame sampling missed](docs/nine-clip.md).** Both layouts showed them at five instants under both waist estimates. Next, check the second recording with its available markers.
+
+[The earlier sample](docs/nine-motion.md) covered 662 instants across both recordings.
 
 [The original nine-box comparison](docs/nine-boxes.md) found one belt crossing after a single adjustment on each virtual body. The frame, rollers and line still need space.
 
