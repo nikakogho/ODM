@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The smaller priced brake example saves $200.41 but halves the operating rating](docs/small-brake.md).** The subtotal including prior spending is $2,284.93 before a harness and other omissions. We are checking how the same virtual interruption changes at 16 and 20 Nm.
+**[The 16 and 20 Nm simulations both crossed the model's 150 mm drop limit](docs/small-stop.md).** The 16 Nm run later failed its energy check and aborted. The 32 Nm comparison remains the reference. Next, separate the battery from the brake pair in the virtual layout.
+
+[The smaller priced brake example saves $200.41 but halves the operating rating](docs/small-brake.md). The subtotal including prior spending is $2,284.93 before a harness and other omissions.
 
 [Lowering the brake pair helped balance but still obstructed movement](docs/nine-pelvis.md). The short 60 kg case ruled out placing both shapes side by side near the pelvis within the tested limits.
 

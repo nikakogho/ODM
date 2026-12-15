@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${smallerStop()}
       ${smallerBrakes()}
       ${pelvisReplay()}
       ${staggerReplay()}
@@ -2487,6 +2488,41 @@ function nineDrawings(){
     </div>`;
   }
   return {card,palette};
+}
+function smallerStop(){
+  const rows=data['small-stop'];
+  if(!rows)return '';
+  const ink=['#176256','#954c0d','#96395c'];
+  const lines=rows.map(({limitNm,dropSeriesMm:v},i)=>{
+    const points=v.map((d,j)=>[14+j*9.5,20+d*.85].join(',')).join(' ');
+    const end=20+v.at(-1)*.85;
+    return `<g fill="${ink[i]}">
+      <polyline points="${points}" stroke="${ink[i]}" stroke-width="2.5" fill="none"/>
+      <circle cx="242" cy="${end}" r="3"/>
+      <text x="251" y="${end+4}" font-size="13" font-weight="600">${limitNm} Nm</text>
+    </g>`;
+  }).join('');
+  return `<details id="small-stop" class="source-list">
+    <summary>How far did the virtual wearer drop?</summary>
+    <p>We interrupted both drives during descent. All three runs start with the same 120 kg virtual wearer and 30 kg of equipment.</p>
+    <svg viewBox="0 0 304 217" role="img" aria-label="Drop over the first 600 milliseconds. The 16 and 20 Nm curves cross the 150 mm limit.">
+      <g fill="#425665" font-size="12">
+        <path d="M14 20H242M14 147.5H242" stroke="#718594" stroke-dasharray="4 3"/>
+        <text x="14" y="14">0 mm</text>
+        <text x="14" y="141">150 mm limit</text>
+        <text x="14" y="207">Start</text><text x="242" y="207" text-anchor="end">0.60 s</text>
+      </g>
+      ${lines}
+    </svg>
+    <div class="stock-check">
+      <table aria-label="Drop at 600 milliseconds and time past the limit">
+        <thead><tr><th scope="col">Ceiling</th><th scope="col">Drop</th><th scope="col">Past limit</th></tr></thead>
+        <tbody>${rows.map(r=>`<tr><th scope="row">${r.limitNm} Nm</th><td>${r.dropSeriesMm.at(-1).toFixed(1)} mm</td><td>${r.over150S==null?'Never':r.over150S*1000+' ms'}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <p>The 16 Nm run later failed its energy check and ended early. The graph covers only the common first 0.60 seconds. Hardware performance remains unknown.</p>
+    ${source('small-stop.md','See the checks and the incomplete run')}
+  </details>`;
 }
 function smallerBrakes(){
   const d=data['small-brake'];

@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Would smaller brakes change the simulated stop?",
-  "brief": "The smaller priced example saves $200 but halves the operating rating. We are comparing the two lower ratings against the earlier virtual stop before drawing another layout.",
+  "focus": "Both smaller brake ratings missed the simulated stop limit.",
+  "brief": "The smaller priced example would save $200, but the model dropped too far. Next, keep the original brake size and check whether moving the battery lower gives the arms enough room.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 439,
+      "title": "Can the battery move lower while the brake pair stays up front?",
+      "owner": 1,
+      "state": "Next",
+      "source": "nine-stagger.md",
+      "ask": "",
+      "finding": "The three objects could not fit together up front. The pair alone was unresolved, and replacing the brakes with lower ratings failed the interruption comparison.",
+      "next": "Test the two upper round shapes alone against additional arm, hand and thigh motion on the short shape before allocating the 2.50 kg battery to the lower segment. Retain the body envelope, control and independent waist checks. Stop at exclusion or a pair worth checking for balance and lower battery clearance. If excluded, revisit the overall mass distribution before another placement search."
+    },
+    {
       "id": 438,
       "title": "How does the same interruption change at 16 and 20 Nm?",
       "owner": 2,
-      "state": "Next",
-      "source": "small-brake.md",
+      "state": "Done",
+      "source": "small-stop.md",
       "ask": "",
-      "finding": "The 32 Nm response stopped the 120 kg virtual wearer in the earlier powered-bus interruption. It does not establish a minimum or represent a particular brake.",
-      "next": "Replay both lower ceilings at 0.25 ms with the same 30 kg equipment and initial motion. Verify the control, energy and work histories. Keep any timeout or missing reversal. Stop at a failed check or a decision on a finer replay."
+      "finding": "At 0.60 seconds the virtual wearer had dropped 96.0 mm at 32 Nm, 162.7 mm at 20 Nm and 190.9 mm at 16 Nm. Both lower cases crossed the existing 150 mm criterion. The 16 Nm run later failed its energy check and aborted. Only the original 32 Nm comparison has a second grid.",
+      "next": "Retain 32 Nm as a virtual comparison. Revisit the lower cases on a finer grid if a design decision depends on them."
     },
     {
       "id": 437,
@@ -4404,6 +4414,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 438,
+      "text": "Reproduced the 32 Nm control. At 20 and 16 Nm, drop exceeded 150 mm within 600 ms on the 0.25 ms grid. Preserved the later numerical failure and incomplete 16 Nm run. Kept the 32 Nm comparison for the next layout."
+    },
     {
       "date": "2026-12-15",
       "id": 437,
