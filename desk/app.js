@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${brakeWeights()}
       ${rigLedger()}
       ${expandedReturn()}
       ${pullWarning()}
@@ -2514,16 +2515,29 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function brakeWeights(){
+  const d=data['nine-weights'];
+  if(!d)return '';
+  const room=x=>Math.abs(x).toFixed(2)+' kg '+(x<0?'over':'left');
+  const rows=[d.reference,...d.alternatives];
+  return `<details id="nine-weights" class="source-list">
+    <summary>What do the brakes weigh without packaging?</summary>
+    <p>The seller lists ${d.shipping} kg for shipping two brakes. The weight that travels with the wearer is still unknown.</p>
+    <p><strong>Room within 30 kg</strong> with the revised frame, replacement drives and one 1.725 kg reference harness, before other missing items.</p>
+    ${rows.map((r,i)=>`<div class="line fine"><span>${i?'Parts':'Catalogue'} · ${r.pairKg} kg</span><b>${room(r.withReferenceLeftKg[0])}</b></div>`).join('')}
+    <p>The parts estimates add up the seller’s technical weights for two different hubs. We could not verify what the catalogue weight includes.</p>
+    ${source('nine-weights.md','Check the figures and their sources')}
+  </details>`;
+}
 function rigLedger(){
   const d=data['nine-ledger'];
   if(!d)return '';
-  const [base,seller,reuse]=d.rows;
+  const [base,reuse]=d.rows;
   const left=base.beforeHarnessRoomKg[0];
-  const over=Math.abs(seller.beforeHarnessRoomKg[0]);
   const share=100*d.allowance/left;
   return `<details id="nine-ledger" class="source-list">
     <summary>What still fits within 30 kg?</summary>
-    <p>With the lighter brake estimate, <strong>${left.toFixed(2)} kg</strong> is available for the harness and everything missing. The heavier estimate puts the rig ${over.toFixed(2)} kg over before adding a harness.</p>
+    <p>With the 7 kg catalogue assumption, <strong>${left.toFixed(2)} kg</strong> is available for the harness and everything missing. Adding up the listed parts leaves less than 0.86 kg.</p>
     <figure class="twist-chart">
       <figcaption>Where the ${left.toFixed(2)} kg comes from</figcaption>
       <svg viewBox="0 0 330 27" role="img" aria-label="${d.allowance} kg reserved for harness plus ${d.unassigned.toFixed(2)} kg unassigned">
@@ -3142,7 +3156,7 @@ function smallerBrakes(){
         <tbody>${d.map(r=>`<tr><th scope="row">${r.nm} Nm</th><td>${r.kg.toFixed(2)} kg</td><td>${money(r.total)}</td></tr>`).join('')}</tbody>
       </table>
     </div>
-    <p>Subtotals include past spending and regular rope. Weights use catalogue figures. The seller's weight would put the 16 Nm example at 29.86 kg. All three omit the harness and unfinished work.</p>
+    <p>Subtotals include past spending and regular rope. Weights use catalogue figures. The seller reports shipping weights. All three omit the harness and unfinished work.</p>
     ${source('small-brake.md','Compare listings and missing costs')}
   </details>`;
 }
@@ -3377,7 +3391,8 @@ function boxAudit(example){
 }
 function layoutSplit(example,room){
   const {ledger,trials}=data['layout-split'];
-  const rows=ledger.cases.filter(r=>r.name===example.name);
+  const rows=ledger.cases.filter(r=>r.name===example.name &&
+    (r.source!=='listing'||!data['nine-weights'].excluded.includes(example.name)));
   if(!rows.length)return '';
   const short=trials.filter(r=>r.kg===120&&r.profile==='short');
   const motion=data['split-motion'].runs.filter(r=>r.dt===.00025);
@@ -3431,13 +3446,13 @@ function harnessRoom(key,index){
     </div><div><h3>Earlier frame · ${study.trialKg} kg gear assumption</h3>
     <p>This comparison uses the earlier 2.66 kg frame. The revised frame weighs about ${data['nine-ledger'].frame.toFixed(2)} kg in the model. ${source('nine-ledger.md','See revised figures')}</p>
     <p>Both brakes count above the waist. The same ${study.carriedM} m of line counts below it. The wearer’s mass is separate.</p>
-    ${Object.entries(example.weights).map(([source,w])=>`<div class="room-mass">
+    ${Object.entries(example.weights).filter(([source])=>source!=='listing'||!data['nine-weights'].excluded.includes(example.name)).map(([source,w])=>`<div class="room-mass">
       <div class="line"><strong>${source==='catalogue'?'Catalogue':'Seller'} weight</strong><b>${w.partialKg.toFixed(2)} kg</b></div>
       <div class="line fine"><span>Above waist</span><b>${room(w.upperRoomKg)}</b></div>
       <div class="line fine"><span>Below waist</span><b>${room(w.lowerRoomKg)}</b></div>
       <div class="line fine"><span>Overall</span><b>${room(w.roomKg)}</b></div>
     </div>`).join('')}
-    <p>These are partial weights. ${example.weights.listing?'The two sources may weigh different parts of the assembly. ':''}Remaining space must also cover unmeasured equipment.</p>
+    <p>These are partial weights. ${data['nine-weights'].excluded.includes(example.name)?'Shipping weight excluded. ':example.weights.listing?'The two sources may weigh different parts of the assembly. ':''}Remaining space must also cover unmeasured equipment.</p>
     </div></div>
     ${example.sellerUnitKg!=null?`<p>Compared with ${esc(data['brake-options'].reference)}, this pair lists for ${money(example.savingUsd)} less and adds ${example.extraKg.toFixed(2)} kg by catalogue weight. The seller’s ${example.sellerUnitKg} kg per brake conflicts with the manufacturer’s table.</p>`:
       index===0?'<p>Two cheaper listings exceed the weight allowance above the waist before adding a harness. Select a BFK457 example to compare.</p>':''}
@@ -3452,6 +3467,7 @@ function jointPanel(){
   return `<section class="card inset wide" id="joint-study">
     <div class="line"><h2>What would the whole project cost?</h2>${source('joint-cost.md','Sources')}</div>
     <p><strong>Prefer ${money(c.target)} or less.</strong> Consider up to about ${money(data['budget-preferences'].stretchTotal)} only for clear benefits. Both figures include ${money(c.paid)} already spent. The full cost is unknown.</p>
+    ${brakeWeights()}
     ${rigLedger()}
     <p>Two robot actuators and one battery cost <strong>${money(j.pairUsd+j.packUsd)}</strong> at listed prices. Neither the drive nor the battery has been verified for this use.</p>
     <div class="room-picks"><div><label for="joint-harness">Full-body harness reference</label>
@@ -3490,14 +3506,14 @@ function stopRoom(key){
   const stock=data['technic-budget'].rows.find(r=>r.rope===key&&r.count===3);
   const summary=example=>example.costs.find(r=>r.rope===key&&r.count===3);
   const gap=budgetPosition(summary(lighter).totalUsd);
-  const mass=example=>[example.weights.catalogue,example.weights.listing].map(x=>x.partialKg.toFixed(2)).join(' or ');
+  const mass=example=>example.weights.catalogue.partialKg.toFixed(2);
   return `<div class="system-screen" id="stop-room">
     <h3>Three TECHNIC sizes with service brakes</h3>
     <p>We have ${money(data['budget-preferences'].stretchTotal-stock.listedWithPaidUsd)} and ${study.baseRoomKg.toFixed(2)} kg left for brakes and every other gap in the 30 kg example. Each row replaces the holding pair.</p>
     <table><thead><tr><th>Pair</th><th>New</th><th>With paid</th></tr></thead>
     <tbody>${study.examples.map(x=>`<tr><th scope="row">${esc(x.name.split('-').pop())}</th><td>${money(summary(x).newUsd)}</td><td>${money(summary(x).totalUsd)}</td></tr>`).join('')}</tbody></table>
     <p><strong>The 12N example is ${gap.preferred} the preferred total.</strong> Compared with about ${money(data['budget-preferences'].stretchTotal)}, that’s ${gap.stretch}. Prices are for businesses and exclude shipping.</p>
-    <p>The manufacturer and seller list different weights. With one M/L worn, partial gear comes to <strong>${mass(lighter)} kg</strong> for 12N and ${mass(heavier)} kg for 14N. Neither stop has been verified.</p>
+    <p>Using catalogue weights and one M/L worn, partial gear comes to <strong>${mass(lighter)} kg</strong> for 12N and ${mass(heavier)} kg for 14N. Neither stop has been verified.</p>
     ${source('stop-room.md','Check the weight and price differences')}
   </div>`;
 }

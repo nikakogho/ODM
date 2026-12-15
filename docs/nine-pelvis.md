@@ -6,7 +6,7 @@
 
 ## First check the weight
 
-We moved 7 kg from the upper to the lower segment, keeping the battery forward and six boxes behind. This gives 15.99 kg of equipment above the joint and 14.01 kg below. The 30 kg equipment allowance is separate from the wearer. The [heavier published estimate](layout-split.md) for the brake pair is 12 kg. It puts the partial equipment at 31.86 kg before a harness, so it stays outside this comparison.
+We moved 7 kg from the upper to the lower segment, keeping the battery forward and six boxes behind. This gives 15.99 kg of equipment above the joint and 14.01 kg below. The 30 kg equipment allowance is separate from the wearer. The [weight audit](nine-weights.md) excludes the 12 kg shipping figure. The mass of the installed pair is unknown.
 
 The nine cases combine 60, 90 and 120 kg wearers with three virtual shapes. The table shows the overlap in allowed centre positions at 100 mm below the joint in the lower model frame. Depth increases toward the wall. The far end means contact with the wall and gives no clearance.
 

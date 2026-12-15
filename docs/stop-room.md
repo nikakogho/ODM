@@ -23,12 +23,12 @@ These business-only listings exclude shipping. The 14N showed no stock. We retai
 
 Keep the 30 kg [simulated allowance](lower-ascent.md) separate from the person. In the M/L example we count both drives (2.84 kg), power (2.50), electronics (2.00), both limiter examples (4.96), frame and rollers (3.46), all 50 m of line (4.10) and one harness (1.725). This is **21.58 kg** before brakes, leaving **8.42 kg**. We use the [earlier power allowance](joint-cost.md). The actual pack mass is unresolved. The two unworn harnesses and spare stock length cost money without adding to carried mass. S and XL worn weights are unknown.
 
-| Operating version | Manufacturer kg each | Seller kg each | Partial kg using manufacturer | Partial kg using seller |
+| Operating version | Manufacturer kg each | Shipping kg each | Partial kg using manufacturer | Archived shipping comparison |
 | --- | ---: | ---: | ---: | ---: |
 | [Size 12](https://www.kendrion.com/en/productfinder/group/product/brakes/bfk458-12-1) | 3.5 | 6 | 28.58 | 33.58 |
 | [Size 14](https://www.kendrion.com/en/productfinder/group/product/brakes/bfk458-14-1) | 5.2 | 7 | 31.98 | 35.58 |
 
-The seller lists sets including rotor and hub. The sources do not establish whether the weight fields share the same scope. Neither is an installed measurement. With the lighter size 12 figure the model has 1.42 kg left. Assuming both units above, only 1.03 kg remains on the upper segment and 0.385 kg below. That keeps the prior 22.99 / 7.01 kg split and counts harness, rollers and line below. Even the lighter size 14 pair takes the partial estimate above 30.80 kg using the earlier battery lower estimate and lighter drive tolerance.
+The [seller figures are shipping weights](nine-weights.md). Exclude the last column from carried estimates. The installed mass is unknown. With the lighter size 12 figure the model has 1.42 kg left. Assuming both units above, only 1.03 kg remains on the upper segment and 0.385 kg below. That keeps the prior 22.99 / 7.01 kg split and counts harness, rollers and line below. Even the lighter size 14 pair takes the partial estimate above 30.80 kg using the earlier battery lower estimate and lighter drive tolerance.
 
 Site provision and fixed connections remain outside the worn subtotal and unpriced. Nothing here moves drive or power to the site. Cooling, mechanical interfaces, stopping controls, independent protection and recovery still need an allocation. Costs for integration, review, tax and delivery remain unresolved. None of these omissions is a saving.
 

@@ -22,12 +22,12 @@ The [two small blocks in the viewer](block-volume.md) hold 5.71 L together. Thos
 
 ## What still has no box?
 
-The [current mass ledger](harness-room.md) counts 2.84 kg for drives, 2.50 kg for power, 2.00 kg for electronics and 4.96 kg for limiters. The battery size describes the pack only. Power and electronics remain mass allowances. We use the same drawn brake bodies for both mass sources because the extent of the seller’s assembly is unclear.
+The [current mass ledger](harness-room.md) counts 2.84 kg for drives, 2.50 kg for power, 2.00 kg for electronics and 4.96 kg for limiters. The battery size describes the pack only. Power and electronics remain mass allowances. The [weight audit](nine-weights.md) excludes the second row from carried estimates.
 
 | 12N pair source | kg in nine allowances | kg before harness | kg left above waist | kg left overall with 1.725 kg reference |
 | --- | ---: | ---: | ---: | ---: |
 | Catalogue, 7 kg | 19.30 | 26.86 | 1.03 | 1.42 |
-| Seller, 12 kg | 24.30 | 31.86 | −3.97 | −3.58 |
+| Shipping only, 12 kg (archived) | 24.30 | 31.86 | −3.97 | −3.58 |
 
 Both add 2.65934 kg for the frame above, 0.80 kg for rollers below and 4.10 kg for line below. These 7.55934 kg have no space in the nine boxes. The motion assumption assigns 22.99 kg above and 7.01 kg below, separate from wearer mass. The reference harness is counted once below. Custom harness mass and the full installed envelope remain unknown.
 

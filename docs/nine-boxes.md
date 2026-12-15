@@ -32,9 +32,9 @@ We put each box’s assigned mass at its geometric centre. The table measures th
 | Brake mass source | Nine boxes | Flat | Stack | Extra rear offset in Stack |
 | --- | ---: | ---: | ---: | ---: |
 | Catalogue | 19.30 kg | 32.07 mm | 53.07 mm | 20.99 mm |
-| Seller | 24.30 kg | 31.12 mm | 47.79 mm | 16.67 mm |
+| Shipping only, archived | 24.30 kg | 31.12 mm | 47.79 mm | 16.67 mm |
 
-This excludes 7.56 kg for the frame, rollers and line, plus the full-body harness of unknown mass. The seller case already exceeds the 30 kg simulation assumption before a harness. The [mass ledger](layout-split.md) keeps those estimates separate. The positions here do not establish balance, loaded movement, access to the equipment or a usable connection between parts.
+This excludes 7.56 kg for the frame, rollers and line, plus the full-body harness of unknown mass. The [weight audit](nine-weights.md) excluded the seller case because it uses shipping weight. The positions here do not establish balance, loaded movement, access to the equipment or a usable connection between parts.
 
 ## Next test
 

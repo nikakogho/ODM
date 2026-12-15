@@ -37,20 +37,22 @@ Both subtotals leave out the custom harness, structure, control integration, coo
 
 The replacement adds 2.84 kg and $358.34 for both drives. Reuse instead counts the [2.80 kg motor allowance plus 5.20 to 5.40 kg gears](../project/basket-limits.json) and $479.98 for gears. It does not add a second motor purchase. We keep the controller allowance in both comparisons. There may be overlap with electronics inside the integrated drives. The [legacy boxes](nine-boxes.md) do not establish which remaining functions would disappear. No saving is credited.
 
-## Why the answer changes sign
+## Archived comparison
+
+**Correction.** The [seller's 12 kg figure is shipping weight](nine-weights.md). Disregard the last column for carried mass. The revised comparison uses technical descriptions for a separate estimate.
 
 | What is left before the harness and omissions | 7 kg brake pair | 12 kg brake pair |
 | --- | ---: | ---: |
 | Replacement drives | 2.31 kg left | 2.69 kg over |
 | Owned motors and separate gears | 2.85 to 3.05 kg over | 7.85 to 8.05 kg over |
 
-The mass columns describe different published figures for one example. The seller lists a set with rotor and hub. We cannot yet establish which items each mass includes. Even in the lighter case the 2.50 kg battery is an allowance. The 30 kg model has no demonstrated installed counterpart.
+The catalogue weight has no confirmed assembly scope. The 2.50 kg battery is an allowance. The 30 kg model has no demonstrated installed counterpart.
 
 The [motion input check](../scripts/nine_ledger.py) found a Flipsky 63100 model with a 16 to 1 gear ratio and a 9 Ah battery in all three cases. The [box source](../project/box-audit-inputs.json) names the RS04, and the [priced pack](../project/joint-inputs.json) gives 260 Wh at 52 V, or 5 Ah nominal. Changing the price or mass does not update motor losses, battery response or fit. Neither reuse nor replacement has been demonstrated.
 
 ## Next decision
 
-Check whether the two brake weight sources describe the same assembly. With the heaviest frame, replacement drives and the reference harness, the total mass budget leaves 7.582 kg for both brakes and **all remaining omissions**. The existing upper allocation alone has only 7.197 kg for that pair if everything else stays put. Use both figures when comparing sources. Keep both branches open if the scope cannot be established. Reconcile the power and motion assumptions before extending the moving comparison to more shapes.
+The [weight audit](nine-weights.md) separates shipping from technical weights. With the heaviest frame, replacement drives and the reference harness, the total mass budget leaves 7.582 kg for both brakes and **all remaining omissions**. The existing upper allocation alone has only 7.197 kg for that pair if everything else stays put. Reconcile the power and motion assumptions before extending the moving comparison to more shapes.
 
 ## Reproduce
 

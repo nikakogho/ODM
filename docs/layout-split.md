@@ -14,7 +14,7 @@ The [earlier motion runs](lower-ascent.md) put 55% of wearer mass below the join
 | Mass source | Before custom harness, overall room | With one 1.725 kg reference, overall room | Above waist if harness counted below |
 | --- | ---: | ---: | ---: |
 | 12N catalogue | 3.141 kg | 1.416 kg | 1.031 kg |
-| 12N seller | −1.859 kg | −3.584 kg | −3.969 kg |
+| 12N [shipping only](nine-weights.md), archived | −1.859 kg | −3.584 kg | −3.969 kg |
 | Basic catalogue | 0.741 kg | −0.984 kg | −1.369 kg |
 | Compact catalogue | −1.259 kg | −2.984 kg | −3.369 kg |
 

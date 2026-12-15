@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The simulation and the budget use different motors and batteries.",
-  "brief": "The lighter brake estimate leaves 2.31 kg for the harness and other gaps. The heavier one puts us 2.69 kg over before the harness. Next, check what each weight includes.",
+  "focus": "The 12 kg figure is shipping weight. The installed brake weight is still unknown.",
+  "brief": "The listed parts would put the rig about 0.9 kg over 30 kg with a reference harness. The catalogue estimate leaves 0.58 kg. Next, reconcile the battery and drive assumptions.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 484,
+      "title": "What changes when the priced drive and battery replace the motion assumptions?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-weights.md",
+      "ask": "",
+      "finding": "Motion uses Flipsky parameters and 9 Ah. Pricing assumes integrated drives and 5 Ah. Even the optimistic battery and drive weight savings alone cannot cover the upper gap in the parts scenarios.",
+      "next": "Compare the actual drive, controller and battery model fields with the priced records. Separate known differences from missing response data. Check for controller overlap and quantify its effect without assuming savings. Stop at a defensible matched virtual comparison or the first unsupported substitution."
+    },
+    {
       "id": 483,
       "title": "Do both brake weights count the same parts?",
       "owner": 3,
-      "state": "Next",
-      "source": "nine-ledger.md",
+      "state": "Done",
+      "source": "nine-weights.md",
       "ask": "",
-      "finding": "The 7 kg and 12 kg figures for a pair give opposite conclusions. On the heaviest frame the upper allocation allows 7.197 kg, or 7.582 kg overall with one reference harness and no other omissions.",
-      "next": "Check public manufacturer parts tables and seller records for the exact 12N variant, included assemblies and net versus packed weight. Compare any matched estimate to both limits. If scope stays ambiguous, preserve both branches and move to the drive and battery mismatch."
+      "finding": "The German shop identifies shipping weights on all three sets. Technical descriptions give 8.46 or 8.56 kg for the 12N pair. Both exceed the upper allocation on all nine drawings. The catalogue gives 7 kg without confirming the assembly.",
+      "next": "Exclude shipping from wearable estimates. Preserve the catalogue and parts scenarios separately. Reopen with a confirmed net weight for a matching set."
     },
     {
       "id": 482,
@@ -4854,6 +4864,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 483,
+      "text": "Corrected the 12 kg shipping comparison. Summed the technical weights for eight combinations and compared them with all nine layouts. The 8.46 and 8.56 kg pair estimates remain conditional. No cost change."
+    },
     {
       "date": "2026-12-15",
       "id": 482,

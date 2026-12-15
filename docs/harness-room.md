@@ -30,9 +30,9 @@ The simulated equipment allowance is 30 kg, separate from the 60–120 kg wearer
 | Pair and source | Partial gear | Room above | Room below | Overall room |
 | --- | ---: | ---: | ---: | ---: |
 | 12N catalogue | 26.86 kg | 1.03 kg | 2.11 kg | 3.14 kg |
-| 12N seller | 31.86 kg | 3.97 kg over | 2.11 kg | 1.86 kg over |
+| 12N [shipping only](nine-weights.md), archived | 31.86 kg | 3.97 kg over | 2.11 kg | 1.86 kg over |
 | 14N catalogue | 30.26 kg | 2.37 kg over | 2.11 kg | 0.26 kg over |
-| 14N seller | 33.86 kg | 5.97 kg over | 2.11 kg | 3.86 kg over |
+| 14N [shipping only](nine-weights.md), archived | 33.86 kg | 5.97 kg over | 2.11 kg | 3.86 kg over |
 | NFF 4 | 40.66 kg | 12.77 kg over | 2.11 kg | 10.66 kg over |
 | ATO holding only | 23.46 kg | 4.43 kg | 2.11 kg | 6.54 kg |
 

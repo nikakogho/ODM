@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The simulation and the partial budget use different drives and batteries](docs/nine-ledger.md).** The lighter brake estimate leaves 2.31 kg for a harness and other gaps. The heavier estimate exceeds 30 kg before a harness. The $2,485.34 subtotal leaves $514.66 for every unpriced item at the stretch figure.
+**[The seller's 12 kg figure is shipping weight](docs/nine-weights.md).** The parts descriptions suggest an 8.46 to 8.56 kg brake pair. That puts the partial rig about 0.9 kg over the 30 kg assumption with a reference harness. The catalogue comparison still leaves 0.58 kg. Neither mass is verified.
+
+[The simulation and the partial budget use different drives and batteries](docs/nine-ledger.md). The $2,485.34 subtotal leaves $514.66 for every unpriced item at the stretch figure.
 
 [Three simulated bodies rose about half a metre and returned nearly all the starting load to their feet](docs/nine-expand.md). All three temporarily lost contact after landing.
 

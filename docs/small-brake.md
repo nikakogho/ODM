@@ -27,7 +27,7 @@ These are published comparison numbers, with approximate body spans. Partial equ
 | [Kendrion BFK557-12H](https://www.kendrion.com/en/productfinder/group/product/brakes/bfk557-12-h) | 32 Nm static | 147 | 7.54 | 27.40 |
 
 - The [BFK458 service table on page 7](https://www.kendrion.com/fileadmin/user_upload/Downloads/Brochures_and_Flyers/Industrial_Brakes_INTORQ/brochure-spring-applied-brake-bfk458-2022.10.pdf#page=7) uses 100 rpm. The 23 and 46 Nm holding values are separate. The previous [150 by 54.9 mm proxy](box-audit.md) used the basic module body. The product page lists 152 by 67.5 mm. These dimensions have different scopes. Neither establishes installed clearance.
-- The 10N seller lists 5 kg per unit including a rotor and hub. Using that field instead of the manufacturer's 2.1 kg yields 29.86 kg before a harness. The 12N gives 31.86 kg on the same seller basis. Installed weights are unknown. Keep both cases.
+- The [seller weights for 10N and 12N](nine-weights.md) are for shipping. Exclude those fields when estimating carried equipment. Installed weights remain unknown.
 - KEB uses dimension A on the catalogue drawing. Its [manual, pages 19–20](https://www.kebamerica.com/wp-content/uploads/2021/06/COMBISTOP-Type-38-Instruction-Manual.pdf#page=19) distinguishes dynamic type N from static type H and rates torque after running in. A matching price and equivalent duty at 100 rpm remain unknown. The size 05 example exceeds the upper allocation by 0.97 kg. Its whole-equipment remainder of 1.14 kg is less than the 1.725 kg [reference harness](technic-budget.md).
 - The last row is a holding example. A similar torque number cannot substitute for an operating rating. Missing prices remain unknown throughout.
 
