@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The model lost line tension just after touchdown.",
-  "brief": "We interrupted two descents with the floor present. Both failed the energy check. Near the floor, tension fell to zero before the braking limit took effect. The landing force is still unknown.",
+  "focus": "The model still loses tension just after touchdown.",
+  "brief": "Halving the time step cut both energy errors roughly in half. Both checks still failed. Near the floor, line pull reached zero before the brake limit took effect. The landing force remains unknown.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 399,
+      "title": "Does a different way of integrating line forces change the loss of tension?",
+      "owner": 2,
+      "state": "Next",
+      "source": "floor-refine.md",
+      "ask": "",
+      "finding": "The line unloads rapidly at floor contact. Using initial force over the full change in length accounts for much of the local energy discrepancy. The earlier case also has a separate error without floor contact.",
+      "next": "Reproduce the original short virtual interval first. Test a consistent force and work calculation on both the line and moving body. Compare line pull, energy and timing against the unchanged baseline. Stop on a mismatch, one matched comparison or the existing time limit. Do not adjust only the reported residual."
+    },
+    {
       "id": 398,
       "title": "Does the energy error shrink when we halve the time step?",
       "owner": 2,
-      "state": "Next",
-      "source": "floor-interrupt.md",
+      "state": "Done",
+      "source": "floor-refine.md",
       "ask": "",
-      "finding": "An independent calculation found the energy error first exceeded the limit 234.25 and 128.50 ms after interruption. They appeared in different phases of motion.",
-      "next": "Check matched floor approaches on a finer grid with unchanged energy limits. Keep the 16 s and 20 s interruptions separate. Compare energy before and after contact, preserve early exits, and stop after one refinement or an input mismatch."
+      "finding": "The energy errors fell from 0.00735 to 0.00367 J early in descent and from 0.01933 to 0.00939 J near the floor. Both exceed 0.003 J. The later case still stopped at zero line pull, just 0.25 ms later.",
+      "next": "Pause time-step sweeps. The line term accounts for about 87% of the signed error change after contact but partly offsets the error in the earlier case."
     },
     {
       "id": 397,
@@ -4004,6 +4014,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 398,
+      "text": "Repeated the same two floor interruptions at 0.125 ms. Both errors decreased but remained outside the energy bound. Preserved the early traction exit and incomplete impulse."
+    },
     {
       "date": "2026-12-15",
       "id": 397,

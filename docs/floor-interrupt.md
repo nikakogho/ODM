@@ -33,7 +33,7 @@ The [independent calculation](../scripts/floor_interrupt_audit.py) reproduced bo
 - In the earlier case, the first threshold crossing came 234.25 ms after interruption. No foot contact occurred. The floor impact cannot explain this error.
 - In the later case, the first contact state was still inside the bound at −0.00276 J. The first crossing followed 1.75 ms later. From first contact to termination, the signed error changed by about 0.0221 J. Over those same steps the accumulated travel correction changed by only 0.00014 J. That term alone cannot account for the post-contact change.
 
-**Next decision.** Separate time-step error from contact and line unloading. Compare the same intervals with a finer virtual step and unchanged work checks. Keep the failed runs, and leave the missing impulse empty. Do not pursue more brake prices on the basis of these runs.
+**Follow-up.** The [half-step comparison](floor-refine.md) reduced both energy discrepancies. Neither met the original bound. The second run again lost line pull shortly after touching down.
 
 ## Reproduce
 
