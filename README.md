@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Most new wall conflicts came from moving the hands with the torso](docs/nine-levels.md).** At full simulated support, holding newly blocked hands at their earlier positions cut the worst count from 786 to 31 out of 46,311. The frame stayed unchanged. Next, apply the same rule to all reaches before checking for conflicts.
+**[Keeping both hands in place across all reaches left up to 20 blocked positions out of 46,311](docs/nine-both.md).** We paused hand fitting to test how the revised frame changes the return to the floor.
+
+[The earlier selective test reduced the worst count from 786 to 31](docs/nine-levels.md).
 
 [Giving the supports a simulated 10 mm radius raised the worst count at quarter support from six to 24](docs/nine-radii.md).
 

@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Most new wall conflicts came from carrying the hands along with the torso.",
-  "brief": "At full simulated support, keeping newly blocked hands in place cut the worst count from 786 to 31 out of 46,311. The frame stayed unchanged. Next, check all reaches using the same rule.",
+  "focus": "We paused hand fitting to check the return to the floor.",
+  "brief": "Keeping both hands in place across every simulated reach left up to 20 blocked positions out of 46,311. The revised frame shifts weight toward the hips. We are checking whether the earlier return failure still occurs.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 476,
+      "title": "Does the revised frame still fail the return with a small reading error?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-bias.md",
+      "ask": "",
+      "finding": "The previous short 120 kg return stopped with a 2 mm error. The revised path changes mass distribution.",
+      "next": "Reproduce the previous stop at both step sizes. Compare the revised layout with the same timing and three sole readings. Stop at a reproduced failure or a complete hold."
+    },
+    {
       "id": 475,
       "title": "Can the same hand targets work across the whole sample?",
       "owner": 2,
-      "state": "Next",
-      "source": "nine-levels.md",
+      "state": "Done",
+      "source": "nine-both.md",
       "ask": "",
-      "finding": "The last test only moved arms that newly crossed the wall. It could miss conflicts introduced on other reaches.",
-      "next": "Keep both hands at their quarter-support positions for every frame at full support. Count unreachable targets, wall losses and span conflicts separately. Stop after comparing new and cleared failures against both previous drawings."
+      "finding": "Holding both hands fixed across the entire sample reduced the worst count from 31 to 20. Two wrist variants missed the same flagged target by 0.0026 mm. Support conflicts remain.",
+      "next": "Keep the revised path as a comparison. Pause further hand changes until we know what happens on the moving return."
     },
     {
       "id": 474,
@@ -4774,6 +4784,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 475,
+      "text": "Holding both hands fixed across the entire sample reduced the worst count from 31 to 20. Two wrist variants missed the same flagged target by 0.0026 mm. Support conflicts remain."
+    },
     {
       "date": "2026-12-15",
       "id": 474,

@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${bothHands()}
       ${stanceLevels()}
       ${supportRadii()}
       ${spansReplay()}
@@ -2508,6 +2509,31 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function bothHands(){
+  const d=data['nine-both'];
+  if(!d)return '';
+  const labels=['Original','Turn hand only','Move wrist only','Both changes'];
+  const rows=d.map(({blocked,after},i)=>{
+    const y=43+i*29;
+    return `<text x="3" y="${y}">${labels[i]}</text>
+      <text x="220" y="${y}" text-anchor="end">${blocked}</text>
+      <text x="318" y="${y}" text-anchor="end" font-weight="bold">${after}</text>`;
+  }).join('');
+  return `<details id="nine-both" class="source-list">
+    <summary>What if both hands stay in place?</summary>
+    <p>We held both hands in place for every reach as the simulated torso moved. Previously we only adjusted arms that crossed the wall.</p>
+    <figure class="twist-chart">
+      <figcaption>Blocked positions out of 46,311 at full support</figcaption>
+      <svg viewBox="0 0 332 145" role="img" aria-label="${labels.map((s,i)=>s+' from '+d[i].blocked+' to '+d[i].after).join('. ')}">
+        <g text-anchor="end" font-weight="bold"><text x="220" y="16">Selective</text><text x="318" y="16">All reaches</text></g>
+        <path d="M2 25H330M2 54H330M2 83H330M2 112H330" stroke="#d9e2ea"/>${rows}
+      </svg>
+    </figure>
+    <p>One new reach failure appeared in the same frame in both wrist variants. The model still has hand conflicts with the frame.</p>
+    ${source('nine-both.md','See new failures and cleared positions')}
+  </details>`;
+}
+
 function stanceLevels(){
   const d=data['nine-levels'];
   if(!d)return '';
