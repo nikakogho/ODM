@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The short 60 kg model rose about half a metre but stopped during the return](docs/nine-weighted.md).** With either equipment weight the feet were still sliding at 22 seconds. This limits the earlier result for three other combinations of shape and weight.
+**[The short 60 kg model finished the half-metre climb and return with a changed approach](docs/nine-reverse.md).** Both equipment weights reached nearly the starting foot load at the end. The feet still lost contact twice after landing. The change was only about 0.028 mm in the simulated request, so sensitivity remains open.
+
+[The original approach stopped with sliding feet](docs/nine-weighted.md). [Waiting longer](docs/nine-dwell.md) and [changing the heel drawing](docs/nine-heel.md) did not fix that result.
 
 [The short 60 kg model balanced under tension in all six standing cases](docs/nine-stance.md). Two failed the earlier step of standing with no line pull. The result depends on [how the heel is drawn](docs/nine-foot.md).
 

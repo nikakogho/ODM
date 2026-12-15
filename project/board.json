@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The short 60 kg model climbed half a metre but stopped on the way back.",
-  "brief": "Both equipment weights left the feet sliding at 22 seconds. The model needs steady contact to transfer the weight back. We are checking the timing and the foot drawing separately.",
+  "focus": "The short 60 kg model finished the climb and return with both equipment weights.",
+  "brief": "All runs still lost foot contact twice after landing. A change of just 0.028 mm in the simulated request made the difference between stopping and finishing. Next, check how sensitive that result is.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 492,
+      "title": "Does the changed return still work at nearby settings?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-reverse.md",
+      "ask": "",
+      "finding": "The working simulated return differed from the stopped comparison by about 0.028 mm in requested length. Actual precision and drive response remain unknown.",
+      "next": "Compare neighbouring reverse steps with the same control and both equipment weights. Keep the two time steps, earlier stops and all contact interruptions. Stop if the control changes or after identifying which neighbours finish and how much foot support varies. In parallel, check whether a less sensitive approach has already been tested."
+    },
+    {
+      "id": 491,
+      "title": "Can the feet take back the load with a changed approach?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-reverse.md",
+      "ask": "",
+      "finding": "All eight short 60 kg runs finished within 0.03% of starting foot load. All lost contact twice after first touching down. The revised equipment case dipped to 88% support during the last second. Landing force peaks disagree across time steps.",
+      "next": "Check nearby requests before extending the result to other drawings."
+    },
+    {
       "id": 490,
       "title": "Can the short 60 kg model regain steady contact?",
       "owner": 2,
-      "state": "Next",
-      "source": "nine-weighted.md",
+      "state": "Done",
+      "source": "nine-dwell.md",
       "ask": "",
-      "finding": "The two mass cases both stopped at the same reading. No final foot load was measured.",
-      "next": "Check two seconds of extra waiting in both mass cases at both time steps. In parallel, move only the heel edge in the revised case and verify the unchanged comparison. Stop at the first control mismatch or report the contact mode and load."
+      "finding": "All six heel comparisons still stopped at 22 seconds. Holding the request fixed left the feet sliding until the floor calculation found two solutions at about 23.1 seconds in all four runs.",
+      "next": "Keep both failures. Compare a different approach before touchdown."
     },
     {
       "id": 489,
@@ -4924,6 +4944,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 491,
+      "text": "Changed the last approach in the short 60 kg simulation. All eight runs finished with two contact interruptions each. The landing peaks remain unresolved."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 490,
+      "text": "Separated the heel drawing from the sliding return. Three heel positions gave the same stop. Waiting reduced foot force until the solver found two solutions."
+    },
     {
       "date": "2026-12-15",
       "id": 489,

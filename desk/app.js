@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${reverseReturn()}
       ${weightedReturn()}
       ${brakeBalance()}
       ${returnPower()}
@@ -2544,6 +2545,25 @@ function heelComparison(kg,shape,pack='nine-load'){
     <p>The ${shape} ${kg} kg model reached full line support in <strong>${complete} of 3</strong> static checks. These checks do not test a moving climb.</p>
     ${flatStop?`<p>The flat-foot failures occurred before the lines took any load. The simulated climb starts with tension already on the lines. The separate ${source('nine-stance.md','balance check under tension')} leaves the transition into that stance untested.</p>`:''}`;
 }
+function reverseReturn(){
+  const rows=data['nine-reverse'];
+  if(!Array.isArray(rows)||rows.length!==4)return '';
+  const finished=rows.filter(r=>Number.isFinite(r.finalPercent)).length;
+  const row=r=>`<tr><th scope="row">${r.gearKg.toFixed(2)} kg</th><td>${(1000*r.dt).toFixed(2)} ms</td>
+    <td>${Number.isFinite(r.footN)?r.footN.toFixed(2)+' N':'—'}</td>
+    <td>${Number.isFinite(r.finalPercent)?r.finalPercent.toFixed(2)+'%':'Stopped'}</td></tr>`;
+  return `<details id="nine-reverse" class="source-list">
+    <summary>Can the short 60 kg model take its weight back?</summary>
+    <p>Moving the heel in the drawing left the same three interruptions after landing. Waiting for the feet to settle left almost no weight on them.</p>
+    <p>We changed the last part of the simulated return to aim for a little weight on the feet before estimating position. <strong>${finished} of 4 runs finished.</strong></p>
+    <div class="comparison-card"><table>
+      <thead><tr><th>Gear</th><th>Time step</th><th>Foot load at 22 s</th><th>At end</th></tr></thead>
+      <tbody>${rows.map(row).join('')}</tbody>
+    </table></div>
+    <p>The last column compares the final load on the feet with the starting load. All four runs still lost contact twice after landing. The simulated request changed by only 0.028 mm. We have yet to check nearby values or the priced drive.</p>
+    ${source('nine-reverse.md','Return comparison')} · ${source('nine-dwell.md','Waiting longer')} · ${source('nine-heel.md','Heel position')}
+  </details>`;
+}
 function weightedReturn(){
   const rows=data['nine-weighted'];
   if(!Array.isArray(rows)||rows.length!==4)return '';
@@ -2557,7 +2577,7 @@ function weightedReturn(){
     <td>${value(r.footN,3,' N')}</td>${sliding?'':`<td>${value(r.finalPercent,2,'%')}</td>`}</tr>
     ${r.stop&&!sliding?`<tr><td colspan="4"><strong>Stopped during ${esc(r.stage)}</strong> · ${esc(r.stop)}</td></tr>`:''}`;
   return `<details id="nine-weighted" class="source-list">
-    <summary>How did the short 60 kg model climb and return with the revised weight?</summary>
+    <summary>How did the short 60 kg model climb and return with the original approach?</summary>
     <p><strong>${count} of 4 simulations finished.</strong> We compared heavier brakes and a lighter battery against the original estimates, using the same virtual drive and two time steps.</p>
     <div class="comparison-card"><table>
       <thead><tr><th>Time step</th><th>Rise</th><th>Foot load at 22 s</th>${sliding?'':'<th>Final load</th>'}</tr></thead>
