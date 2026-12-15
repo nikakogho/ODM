@@ -440,6 +440,33 @@ function panelEndResult(id){
     ${source('panel-ends.md','Check the geometry and limits')}
     </details>`;
 }
+function turnResult(value){
+  const [pose,grid]=value.split('-'),r=data['chest-turn'][pose][grid];
+  const fields=[['Chest band','beyond'],['Waist belt','belt'],['Body','body'],['Between thigh bands','thighBands'],['Any issue','any']];
+  return `<div class="stock-check">
+    <p>Of ${r.n.toLocaleString('en-US')} drawings where the thighs stayed apart on both meshes, the shared edge left ${r.direct.any} with at least one issue.</p>
+    <table aria-label="Drawings flagged with each chest join">
+      <thead><tr><th scope="col">Crossing</th><th scope="col">Overlap</th><th scope="col">Shared edge</th></tr></thead>
+      <tbody>${fields.map(([label,k])=>`<tr><th scope="row">${label}</th>
+        <td>${r.overlap[k].toLocaleString('en-US')}</td><td>${r.direct[k].toLocaleString('en-US')}</td></tr>`).join('')}</tbody>
+    </table>
+    <p>Counts overlap. The chest row excludes crossings confined to the last row of panel triangles. The waist row checks upper panels against the belt.</p>
+  </div>`;
+}
+function chestTurn(){
+  return `<details class="source-list" id="chest-turn"><summary>What still crossed during a step or turn?</summary>
+    <section>
+      <p>We kept each drawing’s thigh setting fixed for a right step and 25 left-turn samples. We counted the mannequin’s own thigh crossings separately.</p>
+      <label>Movement and mesh <select id="chest-turn-choice">
+        <option value="turn-56">Left turns · finer</option><option value="turn-28">Left turns · original</option>
+        <option value="step-56">Right step · finer</option><option value="step-28">Right step · original</option>
+      </select></label>
+      <div id="chest-turn-result" aria-live="polite">${turnResult('turn-56')}</div>
+      <p>The 64 survey drawings missed a rare problem. In the wider check on 5,428 drawings, the shared edge added two right-step belt crossings. Physical fit is untested.</p>
+      ${source('chest-turn.md','See the full comparison')}
+    </section>
+  </details>`;
+}
 function chestEntryResult(index){
   const trial=data['chest-entry'][index],rows=trial.methods;
   const options=[['Overlap','original'],['Resampled','resampled'],['Shared edge','direct']];
@@ -1645,6 +1672,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${chestTurn()}
       ${chestEntry()}
       ${panelChest()}
       ${panelEnds()}
@@ -2775,6 +2803,7 @@ document.addEventListener('change',e=>{
   if(['slip-mass','slip-mu'].includes(e.target.id))$('#slip-result').innerHTML=slipResult($('#slip-mass').value,$('#slip-mu').value);
   if(['transfer-mass','transfer-shape'].includes(e.target.id))$('#transfer-bars').innerHTML=transferResult($('#transfer-mass').value,$('#transfer-shape').value);
   if(e.target.id==='floor-kg')$('#floor-bars').innerHTML=startGaps(e.target.value);
+  if(e.target.id==='chest-turn-choice')$('#chest-turn-result').innerHTML=turnResult(e.target.value);
   if(e.target.id==='chest-entry-choice')$('#chest-entry-result').innerHTML=chestEntryResult(Number(e.target.value));
   if(e.target.id==='panel-chest-mesh')$('#panel-chest-result').innerHTML=chestResult(e.target.value);
   if(e.target.id==='ends-drawing')$('#ends-result').innerHTML=panelEndResult(e.target.value);

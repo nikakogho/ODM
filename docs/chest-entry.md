@@ -27,7 +27,7 @@ As a check, we kept each version’s own change in millimetres but used the orig
 
 ## Decision and limits
 
-Keep the shared edge for a full-body comparison through a step and turn. The earlier right step exposed belt crossings that a symmetric torso tilt can miss. Preserve the overlapping version as a control.
+The [full-body comparison](chest-turn.md) checks the shared edge through a step and turn. The earlier right step exposed belt crossings that a symmetric torso tilt can miss. Preserve the overlapping version as a control.
 
 This comparison redraws each pose with prescribed ends. It leaves the [resized free ends](panel-chest.md) unresolved. There are 121 samples per replay, 25 ms apart. The 30,976 moving samples per version include repeated movements of the same drawings. They cannot establish continuous clearance, material strain, human fit or load capacity. Body, shoulder and equipment crossings were outside this check.
 

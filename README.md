@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[A shared chest edge cleared crossings in 256 virtual entries](docs/chest-entry.md).** The largest local change fell in millimetres in 254 replays but rose as a percentage in all 256. Next, check the full harness through a raised step and turn.
+**[The shared chest edge helped during turns, but the thigh band still crossed the pelvis](docs/chest-turn.md).** Of 90 turn samples with issues on both meshes while the thighs stayed apart, 45 showed that conflict. Next, check a fixed lower band position.
+
+**[A shared chest edge cleared crossings in 256 virtual entries](docs/chest-entry.md).** The largest local change fell in millimetres in 254 replays but rose as a percentage in all 256. The comparison above adds a raised step and turn.
 
 **[All 64 upright drawings reached chest height with separate width and length settings](docs/panel-chest.md).** The farthest tip was still 5.80 drawing mm from the band. The motion comparison above tests a shared edge.
 
