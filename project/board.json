@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The short 60 kg model could hold all six starting poses with the lines already pulling.",
-  "brief": "Two heavier setups failed before the lines took any load. A lighter battery estimate restored both flat starts. Next, test the changed weight in motion.",
+  "focus": "The short 60 kg model climbed half a metre but stopped on the way back.",
+  "brief": "Both equipment weights left the feet sliding at 22 seconds. The model needs steady contact to transfer the weight back. We are checking the timing and the foot drawing separately.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 490,
+      "title": "Can the short 60 kg model regain steady contact?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-weighted.md",
+      "ask": "",
+      "finding": "The two mass cases both stopped at the same reading. No final foot load was measured.",
+      "next": "Check two seconds of extra waiting in both mass cases at both time steps. In parallel, move only the heel edge in the revised case and verify the unchanged comparison. Stop at the first control mismatch or report the contact mode and load."
+    },
+    {
+      "id": 489,
+      "title": "How much of the standing result depends on the heel drawing?",
+      "owner": 1,
+      "state": "Done",
+      "source": "nine-foot.md",
+      "ask": "",
+      "finding": "Height scaling explains 6.445 mm of the 6.448 mm difference between the short and middle drawings. Shifting the drawn heel by 2.344 mm in either direction changes three of the six flat-start results.",
+      "next": "Use the same starting pose under tension to separate the heel effect in motion from the ability to get into position."
+    },
+    {
       "id": 488,
       "title": "Does the revised weight change the simulated climb and return?",
       "owner": 2,
-      "state": "Next",
-      "source": "nine-stance.md",
+      "state": "Done",
+      "source": "nine-weighted.md",
       "ask": "",
-      "finding": "The earlier moving model used 30 kg of equipment. A static pose cannot predict the landing. The priced electrical response is still unknown.",
-      "next": "Compare the short 60 kg control to the 8.56 kg pair and nominal pack using the same virtual drive. Verify masses, centres and inertias in the moving solver. Stop at the first mismatch or compare lift, landing contact and final foot load at two time steps. In parallel, check what evidence constrains the foot outline and adjustment range."
+      "finding": "At both time steps, 30.00 and 30.51 kg of gear gave a rise of about 506.5 mm. All eight runs stopped with sliding contact at 22 seconds, before either position method could run.",
+      "next": "Preserve the stops and isolate the effect of waiting at that point."
     },
     {
       "id": 487,
@@ -4904,6 +4924,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 489,
+      "text": "Traced the standing heel margin to the height-scaled foot drawing. Three of the six zero-pull outcomes depend on a small change to the drawn heel."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 488,
+      "text": "Replayed both equipment weights on the short 60 kg drawing. Both position methods stopped at the same sliding contact check on both grids."
+    },
     {
       "date": "2026-12-15",
       "id": 487,

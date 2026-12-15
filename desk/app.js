@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${weightedReturn()}
       ${brakeBalance()}
       ${returnPower()}
       ${brakeWeights()}
@@ -2542,6 +2543,30 @@ function heelComparison(kg,shape,pack='nine-load'){
     </div>
     <p>The ${shape} ${kg} kg model reached full line support in <strong>${complete} of 3</strong> static checks. These checks do not test a moving climb.</p>
     ${flatStop?`<p>The flat-foot failures occurred before the lines took any load. The simulated climb starts with tension already on the lines. The separate ${source('nine-stance.md','balance check under tension')} leaves the transition into that stance untested.</p>`:''}`;
+}
+function weightedReturn(){
+  const rows=data['nine-weighted'];
+  if(!Array.isArray(rows)||rows.length!==4)return '';
+  const groups=['control','revised'].map(key=>rows.filter(r=>r.case===key).sort((a,b)=>a.dt-b.dt));
+  if(!groups.every(g=>g.length===2&&g[0].dt===.00025&&g[1].dt===.0005&&
+    Number.isFinite(g[0].gearKg)&&g[0].gearKg===g[1].gearKg))return '';
+  const value=(x,n,suffix)=>Number.isFinite(x)?x.toFixed(n)+suffix:'—';
+  const count=rows.filter(r=>r.stop===null&&Number.isFinite(r.finalPercent)).length;
+  const sliding=rows.every(r=>r.stage==='reading'&&r.mode==='slide'&&r.stop==='No stationary contact');
+  const run=r=>`<tr><th scope="row">${(r.dt*1000).toFixed(2)} ms</th><td>${value(r.riseMm,1,' mm')}</td>
+    <td>${value(r.footN,3,' N')}</td>${sliding?'':`<td>${value(r.finalPercent,2,'%')}</td>`}</tr>
+    ${r.stop&&!sliding?`<tr><td colspan="4"><strong>Stopped during ${esc(r.stage)}</strong> · ${esc(r.stop)}</td></tr>`:''}`;
+  return `<details id="nine-weighted" class="source-list">
+    <summary>How did the short 60 kg model climb and return with the revised weight?</summary>
+    <p><strong>${count} of 4 simulations finished.</strong> We compared heavier brakes and a lighter battery against the original estimates, using the same virtual drive and two time steps.</p>
+    <div class="comparison-card"><table>
+      <thead><tr><th>Time step</th><th>Rise</th><th>Foot load at 22 s</th>${sliding?'':'<th>Final load</th>'}</tr></thead>
+      ${groups.map((group,i)=>`<tbody><tr><th colspan="${sliding?3:4}" scope="rowgroup">${i?'Revised':'Original'} gear · ${group[0].gearKg.toFixed(2)} kg</th></tr>
+        ${group.map(run).join('')}</tbody>`).join('')}
+    </table></div>
+    <p>${sliding?'The feet were still sliding when the model needed a steady reading. The return stopped before the feet took the weight back. The same check stopped the run with the exact foot position.':'Final load compares the force on the feet at the end with the starting force. A dash means the run stopped before that measurement.'}</p>
+    ${source('nine-weighted.md','Motion results')} · ${source('nine-foot.md','How the heel is drawn')}
+  </details>`;
 }
 function brakeBalance(){
   if(!heelCases('nine-load').length)return '';

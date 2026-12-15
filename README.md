@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The short 60 kg model balanced under tension in all six cases](docs/nine-stance.md).** Two failed the earlier step of standing with no line pull. We still need a moving comparison with the revised mass.
+**[The short 60 kg model rose about half a metre but stopped during the return](docs/nine-weighted.md).** With either equipment weight the feet were still sliding at 22 seconds. This limits the earlier result for three other combinations of shape and weight.
+
+[The short 60 kg model balanced under tension in all six standing cases](docs/nine-stance.md). Two failed the earlier step of standing with no line pull. The result depends on [how the heel is drawn](docs/nine-foot.md).
 
 [The lighter battery estimate restored flat starts in both cases](docs/nine-load.md). The smallest simulated margin was just 2.25 mm. The [battery weight](docs/nine-pack.md) is provisional.
 
