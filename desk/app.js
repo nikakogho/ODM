@@ -36,20 +36,21 @@ function activity(list) {
 }
 function spend(){
   const {preferredTotal,stretchTotal}=data['budget-preferences'];
-  const gear=data['nine-ledger'].rows.find(r=>r.drive==='replacement');
-  const difference=target=>money(Math.abs(gear.withPaidUsd-target))+
-    (gear.withPaidUsd>target?' over':' below');
+  const plan=data.priceComparison;
+  const total=plan.base;
+  const extra=total-c.paid;
   return `<div class="spend"><div class="line"><h2>Budget</h2><a href="#budget" aria-label="Open budget">${icon('out')}</a></div>
     <div class="amount">${money(c.paid)} <span>spent</span></div>
     <progress max="${preferredTotal}" value="${c.paid}" aria-label="Spent compared with preferred total"></progress>
     <div class="line fine"><span>Preferred total</span><b>${money(preferredTotal)} USD</b></div>
     <div class="line fine"><span>Stretch for planning</span><b>About ${money(stretchTotal)}</b></div>
-    <div class="basket-note"><b>RobStride estimate · 50 m</b>
-      <div class="line fine"><span>Additional priced items</span><b>${money(gear.listedNewUsd)}</b></div>
-      <div class="line fine"><span>Including past spending</span><b>${money(gear.withPaidUsd)}</b></div>
-      <p>That’s ${difference(preferredTotal)} the preferred total and ${difference(stretchTotal)} the stretch figure.</p>
-      <p>Shorter stock cuts the subtotal by ${source('nine-stock-budget.md','$65')}. The harness, frame, controls, protection, tests, taxes and delivery still need prices.</p>
-      ${source('nine-scope.md','What the estimate covers')} ${source('nine-package.md','Room for a matched system')} ${source('nine-reuse-evidence.md','Will the cheaper drive fit?')}</div></div>`;
+    <div class="basket-note"><b>Short trip &middot; two harness sizes</b>
+      <div class="line fine"><span>Additional priced items</span><b>${money(extra)}</b></div>
+      <div class="line fine"><span>Including past spending</span><b>${money(total)}</b></div>
+      <p>With the 5 Ah battery estimate, ${money(stretchTotal-total)} remains before the stretch figure. Several costs are still missing.</p>
+      <p>With a 9 Ah battery, the lowest of the two subtotals is <strong>${money(plan.larger)}</strong>. Neither battery fits the drawing. The simulated trip drew under 0.2% of that capacity.</p>
+      ${source('nine-trim-cost.md','Compare batteries')} ${source('nine-package-room.md','What the estimate covers')}
+    </div></div>`;
 }
 function surveyChart(grid){
   const rows=data['current-survey'][grid],all=rows.either,n=x=>x.toLocaleString('en-GB');
@@ -1077,10 +1078,10 @@ function mountReturn(){
 }
 function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
-    <li><b>Fit goal</b><span>The smaller shape passed on ${data.trimPass} of 128 drawings used for design and ${data.freshFit.after} of 128 ${source('nine-holdout-joint.md','new drawings')}. Adjustment when putting it on remains untested.</span></li>
+    <li><b>Fit goal</b><span>Keep individual adjustment. Choosing the nearest of ${source('nine-three-settings.md','three pack positions')} lost four of 99 previous passes. ${source('nine-support-gap.md','Arm clearance')} is still unresolved.</span></li>
     <li><b>Climb</b><span>Earlier models climbed half a metre at 60, 90 and 120 kg. The simulation assumes a prepared site with both lines already attached.</span></li>
-    <li><b>Return</b><span>Both models finished with the earlier shape and 28.16 kg of gear. Floor contact broke twice after landing. The new ${source('nine-flex-hold.md','3D check')} covers the hold only.</span></li>
-    <li><b>Equipment</b><span>The ${source('nine-package-room.md','two-size estimate')} totals $2,900 including past spending. Some costs are missing and the priced drive differs from the simulation.</span></li>
+    <li><b>Return</b><span>We can now compare ${source('nine-trim-descent.md','both feet in 3D')} before landing. Both earlier 2D models lost floor contact twice after landing.</span></li>
+    <li><b>Equipment</b><span>The 28.16 kg equipment model sends ${source('nine-trip-charge.md','power back')} during descent. We have yet to match that behaviour with the priced drive and battery.</span></li>
     <li class="now"><b>Next</b><span>${esc(sorted().find(t=>['Active','Next'].includes(t.state))?.title||'Review remaining constraints')}</span></li>
   </ol>`;
 }
@@ -1684,6 +1685,7 @@ function overview(){
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#turn-view">Compare storage shapes ${icon('arrow')}</a><a class="link" href="#motion">Play the climb ${icon('arrow')}</a><a class="link" href="#budget">Compare costs ${icon('arrow')}</a></div>
       ${fitComparison()}
+      ${swayComparison()}
       ${regionReturns()}
       <details class="source-list study-library" id="earlier-work"><summary>Earlier simulations and comparisons</summary>
       <div class="motion-links"><a class="link" href="#chest-space">Earlier chest study ${icon('arrow')}</a><a class="link" href="#rig-view">Explore earlier harnesses ${icon('arrow')}</a></div>
@@ -2839,8 +2841,24 @@ async function mountTurnPreview(){
     status.textContent='Model unavailable. The comparison is still shown.';
   }
 }
+function swayComparison(){
+  const lines=data.sway.map(({points},i)=>`<polyline points="${points.map(([t,x])=>
+    (t*50).toFixed(2)+','+(66-10*x).toFixed(2)).join(' ')}"
+    fill="none" stroke="${i?'#d45216':'#245476'}" stroke-width="2" vector-effect="non-scaling-stroke"/>`).join('');
+  return `<details class="source-list sway"><summary>How long does the model sway?</summary>
+    <p>After a small sideways push, both models were still moving 12 seconds later. The curves track the midpoint between the line attachments.</p>
+    <div class="compare-fit-key">${data.sway.map(r=>`<span>${r.kg} kg · ${r.energy}% of added energy left</span>`).join('')}</div>
+    <div class="sway-plot"><div><span>+5 mm</span><span>0</span><span>−5 mm</span></div>
+    <svg viewBox="0 0 600 132" width="100%" height="132" role="img" aria-label="Both models sway four times. Motion fades more slowly in the short 60 kg model." preserveAspectRatio="none">
+      <path d="M0 16H600M0 116H600M150 0V132M300 0V132M450 0V132" stroke="#e1e8ef"/>
+      <path d="M0 66H600" stroke="#99afc1"/>${lines}</svg>
+    <div><span>0 s</span><span>3 s</span><span>6 s</span><span>9 s</span><span>12 s</span></div></div>
+    <p>These are the short and tall models with 28.16 kg of equipment and the earlier storage shape. Without the assumed joint resistance, the models kept 99% and 97% of the added energy.</p>
+    ${source('nine-hold-decay.md','3D hold test')} &middot; ${source('nine-decay-sensitivity.md','What if the joint offers less resistance?')}
+  </details>`;
+}
 function fitComparison(){
-  const d=data.freshFit;
+  const d=data.freshFit,t=data.thirdFit;
   const draw=(label,before,after)=>`<div class="compare-fit-row">
     <div><b>${label}</b><span>${before} &rarr; <strong>${after}</strong> of 128</span></div>
     <svg width="100%" height="12" aria-hidden="true">
@@ -2850,13 +2868,14 @@ function fitComparison(){
     </svg></div>`;
   return `<div class="compare-fit">
     <h3>How many drawings passed?</h3>
-    <div class="compare-fit-key"><span>Earlier shape</span><span>Extra passes after trimming</span></div>
+    <div class="compare-fit-key"><span>Earlier shape</span><span>Net gain after trimming</span></div>
     ${draw('Design group',data.regionFit.joint60,data.trimPass)}
-    ${draw('New group',d.before,d.after)}
+    ${draw('Second group',d.before,d.after)}
+    ${draw('Third group',t.before,t.after)}
     <details class="source-list"><summary>What did we test?</summary>
-      <p>The first group helped shape the space around the hips. We kept the design fixed for the second group. Both groups used 60 poses and a separate standing check for wearer weights from 60 to 120 kg.</p>
-      <p>In the new group ${d.geometry} drawings had a harness or equipment conflict. The smaller storage shape ruled out ${d.storage} more. Another ${d.standing} missed the balance check. Population coverage remains unknown.</p>
-      ${source('nine-trim-stance.md','Design group')} &middot; ${source('nine-holdout-joint.md','New group')}
+      <p>The first group helped shape the space around the hips. We kept the design fixed for the next two groups. Each group used the same 60 poses and a separate standing check for wearer weights from 60 to 120 kg.</p>
+      <p>In the third group, the change gained ${t.gained} passes and lost ${t.lost}. Of the remaining failures, ${t.geometry} had a harness or equipment conflict. Storage ruled out ${t.storage} more, then standing balance ruled out ${t.standing}. These counts cannot predict how many people will fit.</p>
+      ${source('nine-trim-stance.md','Design group')} &middot; ${source('nine-holdout-joint.md','Second group')} &middot; ${source('nine-third-group.md','Third group')}
     </details>
   </div>`;
 }

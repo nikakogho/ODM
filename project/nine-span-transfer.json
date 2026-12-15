@@ -1,0 +1,1462 @@
+{
+  "sources": {
+    "project/nine-radii.json": "e7840b7d963ac3de4f9a99eb4fe6c45590b5ec56735fdf45e378d38e04106c2b",
+    "project/nine-both.json": "6f557499ab2e2aa9bf68cf5750fee09bf83a79e75c8ef979c2a6200c9b1aacb1",
+    "project/nine-levels.json": "04e17ef23eac2e8201146e7575abdb1c90b92c83f466dd02bb0908c7887a2ee3",
+    "project/nine-spans-replay.json": "3cc51ffa031cb56d8fe13e8e051eb7f7b4eaa734a5f7eb68db48b2d841663b64",
+    "project/nine-frame-store.json": "4238f4d41e221b5b671bc6a960fd3b06a6cc67860b0eedbeca5c6c7a897598c0",
+    "project/nine-flex-hold.json": "7db0f31d468163271439c23fb5112926cbdfe01d421dc5fabc4fda09bb7da75f",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "desk/rig-model.js": "2d27c715bea4448e23d207f5e1f4505cd91e9bb56f1f1b4c0b1f296af49d398e",
+    "desk/hand.js": "0986f1917dd2c57c891a6ea7a4cce8a790eafca01c4f0784ebac3a283d834a9c",
+    "scripts/nine_span_transfer.py": "a56b2994ae13e1d8dad59b0999aa846d40f8938e10126323734eb1ddb60e327a",
+    "scripts/nine_span_transfer.js": "ad0eb633d519dc5949ed443ac2f0e72e52feeab7d6fa60c078952913cca5e4d2",
+    "scripts/nine_twist_hold.py": "95b8c8247f1d7fa5d37c447f236a3c228b23d0a9c5d06c556e06f94b97894dec",
+    "scripts/nine_targets.js": "3a957609482cf36aaca19a5aec07515ba8aab68072a7dc0d5eb2ebeeeea4f48e",
+    "scripts/nine_lower.js": "88b8f0690bc90fe3bf8a893b437a71732c8e9506776179e6317772c55638a8ca",
+    "scripts/nine_radii.js": "16093d30d028fc6eb3fa9c084b20e443ed681f1b8b3654ffbe40b08803f9c3f8",
+    "scripts/nine_ends.js": "1ec83ce178d33cb2039fa129213989e9abf202e1d1f8c515e52dec55c9188bd8",
+    "scripts/nine_grip_cases.js": "25d90f369b5588fa30da77b1d2a1ffb3b0270a881334d8ec48576fb070ac3d27",
+    "scripts/nine_detour.py": "88afb4e8d90717e589408ee6d96c576414646106df53d1ea8e1d3cc7992a3790",
+    "scripts/nine_elbow.js": "f2ca102ee89b443ee3d48a53493056de54c4a5e17184f36449f6cc002e4ec1a0",
+    "scripts/guided_fit.js": "0da0d9148c6a4e2301b0378184afa13700f15cd43d454f335f07677d7baf6ace",
+    "scripts/arm_gaps.js": "6a1b2fa046dddec4d69677441ba3a19e2ab3a1a5fee1c51189cfd7a21d8d365a",
+    "scripts/pull_occupancy.js": "e6ce774388c17b2344e01b14a2775d98550b70bcbff53bec8390d391bc5b3231"
+  },
+  "inputHash": "ef8ca11b0c8d5282ecabe20e1fc46b769f6889f9ee908652c8ac4fe756cbba45",
+  "clip": "01_04",
+  "frame": 3708,
+  "kg": 60,
+  "shape": "short",
+  "modes": [
+    "original",
+    "turn",
+    "midpoint",
+    "both"
+  ],
+  "radiusMm": 10,
+  "lineRadiusMm": 5.5,
+  "links": [
+    {
+      "name": "under",
+      "side": "L",
+      "bit": 16,
+      "end": "shared"
+    },
+    {
+      "name": "outer",
+      "side": "L",
+      "bit": 16,
+      "end": "shared"
+    },
+    {
+      "name": "rise",
+      "side": "L",
+      "bit": 16,
+      "end": "shared"
+    },
+    {
+      "name": "line",
+      "side": "L",
+      "bit": 32,
+      "end": "shared"
+    },
+    {
+      "name": "under",
+      "side": "R",
+      "bit": 16,
+      "end": "shared"
+    },
+    {
+      "name": "outer",
+      "side": "R",
+      "bit": 16,
+      "end": "shared"
+    },
+    {
+      "name": "rise",
+      "side": "R",
+      "bit": 16,
+      "end": "shared"
+    },
+    {
+      "name": "line",
+      "side": "R",
+      "bit": 32,
+      "end": "shared"
+    },
+    {
+      "name": "approach",
+      "side": "L",
+      "bit": 8,
+      "end": "shared"
+    },
+    {
+      "name": "return",
+      "side": "L",
+      "bit": 8,
+      "end": "shared"
+    },
+    {
+      "name": "lowerTip",
+      "side": "L",
+      "bit": 8,
+      "end": "fixed"
+    },
+    {
+      "name": "upperStart",
+      "side": "L",
+      "bit": 4,
+      "end": "fixed"
+    },
+    {
+      "name": "upperTip",
+      "side": "L",
+      "bit": 4,
+      "end": "fixed"
+    },
+    {
+      "name": "lowerTip",
+      "side": "L",
+      "bit": 8,
+      "end": "projected"
+    },
+    {
+      "name": "upperStart",
+      "side": "L",
+      "bit": 4,
+      "end": "projected"
+    },
+    {
+      "name": "upperTip",
+      "side": "L",
+      "bit": 4,
+      "end": "projected"
+    },
+    {
+      "name": "approach",
+      "side": "R",
+      "bit": 8,
+      "end": "shared"
+    },
+    {
+      "name": "return",
+      "side": "R",
+      "bit": 8,
+      "end": "shared"
+    },
+    {
+      "name": "lowerTip",
+      "side": "R",
+      "bit": 8,
+      "end": "fixed"
+    },
+    {
+      "name": "upperStart",
+      "side": "R",
+      "bit": 4,
+      "end": "fixed"
+    },
+    {
+      "name": "upperTip",
+      "side": "R",
+      "bit": 4,
+      "end": "fixed"
+    },
+    {
+      "name": "lowerTip",
+      "side": "R",
+      "bit": 8,
+      "end": "projected"
+    },
+    {
+      "name": "upperStart",
+      "side": "R",
+      "bit": 4,
+      "end": "projected"
+    },
+    {
+      "name": "upperTip",
+      "side": "R",
+      "bit": 4,
+      "end": "projected"
+    }
+  ],
+  "rows": [
+    {
+      "case": "quarter",
+      "anchorErrorMm": 0.0,
+      "jointHeightMm": 918.6358990246762,
+      "64": [
+        {
+          "torso": {
+            "wallGapMm": 14.294824562721828,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {},
+          "held": {
+            "wallGapMm": 14.294824562721942,
+            "wallPart": "L hand",
+            "hits": []
+          }
+        },
+        {
+          "torso": {
+            "wallGapMm": 16.066226515501796,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {},
+          "held": {
+            "wallGapMm": 16.066226515501967,
+            "wallPart": "L hand",
+            "hits": []
+          }
+        },
+        {
+          "torso": {
+            "wallGapMm": 0.8671375786726117,
+            "wallPart": "L hand",
+            "hits": [
+              {
+                "i": 12,
+                "gap": 2.8364744908841315,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  5.243787329415443
+                ]
+              },
+              {
+                "i": 15,
+                "gap": 3.1635284430802524,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  5.5793884290188025
+                ]
+              }
+            ]
+          },
+          "wristMissMm": {},
+          "held": {
+            "wallGapMm": 0.8671375786727822,
+            "wallPart": "L hand",
+            "hits": [
+              {
+                "i": 12,
+                "gap": 2.836474490884104,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  5.243787329415386
+                ]
+              },
+              {
+                "i": 15,
+                "gap": 3.1635284430801964,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  5.579388429018746
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "torso": {
+            "wallGapMm": 7.08301678966825,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {},
+          "held": {
+            "wallGapMm": 7.083016789668363,
+            "wallPart": "L hand",
+            "hits": []
+          }
+        }
+      ],
+      "128": [
+        {
+          "torso": {
+            "wallGapMm": 14.294824562721828,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {},
+          "held": {
+            "wallGapMm": 14.294824562721942,
+            "wallPart": "L hand",
+            "hits": []
+          }
+        },
+        {
+          "torso": {
+            "wallGapMm": 16.065141425245884,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {},
+          "held": {
+            "wallGapMm": 16.065141425246054,
+            "wallPart": "L hand",
+            "hits": []
+          }
+        },
+        {
+          "torso": {
+            "wallGapMm": 0.8671375786726117,
+            "wallPart": "L hand",
+            "hits": [
+              {
+                "i": 12,
+                "gap": 2.8324783694730264,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  5.243787329415443
+                ]
+              },
+              {
+                "i": 15,
+                "gap": 3.156159057177313,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  5.57938842901881
+                ]
+              }
+            ]
+          },
+          "wristMissMm": {},
+          "held": {
+            "wallGapMm": 0.8671375786727822,
+            "wallPart": "L hand",
+            "hits": [
+              {
+                "i": 12,
+                "gap": 2.832478369472999,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  5.243787329415386
+                ]
+              },
+              {
+                "i": 15,
+                "gap": 3.1561590571772857,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  5.579388429018753
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "torso": {
+            "wallGapMm": 7.08301678966825,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {},
+          "held": {
+            "wallGapMm": 7.083016789668363,
+            "wallPart": "L hand",
+            "hits": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "full",
+      "anchorErrorMm": 9.094947017729282e-13,
+      "jointHeightMm": 919.2912465095777,
+      "64": [
+        {
+          "torso": {
+            "wallGapMm": 5.723852221387915,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {},
+          "held": {
+            "wallGapMm": 14.294824562721601,
+            "wallPart": "L hand",
+            "hits": []
+          }
+        },
+        {
+          "torso": {
+            "wallGapMm": 7.471851353277657,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {},
+          "held": {
+            "wallGapMm": 16.06622651550174,
+            "wallPart": "L hand",
+            "hits": []
+          }
+        },
+        {
+          "torso": {
+            "wallGapMm": -7.535987099664055,
+            "wallPart": "L hand",
+            "hits": [
+              {
+                "i": 12,
+                "gap": 1.9686470470406237,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  4.94632142889388
+                ]
+              },
+              {
+                "i": 15,
+                "gap": 0,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  -0.6182211656363665
+                ]
+              }
+            ]
+          },
+          "wristMissMm": {},
+          "held": {
+            "wallGapMm": 0.867137578672498,
+            "wallPart": "L hand",
+            "hits": [
+              {
+                "i": 12,
+                "gap": 9.014070412288783,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  null
+                ]
+              },
+              {
+                "i": 15,
+                "gap": 2.9734520648158593,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  4.648838648145467
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "torso": {
+            "wallGapMm": -1.3986390598275307,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {},
+          "held": {
+            "wallGapMm": 7.083016789668136,
+            "wallPart": "L hand",
+            "hits": []
+          }
+        }
+      ],
+      "128": [
+        {
+          "torso": {
+            "wallGapMm": 5.723852221387915,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {},
+          "held": {
+            "wallGapMm": 14.294824562721601,
+            "wallPart": "L hand",
+            "hits": []
+          }
+        },
+        {
+          "torso": {
+            "wallGapMm": 7.4705586137328055,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {},
+          "held": {
+            "wallGapMm": 16.065141425245827,
+            "wallPart": "L hand",
+            "hits": []
+          }
+        },
+        {
+          "torso": {
+            "wallGapMm": -7.535987099664055,
+            "wallPart": "L hand",
+            "hits": [
+              {
+                "i": 12,
+                "gap": 1.9612379139597944,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  4.946321428893871
+                ]
+              },
+              {
+                "i": 15,
+                "gap": 0,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  -0.6182211656363847
+                ]
+              }
+            ]
+          },
+          "wristMissMm": {},
+          "held": {
+            "wallGapMm": 0.867137578672498,
+            "wallPart": "L hand",
+            "hits": [
+              {
+                "i": 12,
+                "gap": 9.01134618423918,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  null
+                ]
+              },
+              {
+                "i": 15,
+                "gap": 2.9692444956152926,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  4.64883864814549
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "torso": {
+            "wallGapMm": -1.3986390598275307,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {},
+          "held": {
+            "wallGapMm": 7.083016789668136,
+            "wallPart": "L hand",
+            "hits": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "hold",
+      "dt": 0.00025,
+      "momentKgMm": 0.0,
+      "errorMm": {
+        "tips": 1.8041124150158794e-13,
+        "eyes": 1.4999113062685865e-10
+      },
+      "anchorErrorMm": 1.6189005691558123e-10,
+      "jointHeightMm": 1424.4985761963321,
+      "64": [
+        {
+          "torso": {
+            "wallGapMm": 1.871479775485966,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 88.01636876513962,
+            "R": 96.27874937943946
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": 3.6004646164684573,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 88.01636876513962,
+            "R": 96.27874937943946
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -11.251954328506656,
+            "wallPart": "L hand",
+            "hits": [
+              {
+                "i": 12,
+                "gap": 0.7238164190396122,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  4.474591719488088
+                ]
+              },
+              {
+                "i": 15,
+                "gap": 0,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  -2.599688705726319
+                ]
+              }
+            ]
+          },
+          "wristMissMm": {
+            "L": 120.81861332514222,
+            "R": 141.85919596810785
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -5.178423429655879,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 120.81861332514222,
+            "R": 141.85919596810785
+          },
+          "held": null
+        }
+      ],
+      "128": [
+        {
+          "torso": {
+            "wallGapMm": 1.871479775485966,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 88.01636876513962,
+            "R": 96.27874937943946
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": 3.5990039235915674,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 88.01636876513962,
+            "R": 96.27874937943946
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -11.252152189797414,
+            "wallPart": "L hand",
+            "hits": [
+              {
+                "i": 12,
+                "gap": 0.7235422003252667,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  4.47459171948808
+                ]
+              },
+              {
+                "i": 15,
+                "gap": 0,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  -2.5996887057263183
+                ]
+              }
+            ]
+          },
+          "wristMissMm": {
+            "L": 120.81861332514222,
+            "R": 141.85919596810785
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -5.178423429655879,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 120.81861332514222,
+            "R": 141.85919596810785
+          },
+          "held": null
+        }
+      ]
+    },
+    {
+      "case": "hold",
+      "dt": 0.00025,
+      "momentKgMm": 65.8,
+      "errorMm": {
+        "tips": 2.220446049250313e-13,
+        "eyes": 1.4999113062685865e-10
+      },
+      "anchorErrorMm": 1.6370904631912708e-10,
+      "jointHeightMm": 1424.498605602091,
+      "64": [
+        {
+          "torso": {
+            "wallGapMm": 1.9307474765934671,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 88.54858079207085,
+            "R": 96.00178955546701
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": 3.661202917657306,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 88.54858079207085,
+            "R": 96.00178955546701
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -11.17448894566229,
+            "wallPart": "L hand",
+            "hits": [
+              {
+                "i": 12,
+                "gap": 1.136567481153681,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  4.215195640887066
+                ]
+              },
+              {
+                "i": 15,
+                "gap": 0,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  -2.843260485877328
+                ]
+              }
+            ]
+          },
+          "wristMissMm": {
+            "L": 121.43739917648531,
+            "R": 141.52125867344498
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -5.105223422458209,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 121.43739917648531,
+            "R": 141.52125867344498
+          },
+          "held": null
+        }
+      ],
+      "128": [
+        {
+          "torso": {
+            "wallGapMm": 1.9307474765934671,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 88.54858079207085,
+            "R": 96.00178955546701
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": 3.6598367708474484,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 88.54858079207085,
+            "R": 96.00178955546701
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -11.17477986783041,
+            "wallPart": "L hand",
+            "hits": [
+              {
+                "i": 12,
+                "gap": 1.1330752685751524,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  4.215195640887071
+                ]
+              },
+              {
+                "i": 15,
+                "gap": 0,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  -2.8432604858773143
+                ]
+              }
+            ]
+          },
+          "wristMissMm": {
+            "L": 121.43739917648531,
+            "R": 141.52125867344498
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -5.105223422458209,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 121.43739917648531,
+            "R": 141.52125867344498
+          },
+          "held": null
+        }
+      ]
+    },
+    {
+      "case": "hold",
+      "dt": 0.00025,
+      "momentKgMm": -65.8,
+      "errorMm": {
+        "tips": 1.6653345369377348e-13,
+        "eyes": 1.4999113062685865e-10
+      },
+      "anchorErrorMm": 1.6370904631912708e-10,
+      "jointHeightMm": 1424.498605602091,
+      "64": [
+        {
+          "torso": {
+            "wallGapMm": 1.811543899714195,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 87.48464515651514,
+            "R": 96.5562441551937
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": 3.5390534467713337,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 87.48464515651514,
+            "R": 96.5562441551937
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -11.330054181612468,
+            "wallPart": "L hand",
+            "hits": [
+              {
+                "i": 12,
+                "gap": 0.32784932033436576,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  4.732956425098784
+                ]
+              },
+              {
+                "i": 15,
+                "gap": 0,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  -2.357195425021117
+                ]
+              }
+            ]
+          },
+          "wristMissMm": {
+            "L": 120.20017134322427,
+            "R": 142.1975317344821
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -5.252273672803312,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 120.20017134322427,
+            "R": 142.1975317344821
+          },
+          "held": null
+        }
+      ],
+      "128": [
+        {
+          "torso": {
+            "wallGapMm": 1.811543899714195,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 87.48464515651514,
+            "R": 96.5562441551937
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": 3.537498167100864,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 87.48464515651514,
+            "R": 96.5562441551937
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -11.33015917228306,
+            "wallPart": "L hand",
+            "hits": [
+              {
+                "i": 12,
+                "gap": 0.32307847406354145,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  4.732956425098776
+                ]
+              },
+              {
+                "i": 15,
+                "gap": 0,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  -2.3571954250211045
+                ]
+              }
+            ]
+          },
+          "wristMissMm": {
+            "L": 120.20017134322427,
+            "R": 142.1975317344821
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -5.252273672803312,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 120.20017134322427,
+            "R": 142.1975317344821
+          },
+          "held": null
+        }
+      ]
+    },
+    {
+      "case": "hold",
+      "dt": 0.0005,
+      "momentKgMm": 0.0,
+      "errorMm": {
+        "tips": 1.1102230246251565e-13,
+        "eyes": 1.4999113062685865e-10
+      },
+      "anchorErrorMm": 1.6189005691558123e-10,
+      "jointHeightMm": 1424.498576094589,
+      "64": [
+        {
+          "torso": {
+            "wallGapMm": 1.871479776457761,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 88.01636868766352,
+            "R": 96.27874929233636
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": 3.6004646174451977,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 88.01636868766352,
+            "R": 96.27874929233636
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -11.251954327570616,
+            "wallPart": "L hand",
+            "hits": [
+              {
+                "i": 12,
+                "gap": 0.7238164191993419,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  4.474591719550957
+                ]
+              },
+              {
+                "i": 15,
+                "gap": 0,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  -2.5996887050829653
+                ]
+              }
+            ]
+          },
+          "wristMissMm": {
+            "L": 120.81861324934755,
+            "R": 141.85919588306226
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -5.178423428703184,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 120.81861324934755,
+            "R": 141.85919588306226
+          },
+          "held": null
+        }
+      ],
+      "128": [
+        {
+          "torso": {
+            "wallGapMm": 1.871479776457761,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 88.01636868766352,
+            "R": 96.27874929233636
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": 3.5990039245684784,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 88.01636868766352,
+            "R": 96.27874929233636
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -11.252152188861203,
+            "wallPart": "L hand",
+            "hits": [
+              {
+                "i": 12,
+                "gap": 0.7235422004815725,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  4.474591719550949
+                ]
+              },
+              {
+                "i": 15,
+                "gap": 0,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  -2.5996887050829645
+                ]
+              }
+            ]
+          },
+          "wristMissMm": {
+            "L": 120.81861324934755,
+            "R": 141.85919588306226
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -5.178423428703184,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 120.81861324934755,
+            "R": 141.85919588306226
+          },
+          "held": null
+        }
+      ]
+    },
+    {
+      "case": "hold",
+      "dt": 0.0005,
+      "momentKgMm": 65.8,
+      "errorMm": {
+        "tips": 1.1102230246251565e-13,
+        "eyes": 1.4999113062685865e-10
+      },
+      "anchorErrorMm": 1.6279955161735415e-10,
+      "jointHeightMm": 1424.4986055003478,
+      "64": [
+        {
+          "torso": {
+            "wallGapMm": 1.9307474775717424,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 88.5485807146051,
+            "R": 96.00178946838699
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": 3.6612029186405834,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 88.5485807146051,
+            "R": 96.00178946838699
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -11.174488944720508,
+            "wallPart": "L hand",
+            "hits": [
+              {
+                "i": 12,
+                "gap": 1.13656748130337,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  4.21519564095056
+                ]
+              },
+              {
+                "i": 15,
+                "gap": 0,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  -2.8432604852331784
+                ]
+              }
+            ]
+          },
+          "wristMissMm": {
+            "L": 121.43739910070929,
+            "R": 141.5212585884146
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -5.105223421499431,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 121.43739910070929,
+            "R": 141.5212585884146
+          },
+          "held": null
+        }
+      ],
+      "128": [
+        {
+          "torso": {
+            "wallGapMm": 1.9307474775717424,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 88.5485807146051,
+            "R": 96.00178946838699
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": 3.659836771830669,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 88.5485807146051,
+            "R": 96.00178946838699
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -11.174779866888457,
+            "wallPart": "L hand",
+            "hits": [
+              {
+                "i": 12,
+                "gap": 1.1330752687282766,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  4.215195640950565
+                ]
+              },
+              {
+                "i": 15,
+                "gap": 0,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  -2.8432604852331647
+                ]
+              }
+            ]
+          },
+          "wristMissMm": {
+            "L": 121.43739910070929,
+            "R": 141.5212585884146
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -5.105223421499431,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 121.43739910070929,
+            "R": 141.5212585884146
+          },
+          "held": null
+        }
+      ]
+    },
+    {
+      "case": "hold",
+      "dt": 0.0005,
+      "momentKgMm": -65.8,
+      "errorMm": {
+        "tips": 1.1102230246251565e-13,
+        "eyes": 1.5010215292932116e-10
+      },
+      "anchorErrorMm": 1.6279955161735415e-10,
+      "jointHeightMm": 1424.4986055003478,
+      "64": [
+        {
+          "torso": {
+            "wallGapMm": 1.811543900694005,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 87.48464507903518,
+            "R": 96.55624406807252
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": 3.5390534477562596,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 87.48464507903518,
+            "R": 96.55624406807252
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -11.330054180668583,
+            "wallPart": "L hand",
+            "hits": [
+              {
+                "i": 12,
+                "gap": 0.32784932049797766,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  4.732956425164325
+                ]
+              },
+              {
+                "i": 15,
+                "gap": 0,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  -2.3571954243736135
+                ]
+              }
+            ]
+          },
+          "wristMissMm": {
+            "L": 120.20017126741732,
+            "R": 142.19753164942708
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -5.252273671842488,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 120.20017126741732,
+            "R": 142.19753164942708
+          },
+          "held": null
+        }
+      ],
+      "128": [
+        {
+          "torso": {
+            "wallGapMm": 1.811543900694005,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 87.48464507903518,
+            "R": 96.55624406807252
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": 3.53749816808579,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 87.48464507903518,
+            "R": 96.55624406807252
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -11.330159171339005,
+            "wallPart": "L hand",
+            "hits": [
+              {
+                "i": 12,
+                "gap": 0.3230784742236772,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  4.732956425164317
+                ]
+              },
+              {
+                "i": 15,
+                "gap": 0,
+                "part": "L hand",
+                "landmarkMm": [
+                  null,
+                  -2.357195424373601
+                ]
+              }
+            ]
+          },
+          "wristMissMm": {
+            "L": 120.20017126741732,
+            "R": 142.19753164942708
+          },
+          "held": null
+        },
+        {
+          "torso": {
+            "wallGapMm": -5.252273671842488,
+            "wallPart": "L hand",
+            "hits": []
+          },
+          "wristMissMm": {
+            "L": 120.20017126741732,
+            "R": 142.19753164942708
+          },
+          "held": null
+        }
+      ]
+    }
+  ],
+  "physicalFit": null,
+  "loadedMotion": null,
+  "gripKnown": null
+}

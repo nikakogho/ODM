@@ -12,9 +12,19 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**Keep the smaller storage shape for the next virtual comparison.** In a [new group of 128 body drawings](docs/nine-holdout-joint.md), 99 passed all three checks, up from 78 with the original shape. All 78 kept their passes. The harness ruled out 23 drawings, storage one more and standing balance another five. The [first group](docs/nine-trim-stance.md) improved from 89 to 109 and helped select the shape. Both groups use the same poses. Neither establishes physical fit, packing or adjustment when putting the system on.
+**Keep the smaller storage shape and individual pack adjustment in the virtual model.** The smaller shape helped 39 more drawings pass across two follow-up groups. Every earlier pass was retained.
 
-**Next, check the harness contacts and simulate a sideways disturbance.** The [3D model can balance at a hold](docs/nine-flex-hold.md) with the torso free to turn. Its [fastest and slowest oscillations](docs/nine-hold-modes.md) both involve sideways movement. These estimates use the earlier storage shape. We still need to test the smaller shape in motion and check how the upper equipment mass is distributed.
+| Body drawings, 128 per group | Original shape | Smaller shape |
+| --- | ---: | ---: |
+| [Used to choose the shape](docs/nine-trim-stance.md) | 89 | 109 |
+| [Second group](docs/nine-holdout-joint.md) | 78 | 99 |
+| [Third group](docs/nine-third-group.md) | 83 | 101 |
+
+Each group used the same 60 poses and a separate standing check across 60 to 120 kg. The [three-position comparison](docs/nine-three-settings.md) lost four of the second group's 99 passes with the nearest setting. Even choosing by standing fit lost one when the drawing moved. A seven-position alternative recovered that case after the fact. It needs a separate comparison. [Arm clearance](docs/nine-span-transfer.md), physical adjustment and [usable packing space](docs/nine-trim-space.md) remain open.
+
+**The next challenge is landing.** The [centred 3D model](docs/nine-descent-replay.md) reproduced the earlier descent before floor contact. The [smaller shape and off-centre comparisons](docs/nine-trim-descent.md) tracked both feet and stopped before the landing. These replays prescribe recorded drive motion. They do not establish the drive response to changed loads. [Sideways sway](docs/nine-decay-sensitivity.md) also depends on an unmeasured joint property.
+
+**We have no complete price.** The [two-size estimate](docs/nine-trim-cost.md) comes to $2,483.93 additional, or $2,900.22 including $416.29 already spent. Matching the simulated battery capacity with either priced example exceeds $3,000 before missing costs. The [half-metre simulation](docs/nine-trip-charge.md) drew less than 0.2% of that capacity. Current also flowed back during descent. Equipment weight, dimensions, electrical response and price still need to match in a single design.
 
 ## Earlier larger storage shape
 

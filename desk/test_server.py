@@ -112,6 +112,20 @@ class DeskTests(unittest.TestCase):
             hits = [t for t in range(0,1000,100) if any(a<=t<b for a,b in gaps)]
             self.assertEqual(hits,[800] if r['stepMs']==.25 else [])
 
+    def test_sway_and_comparison(self):
+        self.assertEqual(self.data['priceComparison'],dict(base=2900.22,larger=3038.22))
+        self.assertEqual([(r['kg'],r['energy']) for r in self.data['sway']],[(60,61),(120,27)])
+        for r in self.data['sway']:
+            self.assertEqual([round(t*20) for t,x in r['points']],list(range(241)))
+            self.assertLess(max(abs(x) for t,x in r['points']),6)
+
+    def test_separate_third_group(self):
+        saved = json.loads((self.folder/'nine-third-group.json').read_bytes())
+        view = self.data['thirdFit']
+        self.assertEqual([view['before'],view['after']],[r['joint60'] for r in saved['rows']])
+        self.assertEqual(view['after']+sum(view[k] for k in ('geometry','storage','standing')),128)
+        self.assertEqual(view['gained']-view['lost'],view['after']-view['before'])
+
     def test_new_drawings(self):
         result = self.data['freshFit']
         saved = json.loads((self.folder/'nine-holdout-joint.json').read_bytes())

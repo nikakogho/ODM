@@ -459,6 +459,11 @@ summary span{display:block;float:none}
 .compare-fit-row>div{justify-content:space-between;margin:12px 0 5px;font-variant-numeric:tabular-nums}
 .compare-fit-row svg{display:block;border-radius:4px;overflow:hidden}
 .compare-fit-row strong{color:#076558}
+.sway .compare-fit-key span:last-child:before{background:#d45216}
+.sway-plot{display:grid;grid-template-columns:48px minmax(0,1fr);font-size:12px;margin:10px 4px 0 0;color:#496581}
+.sway-plot div{display:flex;justify-content:space-between}
+.sway-plot div:first-child{flex-direction:column;align-items:end;padding:7px 8px 7px 0}
+.sway-plot div:last-child{grid-column:2}
 #region-fit .fit-progress{grid-template-columns:1.5fr 2fr 74px}
 @media(max-width:520px){#region-fit .fit-progress{grid-template-columns:1fr 74px}}
 #region-returns table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}

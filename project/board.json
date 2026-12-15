@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The smaller storage shape helped 21 more drawings pass.",
-  "brief": "On a new group, 99 of 128 drawings passed the fit and standing checks, up from 78. Harness contact now accounts for most failures. The model can balance in a 3D hold. We still need to test how it moves.",
+  "focus": "The smaller shape improved fit. Landing is next.",
+  "brief": "The smaller storage shape helped 39 more body drawings pass, bringing the total to 200 of 256 across two follow-up groups. We kept individual adjustment. All 28 simulated 3D descents stopped just above the floor.",
   "roles": [
     {
       "name": "Project lead",
@@ -31,34 +31,234 @@
   ],
   "tasks": [
     {
-      "id": 660,
+      "id": 679,
       "owner": 4,
       "state": "Next",
       "ask": "",
-      "source": "nine-hold-modes.md",
-      "title": "Does the suspended model settle after a sideways disturbance?",
-      "finding": "The 3D estimate so far ignores damping and changes in contact. It uses the earlier larger storage shape.",
-      "next": "Compare centred and mirrored cases at both time steps. Track energy, contact and the return toward balance."
+      "source": "nine-trim-descent.md",
+      "title": "What happens when the first foot touches down?",
+      "finding": "The 3D comparisons stop before contact. Both earlier 2D models lost floor contact twice after landing.",
+      "next": "Reproduce the centred reaction with both feet. Then check energy, slip and load transfer with mirrored offsets and both time steps."
     },
     {
-      "id": 661,
+      "id": 680,
       "owner": 1,
       "state": "Next",
       "ask": "",
-      "source": "nine-holdout-joint.md",
-      "title": "Which harness contacts rule out a drawing on their own?",
-      "finding": "The right hip panel hit the thigh in nine new drawings versus one in the first group. Waist conflicts also recur.",
-      "next": "Separate isolated and overlapping contacts. Use the original group for design changes and keep the smaller storage shape fixed."
+      "source": "nine-three-settings.md",
+      "title": "Can we simplify adjustment without losing fits in another group?",
+      "finding": "Restoring positions above the three-setting range recovered one loss in the group that suggested the change.",
+      "next": "Compare the frozen rule and original settings on the third group. Preserve losses in standing and moving poses."
+    },
+    {
+      "id": 681,
+      "owner": 5,
+      "state": "Next",
+      "ask": "",
+      "source": "nine-trim-mass.md",
+      "title": "Do the storage and drive assumptions still agree near landing?",
+      "finding": "The 3D descent holds the contents fixed. The changing amount carried in storage has a larger static effect than trimming.",
+      "next": "Use synchronized line histories to bound the effect on landing inputs before changing the contact model."
+    },
+    {
+      "id": 682,
+      "owner": 2,
+      "state": "Next",
+      "ask": "",
+      "source": "nine-spatial-sole.md",
+      "title": "Can we tell contact timing from a numerical stop?",
+      "finding": "The first planar force appears at a small positive input gap. The spatial stop is only a conservative cutoff.",
+      "next": "Check the contact clock, bilateral force balance and convergence against the archived centred case."
+    },
+    {
+      "id": 678,
+      "owner": 4,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-trim-descent.md",
+      "title": "Does the smaller shape change the 3D descent?",
+      "finding": "All 28 spatial descents stopped above the floor. The smaller shape shifted both feet about 0.002 mm higher near the floor. Reversing the assumed side bias reversed which foot was lower.",
+      "next": "Keep the smaller storage region. Next calculate separate reactions under each foot."
+    },
+    {
+      "id": 674,
+      "owner": 1,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-three-settings.md",
+      "title": "Can three pack positions replace individual adjustment?",
+      "finding": "The nearest of three settings kept 95 of 99 passes. Choosing by standing fit kept 98. One more drawing developed an equipment conflict in motion. A seven-position alternative restored it after the fact.",
+      "next": "Freeze that alternative and compare it on a separate group before simplifying adjustment."
+    },
+    {
+      "id": 677,
+      "owner": 5,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-spatial-sole.md",
+      "title": "When would either foot reach the floor in 3D?",
+      "finding": "Both drawn feet reproduced the planar gaps at all 20 sampled postures. The first floor reaction occurred while the input gap was slightly positive.",
+      "next": "Check each foot separately and stop before a possible floor reaction."
+    },
+    {
+      "id": 676,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-hold-decay.md",
+      "title": "Can we see the sway and the short-trip costs?",
+      "finding": "The overview now compares all three groups, shows the 12 seconds of sideways sway and uses the two-size short-trip subtotal. The cost comparison separates money already spent.",
+      "next": "Keep the before-contact result separate from the landing check."
+    },
+    {
+      "id": 675,
+      "owner": 5,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-decay-sensitivity.md",
+      "title": "What happens if the joint offers less resistance?",
+      "finding": "Without joint damping the models still had 99% and 97% of the added energy after 12 seconds. The stronger slowing depends on an unmeasured property.",
+      "next": "Keep the damping assumptions explicit in any motion comparison."
+    },
+    {
+      "id": 673,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-span-transfer.md",
+      "title": "Does the earlier hand conflict carry over to the hold?",
+      "finding": "At the hold, two wrist reconstructions cleared and two crossed the wall. Keeping the earlier hand targets fixed in space put them beyond reach.",
+      "next": "Preserve uncertainty in the hand model and avoid counting the survey as a reach test."
+    },
+    {
+      "id": 672,
+      "owner": 4,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-descent-replay.md",
+      "title": "Does a centred 3D descent reproduce the earlier return?",
+      "finding": "With recorded drive inputs, the centred 3D descent matched the original motion to the last step before floor load. A second method agreed on line pull to within 0.0054 N.",
+      "next": "Check lateral offset and the smaller shape before tackling landing."
+    },
+    {
+      "id": 671,
+      "owner": 3,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-trip-charge.md",
+      "title": "How much charge changes hands on the short trip?",
+      "finding": "Gross charge drawn on the half-metre trip peaked at 0.158% of 9 Ah. Current reversed for over four seconds in each model. The trip alone cannot establish the required capacity.",
+      "next": "Use evidence of power flow in both directions to assess the priced drive and supply."
+    },
+    {
+      "id": 670,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-descent-input.md",
+      "title": "Can the 3D model replay the same descent?",
+      "finding": "All four replays matched the original trip and floor records. Full drive speeds and positions are available alongside 288,000 intervals of electrical flow.",
+      "next": "Use the motion and electrical records together."
+    },
+    {
+      "id": 669,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-support-gap.md",
+      "title": "Did the survey include the earlier arm conflicts?",
+      "finding": "The survey left out the arms relative to the supports. Its pose schedule includes only one of 14 recorded frames with persistent lower support conflicts.",
+      "next": "Transfer the shared short-model frame to the suspended pose."
+    },
+    {
+      "id": 668,
+      "owner": 1,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-donning-range.md",
+      "title": "How much adjustment is assumed when putting the rig on?",
+      "finding": "The 99 passing drawings used 11 positions. Standing alone retained at most 90 with one fixed position. No two tested positions covered all 99, but a set of three did.",
+      "next": "Test a standing selection rule over all 60 poses."
+    },
+    {
+      "id": 667,
+      "owner": 5,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-trim-space.md",
+      "title": "How much space is lost near the edges?",
+      "finding": "The trimmed volume falls below the 10 m catalogue estimate above about 6.26 mm of inward allowance. Neither the allowance nor the packed volume is known.",
+      "next": "Treat the volume as conditional until the packing model can account for boundaries."
+    },
+    {
+      "id": 666,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-third-group.md",
+      "title": "Does the gain repeat on a third group?",
+      "finding": "The third separate group improved from 83 to 101 passes out of 128. All 83 were retained. The harness ruled out 19 drawings, storage four more and standing balance another four.",
+      "next": "Keep the smaller region and check what adjustment costs in fit."
+    },
+    {
+      "id": 665,
+      "owner": 3,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-trim-cost.md",
+      "title": "What if the priced battery matches the simulated capacity?",
+      "finding": "The 5 Ah estimate totals $2,900.22. Matching the simulated 9 Ah capacity raises the partial totals to $3,038.22 or $3,050.22. Both examples exceed the drawn battery space.",
+      "next": "Measure electrical demand and reverse flow during the same short return."
+    },
+    {
+      "id": 664,
+      "owner": 5,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-trim-hold-3d.md",
+      "title": "Does the smaller shape change the 3D hold?",
+      "finding": "The two shapes both balanced across 48 static comparisons. Trimming changed the position of the attachment midpoint by less than 0.0026 mm.",
+      "next": "Use the smaller shape in the next virtual motion test after checking the control."
+    },
+    {
+      "id": 663,
+      "owner": 1,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-fit-change.md",
+      "title": "Can a lower chest edge clear more arms?",
+      "finding": "Both chest changes recovered one of 128 development drawings. The larger change distorted the mesh more. Neither could rescue a second-group drawing on its own.",
+      "next": "Keep the current chest shape and move on to waist conflicts."
     },
     {
       "id": 662,
       "owner": 5,
-      "state": "Next",
+      "state": "Done",
       "ask": "",
-      "source": "nine-region-tensor.md",
+      "source": "nine-upper-tensor.md",
       "title": "Can the 3D model use the smaller shape and the same electronics?",
-      "finding": "The upper mass distribution is uncertain. The 3D hold and the improved fit result still use different storage shapes.",
-      "next": "Bound upper inertia and compare both regions under the same mass assumptions before combining claims."
+      "finding": "Both distributions with zero sideways bias have the same mass centre but different rotational inertia. All 48 virtual combinations passed the inertia checks.",
+      "next": "Compare both distributions in the 3D hold."
+    },
+    {
+      "id": 661,
+      "owner": 1,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-contact-groups.md",
+      "title": "Which harness contacts rule out a drawing on their own?",
+      "finding": "Nine drawings in the second group had the right hip conflict. Only three could pass all checks by removing that contact alone. A waist change might recover up to three drawings in each group.",
+      "next": "Prioritise waist conflicts shared by the two groups."
+    },
+    {
+      "id": 660,
+      "owner": 4,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-hold-decay.md",
+      "title": "Does the suspended model settle after a sideways disturbance?",
+      "finding": "After 12 seconds of sway the short model kept 61% of the added energy and the tall model 27%. Both kept line and wall contact in all 12 cases.",
+      "next": "Check the assumed joint damping before relying on decay."
     },
     {
       "id": 659,
@@ -6652,6 +6852,101 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 678,
+      "text": "All 28 spatial descents stopped above the floor. The smaller shape shifted both feet about 0.002 mm higher near the floor. Reversing the assumed side bias reversed which foot was lower."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 676,
+      "text": "The overview now compares all three groups, shows the 12 seconds of sideways sway and uses the two-size short-trip subtotal. The cost comparison separates money already spent."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 674,
+      "text": "The nearest of three settings kept 95 of 99 passes. Choosing by standing fit kept 98. One more drawing developed an equipment conflict in motion. A seven-position alternative restored it after the fact."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 677,
+      "text": "Both drawn feet reproduced the planar gaps at all 20 sampled postures. The first floor reaction occurred while the input gap was slightly positive."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 675,
+      "text": "Without joint damping the models still had 99% and 97% of the added energy after 12 seconds. The stronger slowing depends on an unmeasured property."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 672,
+      "text": "With recorded drive inputs, the centred 3D descent matched the original motion to the last step before floor load. A second method agreed on line pull to within 0.0054 N."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 671,
+      "text": "Gross charge drawn on the half-metre trip peaked at 0.158% of 9 Ah. Current reversed for over four seconds in each model. The trip alone cannot establish the required capacity."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 670,
+      "text": "All four replays matched the original trip and floor records. Full drive speeds and positions are available alongside 288,000 intervals of electrical flow."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 666,
+      "text": "The third separate group improved from 83 to 101 passes out of 128. All 83 were retained. The harness ruled out 19 drawings, storage four more and standing balance another four."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 673,
+      "text": "At the hold, two wrist reconstructions cleared and two crossed the wall. Keeping the earlier hand targets fixed in space put them beyond reach."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 669,
+      "text": "The survey left out the arms relative to the supports. Its pose schedule includes only one of 14 recorded frames with persistent lower support conflicts."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 668,
+      "text": "The 99 passing drawings used 11 positions. Standing alone retained at most 90 with one fixed position. No two tested positions covered all 99, but a set of three did."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 667,
+      "text": "The trimmed volume falls below the 10 m catalogue estimate above about 6.26 mm of inward allowance. Neither the allowance nor the packed volume is known."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 665,
+      "text": "The 5 Ah estimate totals $2,900.22. Matching the simulated 9 Ah capacity raises the partial totals to $3,038.22 or $3,050.22. Both examples exceed the drawn battery space."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 664,
+      "text": "The two shapes both balanced across 48 static comparisons. Trimming changed the position of the attachment midpoint by less than 0.0026 mm."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 663,
+      "text": "Both chest changes recovered one of 128 development drawings. The larger change distorted the mesh more. Neither could rescue a second-group drawing on its own."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 662,
+      "text": "Both distributions with zero sideways bias have the same mass centre but different rotational inertia. All 48 virtual combinations passed the inertia checks."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 661,
+      "text": "Nine drawings in the second group had the right hip conflict. Only three could pass all checks by removing that contact alone. A waist change might recover up to three drawings in each group."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 660,
+      "text": "After 12 seconds of sway the short model kept 61% of the added energy and the tall model 27%. Both kept line and wall contact in all 12 cases."
+    },
     {
       "date": "2026-12-15",
       "id": 659,
