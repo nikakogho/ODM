@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The revised rear supports cleared the equipment and the model balanced through all nine baseline transfers](docs/nine-detour.md).** With elbows raised the right line passed just 0.59 mm from the forearm on the tall 120 kg model. The next comparison needs to include line width.
+**[Wider line spacing cleared four held arm poses but still interfered with recorded reaches](docs/nine-spacing.md).** The lower supports crossed arms more often than the lines. Next, check whether the lower support paths can move outside the arm movements while preserving balance.
+
+[The revised rear supports cleared the equipment and the model balanced through all nine baseline transfers](docs/nine-detour.md). The earlier check used lines of zero thickness.
 
 [The old rear supports crossed equipment in both layouts](docs/nine-pull.md). Changing where the lines pull restored static balance with the equipment behind the torso.
 

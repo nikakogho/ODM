@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${spacingReplay()}
       ${detourReplay()}
       ${pullReplay()}
       ${divideReplay()}
@@ -2493,6 +2494,27 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function spacingReplay(){
+  const d=data['nine-spacing'];
+  if(!d||!d.eligible.every(v=>v===d.common))return '';
+  const bars=[['Original gap',d.lines[0]],['Wider gap',d.lines[1]],['Lower supports',d.lower]];
+  return `<details id="nine-spacing" class="source-list">
+    <summary>What happens when the arms move?</summary>
+    <p>Wider spacing cleared the four original arm poses in all ${d.baseline} cases with line width included. More arm positions from the climbs exposed a problem.</p>
+    <p><strong>Arm positions with a conflict</strong><br>Out of ${d.common.toLocaleString('en-US')} from the second climb on the tall model</p>
+    <svg viewBox="0 0 312 104" role="img" aria-label="Original spacing, ${d.lines[0]}. Wider spacing, ${d.lines[1]}. Lower supports with wider spacing, ${d.lower}.">
+      ${bars.map(([label,count],i)=>`<g transform="translate(0,${i*34})">
+        <text x="1" y="19" font-size="13" fill="#32485c">${label}</text>
+        <rect x="111" y="6" width="153" height="16" rx="3" fill="#e8eef2"/>
+        <rect x="111" y="6" width="${count*153/500}" height="16" rx="3" fill="${i===1?'#087362':'#ae4828'}"/>
+        <text x="309" y="19" text-anchor="end" font-size="13" fill="#253f56">${count}</text>
+      </g>`).join('')}
+    </svg>
+    <p>The last bar shows the lower supports with wider spacing. Counts can overlap. We held the torso still and excluded arms that passed through the wall. Both climbs came from one person.</p>
+    ${source('nine-spacing.md','See the comparisons and limits')}
+  </details>`;
+}
+
 function detourReplay(){
   const d=data['nine-detour'];
   if(!d||!d.preview)return '';

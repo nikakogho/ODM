@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The frame clears the boxes. One line nearly touches an arm.",
-  "brief": "All nine baseline cases balanced with the revised rear supports in the stationary poses. With elbows raised on the tall model, the right line came within 0.59 mm of the forearm. Next, include line width and check whether moving the lines apart helps.",
+  "focus": "Wider spacing helps. The lower supports still block reaches.",
+  "brief": "The lines cleared the four original arm poses. When we tried arm positions from the climbs, the lower supports got in the way more often than the lines. Next, check whether the supports can pass outside those movements without losing balance.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 448,
+      "title": "Which support conflicts can a new path actually remove?",
+      "owner": 1,
+      "state": "Next",
+      "source": "nine-spacing.md",
+      "ask": "",
+      "finding": "The lower supports still cross arms with either contact convention. Rerouting cannot clear a conflict at an unchanged endpoint.",
+      "next": "Recover the second clip counts. Check arm occupancy at the revised line origins and wall contacts first, separating wall-clear poses and retained line conflicts. Where endpoints are clear, compare alternative virtual support paths and bound extra frame mass against the remaining allowance. Stop at a fixed obstruction, a candidate for a broader test or a failed control."
+    },
+    {
+      "id": 447,
+      "title": "Does the wider layout clear the arm positions from both climbs?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-spacing.md",
+      "ask": "",
+      "finding": "On the tall model, widening reduced line conflicts from 179 to 44 in 3,077 comparable arm positions from the second clip. Lower supports still crossed arms in 456. The test holds the torso fixed and excludes arms through the wall.",
+      "next": "Keep the wider spacing for comparison. Separate conflicts at fixed endpoints from those along the supports before testing another route."
+    },
+    {
       "id": 446,
       "title": "Can the lines clear raised arms when their width is included?",
       "owner": 1,
-      "state": "Next",
-      "source": "nine-detour.md",
+      "state": "Done",
+      "source": "nine-spacing.md",
       "ask": "",
-      "finding": "The revised paths passed the centreline screen. The smallest gap is under 1 mm, and it occurs at the unloaded start.",
-      "next": "Recover the existing line diameter from the inventory and reproduce the closest frame. Separate unloaded from positive support. Compare lateral line origin spacing with fixed remote ends and account for the change in frame length and mass. Check all nine baseline cases against body and boxes. Stop at a conflict, a candidate for movement replay or a failed control."
+      "finding": "The nominal 11 mm line overlapped the raised forearm in 199 of 200 positive support states on the tall 120 kg model. Widening the origins 10 mm per side removed that overlap across nine baseline cases, with about 4 mm to spare. A forward reach still crossed a rigid support.",
+      "next": "Test arm directions from both climbs while separating wall intersections from support and line conflicts."
     },
     {
       "id": 445,
@@ -4484,6 +4504,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 447,
+      "text": "Replayed recorded arm directions at a fixed quarter-support pose. Wider spacing reduced line conflicts. The lower supports remain the most frequent obstruction among the wall-clear samples."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 446,
+      "text": "Included nominal line width and recalculated the wider frame. The four baseline poses cleared all nine transfers but a forward reach crossed a lower support."
+    },
     {
       "date": "2026-12-15",
       "id": 445,
