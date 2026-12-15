@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The tilted setting improved motion but made upright agreement worse](docs/stance-scale.md)** on all 13 drawings. With the original weight split, the largest panel error in motion fell from 27.17% to 21.40%. Upright it rose from 11.58% to 20.41%. The next comparison changes the drawing’s proportions.
+**[Separate width and length settings helped 11 of 13 drawings](docs/panel-proportions.md)** when chosen upright. With the original mass split the worst motion error fell from 27.17% to 18.78%. One drawing tied and the broad-chest drawing got worse. Next, check whether the resized panels still meet the waist and upper boundaries.
+
+**[The tilted setting improved motion but made upright agreement worse](docs/stance-scale.md)** on all 13 drawings. With the original weight split, the largest panel error in motion fell from 27.17% to 21.40%. Upright it rose from 11.58% to 20.41%. The panel proportions comparison keeps both settings as controls.
 
 **[The virtual wearer already leans about 13° at lift-off](docs/entry-panels.md).** On all 13 drawings, the gap between upright and the simulated start mattered more to fixed upper-panel lengths than the next three seconds of motion. The simulated motion begins after that initial change in pose.
 

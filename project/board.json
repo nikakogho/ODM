@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The tilted setting reduced panel error in motion but increased it upright.",
-  "brief": "All 13 drawings showed this tradeoff. With the original weight split, the worst error fell from 27% to 21% in motion and rose from 12% to 20% upright. Next, compare width and length adjustments.",
+  "focus": "Separate width and length settings helped 11 of 13 drawings.",
+  "brief": "Choosing both settings upright reduced panel errors upright and in motion on 11 drawings. One tied. The broad-chest drawing got worse in motion. Next, check whether the resized panels still meet at both ends.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 411,
+      "title": "Do the resized panels still meet the waist and upper boundaries?",
+      "owner": 1,
+      "state": "Next",
+      "source": "panel-proportions.md",
+      "ask": "",
+      "finding": "The diagonal and side lengths agree with the transformed vertices. The calculation resizes each upper panel about its own axis. That can change the distance between its ends and the shape of each rim.",
+      "next": "Rebuild the uniform and two-factor upright choices for all 13 drawings. Check whether a single rigid placement of each panel can match both original interface rows, preserving point correspondence. Separate boundary mismatch from interior error. Stop after the paired comparison or a specific missing interface. Keep this virtual."
+    },
+    {
       "id": 410,
       "title": "Can changing panel proportions reduce the error in both poses?",
       "owner": 1,
-      "state": "Next",
-      "source": "stance-scale.md",
+      "state": "Done",
+      "source": "panel-proportions.md",
       "ask": "",
-      "finding": "On the short drawing one front edge runs across the panel and another runs lengthwise. Giving them the same scale leaves at least 21.01% worst error with the original weight split, even with hindsight.",
-      "next": "Compare one uniform scale with separate width and length changes to the reference drawing. Derive diagonal targets from the same geometry. Use only the chosen starting pose for adjustment. Check motion and upright agreement on the same 13 drawings, preserving reversals. Stop after both splits and a grid check or a geometry inconsistency."
+      "finding": "With the original split and upright selection the worst upright error fell from 11.58% to 5.06% and the worst moving error from 27.17% to 18.78%. The broad-chest drawing lost 2.30 points in motion. Both grids reproduced the tradeoff.",
+      "next": "Keep the single scale for comparison. Check shared boundaries before treating any new target as a connected drawing."
     },
     {
       "id": 409,
@@ -4124,6 +4134,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 410,
+      "text": "Compared separate width and length against one scale using both starting poses, equipment splits and grids. Verified diagonal lengths against rebuilt vertices. Preserved the broad-chest reversal and six upright losses with tilted selection."
+    },
     {
       "date": "2026-12-15",
       "id": 409,

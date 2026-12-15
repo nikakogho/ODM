@@ -25,7 +25,7 @@ The short drawing set the largest error. In the original split, one lengthwise f
 
 Both grids identified the same pair of directions, though the limiting lengthwise edge changed from index 38 to 106 in the [panel mesh](../scripts/fixed_targets.js). Neither index identifies a measured physical stress point. The two grids changed individual scores and paired differences by less than 0.00008 percentage points. All upright controls reproduced the earlier moving and combined errors.
 
-**Next decision.** Compare a change in width and length together with the single scale. Keep diagonal lengths consistent with the new geometry. The [earlier length-only menu](path-menu.md) found losses on standing drawings, so retain the upright results and the alternatives that lose.
+The [width and length comparison](panel-proportions.md) recomputes diagonal edges from the changed geometry. It retains the losses on individual drawings, as in the [earlier length-only menu](path-menu.md).
 
 The model scores target lengths against unchanged drawn surfaces. It does not predict deformation, forces, range of adjustment, usability or safety. These are virtual comparisons only.
 

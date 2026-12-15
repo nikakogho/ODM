@@ -391,17 +391,21 @@ function startPanel(){
   </section>`;
 }
 function stanceScale(layout){
-  const c=data['stance-scale'][layout];
+  const c=data['stance-scale'][layout], p=data['panel-proportions'][layout];
+  const groups=[['Set upright','worstUprightChoice',p.uprightChoice],['Set tilted','worstStartChoice',p.startChoice]];
   return `<div id="stance-scale" class="stock-check">
-    <h3>When should the drawing be adjusted?</h3>
-    <p>We chose one scale for the upper panels and kept it fixed. Choosing it in the tilted starting pose reduced motion error on ${c.moving.improved} drawings and increased upright error on ${c.upright.worse}.</p>
-    <table aria-label="Largest panel edge error across 13 drawings">
-      <thead><tr><th scope="col">Worst error</th><th scope="col">Set upright</th><th scope="col">Set tilted</th></tr></thead>
-      <tbody>${[['Upright',c.upright],['In motion',c.moving]].map(([label,row])=>`<tr>
-        <th scope="row">${label}</th><td>${row.worstUprightChoice.toFixed(2)}%</td><td>${row.worstStartChoice.toFixed(2)}%</td>
-      </tr>`).join('')}</tbody>
+    <h3>One scale or separate width and length?</h3>
+    <p>We set the panel proportions once and held them fixed. The table shows the largest length error across 13 drawings. Smaller is better.</p>
+    <table aria-label="Largest panel edge error by setting and pose">
+      <thead><tr><th scope="col">Setting</th><th scope="col">Upright</th><th scope="col">Moving</th></tr></thead>
+      ${groups.map(([label,key,two])=>`<tbody>
+        <tr><th scope="rowgroup" colspan="3">${label}</th></tr>
+        <tr><th scope="row">One scale</th><td>${c.upright[key].toFixed(2)}%</td><td>${c.moving[key].toFixed(2)}%</td></tr>
+        <tr><th scope="row">Width + length</th><td>${two.upright.worst.toFixed(2)}%</td><td>${two.moving.worst.toFixed(2)}%</td></tr>
+      </tbody>`).join('')}
     </table>
-    ${source('stance-scale.md','See what each adjustment changes')}
+    <p>With upright settings, separate adjustments reduced both errors on ${p.uprightChoice.bothBetter} drawings. The middle drawing tied. The broad-chest drawing got worse in motion.</p>
+    ${source('panel-proportions.md','Compare panel proportions')} · ${source('stance-scale.md','Compare starting poses')}
   </div>`;
 }
 function entryResult(layout){
@@ -430,7 +434,7 @@ function entryResult(layout){
   </div>${stanceScale(layout)}`;
 }
 function entryStudy(){
-  return `<details class="source-list" id="entry-study"><summary>Compare upright and tilted adjustments</summary>
+  return `<details class="source-list" id="entry-study"><summary>Compare upper panel adjustments</summary>
     <section>
       <label>Gear below the waist
         <select id="entry-layout">${data['entry-panels'].map(r=>`<option value="${esc(r.layout)}">${Number(r.lowerKg.toFixed(3))} kg</option>`).join('')}</select>
