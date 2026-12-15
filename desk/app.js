@@ -1079,8 +1079,8 @@ function mountReturn(){
 function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>1 · Fit model</b><span>13 virtual builds. Adjustment under load is unverified.</span></li>
-    <li><b>2 · Climb</b><span>Half a metre at 60, 90 and 120 kg with 30 kg of assumed gear. Also varied foot position and size at both mass limits.</span></li>
-    <li><b>3 · Return</b><span>The feet took nearly all their starting load back on all three drawings at 60 and 120 kg. The model still pressed on the wall.</span></li>
+    <li><b>2 · Climb</b><span>The wider frame climbed half a metre on two virtual bodies at 60 and 120 kg with 30 kg of assumed gear.</span></li>
+    <li><b>3 · Return</b><span>The body returned near its starting height. Only an earlier design has been tested with a simulated floor taking weight.</span></li>
     <li class="now"><b>4 · Next test</b><span>${esc(sorted().find(t=>['Active','Next'].includes(t.state))?.title||'Review remaining constraints')}</span></li>
     <li><b>5 · Decide</b><span>Check carry weight, cost and recovery before choosing a design. No human testing.</span></li>
   </ol>`;
@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${tripReplay()}
       ${riseReplay()}
       ${holdReplay()}
       ${branchReplay()}
@@ -2498,6 +2499,34 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function tripReplay(){
+  const d=data['nine-trip'];
+  if(!d)return '';
+  const start=d.trace[0][0],end=d.trace.at(-1)[0];
+  const x=t=>12+306*(t-start)/(end-start),y=h=>139-h;
+  const points=i=>d.trace.map(r=>x(r[0]).toFixed(2)+','+y(r[i]).toFixed(2)).join(' ');
+  return `<details id="nine-trip" class="source-list">
+    <summary>Why does leg position change the return?</summary>
+    <p><strong>${d.passed} of ${d.total} return comparisons passed.</strong> The body ended within ${Math.ceil(d.maxError)} mm of its starting height. The floor exerted no force in these runs.</p>
+    <figure class="twist-chart">
+      <figcaption>Lowest foot on the way down · ${d.shape} model, ${d.kg} kg · ${d.branch?'near wall':'original'}</figcaption>
+      <svg viewBox="0 0 332 186" role="img" aria-label="The standing drawing crosses the floor. With the step pose held, the feet remain above it on the same trajectory.">
+        <rect x="12" y="139" width="306" height="20" fill="#f2eae1"/>
+        <path d="M12 139H318" stroke="#526171" stroke-width="1.5"/>
+        <text x="12" y="17">Height above the starting floor</text>
+        <text x="12" y="134">Floor</text>
+        <polyline points="${points(2)}" fill="none" stroke="#11645a" stroke-dasharray="6 3" stroke-width="2.5"/>
+        <polyline points="${points(1)}" fill="none" stroke="#aa4624" stroke-width="2.5"/>
+        <text x="12" y="177">${(start/1000).toFixed(2)} s</text>
+        <text x="318" y="177" text-anchor="end">${(end/1000).toFixed(2)} s</text>
+      </svg>
+    </figure>
+    <p><strong>Standing (solid)</strong><br>The drawing passed ${(-d.low).toFixed(1)} mm below the starting floor.</p>
+    <p><strong>Step held (dashed)</strong><br>The smallest gap above it was ${d.step.toFixed(1)} mm. Only the leg drawing changed. Neither result tells us when the feet take weight.</p>
+    ${source('nine-trip.md','Inspect the return and both leg poses')}
+  </details>`;
+}
+
 function riseReplay(){
   const d=data['nine-rise'];
   if(!d)return '';

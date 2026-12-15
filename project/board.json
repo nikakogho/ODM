@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Both layouts climbed half a metre in the simulation.",
-  "brief": "On two virtual bodies the climb went 4.3 to 5.8 cm past the target, then settled within 6 mm of it. We still need to check the trip back down and make room for the arms.",
+  "focus": "The simulation returned to the right height. Can the feet take the weight?",
+  "brief": "Both layouts came back within 6 mm of the start. The lines still carried the weight. Changing leg position alone moved the feet from below the starting floor to above it.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 455,
+      "title": "Can the feet regain support and keep it?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-trip.md",
+      "ask": "",
+      "finding": "The wider frame has a verified supported return. The earlier floor model briefly lost contact again even when the final load looked right.",
+      "next": "Use the revised load distribution and line origins in the virtual floor model. Recheck the earlier control first, then compare the two contrasting bodies. Track regained support through the final second, later contact loss and horizontal foot travel. Stop at a mismatch or a repeatable result across two step sizes."
+    },
+    {
       "id": 454,
       "title": "Can the same simulation return to its starting height?",
       "owner": 2,
-      "state": "Next",
-      "source": "nine-rise.md",
+      "state": "Done",
+      "source": "nine-trip.md",
       "ask": "",
-      "finding": "The two layouts reached nearly identical heights. The older return used different mass locations and connections.",
-      "next": "Replay a complete outward and return trip without resetting at the top. Start with the larger overshoot. Check that the ascent matches the saved run, preserve all four contact histories, compare step sizes and stop on disagreement or a repeatable return. Treat footing and arm clearance separately."
+      "finding": "All eight simulations reproduced the climb and returned within 6 mm of starting height. The four wall contacts stayed loaded. The standing drawings crossed the starting floor, while the same motion with a step held cleared it.",
+      "next": "Test a floor that actually pushes back. Keep arm movement and real fit separate."
     },
     {
       "id": 453,
@@ -4564,6 +4574,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 454,
+      "text": "Replayed eight complete virtual round trips with matching ascents and all four wall loads. Changing only the leg drawing reversed the floor crossing. Returning to height leaves foot support unverified."
+    },
     {
       "date": "2026-12-15",
       "id": 453,

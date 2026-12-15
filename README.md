@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Both layouts completed a half-metre virtual ascent on two body models](docs/nine-rise.md).** They rose 4.3 to 5.8 cm past the target before settling. Next, simulate the return from the same run. The arms are still a separate unsolved problem.
+**[The simulated return ended within 6 mm of the starting height](docs/nine-trip.md).** The standing foot drawings went below the starting floor. Holding a step kept them above it. Next, let the virtual floor take weight and check for renewed contact loss. Arm clearance remains unresolved.
+
+[Both layouts completed a half-metre virtual ascent on two body models](docs/nine-rise.md). They rose 4.3 to 5.8 cm past the target before settling.
 
 [Both wider frame layouts held still for four seconds in the simulation](docs/nine-hold.md).
 
