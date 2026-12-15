@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Moving the gear back can make the short 60 kg model lose balance.",
-  "brief": "We need room for the harness without shifting weight too far back. Moving the boxes 10 mm farther back cost the short model its flat start. We are comparing a fixed position with adjustment when putting the rig on.",
+  "focus": "One pack adjustment cleared the gear on all 64 virtual bodies.",
+  "brief": "Lower thigh bands also helped, but the harness still crossed the body or itself on 27 drawings. We are checking how close the pack can sit because moving it back can cost standing balance.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 496,
+      "title": "Can the pack sit closer without bringing back crossings?",
+      "owner": 1,
+      "state": "Next",
+      "source": "nine-depth-lower.md",
+      "ask": "",
+      "finding": "The standing calculation adds 10 mm to the pack position. Moving the gear back can cost the short model its balance. The survey drawings have no balance results yet.",
+      "next": "Compare 5 and 10 mm extra spacing on the same 64 drawings with both thigh choices and both meshes. Keep each setting fixed from standing. Count where equipment crossings return, then check which body measurements can be paired with the balance model."
+    },
+    {
+      "id": 495,
+      "title": "Does lowering the thigh band still help with all nine boxes present?",
+      "owner": 1,
+      "state": "Done",
+      "source": "nine-depth-lower.md",
+      "ask": "",
+      "finding": "Affected poses fell from 180 to 88 and affected drawings from 57 to 27. Four turns gained a hip crossing. One persisted with the thighs apart on three finer meshes.",
+      "next": "Keep the lower position as a candidate. Carry the hip failures and the original control into the comparison of closer pack settings."
+    },
+    {
       "id": 494,
       "title": "Can a standing adjustment clear the equipment across more body shapes?",
       "owner": 1,
-      "state": "Next",
-      "source": "nine-depth.md",
+      "state": "Done",
+      "source": "nine-depth-fit.md",
       "ask": "",
-      "finding": "The earlier 13 body drawings used seven different equipment positions. The short model alone cannot represent the larger group.",
-      "next": "Compare 155 mm with an individual setting on 64 survey drawings while standing, stepping and turning. Check both meshes and count existing harness problems separately. Stop when all drawings are accounted for."
+      "finding": "Choosing the pack position once while standing cleared all 493 equipment conflicts in 1,728 poses. Other harness issues remained on 57 of 64 virtual bodies.",
+      "next": "Check the lower thigh option with the equipment present. Count new crossings even in poses that already had one."
     },
     {
       "id": 493,
@@ -4964,6 +4984,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 495,
+      "text": "With adjusted gear, lower thigh bands reduced flagged poses from 180 to 88. Four turns gained a hip crossing. The next comparison checks a smaller rear shift."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 494,
+      "text": "Standing adjustment cleared 493 equipment conflicts in 1,728 virtual poses. Separate harness issues remained on 57 of 64 drawings."
+    },
     {
       "date": "2026-12-15",
       "id": 493,

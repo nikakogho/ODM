@@ -1683,6 +1683,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${depthFit()}
       ${depthBalance()}
       ${nearReturn()}
       ${reverseReturn()}
@@ -2545,6 +2546,21 @@ function heelComparison(kg,shape,pack='nine-load'){
     </div>
     <p>The ${shape} ${kg} kg model reached full line support in <strong>${complete} of 3</strong> static checks. These checks do not test a moving climb.</p>
     ${flatStop?`<p>The flat-foot failures occurred before the lines took any load. The simulated climb starts with tension already on the lines. The separate ${source('nine-stance.md','balance check under tension')} leaves the transition into that stance untested.</p>`:''}`;
+}
+function depthFit(){
+  const d=data['nine-depth-fit'];
+  if(!d)return '';
+  const names=['Fixed gear','Adjusted gear','Adjusted gear and lower thigh bands'];
+  return `<details id="nine-depth-fit" class="source-list">
+    <summary>Can one adjustment keep the gear clear?</summary>
+    <p>Yes, on these ${d.drawings} virtual bodies. We set the pack once while standing and left it there through a step and a turn. The harness still crossed the body or itself.</p>
+    <div class="comparison-card"><table>
+      <thead><tr><th>Setup</th><th>Gear issues</th><th>Any issue</th><th>Bodies affected</th></tr></thead>
+      <tbody>${d.options.map((r,i)=>`<tr><th scope="row">${names[i]}</th><td>${r.gear}</td><td>${r.scenes}</td><td>${r.builds}</td></tr>`).join('')}</tbody>
+    </table></div>
+    <p>Each issue column counts poses out of ${d.samples.toLocaleString('en-US')}. Lowering the bands helped overall but added a hip crossing in ${d.newPairs} turns that already had problems. Balance on these bodies remains untested.</p>
+    ${source('nine-depth-fit.md','Pack adjustment')} · ${source('nine-depth-lower.md','Thigh band comparison')}
+  </details>`;
 }
 function depthBalance(){
   const rows=data['nine-depth'];
