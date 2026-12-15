@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Keeping both hands in place across all reaches left up to 20 blocked positions out of 46,311](docs/nine-both.md).** We paused hand fitting to test how the revised frame changes the return to the floor.
+**[The revised frame still fails the simulated return with a 2 mm foot reading error](docs/nine-revised.md).** The opposite error left the short 120 kg model at about 86% of starting foot support. Next, check whether the available force readings can distinguish the correct stance.
+
+[Keeping both hands in place across all reaches left up to 20 blocked positions out of 46,311](docs/nine-both.md).
 
 [The earlier selective test reduced the worst count from 786 to 31](docs/nine-levels.md).
 

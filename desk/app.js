@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${revisedReturn()}
       ${bothHands()}
       ${stanceLevels()}
       ${supportRadii()}
@@ -2509,6 +2510,32 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function revisedReturn(){
+  const d=data['nine-revised'];
+  if(!d)return '';
+  const label=x=>x.bias===0?'Exact':(x.bias>0?'+':'')+x.bias+' mm';
+  const result=x=>x.stop?'Stopped':(100*x.final).toFixed(1)+'%';
+  const rows=d.map((x,i)=>{
+    const y=44+i*32;
+    return `<text x="3" y="${y}">${label(x)}</text>
+      <text x="192" y="${y}" text-anchor="end">${x.end.toFixed(2)} s</text>
+      <text x="322" y="${y}" text-anchor="end" font-weight="bold">${result(x)}</text>`;
+  }).join('');
+  return `<details id="nine-revised" class="source-list">
+    <summary>Can the revised frame return weight to the feet?</summary>
+    <p>We repeated the short 120 kg model's return with 30 kg of simulated gear. At 22 seconds we varied what the model thought the foot position was.</p>
+    <figure class="twist-chart">
+      <figcaption>Final foot support compared with the starting load</figcaption>
+      <svg viewBox="0 0 332 117" role="img" aria-label="${d.map(x=>label(x)+' '+result(x)).join('. ')}">
+        <g font-weight="bold"><text x="3" y="16">Reading</text><text x="192" y="16" text-anchor="end">Ended</text><text x="322" y="16" text-anchor="end">Support</text></g>
+        <path d="M2 25H330M2 57H330M2 89H330" stroke="#d9e2ea"/>${rows}
+      </svg>
+    </figure>
+    <p>Line tension fell below the model's limit before the final hold. Both simulation time steps gave the same pattern. The actual measurement error is unknown.</p>
+    ${source('nine-revised.md','See both time steps and the earlier frame')}
+  </details>`;
+}
+
 function bothHands(){
   const d=data['nine-both'];
   if(!d)return '';
