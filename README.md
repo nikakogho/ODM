@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The lighter drive example leaves $67.44 against the historical $2,000 comparison](docs/joint-cost.md).** The partial cost includes the $416.29 already paid. Braking, cooling, protection and other costs remain unresolved. We are checking what stopping and holding would add before refining the layout.
+**[Adding the lower-priced brake pair brings the partial project cost to $2,232.28](docs/stop-cost.md).** That includes $416.29 already paid. The listing gives a holding rating. It leaves stopping under motion unverified. Next we will check how much the simulated stop depends on the assumed brake response.
 
 | Major step | Where it stands |
 | --- | --- |

@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The robot joint estimate leaves $67 for all missing costs",
-  "brief": "Two robot joints and a battery bring the partial project cost to $1,933 with the regular rope price. Braking, cooling, protection and other costs are still missing. The historical $2,000 comparison is a guide. No purchase is planned.",
+  "focus": "The brake estimate puts us $232 above the historical $2,000 target",
+  "brief": "The partial project estimate is $2,232 including past spending. The listed brakes have a holding rating. How they would stop a moving load is unknown. A second example adds 20.8 kg for the pair. Neither is selected.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 379,
+      "title": "How much does the virtual stop depend on the assumed braking response?",
+      "owner": 2,
+      "state": "Next",
+      "source": "stop-cost.md",
+      "ask": "",
+      "finding": "A 40 Nm comparison cannot account for all the work over the original travel. The model could follow a different stopping trajectory.",
+      "next": "Compare the older 120 kg interruption with a hypothetical 40 Nm ceiling on the equivalent brake term only after the event. Preserve the approach and both finer time steps. Report drop, motion, loads and numerical failures. This is a sensitivity test, not a product model. Stop after this comparison and reassess the full-body model and unresolved 120 kg return."
+    },
+    {
       "id": 378,
       "title": "What would stopping and holding add to the weight and cost?",
       "owner": 3,
-      "state": "Next",
-      "source": "joint-cost.md",
+      "state": "Done",
+      "source": "stop-cost.md",
       "ask": "",
-      "finding": "Even the sale example leaves $122.43 for all gaps. The archived $727.10 brake pair is too expensive for that comparison.",
-      "next": "Compare documented alternatives against the virtual return and interruption evidence. Distinguish holding from stopping, preserve missing prices, and stop at a credible cost range or a specific gap requiring another architecture. Do not assume that a robot drive brakes or supports a person."
+      "finding": "The $299.72 pair adds 3.6 kg but has no verified moving load rating. The example with a dynamic figure takes the partial inventory above 41.59 kg. In the older 120 kg interruption model, the output averaged 51.75 Nm over a late 50 ms interval.",
+      "next": "Stop comparing individual listings until the model shows how the assumed braking response changes the outcome. Keep the static and dynamic evidence separate."
     },
     {
       "id": 377,
@@ -3804,6 +3814,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 378,
+      "text": "Compared two brake listings and rechecked both sides of five archived interruptions. The price example puts the partial project $232.28 above the historical comparison. A separate dynamic example exceeds the simulated mass. No spending."
+    },
     {
       "date": "2026-12-14",
       "id": 377,

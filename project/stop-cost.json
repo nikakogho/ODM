@@ -1,0 +1,787 @@
+{
+  "sources": {
+    "project/stop-inputs.json": "01ae85e1eae403aedbc02776075d3e8be9bef31b7d8814d4dd0d864464793638",
+    "project/return-energy.json": "3bdd26a3d70f4190b091f4fa6b6cb72f02a4742a2fce3d9395bdfc0694d0cab3",
+    "project/joint-cost.json": "87f41d71488cf88bc79ae4bbe459e499a36be96a5f2ee8373db7f6315212811f",
+    "project/budget.json": "ddc66f7c46a2f7189863cc50509428208ac8581d19b22687f088368a2b8e29e3",
+    "scripts/stop_cost.py": "0e422bdf66a338720ceeeb99768c13b8ed56456902168eba99aef01a26136001"
+  },
+  "runs": [
+    {
+      "kg": 60,
+      "dt": 0.0005,
+      "traceHash": "c3aa1ab2bb9faddc3d23a326ceb7dd03b4112d5d6677d58377f50dee097c146b",
+      "numerical": true,
+      "sides": {
+        "left": {
+          "workJ": 18.849814310815205,
+          "angleRad": 1.4763549601254957,
+          "frictionErrorJ": 8.673617379884035e-19,
+          "peaks": [
+            {
+              "ms": 10,
+              "startAfterS": 0.2015,
+              "workJ": 1.3449837460349618,
+              "angleRad": 0.051338260164540996,
+              "effectiveNm": 26.198467609230228,
+              "meanW": 134.4983746034962,
+              "comparisonNm": 0.0,
+              "gapJ": 1.3449837460349618
+            },
+            {
+              "ms": 25,
+              "startAfterS": 0.1945,
+              "workJ": 3.345302452763593,
+              "angleRad": 0.12747703463308263,
+              "effectiveNm": 26.242393089801492,
+              "meanW": 133.8120981105437,
+              "comparisonNm": 0.0,
+              "gapJ": 3.345302452763593
+            },
+            {
+              "ms": 50,
+              "startAfterS": 0.1805,
+              "workJ": 6.566340066579831,
+              "angleRad": 0.2559208161035556,
+              "effectiveNm": 25.657702122686384,
+              "meanW": 131.3268013315966,
+              "comparisonNm": 0.0,
+              "gapJ": 6.566340066579831
+            }
+          ],
+          "gaps": [
+            {
+              "ms": 10,
+              "startAfterS": 0.2675,
+              "workJ": 0.3627786380740646,
+              "angleRad": 0.00856151848785309,
+              "effectiveNm": 42.37316529640946,
+              "meanW": 36.277863807406455,
+              "comparisonNm": 40,
+              "gapJ": 0.020317898559940983
+            },
+            {
+              "ms": 25,
+              "startAfterS": 0.265,
+              "workJ": 0.5477487378237598,
+              "angleRad": 0.012974474548635082,
+              "effectiveNm": 42.217412024703776,
+              "meanW": 21.90994951295039,
+              "comparisonNm": 40,
+              "gapJ": 0.028769755878356507
+            },
+            {
+              "ms": 50,
+              "startAfterS": 0.265,
+              "workJ": 0.5477487378237598,
+              "angleRad": 0.012974474548635082,
+              "effectiveNm": 42.217412024703776,
+              "meanW": 10.954974756475195,
+              "comparisonNm": 40,
+              "gapJ": 0.028769755878356507
+            }
+          ]
+        },
+        "right": {
+          "workJ": 18.849814310817266,
+          "angleRad": 1.4763549601256776,
+          "frictionErrorJ": 8.673617379884035e-19,
+          "peaks": [
+            {
+              "ms": 10,
+              "startAfterS": 0.2015,
+              "workJ": 1.3449837460349667,
+              "angleRad": 0.05133826016454118,
+              "effectiveNm": 26.198467609230228,
+              "meanW": 134.49837460349667,
+              "comparisonNm": 0.0,
+              "gapJ": 1.3449837460349667
+            },
+            {
+              "ms": 25,
+              "startAfterS": 0.1945,
+              "workJ": 3.345302452763709,
+              "angleRad": 0.12747703463308704,
+              "effectiveNm": 26.242393089801492,
+              "meanW": 133.81209811054836,
+              "comparisonNm": 0.0,
+              "gapJ": 3.345302452763709
+            },
+            {
+              "ms": 50,
+              "startAfterS": 0.1805,
+              "workJ": 6.566340066580401,
+              "angleRad": 0.255920816103578,
+              "effectiveNm": 25.65770212268637,
+              "meanW": 131.326801331608,
+              "comparisonNm": 0.0,
+              "gapJ": 6.566340066580401
+            }
+          ],
+          "gaps": [
+            {
+              "ms": 10,
+              "startAfterS": 0.2675,
+              "workJ": 0.3627786380741499,
+              "angleRad": 0.008561518487855082,
+              "effectiveNm": 42.373165296409574,
+              "meanW": 36.27786380741499,
+              "comparisonNm": 40,
+              "gapJ": 0.020317898559946646
+            },
+            {
+              "ms": 25,
+              "startAfterS": 0.265,
+              "workJ": 0.5477487378239215,
+              "angleRad": 0.012974474548638794,
+              "effectiveNm": 42.21741202470416,
+              "meanW": 21.90994951295686,
+              "comparisonNm": 40,
+              "gapJ": 0.02876975587836983
+            },
+            {
+              "ms": 50,
+              "startAfterS": 0.265,
+              "workJ": 0.5477487378239215,
+              "angleRad": 0.012974474548638794,
+              "effectiveNm": 42.21741202470416,
+              "meanW": 10.95497475647843,
+              "comparisonNm": 40,
+              "gapJ": 0.02876975587836983
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kg": 60,
+      "dt": 0.00025,
+      "traceHash": "766bec2965b894828bf735ce03a35a8078d1e7e6b7de1d58a5c98eded9dc75dc",
+      "numerical": true,
+      "sides": {
+        "left": {
+          "workJ": 18.82006475730931,
+          "angleRad": 1.4744490892388533,
+          "frictionErrorJ": 4.336808689942018e-19,
+          "peaks": [
+            {
+              "ms": 10,
+              "startAfterS": 0.2015,
+              "workJ": 1.343353583900764,
+              "angleRad": 0.05127606332354969,
+              "effectiveNm": 26.19845395353895,
+              "meanW": 134.3353583900764,
+              "comparisonNm": 0.0,
+              "gapJ": 1.343353583900764
+            },
+            {
+              "ms": 25,
+              "startAfterS": 0.1945,
+              "workJ": 3.3411756930289407,
+              "angleRad": 0.12732021270416596,
+              "effectiveNm": 26.242303732183572,
+              "meanW": 133.64702772115763,
+              "comparisonNm": 0.0,
+              "gapJ": 3.3411756930289407
+            },
+            {
+              "ms": 50,
+              "startAfterS": 0.18025,
+              "workJ": 6.558005893498668,
+              "angleRad": 0.25613543002023875,
+              "effectiveNm": 25.603665580277127,
+              "meanW": 131.16011786997333,
+              "comparisonNm": 0.0,
+              "gapJ": 6.558005893498668
+            }
+          ],
+          "gaps": [
+            {
+              "ms": 10,
+              "startAfterS": 0.26725,
+              "workJ": 0.36888400075046907,
+              "angleRad": 0.008718060414178778,
+              "effectiveNm": 42.31262267356255,
+              "meanW": 36.8884000750469,
+              "comparisonNm": 40,
+              "gapJ": 0.020161584183317982
+            },
+            {
+              "ms": 25,
+              "startAfterS": 0.265,
+              "workJ": 0.5431734723040553,
+              "angleRad": 0.012867939046881337,
+              "effectiveNm": 42.211380573464744,
+              "meanW": 21.726938892162213,
+              "comparisonNm": 40,
+              "gapJ": 0.0284559104288018
+            },
+            {
+              "ms": 50,
+              "startAfterS": 0.265,
+              "workJ": 0.5431734723040553,
+              "angleRad": 0.012867939046881337,
+              "effectiveNm": 42.211380573464744,
+              "meanW": 10.863469446081107,
+              "comparisonNm": 40,
+              "gapJ": 0.0284559104288018
+            }
+          ]
+        },
+        "right": {
+          "workJ": 18.820064757309417,
+          "angleRad": 1.4744490892388713,
+          "frictionErrorJ": 4.336808689942018e-19,
+          "peaks": [
+            {
+              "ms": 10,
+              "startAfterS": 0.2015,
+              "workJ": 1.3433535839007673,
+              "angleRad": 0.05127606332354982,
+              "effectiveNm": 26.198453953538948,
+              "meanW": 134.33535839007672,
+              "comparisonNm": 0.0,
+              "gapJ": 1.3433535839007673
+            },
+            {
+              "ms": 25,
+              "startAfterS": 0.1945,
+              "workJ": 3.3411756930289545,
+              "angleRad": 0.12732021270416646,
+              "effectiveNm": 26.242303732183576,
+              "meanW": 133.64702772115817,
+              "comparisonNm": 0.0,
+              "gapJ": 3.3411756930289545
+            },
+            {
+              "ms": 50,
+              "startAfterS": 0.18025,
+              "workJ": 6.558005893498702,
+              "angleRad": 0.25613543002024003,
+              "effectiveNm": 25.603665580277134,
+              "meanW": 131.16011786997404,
+              "comparisonNm": 0.0,
+              "gapJ": 6.558005893498702
+            }
+          ],
+          "gaps": [
+            {
+              "ms": 10,
+              "startAfterS": 0.26725,
+              "workJ": 0.36888400075046074,
+              "angleRad": 0.00871806041417858,
+              "effectiveNm": 42.31262267356256,
+              "meanW": 36.88840007504607,
+              "comparisonNm": 40,
+              "gapJ": 0.020161584183317538
+            },
+            {
+              "ms": 25,
+              "startAfterS": 0.265,
+              "workJ": 0.5431734723040476,
+              "angleRad": 0.012867939046881135,
+              "effectiveNm": 42.21138057346481,
+              "meanW": 21.7269388921619,
+              "comparisonNm": 40,
+              "gapJ": 0.028455910428802134
+            },
+            {
+              "ms": 50,
+              "startAfterS": 0.265,
+              "workJ": 0.5431734723040476,
+              "angleRad": 0.012867939046881135,
+              "effectiveNm": 42.21138057346481,
+              "meanW": 10.86346944608095,
+              "comparisonNm": 40,
+              "gapJ": 0.028455910428802134
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kg": 120,
+      "dt": 0.0005,
+      "traceHash": "e4a3c51e97ca4f5c19697f4b63e4540cb16e6536ff48586830a0a30781b7ff6a",
+      "numerical": false,
+      "sides": {
+        "left": {
+          "workJ": 52.67083160127431,
+          "angleRad": 2.5610892423815343,
+          "frictionErrorJ": 1.734723475976807e-18,
+          "peaks": [
+            {
+              "ms": 10,
+              "startAfterS": 0.2515,
+              "workJ": 3.032697499346457,
+              "angleRad": 0.07894126921127807,
+              "effectiveNm": 38.417136304583074,
+              "meanW": 303.2697499346457,
+              "comparisonNm": 0.0,
+              "gapJ": 3.032697499346457
+            },
+            {
+              "ms": 25,
+              "startAfterS": 0.245,
+              "workJ": 7.559336323926307,
+              "angleRad": 0.19577003006265428,
+              "effectiveNm": 38.613348128449566,
+              "meanW": 302.3734529570523,
+              "comparisonNm": 0.0,
+              "gapJ": 7.559336323926307
+            },
+            {
+              "ms": 50,
+              "startAfterS": 0.2325,
+              "workJ": 14.949716142910072,
+              "angleRad": 0.38951026583011117,
+              "effectiveNm": 38.38080136617128,
+              "meanW": 298.99432285820143,
+              "comparisonNm": 0.0,
+              "gapJ": 14.949716142910072
+            }
+          ],
+          "gaps": [
+            {
+              "ms": 10,
+              "startAfterS": 0.3065,
+              "workJ": 2.2718342097390276,
+              "angleRad": 0.042676726219678475,
+              "effectiveNm": 53.2335633723346,
+              "meanW": 227.18342097390277,
+              "comparisonNm": 40,
+              "gapJ": 0.5647651609518887
+            },
+            {
+              "ms": 25,
+              "startAfterS": 0.3,
+              "workJ": 5.538965768309013,
+              "angleRad": 0.10397382013597994,
+              "effectiveNm": 53.27269654096574,
+              "meanW": 221.5586307323605,
+              "comparisonNm": 40,
+              "gapJ": 1.3800129628698157
+            },
+            {
+              "ms": 50,
+              "startAfterS": 0.28500000000000003,
+              "workJ": 11.135813649715931,
+              "angleRad": 0.21518199600572793,
+              "effectiveNm": 51.7506755045599,
+              "meanW": 222.71627299431862,
+              "comparisonNm": 40,
+              "gapJ": 2.528533809486815
+            }
+          ]
+        },
+        "right": {
+          "workJ": 52.670831601270066,
+          "angleRad": 2.5610892423814953,
+          "frictionErrorJ": 1.734723475976807e-18,
+          "peaks": [
+            {
+              "ms": 10,
+              "startAfterS": 0.2515,
+              "workJ": 3.0326974993463227,
+              "angleRad": 0.07894126921127458,
+              "effectiveNm": 38.417136304583074,
+              "meanW": 303.2697499346323,
+              "comparisonNm": 0.0,
+              "gapJ": 3.0326974993463227
+            },
+            {
+              "ms": 25,
+              "startAfterS": 0.245,
+              "workJ": 7.559336323925987,
+              "angleRad": 0.19577003006264584,
+              "effectiveNm": 38.613348128449594,
+              "meanW": 302.3734529570395,
+              "comparisonNm": 0.0,
+              "gapJ": 7.559336323925987
+            },
+            {
+              "ms": 50,
+              "startAfterS": 0.2325,
+              "workJ": 14.9497161429093,
+              "angleRad": 0.38951026583009074,
+              "effectiveNm": 38.38080136617132,
+              "meanW": 298.994322858186,
+              "comparisonNm": 0.0,
+              "gapJ": 14.9497161429093
+            }
+          ],
+          "gaps": [
+            {
+              "ms": 10,
+              "startAfterS": 0.3065,
+              "workJ": 2.271834209738553,
+              "angleRad": 0.04267672621966957,
+              "effectiveNm": 53.23356337233458,
+              "meanW": 227.18342097385528,
+              "comparisonNm": 40,
+              "gapJ": 0.5647651609517701
+            },
+            {
+              "ms": 25,
+              "startAfterS": 0.3,
+              "workJ": 5.538965768307863,
+              "angleRad": 0.10397382013595846,
+              "effectiveNm": 53.27269654096569,
+              "meanW": 221.5586307323145,
+              "comparisonNm": 40,
+              "gapJ": 1.3800129628695244
+            },
+            {
+              "ms": 50,
+              "startAfterS": 0.28500000000000003,
+              "workJ": 11.135813649713699,
+              "angleRad": 0.21518199600568558,
+              "effectiveNm": 51.750675504559716,
+              "meanW": 222.71627299427396,
+              "comparisonNm": 40,
+              "gapJ": 2.528533809486275
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kg": 120,
+      "dt": 0.00025,
+      "traceHash": "5f55b86f8b116eee12c9482668e057f1a02c67274e491c70376c6b9e5badb45b",
+      "numerical": true,
+      "sides": {
+        "left": {
+          "workJ": 52.580548534409914,
+          "angleRad": 2.557063889958416,
+          "frictionErrorJ": 8.673617379884035e-19,
+          "peaks": [
+            {
+              "ms": 10,
+              "startAfterS": 0.25175000000000003,
+              "workJ": 3.0290413754019268,
+              "angleRad": 0.07871436643542176,
+              "effectiveNm": 38.481429916443396,
+              "meanW": 302.90413754019266,
+              "comparisonNm": 0.0,
+              "gapJ": 3.0290413754019268
+            },
+            {
+              "ms": 25,
+              "startAfterS": 0.245,
+              "workJ": 7.550012628010152,
+              "angleRad": 0.1955285895048207,
+              "effectiveNm": 38.61334369122532,
+              "meanW": 302.00050512040605,
+              "comparisonNm": 0.0,
+              "gapJ": 7.550012628010152
+            },
+            {
+              "ms": 50,
+              "startAfterS": 0.23275,
+              "workJ": 14.930143349102549,
+              "angleRad": 0.3883647474213345,
+              "effectiveNm": 38.44361118828566,
+              "meanW": 298.60286698205095,
+              "comparisonNm": 0.0,
+              "gapJ": 14.930143349102549
+            }
+          ],
+          "gaps": [
+            {
+              "ms": 10,
+              "startAfterS": 0.30675,
+              "workJ": 2.257180980271605,
+              "angleRad": 0.042347207557856564,
+              "effectiveNm": 53.30176676201726,
+              "meanW": 225.71809802716052,
+              "comparisonNm": 40,
+              "gapJ": 0.5632926779573426
+            },
+            {
+              "ms": 25,
+              "startAfterS": 0.3,
+              "workJ": 5.524377952243531,
+              "angleRad": 0.10370089968882308,
+              "effectiveNm": 53.27222780921495,
+              "meanW": 220.97511808974122,
+              "comparisonNm": 40,
+              "gapJ": 1.3763419646906074
+            },
+            {
+              "ms": 50,
+              "startAfterS": 0.28500000000000003,
+              "workJ": 11.10757968331906,
+              "angleRad": 0.21464520005692092,
+              "effectiveNm": 51.74855846007031,
+              "meanW": 222.1515936663812,
+              "comparisonNm": 40,
+              "gapJ": 2.521771681042223
+            }
+          ]
+        },
+        "right": {
+          "workJ": 52.58054853441082,
+          "angleRad": 2.557063889958604,
+          "frictionErrorJ": 8.673617379884035e-19,
+          "peaks": [
+            {
+              "ms": 10,
+              "startAfterS": 0.25175000000000003,
+              "workJ": 3.0290413754019534,
+              "angleRad": 0.07871436643542246,
+              "effectiveNm": 38.481429916443396,
+              "meanW": 302.90413754019534,
+              "comparisonNm": 0.0,
+              "gapJ": 3.0290413754019534
+            },
+            {
+              "ms": 25,
+              "startAfterS": 0.245,
+              "workJ": 7.550012628010282,
+              "angleRad": 0.1955285895048238,
+              "effectiveNm": 38.61334369122536,
+              "meanW": 302.0005051204113,
+              "comparisonNm": 0.0,
+              "gapJ": 7.550012628010282
+            },
+            {
+              "ms": 50,
+              "startAfterS": 0.23275,
+              "workJ": 14.93014334910295,
+              "angleRad": 0.3883647474213438,
+              "effectiveNm": 38.44361118828577,
+              "meanW": 298.60286698205897,
+              "comparisonNm": 0.0,
+              "gapJ": 14.93014334910295
+            }
+          ],
+          "gaps": [
+            {
+              "ms": 10,
+              "startAfterS": 0.30675,
+              "workJ": 2.2571809802711424,
+              "angleRad": 0.0423472075578479,
+              "effectiveNm": 53.301766762017245,
+              "meanW": 225.71809802711425,
+              "comparisonNm": 40,
+              "gapJ": 0.5632926779572265
+            },
+            {
+              "ms": 25,
+              "startAfterS": 0.3,
+              "workJ": 5.524377952242511,
+              "angleRad": 0.10370089968880399,
+              "effectiveNm": 53.272227809214925,
+              "meanW": 220.97511808970043,
+              "comparisonNm": 40,
+              "gapJ": 1.3763419646903516
+            },
+            {
+              "ms": 50,
+              "startAfterS": 0.28500000000000003,
+              "workJ": 11.1075796833177,
+              "angleRad": 0.2146452000568955,
+              "effectiveNm": 51.74855846007011,
+              "meanW": 222.151593666354,
+              "comparisonNm": 40,
+              "gapJ": 2.52177168104188
+            }
+          ]
+        }
+      }
+    },
+    {
+      "kg": 120,
+      "dt": 0.000125,
+      "traceHash": "0bb76337b6adca1387eacc80372c82c17e62e68e34b7a9053ad9fa6e30646cf8",
+      "numerical": true,
+      "sides": {
+        "left": {
+          "workJ": 52.53539839459404,
+          "angleRad": 2.5550491257592283,
+          "frictionErrorJ": 4.336808689942018e-19,
+          "peaks": [
+            {
+              "ms": 10,
+              "startAfterS": 0.25175000000000003,
+              "workJ": 3.0271965813441555,
+              "angleRad": 0.07866642358573958,
+              "effectiveNm": 38.48143138279032,
+              "meanW": 302.71965813441557,
+              "comparisonNm": 0.0,
+              "gapJ": 3.0271965813441555
+            },
+            {
+              "ms": 25,
+              "startAfterS": 0.245,
+              "workJ": 7.545323738371468,
+              "angleRad": 0.19540716880935102,
+              "effectiveNm": 38.61334148765577,
+              "meanW": 301.8129495348587,
+              "comparisonNm": 0.0,
+              "gapJ": 7.545323738371468
+            },
+            {
+              "ms": 50,
+              "startAfterS": 0.232625,
+              "workJ": 14.920307013839501,
+              "angleRad": 0.38842797066026125,
+              "effectiveNm": 38.41203039131689,
+              "meanW": 298.40614027679,
+              "comparisonNm": 0.0,
+              "gapJ": 14.920307013839501
+            }
+          ],
+          "gaps": [
+            {
+              "ms": 10,
+              "startAfterS": 0.306625,
+              "workJ": 2.2586056964549557,
+              "angleRad": 0.042401159124246926,
+              "effectiveNm": 53.26754605544218,
+              "meanW": 225.86056964549556,
+              "comparisonNm": 40,
+              "gapJ": 0.5625593314850788
+            },
+            {
+              "ms": 25,
+              "startAfterS": 0.3,
+              "workJ": 5.517106622727365,
+              "angleRad": 0.10356486451317078,
+              "effectiveNm": 53.271991892827046,
+              "meanW": 220.6842649090946,
+              "comparisonNm": 40,
+              "gapJ": 1.374512042200534
+            },
+            {
+              "ms": 50,
+              "startAfterS": 0.28500000000000003,
+              "workJ": 11.093503990194732,
+              "angleRad": 0.21437758888777353,
+              "effectiveNm": 51.74749864363,
+              "meanW": 221.8700798038946,
+              "comparisonNm": 40,
+              "gapJ": 2.518400434683791
+            }
+          ]
+        },
+        "right": {
+          "workJ": 52.53539839459051,
+          "angleRad": 2.5550491257592287,
+          "frictionErrorJ": 4.336808689942018e-19,
+          "peaks": [
+            {
+              "ms": 10,
+              "startAfterS": 0.25175000000000003,
+              "workJ": 3.027196581344091,
+              "angleRad": 0.07866642358573792,
+              "effectiveNm": 38.48143138279031,
+              "meanW": 302.7196581344091,
+              "comparisonNm": 0.0,
+              "gapJ": 3.027196581344091
+            },
+            {
+              "ms": 25,
+              "startAfterS": 0.245,
+              "workJ": 7.545323738371304,
+              "angleRad": 0.19540716880934686,
+              "effectiveNm": 38.61334148765575,
+              "meanW": 301.8129495348522,
+              "comparisonNm": 0.0,
+              "gapJ": 7.545323738371304
+            },
+            {
+              "ms": 50,
+              "startAfterS": 0.232625,
+              "workJ": 14.920307013839079,
+              "angleRad": 0.38842797066025087,
+              "effectiveNm": 38.41203039131683,
+              "meanW": 298.40614027678157,
+              "comparisonNm": 0.0,
+              "gapJ": 14.920307013839079
+            }
+          ],
+          "gaps": [
+            {
+              "ms": 10,
+              "startAfterS": 0.306625,
+              "workJ": 2.25860569645441,
+              "angleRad": 0.042401159124236705,
+              "effectiveNm": 53.26754605544215,
+              "meanW": 225.860569645441,
+              "comparisonNm": 40,
+              "gapJ": 0.5625593314849417
+            },
+            {
+              "ms": 25,
+              "startAfterS": 0.3,
+              "workJ": 5.517106622725976,
+              "angleRad": 0.10356486451314488,
+              "effectiveNm": 53.271991892826954,
+              "meanW": 220.68426490903903,
+              "comparisonNm": 40,
+              "gapJ": 1.3745120422001804
+            },
+            {
+              "ms": 50,
+              "startAfterS": 0.28500000000000003,
+              "workJ": 11.093503990192168,
+              "angleRad": 0.21437758888772568,
+              "effectiveNm": 51.7474986436296,
+              "meanW": 221.87007980384337,
+              "comparisonNm": 40,
+              "gapJ": 2.518400434683141
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "options": {
+    "staticExample": {
+      "name": "ATO-POB-S150",
+      "pairKg": 3.6,
+      "prices": {
+        "twoShort": {
+          "pairUsd": 299.72,
+          "newUsd": 1960.94,
+          "withPaidUsd": 2377.23,
+          "roomUsd": -377.23,
+          "beforeLimiterUsd": -119.23
+        },
+        "regular": {
+          "pairUsd": 299.72,
+          "newUsd": 1815.99,
+          "withPaidUsd": 2232.28,
+          "roomUsd": -232.28,
+          "beforeLimiterUsd": 25.72
+        },
+        "sale": {
+          "pairUsd": 299.72,
+          "newUsd": 1761.0,
+          "withPaidUsd": 2177.29,
+          "roomUsd": -177.29,
+          "beforeLimiterUsd": 80.71
+        }
+      },
+      "partialOverKg": 24.39011711,
+      "allowanceCaseKg": 25.56934,
+      "installedKg": null,
+      "totalUsd": null,
+      "additionalUsd": null,
+      "compatible": null
+    },
+    "serviceExample": {
+      "name": "Stromag NFF 4",
+      "pairKg": 20.8,
+      "prices": null,
+      "partialOverKg": 41.59011711,
+      "allowanceCaseKg": 42.76934,
+      "installedKg": null,
+      "totalUsd": null,
+      "additionalUsd": null,
+      "compatible": null
+    }
+  }
+}

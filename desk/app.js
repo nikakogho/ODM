@@ -2073,15 +2073,22 @@ function jointPanel(){
     <label for="joint-price">Rope price for the same 50 m inventory</label>
     <select id="joint-price"><option value="regular">200 ft · regular</option><option value="sale">200 ft · sale</option><option value="twoShort">2 × 150 ft · earlier</option></select>
     <div id="joint-result" aria-live="polite">${jointResult('regular')}</div>
-    <p>The partial weight exceeds ${j.partialOverKg.toFixed(2)} kg. Braking, cooling, integration, protection and review remain open. No purchase proposed.</p>
+    <p>Stopping performance, cooling, integration, protection and review remain open. No purchase proposed.</p>
+    ${source('stop-cost.md','Why holding and stopping differ')}
   </section>`;
 }
 function jointResult(key){
   const j=data['joint-cost'],r=j.rows[key];
+  const examples=data['stop-cost'].options,hold=examples.staticExample,price=hold.prices[key];
   return `<div class="line fine"><span>Rope included below</span><b>${money(r.ropeUsd)}</b></div>
     <div class="line fine"><span>Listed new costs</span><b>${money(r.newUsd)}</b></div>
     <div class="line fine"><span>Including ${money(j.paidUsd)} paid</span><b>${money(r.withPaidUsd)}</b></div>
-    <p><strong>${money(Math.abs(r.roomUsd))} ${r.roomUsd<0?'over':'left against'} the historical ${money(c.target)} comparison.</strong> Counts one example harness and two limiter allowances. Complete cost unknown.</p>`;
+    <p><strong>${money(Math.abs(r.roomUsd))} ${r.roomUsd<0?'over':'left against'} the historical ${money(c.target)} comparison.</strong> Counts one example harness and two limiter allowances. Partial weight above ${j.partialOverKg.toFixed(2)} kg.</p>
+    <h3>What if we add two holding brakes?</h3>
+    <div class="line fine"><span>Pair at listed prices</span><b>+${money(price.pairUsd)}</b></div>
+    <div class="line fine"><span>Revised new costs</span><b>${money(price.newUsd)}</b></div>
+    <div class="line fine"><span>Including prior spending</span><b>${money(price.withPaidUsd)}</b></div>
+    <p><strong>${money(-price.roomUsd)} over.</strong> This adds ${hold.pairKg} kg. The price covers a static rating only. A separate example with a moving load rating adds ${examples.serviceExample.pairKg} kg instead. Its price is unknown.</p>`;
 }
 function budget(){
   const options=data['cost-options'];

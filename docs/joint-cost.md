@@ -32,7 +32,7 @@ The manufacturer lists CNY 1,199 per module. At the [14 December 2026 ECB rates]
 
 The [previous calculation](line-inventory.md) charged two packages because 150 ft falls short of the 50 m in the model. [Petzl](https://www.petzl.com/US/en/Professional/Ropes/AXIS-11-mm?sfdcIFrameOrigin=null) also lists a 200 ft version. [OmniProGear](https://www.omniprogear.com/Petzl-Axis-p/pr074aa06.htm) displays both prices for R074AA06. This is a quantity comparison only. It assumes 60.96 m of stock can cover the same 50 m. No allowance for specific terminations, site layout or extra line is verified. The sale, availability, freight and taxes are uncertain.
 
-**What would have to change?** Even setting aside the entire limiter price in the sale case leaves $380.43 for those functions and all gaps. The earlier $727.10 brake pair alone would exceed that by $346.67. This single listing is neither a market minimum nor a matched part. The next decision is whether a documented alternative can cover the stopping and holding duties within a defensible cost and mass. Keep these functions in scope even if their implementation changes.
+**What would have to change?** Even setting aside the entire limiter price in the sale case leaves $380.43 for those functions and all gaps. The earlier $727.10 brake pair alone would exceed that by $346.67. This single listing is neither a market minimum nor a matched part. The [stopping and holding comparison](stop-cost.md) checks two examples against that gap. Keep these functions in scope even if their implementation changes.
 
 ## Weight remains uncertain
 
