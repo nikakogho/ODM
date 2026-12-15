@@ -2196,6 +2196,22 @@ function budgetPosition(total){
 function roomExamples(){
   return [...data['harness-room'].examples,...data['brake-options'].examples];
 }
+function layoutSplit(example,room){
+  const {ledger,trials}=data['layout-split'];
+  const rows=ledger.cases.filter(r=>r.name===example.name);
+  if(!rows.length)return '';
+  const short=trials.filter(r=>r.kg===120&&r.profile==='short');
+  return `<details id="layout-split">
+    <summary>What changes with a ${ledger.wornKg} kg full-body reference?</summary>
+    <p>One TECHNIC M/L is counted below the waist as a weight comparison. Custom weight and fit remain unknown. Prices above still exclude the harness.</p>
+    ${rows.map(r=>`<div class="line fine"><span>${r.source==='catalogue'?'Catalogue':'Seller'} · overall</span><b>${room(r.wornRoomKg)}</b></div>`).join('')}
+    ${example.name===ledger.cases[0].name?`<h3>Which edge of the foot stays down?</h3>
+      <p>Shorter drawing, 120 kg wearer. Without friction, the feet here carry just ${short[0].floor995N.toFixed(2)} N. Only the split of the same 30 kg of gear changes.</p>
+      ${short.map(r=>`<div class="line fine"><span>${Number(r.lowerGearKg.toFixed(3))} kg below</span><b>${esc(r.edge995)} edge</b></div>`).join('')}
+      <p>With simulated friction, both the 7.01 and 8.041 kg cases still use the front edge here. They differ when only ${short[0].floor999N.toFixed(2)} N remains on the feet. This is static balance. Motion and actual fit are untested.</p>`:''}
+    ${source('layout-split.md','See the full-body weight comparison')}
+  </details>`;
+}
 function harnessRoom(key,index){
   const study=data['harness-room'],example=roomExamples()[index],row=example.costs[key],base=study.base[key];
   const room=kg=>Math.abs(kg).toFixed(2)+' kg '+(kg<0?'over':'left');
@@ -2239,6 +2255,7 @@ function harnessRoom(key,index){
     </div></div>
     ${example.sellerUnitKg!=null?`<p>Compared with ${esc(data['brake-options'].reference)}, this pair lists for ${money(example.savingUsd)} less and adds ${example.extraKg.toFixed(2)} kg by catalogue weight. The seller’s ${example.sellerUnitKg} kg per brake conflicts with the manufacturer’s table.</p>`:
       index===0?'<p>Two cheaper listings exceed the weight allowance above the waist before adding a harness. Select a BFK457 example to compare.</p>':''}
+    ${layoutSplit(example,room)}
     ${source('brake-options.md','Compare the cheaper listings')} · ${source('harness-room.md','Cost and weight assumptions')}
   </div>`;
 }

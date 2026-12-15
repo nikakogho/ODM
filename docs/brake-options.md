@@ -22,7 +22,7 @@ The [30 kg scenario](line-inventory.md) allows 22.99 kg above and 7.01 kg below 
 - KABEA showed [Basic](https://www.becker-antriebstechnik.org/bfk457-12-basic-spring-applied-brake.html) at EUR 245.52 and [Compact](https://www.becker-antriebstechnik.org/bfk457-12-compact-spring-applied-brake.html) at EUR 278.07 each. Both displayed zero stock, multiple torque choices, shipping extra and 1 kg per item. Basic's description says size 10 despite the size 12 title and code. The prices precede configuration. Neither establishes an available matched quote. We used the manufacturer's version-specific weights and kept the seller conflict visible. The [older 12N weight conflict](harness-room.md) also remains open.
 - The [Precima FDB ranges, page 2](https://www.precima.de/system/files/2025-10/fdb-english.pdf#page=2) span 8–30 Nm for size 13 and 17–60 Nm for size 15. The chart alone did not yield a matched price and mass. No claim about the whole market follows from this shortlist.
 
-**Next decision.** Compare the split used in motion studies with the distribution implied by the actual item ledger, including a worn full-body reference. Keep the power allowance distinct from the listed battery mass. Check whether reducing or redistributing mass changes which cases deserve another simulation.
+The [full-body weight comparison](layout-split.md) checks the split against one worn reference, separates the power allowance from the battery listing and tests the effect of moving weight between segments.
 
 Only a virtual comparison. No hardware selected. Installed weight, custom fit, mounting, controls, cooling, protection, recovery, independent review, delivery, taxes and complete cost remain open. No human use is authorised.
 

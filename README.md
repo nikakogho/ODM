@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Two cheaper brake listings both add weight](docs/brake-options.md).** The lower listing would bring the regular-rope subtotal to $2,140.63 before a custom harness. The partial gear would already exceed the simulated allowance above the waist by 1.37 kg. The listing conflicts on size and weight. Next, check the assumed weight split against the full-body layout.
+**[The lighter catalogue example leaves 1.42 kg for missing equipment](docs/layout-split.md)** after one reference harness within the 30 kg assumption. The seller weight would put it 3.58 kg over. In 36 static comparisons, moving weight lower changed foot contact for the shorter drawing at 120 kg just before unloading. Next, check this pair in motion.
+
+**[Two cheaper brake listings both add weight](docs/brake-options.md).** The lower listing would bring the regular-rope subtotal to $2,140.63 before a custom harness. The partial gear would already exceed the simulated allowance above the waist by 1.37 kg. The listing conflicts on size and weight.
 
 **[The custom harness and all remaining work share $514.66](docs/harness-room.md)** before the approximate $3,000 stretch figure in the regular rope and smaller service brake example. That example already includes $2,069.05 in listed new costs and $416.29 spent. Without any harness, partial gear weighs 26.86 or 31.86 kg depending on the brake weight source. Try the [budget comparison](http://127.0.0.1:8765/#budget).
 

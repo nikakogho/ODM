@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Two cheaper brake examples both add weight.",
-  "brief": "The lower listing would bring the subtotal to $2,141 before a harness. That example already exceeds the upper weight allowance by 1.37 kg. Next, check how the full-body layout divides the weight.",
+  "focus": "The lighter estimate leaves 1.42 kg after one full-body harness.",
+  "brief": "The seller weight puts the same example 3.58 kg over instead. Moving weight lower changed foot contact just before the feet unloaded in one static case. Next, check whether that matters in motion.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 407,
+      "title": "Does moving weight lower change how the feet unload in motion?",
+      "owner": 2,
+      "state": "Next",
+      "source": "layout-split.md",
+      "ask": "",
+      "finding": "With friction at 0.30, both splits still used the front edge at 7.35 N of floor support. At 1.47 N the lower-heavy case used the rear edge. The small static change may disappear in motion.",
+      "next": "Compare the 120 kg short drawing at 7.01 and 8.04066 kg below with the same 30 kg total. Recompute initial balance and transfer reference for each. Reproduce the original first, then compare contact, remaining floor load and lift-off across two time steps. Stop after this pair or the first failed model check."
+    },
+    {
       "id": 406,
       "title": "Does the simulated weight split represent the full-body layout?",
       "owner": 1,
-      "state": "Next",
-      "source": "brake-options.md",
+      "state": "Done",
+      "source": "layout-split.md",
       "ask": "",
-      "finding": "The Basic example has 0.74 kg left overall. Moving weight alone cannot fit even the 1.725 kg commercial reference in that space. The 12N catalogue case has 3.14 kg left. Custom mass is unknown.",
-      "next": "Reconcile the item ledger with the simulated 22.99 kg above and 7.01 kg below. Compare one worn full-body reference and the unknown custom case. Separate the battery listing from the power allowance. Stop at the first defensible distribution for a virtual rerun or quantify the mass reduction still needed."
+      "finding": "With a 1.725 kg reference, the prior split leaves 1.031 kg above and 0.385 kg below using the 12N catalogue mass. The Basic pair still exceeds the upper allocation even at the lower battery and drive limits. Custom weight is unknown.",
+      "next": "Keep the 7.01 kg lower allocation as a control. At 120 kg on the shorter drawing, shifting 1.031 kg down changed the last foot contact in static balance. Check the moving transfer before drawing a design conclusion."
     },
     {
       "id": 405,
@@ -4084,6 +4094,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 406,
+      "text": "Reconciled harness, roller, line and battery assumptions. Compared four weight splits across nine body cases. Repeated the single near-unloaded edge change with friction on two grids. The difference persisted at 1.47 N. No installed weight or fit established."
+    },
     {
       "date": "2026-12-15",
       "id": 405,
