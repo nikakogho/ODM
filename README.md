@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[One starting request got all six models off the floor](docs/shared-pickup.md).** We ran the shorter and taller drawings at 60 and 120 kg through the full trip. All finished, but at 120 kg the floor delivered three to four times the earlier impulse during the first 50 ms of landing. Next we will compare a setting based on wearer mass alone.
+**[Broader fit is the next budget problem](docs/fit-budget.md).** The lowest two-size comparison reaches $2,197.56 including past spending before brakes and still excludes 403 of 5,428 heights. We will check whether another adjustable reference changes the tradeoff.
+
+We paused landing refinements. A [setting based on wearer mass](docs/mass-trip.md) reduced initial landing impulse at 120 kg and increased it at 60 kg compared with one shared setting. All eight simulations finished. The models still pressed against the wall.
 
 The [separate interruption test](docs/limited-stop.md) is incomplete. The [partial price with holding brakes](docs/stop-cost.md) is still $2,232.28.
 

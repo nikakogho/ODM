@@ -46,7 +46,7 @@ These figures use 0.25 ms steps. Both grids showed the same tradeoff. At 60 kg t
 
 ## Limits and next decision
 
-Keep one relative request as a candidate for ascent only. Compare requests chosen by wearer mass alone, using the middle drawing at each mass as the reference. Check whether they avoid the higher landing impulse without needing a separate setting for each foot geometry. Retain failures, wall pressure, renewed loss of floor contact and final support as separate outcomes.
+The [mass-only comparison](mass-trip.md) used the middle drawing at each mass as the reference. It lowered landing impulse at 120 kg and raised it at 60 kg compared with the shared setting. We retained both approaches and paused further tuning.
 
 These cases vary sole geometry. They do not vary torso inertia at a fixed mass or demonstrate physical adjustment, a transition from slack, sensor accuracy, power-loss recovery or human suitability.
 

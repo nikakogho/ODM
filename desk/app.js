@@ -208,9 +208,12 @@ function pickupStudy(){
     <p>Each model starts balanced with tension in the lines. All three motions take in the same amount of line. These ranges cover the first three seconds on three drawings at two time steps.</p>
     ${results}
     <p>One motion brought the release times closer together but drew more energy. We kept the original pause midway for the full trip to isolate the effect of changing the starting request.</p>
-    <table><thead><tr><th>Full trip</th><th>Impulse</th><th>Floor error</th></tr></thead>
-    <tbody>${trips.map(r=>`<tr><th scope="row">${r.kg} kg · ${r.profile==='short'?'Shorter':'Taller'}</th><td>${r.impulseNs==null?'—':r.impulseNs.toFixed(2)+' N·s'}</td><td>${r.errorN==null?'Incomplete':r.errorN.toFixed(1)+' N'}</td></tr>`).join('')}</tbody></table>
-    <p>Impulse adds up floor force over the first 50 ms of landing. At 120 kg it was 3–4 times the earlier value. Floor error compares foot load with the start over the final second. This table uses the finer time step.</p>
+    <h3>What changed at landing?</h3>
+    <p>Floor impulse adds up the force on the feet over the first 50 ms of contact. The table compares one shared setting, a setting by wearer mass and a setting for each drawing. Values are in N·s on the finer time step.</p>
+    <table><thead><tr><th>Drawing</th><th>Shared</th><th>Mass</th><th>Individual</th></tr></thead>
+    <tbody>${trips.map(r=>`<tr><th scope="row">${r.kg} kg · ${r.profile==='short'?'Shorter':'Taller'}</th><td>${r.impulseNs.toFixed(2)}</td><td>${r.massNs.toFixed(2)}</td><td>${r.individualNs.toFixed(2)}</td></tr>`).join('')}</tbody></table>
+    <p>The mass setting lowered impulse at 120 kg and raised it at 60 kg. All cases still assume a balanced start with taut lines.</p>
+    ${source('mass-trip.md','Compare all three returns')}
     ${source('shared-pickup.md','How we tested one starting request')}
   </details>`;
 }
@@ -2134,6 +2137,18 @@ function jointPanel(){
     ${source('stop-cost.md','Why holding and stopping differ')}
   </section>`;
 }
+function fitBudget(key){
+  const rows=data['fit-budget'].rows.filter(r=>r.rope===key&&r.family==='EXPERT');
+  const two=rows.find(r=>r.count===2);
+  return `<div class="system-screen" id="fit-budget">
+    <h3>What if we need more sizes?</h3>
+    <p>The EXPERT harnesses share one drive pair and battery. Prices exclude brakes. “Outside” counts how many of the 5,428 measured heights fall outside all sizes in that row.</p>
+    <table><thead><tr><th>Sizes</th><th>Outside</th><th>New</th><th>With paid</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr><th scope="row">${r.count}</th><td>${r.outside.toLocaleString('en-US')}</td><td>${money(r.listedNewUsd)}</td><td>${money(r.listedWithPaidUsd)}</td></tr>`).join('')}</tbody></table>
+    <p>With two sizes and the holding brakes above, we are <strong>${money(-two.beforeDriveWithHoldingUsd)} over</strong> the historical comparison even if we remove the new drives from the price. This includes past spending. Fit remains unverified.</p>
+    ${source('fit-budget.md','See both harness families and assumptions')}
+  </div>`;
+}
 function jointResult(key){
   const j=data['joint-cost'],r=j.rows[key];
   const examples=data['stop-cost'].options,hold=examples.staticExample,price=hold.prices[key];
@@ -2145,7 +2160,8 @@ function jointResult(key){
     <div class="line fine"><span>Pair at listed prices</span><b>+${money(price.pairUsd)}</b></div>
     <div class="line fine"><span>Revised new costs</span><b>${money(price.newUsd)}</b></div>
     <div class="line fine"><span>Including prior spending</span><b>${money(price.withPaidUsd)}</b></div>
-    <p><strong>${money(-price.roomUsd)} over.</strong> This adds ${hold.pairKg} kg. The price covers a static rating only. A separate example with a moving load rating adds ${examples.serviceExample.pairKg} kg instead. Its price is unknown.</p>`;
+    <p><strong>${money(-price.roomUsd)} over.</strong> This adds ${hold.pairKg} kg. The price covers a static rating only. A separate example with a moving load rating adds ${examples.serviceExample.pairKg} kg instead. Its price is unknown.</p>
+    ${fitBudget(key)}`;
 }
 function budget(){
   const options=data['cost-options'];
