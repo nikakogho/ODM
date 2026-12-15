@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${supportRadii()}
       ${spansReplay()}
       ${bendsReplay()}
       ${gripReplay()}
@@ -2506,6 +2507,28 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function supportRadii(){
+  const d=data['nine-radii'];
+  if(!d)return '';
+  const rows=d.rows.map(({radius,worst},i)=>{
+    const y=17+i*26;
+    return `<text x="0" y="${y}">${radius} mm</text>
+      <rect x="65" y="${y-11}" width="${200*worst/d.rows.at(-1).worst}" height="12"
+        rx="2" fill="${radius>=d.margin?'#a84a24':'#147268'}"/>
+      <text x="320" y="${y}" text-anchor="end">${worst}</text>`;
+  }).join('');
+  return `<details id="nine-radii" class="source-list">
+    <summary>What happens when the supports have thickness?</summary>
+    <p>We drew a tube around each support and varied its radius. Each row shows the most blocked positions in any of four ways of drawing the hands, out of ${d.positions.toLocaleString('en-US')} positions across two climbs.</p>
+    <figure class="twist-chart">
+      <figcaption>Simulated radius and blocked positions</figcaption>
+      <svg viewBox="0 0 326 156" role="img" aria-label="${d.rows.map(v=>v.radius+' mm, '+v.worst+' blocked').join('. ')}">${rows}</svg>
+    </figure>
+    <p>At 10 mm, the worst case has 22 right-hand conflicts near the lower wall contact and two wall crossings. The two largest radii also put a bend through the wall. These are virtual comparisons only.</p>
+    ${source('nine-radii.md','See the hand positions, wall checks and limits')}
+  </details>`;
+}
+
 function spansReplay(){
   const d=data['nine-spans'];
   if(!d)return '';
@@ -2528,7 +2551,7 @@ function spansReplay(){
       </svg>
     </figure>
     <p>We kept the upper connection in place. Moving it gave a lower count but put a bend ${(-moved.margin).toFixed(1)} mm through the virtual wall in one case.</p>
-    <p>These supports have no thickness in the drawing. The next check gives them width to see which conflicts return.</p>
+    <p>This earlier comparison treated each support as a line with no thickness.</p>
     ${source('nine-spans.md','See both alternatives and their limits')}
   </details>`;
 }

@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The revised paths cut the worst count from 130 blocked positions to six.",
-  "brief": "This comparison uses supports with no thickness. We kept the upper connection in place because moving it put a bend through the virtual wall. Next, give the supports width and check how many reaches they block.",
+  "focus": "Giving the supports thickness brought back hand conflicts.",
+  "brief": "At a simulated radius of 10 mm, the worst count rose from six to 24 blocked positions out of 46,311. Some drawings put the hand against the wall contact itself. Next, check how the result changes with stance.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 473,
+      "title": "Do the hand conflicts persist as the stance changes?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-radii.md",
+      "ask": "",
+      "finding": "The thickness comparison held the torso at one quarter support. Both recordings influenced the route choice.",
+      "next": "Replay the same poses at five support levels with the route fixed. Separate wall crossings from hand conflicts and track repeated frames. Stop when the comparison identifies whether the contact points or the intervening spans dominate."
+    },
+    {
       "id": 472,
       "title": "How much arm clearance remains when the supports have thickness?",
       "owner": 2,
-      "state": "Next",
-      "source": "nine-spans.md",
+      "state": "Done",
+      "source": "nine-radii.md",
       "ask": "",
-      "finding": "The revised paths have only been checked as centrelines. Two upper conflicts and several wall crossings remain.",
-      "next": "Measure arm clearance along each span for both endpoint conventions. Preserve the same poses, count lost wall clearance separately and check sensitivity to the mesh. Stop at a reproducible change in the conflict pattern."
+      "finding": "A 10 mm virtual radius left 22 right-hand conflicts and two wall crossings in the worst reconstruction. Six left-hand overlaps at the upper tip persisted under both endpoint conventions in other drawings.",
+      "next": "Keep the revised path for comparison. Changing only the bends cannot clear every pose at the same round endpoints."
     },
     {
       "id": 471,
@@ -4744,6 +4754,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 472,
+      "text": "A 10 mm virtual radius left 22 right-hand conflicts and two wall crossings in the worst reconstruction. Six left-hand overlaps at the upper tip persisted under both endpoint conventions in other drawings."
+    },
     {
       "date": "2026-12-15",
       "id": 471,

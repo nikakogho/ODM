@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Changing both paths reduced the worst count from 130 blocked positions to six](docs/nine-spans.md)** across four ways of drawing the hands. A competing route crossed the virtual wall. Next, test the retained path with finite support thickness.
+**[Giving the supports a simulated 10 mm radius raised the worst count from six blocked positions to 24](docs/nine-radii.md)** out of 46,311. Six positions overlap the upper contact itself in some hand drawings. Next, check whether the conflicts persist across different stances.
+
+[Changing both paths reduced the worst count from 130 to six with zero thickness](docs/nine-spans.md).
 
 [The previous comparison reduced the worst count from 403 to 130](docs/nine-bends.md).
 
