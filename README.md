@@ -12,7 +12,13 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The first storage layout failed even while standing.](docs/nine-reserve.md)** We counted the weight of the line but had left out the space to store it. Reserving [about 4.2 litres](docs/nine-volume.md) in two side blocks crossed the arms on all three drawings. [Open the model](http://127.0.0.1:8765/#turn-view) and hide the red blocks to compare. Check another location before extending the motion results.
+**[The closest storage layout still catches the hand.](docs/nine-location-link.md)** In the [viewer](http://127.0.0.1:8765/#turn-view), switch between Reach and Standing to see the difference. The chest volume overlaps hands or forearms in two or three of 51 samples per drawing. The [same crossings recur on adjacent frames](docs/nine-hand-review.md). Some of those free-space turns would cross the wall if the hip stayed at its initial position. Check the moving geometry before treating them as part of the climb.
+
+[Storage size uncertainty](docs/nine-packspace.md) · [Five original locations](docs/nine-place.md) · [Height and motion comparisons](docs/nine-elevation.md) · [Standing balance](docs/nine-raised-balance.md)
+
+## Earlier storage comparison
+
+**[The first storage layout failed even while standing.](docs/nine-reserve.md)** We counted the weight of the line but had left out the space to store it. Reserving [about 4.2 litres](docs/nine-volume.md) in two side blocks crossed the arms on all three drawings. [Open the model](http://127.0.0.1:8765/#turn-view) and hide the red blocks to compare. The side blocks remain in the viewer as a comparison.
 
 [The same drawings without storage](docs/nine-profile-link.md) cleared all 51 poses. The tall model completed the return at [90 kg](docs/nine-mid.md) with its feet briefly off the floor for 43–44 ms. A [separate chest change](docs/nine-chest-turn.md) recovered one more survey drawing. A [smaller inventory](docs/nine-line-cost.md) could save $65, but the remaining costs and storage layout are unresolved.
 

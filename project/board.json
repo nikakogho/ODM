@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The model counts the line’s weight but leaves out its storage space.",
-  "brief": "We tested two side blocks to represent about 4.2 litres of stored line. They crossed both arms on all three drawings, even while standing. We ruled out this placement. The next check compares other locations.",
+  "focus": "The chest layout cleared standing but caught the moving hand.",
+  "brief": "Raising the storage box cut conflicts to 2 or 3 of 51 poses per drawing. The overlaps also appear in neighbouring frames. We need to check which reaches occur on the simulated climb before choosing a layout.",
   "roles": [
     {
       "name": "Project lead",
@@ -31,24 +31,154 @@
   ],
   "tasks": [
     {
-      "id": 551,
+      "id": 564,
+      "owner": 4,
+      "state": "Next",
+      "ask": "",
+      "source": "nine-hand-review.md",
+      "title": "Which reaches are compatible with the simulated wall?",
+      "finding": "The independent turn samples can put the hand or body through the wall at the original joint position.",
+      "next": "Compare sampled reaches with the range of joint positions and angles in the recorded climb. Report compatibility bounds without inventing a synchronized motion."
+    },
+    {
+      "id": 565,
       "owner": 1,
       "state": "Next",
       "ask": "",
-      "source": "nine-reserve.md",
+      "source": "nine-elevation.md",
+      "title": "Is there room for storage outside the hand path?",
+      "finding": "The hand crossings recur over consecutive frames. The space left by the recorded reaches has not been mapped.",
+      "next": "Map swept free space for the torso across original poses and neighbouring frames before testing another shape. Preserve the larger volume uncertainty."
+    },
+    {
+      "id": 563,
+      "owner": 5,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-raised-balance.md",
+      "title": "Would the chest location retain standing balance?",
+      "finding": "All 162 sampled balance checks passed after moving the reserve mass to the upper segment. Hand and forearm conflicts remained.",
+      "next": "Separate this result from any loaded return."
+    },
+    {
+      "id": 562,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-location-link.md",
+      "title": "Can we see the hand crossing?",
+      "finding": "The Reach view shows a recorded left-hand crossing on all three drawings and all six placements can be compared there.",
+      "next": "Keep the crossing visible as the reference case."
+    },
+    {
+      "id": 561,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-hand-review.md",
+      "title": "Are the hand conflicts sampling errors?",
+      "finding": "All seven drawing and pose failures repeated on adjacent frames. Every short and tall hit also occurred in a pose that exceeded the fixed wall.",
+      "next": "Compare against a moving wall-relative test without deleting free-space failures."
+    },
+    {
+      "id": 560,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-location-link.md",
+      "title": "Does the viewer match each recorded conflict?",
+      "finding": "The viewer identifies which parts overlap in each displayed pose and counts all 51 poses independently.",
+      "next": "Keep wall and frame checks separate from the displayed body."
+    },
+    {
+      "id": 559,
+      "owner": 1,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-elevation.md",
+      "title": "Can raising the storage volume clear the arms?",
+      "finding": "All 20 front comparisons cleared standing but failed in motion. The compact chest layout had 3, 2 and 2 conflicts across the three drawings.",
+      "next": "Keep this rejected comparison for further tests of hand motion."
+    },
+    {
+      "id": 558,
+      "owner": 1,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-follow.md",
+      "title": "Does moving the box with the torso help?",
+      "finding": "Following the torso eliminated trunk overlaps but introduced pelvis, thigh and waist conflicts.",
+      "next": "Retain the original pelvis comparison."
+    },
+    {
+      "id": 557,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-space-scale.md",
+      "title": "Can less volume rescue a failed location?",
+      "finding": "Even at 3.29 litres, the best of the initial placements still conflicted in 31 of 51 poses on one drawing. Larger volumes never removed a conflict.",
+      "next": "Prioritise motion and placement over smaller inventory."
+    },
+    {
+      "id": 556,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-turn-view.md",
+      "title": "Can the first storage layouts be compared on screen?",
+      "finding": "The same three drawings now show the original side blocks and four equal-volume front and rear alternatives.",
+      "next": "Keep the pose and viewing angle distinct."
+    },
+    {
+      "id": 555,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-space-audit.md",
+      "title": "Do the pose checks represent the wall correctly?",
+      "finding": "With the joint fixed at its initial position, 27 short and 40 tall poses would cross the wall. Even the remaining poses expose front conflicts.",
+      "next": "Keep free movement and wall-constrained motion distinct."
+    },
+    {
+      "id": 554,
+      "owner": 3,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-packspace.md",
+      "title": "What do published storage capacities suggest?",
+      "finding": "Three manufacturer examples imply 11.64 to 17.02 litres as comparison cases. One example added to the historical subtotal would bring it to $2,550.29 or more including past spending.",
+      "next": "Retain the 4.24 litre ideal and larger comparisons. Installed capacity and price remain unknown."
+    },
+    {
+      "id": 553,
+      "owner": 4,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-frame-store.md",
+      "title": "Which storage volumes meet the frame?",
+      "finding": "The wide rear block intersects two frame segments on all four endpoint cases. The other placements still fail separate pose checks.",
+      "next": "Retain the frame exclusions for any new placement."
+    },
+    {
+      "id": 551,
+      "owner": 1,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-place.md",
       "title": "Can another location clear the arms and the rear equipment?",
-      "finding": "The first storage test failed even at rest. Narrower total width alone would not prove clearance.",
-      "next": "Compare a small set of alternative virtual storage shapes and locations at fixed volume. Check standing first, then all poses and both meshes on surviving cases."
+      "finding": "All five storage layouts crossed the body, harness or equipment during a turn. Only the front pair of alternatives cleared standing.",
+      "next": "Keep the five layouts as controls."
     },
     {
       "id": 552,
       "owner": 5,
-      "state": "Next",
+      "state": "Done",
       "ask": "",
-      "source": "nine-reserve-moment.md",
+      "source": "nine-placebalance.md",
       "title": "Would a better storage location still pass the balance check?",
-      "finding": "The present comparison covers only the rejected side blocks.",
-      "next": "Apply the unchanged-mass check to any surviving alternative. Preserve arm, equipment and frame conflicts before another loaded run."
+      "finding": "The front and side layouts passed standing balance across 60 to 120 kg. Both rear layouts lost the short drawing at 60 kg.",
+      "next": "Keep the storage mass in the segment where it moves."
     },
     {
       "id": 550,
@@ -5552,6 +5682,71 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 563,
+      "text": "All 162 sampled balance checks passed after moving the reserve mass to the upper segment. Hand and forearm conflicts remained."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 562,
+      "text": "The Reach view shows a recorded left-hand crossing on all three drawings and all six placements can be compared there."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 561,
+      "text": "All seven drawing and pose failures repeated on adjacent frames. Every short and tall hit also occurred in a pose that exceeded the fixed wall."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 560,
+      "text": "The viewer identifies which parts overlap in each displayed pose and counts all 51 poses independently."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 559,
+      "text": "All 20 front comparisons cleared standing but failed in motion. The compact chest layout had 3, 2 and 2 conflicts across the three drawings."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 558,
+      "text": "Following the torso eliminated trunk overlaps but introduced pelvis, thigh and waist conflicts."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 557,
+      "text": "Even at 3.29 litres, the best of the initial placements still conflicted in 31 of 51 poses on one drawing. Larger volumes never removed a conflict."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 556,
+      "text": "The same three drawings now show the original side blocks and four equal-volume front and rear alternatives."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 555,
+      "text": "With the joint fixed at its initial position, 27 short and 40 tall poses would cross the wall. Even the remaining poses expose front conflicts."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 554,
+      "text": "Three manufacturer examples imply 11.64 to 17.02 litres as comparison cases. One example added to the historical subtotal would bring it to $2,550.29 or more including past spending."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 553,
+      "text": "The wide rear block intersects two frame segments on all four endpoint cases. The other placements still fail separate pose checks."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 552,
+      "text": "The front and side layouts passed standing balance across 60 to 120 kg. Both rear layouts lost the short drawing at 60 kg."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 551,
+      "text": "All five storage layouts crossed the body, harness or equipment during a turn. Only the front pair of alternatives cleared standing."
+    },
     {
       "date": "2026-12-15",
       "id": 550,

@@ -2577,17 +2577,27 @@ function turnPreview(){
     <div>
       <div class="eyebrow">Full-body model &middot; Fit study</div>
       <h2 id="turn-heading">Where could the line go?</h2>
-      <p>The red blocks show one rejected storage layout. Try another pose or hide the blocks to see the orange hip panel and teal equipment boxes.</p>
+      <p>Compare six ways to set aside 4.24 litres for the line. Watch the left hand during the reach. Hiding a part changes the view only.</p>
+      <label class="turn-profile">Storage test
+        <select id="turn-position">
+          <option value="raised">Chest · follows torso</option>
+          <option value="front-compact">Front · compact</option>
+          <option value="front-wide">Front · wide</option>
+          <option value="sides">Both sides</option>
+          <option value="rear-compact">Back · compact</option>
+          <option value="rear-wide">Back · wide</option>
+        </select>
+      </label>
       <label class="turn-profile">Body drawing
         <select id="turn-shape">${data['nine-profile-link'].map(p=>
           `<option value="${p.shape}" ${p.shape==='tall'?'selected':''}>${p.shape[0].toUpperCase()+p.shape.slice(1)} · ${p.statureMm/10} cm</option>`).join('')}
         </select>
       </label>
       <div class="turn-poses" role="group" aria-label="Model pose">
-        ${['Standing','Left turn','Right turn'].map((label,i)=>`<button type="button" data-pose="${i}" aria-pressed="${i===0}">${label}</button>`).join('')}
+        ${['Standing','Left turn','Right turn','Reach'].map((label,i)=>`<button type="button" data-pose="${i}" aria-pressed="${i===3}">${label}</button>`).join('')}
       </div>
       <div class="turn-controls">
-        <label>Rotate view <input type="range" min="-180" max="180" value="36" aria-label="Rotate view in degrees"></label>
+        <label>Rotate view <input type="range" min="-180" max="180" value="-140" aria-label="Rotate view in degrees"></label>
         <label><input id="turn-equipment" type="checkbox" checked> Show equipment</label>
         <label><input id="turn-reserve" type="checkbox" checked> Show storage test</label>
       </div>
@@ -2598,7 +2608,9 @@ function turnPreview(){
     </div>
     <div>
       <div id="turn-clash" role="status"></div>
-      <div id="turn-reading" aria-live="polite"></div>
+      <details class="source-list"><summary>Earlier results without storage</summary>
+        <div id="turn-reading" aria-live="polite"></div>
+      </details>
       <details class="source-list"><summary>How many of 128 separate drawings passed?</summary>
       <table><thead><tr><th>Panel shape</th><th>First 27 poses</th><th>All 51</th></tr></thead>
       <tbody>${[['baseline','Original'],['right','Right curved'],['paired','Both curved']].map(([k,label])=>
@@ -2606,7 +2618,7 @@ function turnPreview(){
       <p>We added 24 right-turn poses to the original checks. Each drawing must clear every pose and pass the standing balance test at both gear weights.</p>
       <p>A separate chest change recovered one more drawing. It remains experimental. ${source('nine-chest-turn.md','Chest study')}</p>
       ${source('nine-turn-joint.md','Compare panel shapes')}</details>
-      <div class="motion-links">${source('nine-profile-link.md','Matched checks')}${source('nine-turn-view.md','Model details')}</div>
+      <div class="motion-links">${source('nine-location-link.md','Compare storage')}${source('nine-turn-view.md','Model details')}</div>
     </div>
   </section>`;
 }
@@ -2620,23 +2632,29 @@ async function mountTurnPreview(){
   const buttons=section.querySelectorAll('[data-pose]');
   try{
     const shape=section.querySelector('#turn-shape');
-    const reading=section.querySelector('#turn-reading');
-    turnAssets??=Promise.all(['/api/turn-view','/api/named-views','/api/reserve-view'].map(async url=>{
+    const reading=section.querySelector('#turn-reading'),where=section.querySelector('#turn-position');
+    const notice=section.querySelector('#turn-clash');
+    turnAssets??=Promise.all(['/api/turn-view','/api/named-views','/api/reserve-view','/api/position-view','/api/high-view'].map(async url=>{
       const r=await fetch(url);
       if(!r.ok)throw new Error('Unavailable turn data');
       return r.json();
     }));
-    const [middle,others,storage]=await turnAssets;
+    const [middle,others,storage,layouts,raised]=await turnAssets;
+    const variants={sides:storage,...layouts.variants,raised};
     const views={middle,...others};
     if(!section.isConnected)return;
-    let selected=0;
+    let selected=3;
     function paint(){
-      const pose=views[shape.value].poses[selected],w=canvas.width,h=canvas.height;
-      const meshes=pose.meshes.filter(m=>gear.checked||m.group!=='gear');
-      if(reserve.checked)meshes.push(...storage[shape.value][selected].meshes);
+      const reach=raised[shape.value][3],key=where.value;
+      const pose=selected===3?reach:views[shape.value].poses[selected],w=canvas.width,h=canvas.height;
+      const meshes=pose.meshes.filter(m=>m.group!=='reserve'&&(gear.checked||m.group!=='gear'));
+      const blocks=selected!==3?variants[key][shape.value][selected].meshes:
+        key==='raised'?reach.meshes.filter(m=>m.group==='reserve'):reach.alternatives[key];
+      if(reserve.checked)meshes.push(...blocks);
       const pixels=fitRender.draw(meshes,w,h,Number(angle.value)*Math.PI/180,.05);
       canvas.getContext('2d').putImageData(new ImageData(pixels,w,h),0,0);
-      canvas.setAttribute('aria-label',pose.label+', '+shape.value+' model, right hip panel curved, equipment '+(gear.checked?'visible':'hidden')+
+      canvas.setAttribute('aria-label',buttons[selected].textContent+', '+shape.value+' model, '+
+                          where.selectedOptions[0].textContent+', equipment '+(gear.checked?'visible':'hidden')+
                           ', storage test '+(reserve.checked?'visible':'hidden'));
     }
     function changeShape(){
@@ -2652,11 +2670,20 @@ async function mountTurnPreview(){
           'Finished with wall support':runs.every(r=>r.endS===22)?'Stopped at 22 s':'Checks incomplete';
         return `<tr><th scope="row">${kg} kg wearer</th><td class="${runs.every(r=>r.combined)?'finished':'stopped'}">${result}</td></tr>`;
       }).join('');
-      const count=data['nine-reserve'][p.shape];
-      section.querySelector('#turn-clash').innerHTML=reserve.checked?
-        `<strong>Storage conflicts in ${count} of 51 poses</strong><br>Both arms intersect the blocks even when standing. ${source('nine-reserve.md','See test')}`:
+      const result=data['nine-location-link'][p.shape][where.value],hits=result.hits[selected];
+      const parts=[...new Set(hits.map(label=>{
+        const [,kind,name]=label.split(' / ');
+        if(kind==='gear')return 'equipment';
+        if(kind==='harness')return 'harness';
+        return name==='Trunk'?'torso':name.replace(/^L /,'left ').replace(/^R /,'right ');
+      }))];
+      const visible=parts.length?'Overlap with '+parts.join(', ')+'.':'No overlap in this pose.';
+      const limit=result.minimumKg>60?' The standing test also failed at 60 kg.':
+        result.frameMm!==null&&result.frameMm<=0?' The rigid frame also overlaps.':'';
+      notice.innerHTML=reserve.checked?
+        `<strong>Storage conflicts in ${result.poses} of 51 poses</strong><br>${esc(visible+limit)} ${source(where.value==='raised'?'nine-elevation.md':'nine-place.md','See test')}`:
         `Storage is hidden. The original tests counted the weight without reserving ${source('nine-volume.md','space for the line')}.`;
-      reading.innerHTML=`<h3>Without the red blocks</h3>
+      reading.innerHTML=`<h3>Without storage</h3>
         <p>${clear?'No crossings in 51 poses.':'Crossings found.'} ${p.minimumKg.both===60?'Standing balance passed from 60 to 120 kg at both equipment weights.':'Standing balance needs review.'}</p>
         ${p.runs.length?`<table aria-label="Return with 30.51 kg of equipment"><tbody>${summary}</tbody></table>
           <p class="turn-note">Separate motion model with 30.51 kg of equipment. The feet briefly left the floor after landing.</p>`:
@@ -2666,9 +2693,14 @@ async function mountTurnPreview(){
     buttons.forEach(btn=>btn.onclick=()=>{
       selected=Number(btn.dataset.pose);
       buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-      paint();
+      changeShape();
     });
     angle.oninput=gear.onchange=paint;
+    where.onchange=()=>{
+      angle.value=where.value.startsWith('rear')||where.value==='sides'?36:-140;
+      reserve.checked=true;
+      changeShape();
+    };
     shape.onchange=reserve.onchange=changeShape;
     changeShape();
     canvas.hidden=false;

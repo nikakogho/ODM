@@ -15,7 +15,7 @@ class DeskTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.folder = Path(tmp.name)
-        for name in ('board', 'nine-reserve-view', 'nine-named-views', 'nine-turn-view', 'motion-replay', 'tilt-replay', 'span-replay', *server.TABLES):
+        for name in ('board', 'nine-high-view', 'nine-position-view', 'nine-reserve-view', 'nine-named-views', 'nine-turn-view', 'motion-replay', 'tilt-replay', 'span-replay', *server.TABLES):
             path = server.DATA / (name + '.json')
             (self.folder / path.name).write_bytes(path.read_bytes())
         override = patch.object(server, 'DATA', self.folder)
@@ -65,6 +65,28 @@ class DeskTests(unittest.TestCase):
             self.assertGreater(held['minFloorPercent'],99)
             self.assertEqual(stop['freeMs'],held['freeMs'])
         self.assertEqual({round(r['gearKg'],2) for r in rows},{30.51})
+
+    def test_position_overlay(self):
+        position = json.loads(self.request('/api/position-view')[1])['variants']
+        high = json.loads(self.request('/api/high-view')[1])
+        expected = {'front-wide','front-compact','rear-wide','rear-compact'}
+        self.assertEqual(set(position),expected)
+        for name,records in self.data['nine-location-link'].items():
+            self.assertEqual(set(records),expected|{'sides','raised'})
+            self.assertEqual(records['sides']['poses'],self.data['nine-reserve'][name])
+            self.assertEqual(records['raised']['poses'],3 if name=='short' else 2)
+            self.assertIn('C / body / L hand',records['raised']['hits'][3])
+            self.assertEqual(records['raised']['hits'][:3],[[],[],[]])
+            self.assertIsNone(records['raised']['minimumKg'])
+            self.assertEqual([p['id'] for p in high[name]],['stand','left-turn','right-turn','hand'])
+            extra = high[name][3]
+            self.assertEqual(set(extra['alternatives']),expected|{'sides'})
+            self.assertEqual(sum(m['group']=='gear' for m in extra['meshes']),9)
+            for key in expected:
+                self.assertEqual([p['id'] for p in position[key][name]],['stand','left-turn','right-turn'])
+                self.assertEqual(bool(records[key]['hits'][0]),key.startswith('rear-'))
+                self.assertEqual(len(extra['alternatives'][key]),1)
+                self.assertEqual(records[key]['frameMm'] is None,name=='middle')
 
     def test_reserve_view(self):
         code,body = self.request('/api/reserve-view')
