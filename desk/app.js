@@ -1683,6 +1683,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${depthStance()}
       ${depthFit()}
       ${depthBalance()}
       ${nearReturn()}
@@ -2546,6 +2547,31 @@ function heelComparison(kg,shape,pack='nine-load'){
     </div>
     <p>The ${shape} ${kg} kg model reached full line support in <strong>${complete} of 3</strong> static checks. These checks do not test a moving climb.</p>
     ${flatStop?`<p>The flat-foot failures occurred before the lines took any load. The simulated climb starts with tension already on the lines. The separate ${source('nine-stance.md','balance check under tension')} leaves the transition into that stance untested.</p>`:''}`;
+}
+function stanceResult(pack,mass){
+  const d=data['nine-depth-stance'],c=d.cases[pack][mass],last=c.rows.at(-1);
+  return `<p>With the pack 10 mm farther back, <strong>${last.clear} of ${d.drawings} drawings</strong> cleared the equipment, harness and standing checks together. ${mass==='paired'?'Each drawing keeps its survey weight.':'We gave every drawing the same weight to test the end of the range.'}</p>
+    <div class="comparison-card"><table>
+      <thead><tr><th>Extra space</th><th>Gear hits</th><th>Failed starts</th><th>Passed all three</th></tr></thead>
+      <tbody>${c.rows.map(r=>`<tr><th scope="row">${r.mm} mm</th><td>${r.gear}</td><td>${r.failed}</td><td>${r.clear}</td></tr>`).join('')}</tbody>
+    </table></div>
+    <p>Counts are out of ${d.drawings} drawings. Harness crossings can still rule out a drawing when the gear clears and the feet stay flat.</p>
+    <p>At 10 mm, the smallest balance margin was ${last.heel.toFixed(2)} mm.${last.heel<0?' The required support point fell behind the heel.':''} Moving the drawn heel forward ${d.shift.toFixed(2)} mm changes the number of failed starts from ${last.failed} to ${c.forward}. Actual heel contact is unknown.</p>`;
+}
+function depthStance(){
+  const d=data['nine-depth-stance'];
+  if(!d)return '';
+  return `<details id="nine-depth-stance" class="source-list">
+    <summary>Can the pack clear the body and still balance?</summary>
+    <p>Each virtual body got its own pack position while standing. We tried three amounts of extra space behind it. We checked for crossings during movement and balance only while standing with no line pull.</p>
+    <div class="heel-select"><label>Wearer weight<select id="stance-mass">
+      <option value="paired">Survey weights</option><option value="60">All at 60 kg</option><option value="120">All at 120 kg</option>
+    </select></label><label>Carried equipment<select id="stance-pack">
+      <option value="nominal">${d.gear.nominal.toFixed(2)} kg</option><option value="allowance">${d.gear.allowance.toFixed(2)} kg</option>
+    </select></label></div>
+    <div id="stance-result" aria-live="polite">${stanceResult('nominal','paired')}</div>
+    ${source('nine-depth-stance.md','See the comparison')} · ${source('nine-heel-evidence.md','What the survey tells us')}
+  </details>`;
 }
 function depthFit(){
   const d=data['nine-depth-fit'];
@@ -3956,6 +3982,8 @@ function toast(text){
 $('#log').innerHTML=icon('history')+' History';
 $('#log').onclick=()=>{if(b)historyPanel()};
 document.addEventListener('change',e=>{
+  if(['stance-pack','stance-mass'].includes(e.target.id))
+    $('#stance-result').innerHTML=stanceResult($('#stance-pack').value,$('#stance-mass').value);
   if(['heel-kg','heel-shape','heel-pack'].includes(e.target.id))
     $('#heel-result').innerHTML=heelComparison(Number($('#heel-kg').value),$('#heel-shape').value,$('#heel-pack')?.value);
   if(e.target.id==='route-probe')$('#route-gap-result').innerHTML=routeGapResult(Number(e.target.value));

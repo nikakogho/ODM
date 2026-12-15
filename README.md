@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Adjusting the pack once while standing](docs/nine-depth-fit.md) cleared all 493 equipment conflicts in 1,728 sampled poses.** [Lowering the thigh bands](docs/nine-depth-lower.md) reduced remaining harness conflicts from 57 to 27 of 64 body drawings. Four turns gained a hip crossing. We still need to check [standing balance](docs/nine-depth.md) at these individual settings.
+**[37 of 64 virtual bodies passed three checks together](docs/nine-depth-stance.md)** for equipment clearance, harness clearance and standing balance. With 30.51 kg of gear and each body's survey weight, the [individual pack settings](docs/nine-depth-fit.md) cleared all equipment and standing checks. [Harness crossings](docs/nine-depth-lower.md) remained on 27 drawings. Assigning 60 kg to every shape caused seven standing failures. The [heel edge](docs/nine-heel-evidence.md) is still a drawing assumption.
 
 [All 16 nearby return simulations finished](docs/nine-near.md). Feet lost contact twice in every run. The [priced equipment and the simulation](docs/nine-scope.md) still use different drives and batteries.
 

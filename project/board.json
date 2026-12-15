@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "One pack adjustment cleared the gear on all 64 virtual bodies.",
-  "brief": "Lower thigh bands also helped, but the harness still crossed the body or itself on 27 drawings. We are checking how close the pack can sit because moving it back can cost standing balance.",
+  "focus": "37 of 64 virtual bodies passed all three checks.",
+  "brief": "At their survey weights with 30.51 kg of gear, all 64 cleared the pack and standing checks. The harness still crossed other surfaces on 27. Giving every shape a 60 kg wearer also caused seven standing failures.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,64 @@
   ],
   "tasks": [
     {
+      "id": 501,
+      "title": "Why does the chest band cross the arms during turns?",
+      "owner": 1,
+      "state": "Active",
+      "source": "nine-depth-stance.md",
+      "ask": "",
+      "finding": "Chest and arm crossings remain after lowering the thigh bands. The mannequin may itself overlap at band height.",
+      "next": "Check the trunk against the arms at chest band height on both meshes before moving the band."
+    },
+    {
+      "id": 500,
+      "title": "How much does the heel drawing matter for the 64 starts?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-depth-stance.md",
+      "ask": "",
+      "finding": "Moving the heel forward 2.34 mm changed paired failures from zero to one with 30.51 kg of gear and from two to eight with 31.56 kg. This is a drawing comparison.",
+      "next": "Keep the static uncertainty visible. Prioritize the 27 drawings with harness conflicts."
+    },
+    {
+      "id": 499,
+      "title": "Can the survey replace the synthetic heel edge?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-heel-evidence.md",
+      "ask": "",
+      "finding": "Foot length, ankle height and girths leave the location of the rear floor contact unknown. Matched scans are outside the public release.",
+      "next": "Change only the rear contact edge and count failed starts at the existing pack position."
+    },
+    {
+      "id": 498,
+      "title": "Which drawings clear the gear and harness and can stand flat?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-depth-stance.md",
+      "ask": "",
+      "finding": "With the lighter battery and 10 mm extra space, 37 of 64 passed the three checks together. The smallest paired heel margin was 0.52 mm. At 60 kg seven drawings failed to stand flat.",
+      "next": "Keep 10 mm for the next clearance comparison. Check whether actual heel reach can be recovered."
+    },
+    {
+      "id": 497,
+      "title": "Can we pair survey weights and measurements with pack positions?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-depth-stance.md",
+      "ask": "",
+      "finding": "All 64 drawings retained their survey mass, stature and pack position. The sample spans 60.3 to 113.2 kg. Foot length exceeds the drawn outline in every case.",
+      "next": "Test paired mass and the artificial 60 and 120 kg endpoints separately. Keep the heel assumption visible."
+    },
+    {
       "id": 496,
       "title": "Can the pack sit closer without bringing back crossings?",
       "owner": 1,
-      "state": "Next",
-      "source": "nine-depth-lower.md",
+      "state": "Done",
+      "source": "nine-depth-stance.md",
       "ask": "",
-      "finding": "The standing calculation adds 10 mm to the pack position. Moving the gear back can cost the short model its balance. The survey drawings have no balance results yet.",
-      "next": "Compare 5 and 10 mm extra spacing on the same 64 drawings with both thigh choices and both meshes. Keep each setting fixed from standing. Count where equipment crossings return, then check which body measurements can be paired with the balance model."
+      "finding": "At 0, 5 and 10 mm extra space, 38, 5 and 0 drawings had gear conflicts. All five at 5 mm involved the waist during turns. Both thigh settings agreed.",
+      "next": "Check the same drawings for balance at all three settings."
     },
     {
       "id": 495,
@@ -4984,6 +5034,31 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 500,
+      "text": "A 2.34 mm forward change in the drawn heel removed one paired start with the lighter battery and six with the heavier allowance."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 499,
+      "text": "Survey fields cannot locate the rear heel contact edge."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 498,
+      "text": "37 of 64 paired drawings passed clearance and standing checks with the lighter battery. The artificial 60 kg case had seven failed starts at 10 mm extra spacing."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 497,
+      "text": "Recovered paired weights, stature, foot lengths and pack positions for all 64 drawings."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 496,
+      "text": "Five waist crossings returned with 5 mm extra pack space. None appeared at 10 mm."
+    },
     {
       "date": "2026-12-15",
       "id": 495,
