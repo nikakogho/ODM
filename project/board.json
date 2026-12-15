@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Both smaller brake ratings missed the simulated stop limit.",
-  "brief": "The smaller priced example would save $200, but the model dropped too far. Next, keep the original brake size and check whether moving the battery lower gives the arms enough room.",
+  "focus": "The front pair only cleared the climb one way.",
+  "brief": "Both recordings came from one person. The two brake shapes cleared those movements on the short virtual body but failed when we reversed left and right. Next, test balance with one brake mass near the pelvis and one on the torso.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 440,
+      "title": "Can the model balance with one brake mass on each segment?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-pair.md",
+      "ask": "",
+      "finding": "The upper pair depends on which side the performer used. The lower pair blocked the hands. A split between segments has not been tested.",
+      "next": "Keep the battery forward and six rear boxes fixed. Reproduce the previous static endpoints, then transfer one 3.5 kg proxy to the lower segment. Vary the upper height and the 3.69 kg position across the nine cases. Check required lower depth against wall reach before motion replay. Stop at an exclusion, a region worth checking, or a failed control. Keep the two segments and the actual transmission path separate."
+    },
+    {
       "id": 439,
       "title": "Can the battery move lower while the brake pair stays up front?",
       "owner": 1,
-      "state": "Next",
-      "source": "nine-stagger.md",
+      "state": "Done",
+      "source": "nine-pair.md",
       "ask": "",
-      "finding": "The three objects could not fit together up front. The pair alone was unresolved, and replacing the brakes with lower ratings failed the interruption comparison.",
-      "next": "Test the two upper round shapes alone against additional arm, hand and thigh motion on the short shape before allocating the 2.50 kg battery to the lower segment. Retain the body envelope, control and independent waist checks. Stop at exclusion or a pair worth checking for balance and lower battery clearance. If excluded, revisit the overall mass distribution before another placement search."
+      "finding": "With the battery set aside, an offset pair cleared the short shape across all 7,910 recorded moments and 17 reference poses. Mirroring the movements exposed a crossing. No fixed pair within this front space clears both versions. Battery placement and balance remain open.",
+      "next": "Keep the original-only survivor for comparison. Test a split between upper and lower segments before drawing another layout."
     },
     {
       "id": 438,
@@ -4414,6 +4424,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 439,
+      "text": "Replayed the two front shapes alone on the short body. An offset pair cleared the original drawings but failed a synthetic left-right reflection. The combined motions leave under 106 mm of separation against 150 mm needed. Kept battery placement unresolved."
+    },
     {
       "date": "2026-12-15",
       "id": 438,

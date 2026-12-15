@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${pairReplay()}
       ${smallerStop()}
       ${smallerBrakes()}
       ${pelvisReplay()}
@@ -2488,6 +2489,29 @@ function nineDrawings(){
     </div>`;
   }
   return {card,palette};
+}
+function pairReplay(){
+  const p=data['nine-pair'];
+  if(!p||p.hit||p.mirrored>=150)return '';
+  const diagram=(shift,label,hits)=>`<g transform="translate(${shift},0)">
+    <text x="72" y="15" text-anchor="middle" fill="#32485c" font-size="13" font-weight="600">${label}</text>
+    <rect x="12" y="24" width="120" height="166" rx="4" fill="#edf2f6"/>
+    <path d="M72 25V189" stroke="#8195a6" stroke-dasharray="4 4"/>
+    ${p.trial.map(([x,y],i)=>`<g transform="translate(${72+x*.396},${190-(y-10)*.396})">
+      <circle r="29.7" fill="${hits[i]?'#fce7df':'#d2ece7'}" stroke="${hits[i]?'#a04220':'#22615c'}"/>
+      <text y="4" text-anchor="middle" font-size="12" fill="${hits[i]?'#913711':'#164c49'}">${hits[i]?'Hit':'Clear'}</text>
+    </g>`).join('')}
+  </g>`;
+  return `<details id="nine-pair" class="source-list">
+    <summary>Would moving the battery free enough space?</summary>
+    <p>We left the battery out of the front space. The two circles show the brake estimates. Both cleared ${p.moments.toLocaleString('en-US')} moments on the short virtual body.</p>
+    <svg viewBox="0 0 300 200" role="img" aria-label="The upper brake intersects the mirrored movement. Both brakes stay fixed.">
+      ${diagram(0,'Recorded',[false,false])}${diagram(156,'Mirrored',p.hits)}
+    </svg>
+    <p>Both climbs came from one person. We reversed left and right as an extra test. That left less than ${Math.ceil(p.mirrored)} mm between possible centre positions. The two circles need 150 mm.</p>
+    <p>Battery placement and balance remain open.</p>
+    ${source('nine-pair.md','See the geometry checks')}
+  </details>`;
 }
 function smallerStop(){
   const rows=data['small-stop'];

@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The 16 and 20 Nm simulations both crossed the model's 150 mm drop limit](docs/small-stop.md).** The 16 Nm run later failed its energy check and aborted. The 32 Nm comparison remains the reference. Next, separate the battery from the brake pair in the virtual layout.
+**[The two brakes alone cleared the recorded movements on the short shape, then failed a left-right reflection test](docs/nine-pair.md).** No fixed pair in the same front space could clear both. Next, check balance with one brake mass on each segment.
+
+[The 16 and 20 Nm simulations both crossed the model's 150 mm drop limit](docs/small-stop.md). The 16 Nm run later failed its energy check and aborted. The 32 Nm comparison remains the reference.
 
 [The smaller priced brake example saves $200.41 but halves the operating rating](docs/small-brake.md). The subtotal including prior spending is $2,284.93 before a harness and other omissions.
 
