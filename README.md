@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The shared chest edge helped during turns, but the thigh band still crossed the pelvis](docs/chest-turn.md).** Of 90 turn samples with issues on both meshes while the thighs stayed apart, 45 showed that conflict. Next, check a fixed lower band position.
+**[Lower thigh bands cut the number of turn samples with issues on both meshes from 90 to 47](docs/band-turn.md).** One sample gained a hip crossing. Keep both settings for comparison. Next, check whether the earlier equipment boxes match the current inventory.
+
+[The chest comparison](docs/chest-turn.md) found the original 45 band crossings with the pelvis. Both studies count mannequin thigh overlap separately.
 
 **[A shared chest edge cleared crossings in 256 virtual entries](docs/chest-entry.md).** The largest local change fell in millimetres in 254 replays but rose as a percentage in all 256. The comparison above adds a raised step and turn.
 

@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The chest join helped, but the thigh band still crossed the pelvis.",
-  "brief": "With the mannequin’s thighs apart, 90 turn samples still showed issues on both meshes. Half involved the right thigh band and pelvis. Next, test whether one lower band position can work through standing, stepping and turning.",
+  "focus": "Lower bands helped in turns. One hip crossing appeared.",
+  "brief": "Across 64 virtual bodies, the number with turn issues on both meshes fell from 49 to 19 when the thighs stayed apart. Next, check whether the boxes in the earlier drawings have room for the equipment in the 30 kg simulation.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 419,
+      "title": "Do the earlier equipment boxes represent the current carried inventory?",
+      "owner": 3,
+      "state": "Next",
+      "source": "layout-split.md",
+      "ask": "",
+      "finding": "The 30 kg motion model assigns 22.99 kg above and 7.01 kg below. The earlier eleven boxes used a different inventory and crossed the body or harness on 12 of 13 shapes.",
+      "next": "Match each item in the current mass split to the earlier boxes by function, count and dimensions. Separate sourced dimensions from provisional estimates, missing items and superseded parts. Retain both brake mass cases. Stop at a reproducible inventory comparison that identifies what can be reused for a new clearance study."
+    },
+    {
       "id": 418,
       "title": "Does a fixed lower thigh-band position clear the pelvis during turns?",
       "owner": 1,
-      "state": "Next",
-      "source": "chest-turn.md",
+      "state": "Done",
+      "source": "band-turn.md",
       "ask": "",
-      "finding": "The previous standing switch changed two of 64 survey drawings. The earlier 228-case study selected only people with crossing bands while standing. That selection may miss the turn conflict.",
-      "next": "Recover the 45 right thigh-band and pelvis cases. Compare the frozen standing rule with the existing lower position on all 64 drawings, held through standing, the right step and the 25 turn samples. Count removals and new conflicts by pair on both meshes with mannequin self-overlap separate. Stop after the paired comparison or a failed control. Publish aggregates only. Then revisit the space needed for the current carried inventory."
+      "finding": "With thighs apart, lower bands reduced right band and pelvis crossings from 45 to five on the original mesh and six on the finer mesh. Turn samples with issues on both fell from 90 to 47. One gained a hip crossing at 56, 84 and 112 points per ring.",
+      "next": "Keep the lower position as a candidate and the standing rule as a control. Include the new hip conflict in future checks. No equipment or loads were simulated here."
     },
     {
       "id": 417,
@@ -4204,6 +4214,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 418,
+      "text": "Recovered all 45 thigh-band and pelvis crossings. Lower bands cleared most. A new hip crossing in an already flagged turn persisted on two additional meshes. Kept both positions for comparison."
+    },
     {
       "date": "2026-12-15",
       "id": 417,

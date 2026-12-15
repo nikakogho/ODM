@@ -442,9 +442,21 @@ function panelEndResult(id){
 }
 function turnResult(value){
   const [pose,grid]=value.split('-'),r=data['chest-turn'][pose][grid];
+  const bands=data['band-turn'][pose][grid];
+  const rows=[['Right band and pelvis','R thigh band / Pelvis'],['Between thigh bands','L thigh band / R thigh band'],
+    ['Right hip panel and thigh','R hip / R thigh'],['Any issue',null]];
   const fields=[['Chest band','beyond'],['Waist belt','belt'],['Body','body'],['Between thigh bands','thighBands'],['Any issue','any']];
   return `<div class="stock-check">
-    <p>Of ${r.n.toLocaleString('en-US')} drawings where the thighs stayed apart on both meshes, the shared edge left ${r.direct.any} with at least one issue.</p>
+    <p><strong>Thigh position</strong> · ${r.n.toLocaleString('en-US')} samples with the mannequin’s thighs apart on both meshes. Both options use the shared chest edge.</p>
+    <table aria-label="Samples flagged at each thigh position">
+      <thead><tr><th scope="col">Crossing</th><th scope="col">Standing rule</th><th scope="col">Always lower</th></tr></thead>
+      <tbody>${rows.map(([label,k])=>{
+        const v=k?bands.byName[k]:bands.any;
+        return `<tr><th scope="row">${label}</th><td>${v?.rule??0}</td><td>${v?.lower??0}</td></tr>`;
+      }).join('')}</tbody>
+    </table>
+    ${pose==='turn'?`<p>Lower bands cleared most pelvis crossings. One turn gained a hip crossing on the finer mesh. It persisted on two more detailed meshes.</p>`:''}
+    <p><strong>Chest join</strong> · Both options use the standing rule.</p>
     <table aria-label="Drawings flagged with each chest join">
       <thead><tr><th scope="col">Crossing</th><th scope="col">Overlap</th><th scope="col">Shared edge</th></tr></thead>
       <tbody>${fields.map(([label,k])=>`<tr><th scope="row">${label}</th>
@@ -456,14 +468,14 @@ function turnResult(value){
 function chestTurn(){
   return `<details class="source-list" id="chest-turn"><summary>What still crossed during a step or turn?</summary>
     <section>
-      <p>We kept each drawing’s thigh setting fixed for a right step and 25 left-turn samples. We counted the mannequin’s own thigh crossings separately.</p>
+      <p>We chose the thigh position once before moving. The standing rule lowered the bands on two of 64 drawings. We compared that with lowering them on all 64.</p>
       <label>Movement and mesh <select id="chest-turn-choice">
         <option value="turn-56">Left turns · finer</option><option value="turn-28">Left turns · original</option>
         <option value="step-56">Right step · finer</option><option value="step-28">Right step · original</option>
       </select></label>
       <div id="chest-turn-result" aria-live="polite">${turnResult('turn-56')}</div>
       <p>The 64 survey drawings missed a rare problem. In the wider check on 5,428 drawings, the shared edge added two right-step belt crossings. Physical fit is untested.</p>
-      ${source('chest-turn.md','See the full comparison')}
+      ${source('band-turn.md','Compare thigh positions')} ${source('chest-turn.md','Compare chest joins')}
     </section>
   </details>`;
 }
