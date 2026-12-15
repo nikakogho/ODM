@@ -1080,7 +1080,7 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>1 · Fit model</b><span>13 virtual builds. Adjustment under load is unverified.</span></li>
     <li><b>2 · Climb</b><span>The wider frame climbed half a metre on two virtual bodies at 60 and 120 kg with 30 kg of assumed gear.</span></li>
-    <li><b>3 · Return</b><span>The floor took the weight back with exact foot positions in the simulation. Measurement error is still untested.</span></li>
+    <li><b>3 · Return</b><span>The feet regained support with an exact reading. A 2 mm error stopped one simulated return.</span></li>
     <li class="now"><b>4 · Next test</b><span>${esc(sorted().find(t=>['Active','Next'].includes(t.state))?.title||'Review remaining constraints')}</span></li>
     <li><b>5 · Decide</b><span>Check carry weight, cost and recovery before choosing a design. No human testing.</span></li>
   </ol>`;
@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${gripReplay()}
       ${elbowReplay()}
       ${biasReplay()}
       ${recoveryReplay()}
@@ -2503,6 +2504,31 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function gripReplay(){
+  const d=data['nine-grip'];
+  if(!d)return '';
+  const labels=['Earlier drawing','Hand turns only','Wrist midpoint only','Both changes'];
+  const peak=Math.max(...d.lower);
+  const rows=d.lower.map((n,i)=>{
+    const y=6+31*i;
+    return `<text x="2" y="${y+14}">${labels[i]}</text>
+      <rect x="154" y="${y}" width="133" height="18" rx="2" fill="#e0e9ee"/>
+      <rect x="154" y="${y}" width="${133*n/peak}" height="18" rx="2" fill="#9b4728"/>
+      <text x="330" y="${y+14}" text-anchor="end">${n}</text>`;
+  }).join('');
+  return `<details id="nine-grip" class="source-list">
+    <summary>Where does the frame get in the way?</summary>
+    <p>We replayed the same ${d.clips[1].shared.toLocaleString('en-US')} positions from the second climb. We changed how the drawing locates the wrist and where it points the hand.</p>
+    <figure class="twist-chart">
+      <figcaption>Positions hitting the lower support in all nine layouts</figcaption>
+      <svg viewBox="0 0 332 126" role="img" aria-label="${labels.map((s,i)=>s+' '+d.lower[i]).join('. ')}">${rows}</svg>
+    </figure>
+    <p>The earlier elbow result also depended on the wrist estimate. With both changes, ${d.clear} of ${d.old} previously blocked positions had a clear pose. One crossed the wall and one remained unresolved.</p>
+    <p>These drawings cannot confirm the actual grip. The next comparison looks at the lower support itself.</p>
+    ${source('nine-grip.md','Compare both climbs and the missing observations')}
+  </details>`;
+}
+
 function elbowReplay(){
   const d=data['nine-elbow'];
   if(!d)return '';

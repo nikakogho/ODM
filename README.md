@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Moving the elbows alone left most conflicts in place](docs/nine-elbow.md).** Every near-wall conflict involved the hand or thumb. Turning the hand could change the grip. Next, check hand direction against the recordings.
+**[The lower supports blocked the same 391 positions across all nine layouts](docs/nine-grip.md)** on the second climb when using the wrist midpoint and recorded hand direction. Next, locate the crossings along each support.
+
+[Moving the elbows alone left most conflicts in place](docs/nine-elbow.md). This result depends on how the wrist is drawn.
 
 [A 2 mm error in the simulated foot reading stopped one return](docs/nine-bias.md). The opposite error left the short 120 kg model with 87% of its starting foot support. Keep the ideal estimate for comparison only.
 

@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Moving the elbows alone left most positions blocked.",
-  "brief": "With the hands fixed, moving the elbows cleared 71 of 261 blocked positions on the original layout and none of 209 near the wall. Turning the hand can change the grip. Next, check where the recorded hands actually pointed.",
+  "focus": "The lower support blocks the same reaches in all nine layouts.",
+  "brief": "Using both wrist markers and the recorded hand direction, 391 positions on the second climb hit the lower support in every layout. The earlier drawing showed none there. Next, locate where the hands and arms hit the support.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,44 @@
   ],
   "tasks": [
     {
+      "id": 465,
+      "title": "Where do the hands and arms hit the lower supports?",
+      "owner": 1,
+      "state": "Next",
+      "source": "nine-grip.md",
+      "ask": "",
+      "finding": "The same 391 model positions hit the lower supports across all nine upper connections with both changes on the second climb.",
+      "next": "Locate crossings on each lower segment. Check fixed endpoints, bends and wall projections against the arm meshes. Compare both climbs and all four reconstructions. Stop when it is clear which part must change."
+    },
+    {
+      "id": 464,
+      "title": "Does changing the upper connection move the same conflicts?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-grip.md",
+      "ask": "",
+      "finding": "With both changes, 391 lower support conflicts persisted across all layouts on the second climb, including after excluding unusual wrist spans.",
+      "next": "Retain the earlier drawing as a control. No second-climb position was blocked across all reconstructions and layouts."
+    },
+    {
+      "id": 463,
+      "title": "Does the forearm obstruction persist with the wrist midpoint?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-grip.md",
+      "ask": "",
+      "finding": "With both changes, 26 of 28 earlier obstructions had a clear pose. One crossed the wall and one remained unresolved.",
+      "next": "Treat the old bound as conditional on wrist position. Joint feasibility remains unknown."
+    },
+    {
       "id": 462,
       "title": "Do the recorded hand directions change which layout works better?",
       "owner": 1,
-      "state": "Next",
-      "source": "nine-elbow.md",
+      "state": "Done",
+      "source": "nine-grip.md",
       "ask": "",
-      "finding": "All 209 near-wall conflicts involved only the drawn hands or thumbs. Their orientation followed the forearm.",
-      "next": "Compare the original wrist marker with the midpoint, with and without turning the hand toward its recorded marker. Count new conflicts and changed wall clearance, and repeat without unusual wrist spans. Stop when the layout comparison is resolved or the marker data cannot distinguish it."
+      "finding": "The near-wall layout had fewer combined conflicts in all four reconstructions. On the second climb alone the ranking reversed when the wrist estimate changed.",
+      "next": "Keep the same positions across reconstructions and separate losses of wall clearance."
     },
     {
       "id": 461,
@@ -4644,6 +4674,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 464,
+      "text": "With both changes, 391 lower support conflicts persisted across all layouts on the second climb, including after excluding unusual wrist spans."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 463,
+      "text": "With both changes, 26 of 28 earlier obstructions had a clear pose. One crossed the wall and one remained unresolved."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 462,
+      "text": "The near-wall layout had fewer combined conflicts in all four reconstructions. On the second climb alone the ranking reversed when the wrist estimate changed."
+    },
     {
       "date": "2026-12-15",
       "id": 461,
