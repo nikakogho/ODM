@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Faster braking did not prevent loss of tension during the final descent.",
-  "brief": "With 5.13 mm underfoot, both simulations ended just after touchdown. Both missed the energy limit before line pull reached zero. We need to check whether the model can follow the transfer of weight to the feet.",
+  "focus": "The simulation still ends before the feet take over reliably.",
+  "brief": "A revised line calculation cut both energy errors but still missed the limit. Both runs stopped before accepting a step with zero pull. We cannot yet predict recovery after touchdown.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 403,
+      "title": "Does the simulated body move too far between steps before touchdown?",
+      "owner": 2,
+      "state": "Next",
+      "source": "contact-work.md",
+      "ask": "",
+      "finding": "The line work now balances closely, but updating body position using only the final velocity may bias the approach. The error appears before contact in one case.",
+      "next": "Replay the two coupled controls. Compare one change using the average of incoming and outgoing body velocity in free motion, with a consistent line displacement. Preserve contact and traction checks. Stop on mismatch, an invalid step, one comparison or the time cap. If this fails, pause further solver tuning and review the design assumptions."
+    },
+    {
       "id": 402,
       "title": "Can the model follow the transfer of weight to the feet as the lines unload?",
       "owner": 2,
-      "state": "Next",
-      "source": "late-floor.md",
+      "state": "Done",
+      "source": "contact-work.md",
       "ask": "",
-      "finding": "Both energy checks failed with more than 500 N per line still showing. The later loss of traction cannot explain that earlier error by itself. Neither run demonstrates stable foot support.",
-      "next": "Use the saved 21 s states to separate the work discrepancy at contact from the later traction exit. Check whether the earlier articulated slip reference covers either transition. Test one change to the body integration or identify the missing state. Keep the original stop and energy bound. Stop after a matched comparison or the existing time limit."
+      "finding": "The replay matched both controls. Solving line and body forces together reduced peak errors to 0.00313 and 0.00374 J against 0.003 J. Both runs rejected a zero-force step while the last recorded pull was positive. The older slip model requires additional rope and contact states.",
+      "next": "Keep both exits. One revised run already missed the bound before touchdown. Check how the body moves between samples before attempting to model continued motion without traction."
     },
     {
       "id": 401,
@@ -4044,6 +4054,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 402,
+      "text": "Matched the two moving controls. The revised line forces reduced peak energy errors. Both simulations rejected the next step and stopped while their last recorded pull was positive. No recovery result."
+    },
     {
       "date": "2026-12-15",
       "id": 401,

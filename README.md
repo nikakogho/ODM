@@ -16,7 +16,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 We paused landing refinements. A [setting based on wearer mass](docs/mass-trip.md) reduced initial landing impulse at 120 kg and increased it at 60 kg compared with one shared setting. All eight simulations finished. The models still pressed against the wall.
 
-**[Faster braking did not prevent loss of tension in the final descent](docs/late-floor.md).** With a 120 kg wearer, 30 kg of simulated gear and 5.13 mm underfoot, both models reached the floor. Both exceeded the energy limit before simulated line pull reached zero. Whether the feet regain stable support remains unknown.
+**[Faster braking did not prevent loss of tension in the final descent](docs/late-floor.md).** With a 120 kg wearer, 30 kg of simulated gear and 5.13 mm underfoot, both models reached the floor. Both exceeded the energy limit before simulated line pull reached zero. [Solving the line forces together with the body and drive](docs/contact-work.md) reduced both errors but still missed the limit. The revised runs stopped with positive pull because the next step would leave the model’s traction range. Whether the feet regain stable support remains unknown.
 
 At the [near pause one second earlier](docs/floor-ramp.md), the faster response kept the feet above the floor for three seconds. Clearance narrowed from 10.05 to 1.25 mm. Peak pull per line rose from 743 to 881 N over the 138 ms both simulations covered. Starting speed and clearance changed together.
 

@@ -37,7 +37,7 @@ The floor was already reacting and the shaft was still feeding out line. At each
 
 The [older one-dimensional slip code](../simulation/src/odm_sim/stage04_dynamics.py) changes rope speed when the requested tension exceeds its upper capacity. This interruption crosses the **lower** traction bound instead. The [hybrid contact reference](r13-hybrid-traction-reference.md) distinguishes rotor arrest from rope slip. Its [articulated extension](r13-articulated-hybrid.md) carries material and contact states missing from this reduced restart. Neither result establishes the transition through this floor contact.
 
-**Next decision.** Separate the energy discrepancy immediately after contact from the later traction exit. Check what the earlier contact models can contribute before changing braking times again. Retain the failed runs, the original stopping rule and the energy limit.
+**Follow-up.** [The coupled line comparison](contact-work.md) reduced both peak errors. It still exceeded the original energy bound and rejected a step at the traction limit in each run.
 
 ## Reproduce
 
