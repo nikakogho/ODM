@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Knowing where the feet are changed the simulated return.",
-  "brief": "The wider frame returned over 99% of starting foot support with an exact foot position in the model. Earlier estimates returned about a third. Next, test the effect of measurement error. Brief losses of contact and blocked arm movements remain open.",
+  "focus": "A 2 mm error stopped one simulated return.",
+  "brief": "Subtracting 2 mm from the foot reading made the short 120 kg model lose too much line tension. Adding 2 mm left the feet carrying 87% of their starting load. Next, check if the arms can reach the same targets around the frame.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 460,
+      "title": "Can the elbows clear the frame at the same wrist targets?",
+      "owner": 1,
+      "state": "Next",
+      "source": "nine-branch.md",
+      "ask": "",
+      "finding": "The recorded arm paths hit both layouts. That does not tell us whether those wrist positions require an intersection.",
+      "next": "Reproduce the recorded conflicts. Hold shoulder and wrist positions and limb lengths fixed while varying elbow position. Compare both layouts against the wall, lines and supports. Stop at a reproducible remaining obstruction or a clear alternative for each target. Keep isolated geometric poses separate from usable movement."
+    },
+    {
       "id": 459,
       "title": "How sensitive is the return to foot position error?",
       "owner": 2,
-      "state": "Next",
-      "source": "nine-recovery.md",
+      "state": "Done",
+      "source": "nine-bias.md",
       "ask": "",
-      "finding": "The verified runs use the exact simulated sole position. There is no measured accuracy or proven adjustment range.",
-      "next": "Vary reported foot position in both directions, keeping the simulated feet in the same place. Locate changes in the predicted contact edge, missing solutions or lost support. Use paired moving checks on a consequential contrast and stop at a reproducible limit."
+      "finding": "Subtracting 2 mm from the foot reading stopped the short 120 kg near-wall return on both time steps. Adding 2 mm left 87% foot support. The tall 60 kg original layout finished both. The error also changed the predicted resting pose.",
+      "next": "Keep exact position as a comparison only. Revisit the return with a different way to estimate support after resolving arm clearance."
     },
     {
       "id": 458,
@@ -4614,6 +4624,11 @@
     }
   ],
   "history": [
+    {
+      "id": 459,
+      "date": "2026-12-15",
+      "text": "Checked signed errors in the foot observation at 22 seconds. Even with a stationary solution, one moving return stopped on low line tension. Kept both failed runs and moved the next comparison to arm clearance."
+    },
     {
       "date": "2026-12-15",
       "id": 458,

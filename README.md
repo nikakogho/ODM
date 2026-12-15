@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Knowing the exact foot position restored almost all of the starting foot support in the simulation](docs/nine-recovery.md).** That result depends on an ideal measurement. Next, test how much position error changes the outcome.
+**[A 2 mm error in the simulated foot reading stopped one return](docs/nine-bias.md).** The opposite error left the short 120 kg model with 87% of its starting foot support. Keep the ideal estimate for comparison only. Next, check if the elbow can move around the supports while the wrist reaches the same target.
+
+[Knowing the exact foot position restored almost all of the starting foot support in the simulation](docs/nine-recovery.md).
 
 [The earlier estimate left most of the weight on the lines](docs/nine-floor.md). The feet regained only about a third of their starting support.
 

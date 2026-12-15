@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${biasReplay()}
       ${recoveryReplay()}
       ${floorReplay()}
       ${tripReplay()}
@@ -2501,6 +2502,36 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function biasReplay(){
+  const cases=data['nine-bias'];
+  if(!cases)return '';
+  const rows=cases.map(({kg,readings},i)=>{
+    const y=39+66*i;
+    return `<text x="2" y="${y}" font-weight="bold">${kg===60?'Tall 60 kg · original':'Short 120 kg · near wall, earlier lift'}</text>
+      ${readings.map(({stop,support},j)=>{
+        const x=9+j*111;
+        const label=stop?'Stopped':(100*support).toFixed(1)+'%';
+        return `<text x="${x+44}" y="${y+23}" fill="${stop?'#a2381e':'#183853'}" text-anchor="middle">${label}</text>
+          ${stop?'':`<rect x="${x}" y="${y+32}" width="88" height="6" fill="#e1eaf0"/>
+            <rect x="${x}" y="${y+32}" width="${80*support}" height="6" fill="${j===1?'#11645a':'#496b86'}"/>
+            <path d="M${x+80} ${y+29}v12" stroke="#102839" stroke-width="2"/>`}`;
+      }).join('')}`;
+  }).join('');
+  return `<details id="nine-bias" class="source-list">
+    <summary>What if the foot reading is off by 2 mm?</summary>
+    <p>We changed only the reported position. The model followed the same approach to the floor in each comparison.</p>
+    <figure class="twist-chart">
+      <figcaption>Final foot support compared with the start</figcaption>
+      <svg viewBox="0 0 332 156" role="img" aria-label="The tall model finished all three runs. The short model stopped with a negative error and recovered less support with a positive error.">
+        <g text-anchor="middle" font-weight="bold"><text x="53" y="15">−2 mm</text><text x="164" y="15">Exact</text><text x="275" y="15">+2 mm</text></g>
+        ${rows}
+      </svg>
+    </figure>
+    <p>Each tick marks 100%. The stopped run lost too much line tension in the simulation. These two examples use different layouts and timing.</p>
+    ${source('nine-bias.md','See the comparison and its limits')}
+  </details>`;
+}
+
 function recoveryReplay(){
   const d=data['nine-recovery'];
   if(!d)return '';
