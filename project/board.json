@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The brakes and battery cannot all fit up front.",
-  "brief": "On the short virtual body, even sliding the three pieces in every direction within the current drawing left too little room. Next, test whether moving the brake weight down to the pelvis could preserve balance.",
+  "focus": "The lower brake pair still got in the way.",
+  "brief": "The model could balance with the brakes near the pelvis, but leaning forward put the hands in their way. Next, check whether smaller equipment could meet the weight and budget goals before drawing another layout.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 437,
+      "title": "Could smaller equipment change the result within budget?",
+      "owner": 3,
+      "state": "Next",
+      "source": "brake-options.md",
+      "ask": "",
+      "finding": "The 150 mm brake example dominates the front space and costs $872.77 a pair. Previously priced cheaper pairs weighed more. The remaining upper mass and its position are unresolved.",
+      "next": "Revisit the size, mass and cost assumptions together. Compare the existing operating requirement against manufacturer evidence for smaller or lighter examples, separating holding and service data. Preserve unknown prices and include past spending. Stop at a credible alternative for virtual comparison or a documented constraint that redirects the design."
+    },
+    {
+      "id": 436,
+      "title": "Does moving the pair down leave enough room to climb?",
+      "owner": 1,
+      "state": "Done",
+      "source": "nine-pelvis.md",
+      "ask": "",
+      "finding": "On the short 60 kg model both trial midpoints crossed the hands. Adding 330 recorded moments ruled out the remaining balanced positions for two forward-facing cylinders at the same height and depth within the tested width and height limits.",
+      "next": "Leave other shapes and different heights open. Revisit size and weight assumptions."
+    },
+    {
       "id": 435,
       "title": "Could the wearer balance with more of the weight near the pelvis?",
       "owner": 2,
-      "state": "Next",
-      "source": "nine-stagger.md",
+      "state": "Done",
+      "source": "nine-pelvis.md",
       "ask": "",
-      "finding": "The front group cannot stay together inside its current space. Moving the brake pair changes how much weight each half of the model carries.",
-      "next": "Reproduce the original nine static cases. Move the lighter 7 kg brake pair from upper to lower equipment in the model, retain the 30 kg total, battery forward and six rear positions. Bound the lower mass position needed across the nine cases and vary the remaining 3.69 kg position. Keep the heavier estimate separate. Stop at a failed control, impossible position or a region worth checking against the pelvis and thighs. Leave transmission and installation open."
+      "finding": "Moving 7 kg lower gave balance before wall contact in nine cases with the remaining 3.69 kg centred or forward. With it rearward, the short 120 kg case ran out of room by 2.77 mm. All 177 numerical checks reproduced equilibrium.",
+      "next": "Check the viable depth intervals for contact with the moving body and harness."
     },
     {
       "id": 434,
@@ -4374,6 +4394,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 436,
+      "text": "Checked the lower pair against the short 60 kg virtual body. The two midpoint settings failed a forward lean. Recorded motion ruled out the remaining aligned placements inside the tested balance limits. Redirected work to the equipment assumptions."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 435,
+      "text": "Transferred 7 kg to the lower segment while keeping all 30 kg of equipment. Recovered the original controls and identified where balance or wall clearance limited the lower pair."
+    },
     {
       "date": "2026-12-15",
       "id": 434,

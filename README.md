@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The battery and two brakes cannot share the current front space](docs/nine-stagger.md).** On the short virtual body, all eight checks ruled out a fixed setting, even with no gaps. The brake pair alone remains unresolved. Next, test balance with its mass carried lower on the body.
+**[Lowering the brake pair helped balance but still obstructed movement](docs/nine-pelvis.md).** The short 60 kg case ruled out placing both shapes side by side near the pelvis within the tested limits. Next, reconsider the equipment size and weight assumptions before drawing more layouts.
+
+[The battery and two brakes cannot share the current front space](docs/nine-stagger.md). On the short virtual body, all eight checks ruled out a fixed setting, even with no gaps. The brake pair alone remains unresolved.
 
 [Stacking the front boxes still obstructed the arms](docs/nine-column.md). Even ignoring the battery, the short virtual body left less than 104 mm between possible brake centres along the midline. The two round shapes require 150 mm.
 

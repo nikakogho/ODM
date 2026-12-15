@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${pelvisReplay()}
       ${staggerReplay()}
       ${columnReplay()}
       ${splitReplay()}
@@ -2486,6 +2487,22 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function pelvisReplay(){
+  const d=data['nine-pelvis'];
+  if(!d?.ruledOut)return '';
+  return `<details id="nine-pelvis" class="source-list">
+    <summary>What happened when we moved the brakes lower?</summary>
+    <p>Moving 7 kg near the pelvis kept the total equipment weight at 30 kg. Balance depended on where the remaining 3.69 kg of upper equipment sat.</p>
+    <div class="stock-check">
+      <table aria-label="Static balance before checking body clearance">
+        <thead><tr><th scope="col">Remaining weight</th><th scope="col">Balanced</th></tr></thead>
+        <tbody>${['Centred','Rearward','Forward'].map((label,i)=>`<tr><th scope="row">${label}</th><td>${d.counts[i]} of 9</td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <p>Leaning forward put the hands in the way. Adding ${d.moments} recorded moments ruled out all remaining side-by-side positions we checked on the short 60 kg virtual body.</p>
+    ${source('nine-pelvis.md','Check the balance and motion results')}
+  </details>`;
+}
 function staggerReplay(){
   const d=data['nine-stagger'];
   if(!d?.excluded)return '';
@@ -2493,7 +2510,7 @@ function staggerReplay(){
     <summary>Could the brakes and battery fit side by side?</summary>
     <p>We gave all three pieces freedom to slide sideways, up, down and as much as 30 mm forward. Each setting had to stay fixed through ${d.moments.toLocaleString('en-US')} moments from two climbs on the short virtual body.</p>
     <p>All ${d.checks} checks ruled out fitting the three together, even with no gaps. This covers both battery orientations, two estimates of waist position and two levels of body detail.</p>
-    <p>The brakes alone might still fit. The next test asks whether the wearer could balance with their weight lower down.</p>
+    <p>The brakes alone might still fit in this space.</p>
     ${source('nine-stagger.md','See how the available space was checked')}
   </details>`;
 }
