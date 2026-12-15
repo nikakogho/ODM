@@ -596,6 +596,19 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(len(shapes),6)
         self.assertEqual({(r['kg'],r['profile']) for r in shapes},
                          {(kg,p) for kg in (60,120) for p in ('short','middle','tall')})
+        for row in shapes:
+            self.assertEqual(row['release']<1,(row['kg'],row['profile'])==(60,'short'))
+            for name,prefix in [('one',''),('two','second-')]:
+                value = row[name]
+                if row['profile']=='middle':
+                    baseline = adjusted[prefix+str(row['kg'])]
+                    self.assertEqual(value['errorN'],baseline['pause']['maxLoadErrorN'])
+                    self.assertEqual(value['airMs'],baseline['airMs'])
+                    self.assertEqual(value['wallN'],baseline['wallN'])
+                if value['stop'] or value['end']!=24:
+                    self.assertIsNone(value['errorN'])
+                else:
+                    self.assertGreaterEqual(value['errorN'],0)
         for key,r in adjusted.items():
             base = returns[str(r['kg'])]
             if key.startswith('second-'):

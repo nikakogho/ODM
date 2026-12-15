@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "At 120 kg the simulated feet took back 99.9% of their starting load",
-  "brief": "One more reading during landing raised that figure from 83%. The feet briefly lost contact earlier and the body still pressed on the wall. We will check whether the result holds on shorter and taller drawings.",
+  "focus": "All three drawings recovered nearly all their starting foot support",
+  "brief": "At 120 kg, one reading left the feet carrying 73% to 92% of their starting load. Two ideal readings brought all three to about 99.9%. The feet briefly lost contact earlier and the body still pressed on the wall.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 385,
+      "title": "Can the climb start without a separate length lookup for each drawing?",
+      "owner": 2,
+      "state": "Next",
+      "source": "continuous-climb.md",
+      "ask": "",
+      "finding": "At 60 kg the shorter drawing unloaded the floor during the first ramp. Others still had over 100 N on the floor at the first pause. The absolute line lengths differ by about 184 mm, but the initial take-up differs by about 1 mm.",
+      "next": "Compare the relative take-up from the middle 90 kg case against the individual settings at 60 and 120 kg. Stop at the first model limit or after three seconds. Check the first pause, release, wall contact and foot clearance on both grids. The lines still start taut."
+    },
+    {
+      "id": 384,
+      "title": "Did two readings improve every return at 60 kg?",
+      "owner": 2,
+      "state": "Done",
+      "source": "stance-return.md",
+      "ask": "",
+      "finding": "The shorter drawing already had less than 1 N of floor load error. A second reading increased it by less than 0.09 N. The middle and taller drawings improved. None lost contact after the initial 50 ms window.",
+      "next": "Keep the shorter 60 kg case as a counterexample. Compare how it leaves the floor against the other drawings."
+    },
+    {
       "id": 383,
       "title": "Can the shorter and taller drawings also take the weight back at 120 kg?",
       "owner": 2,
-      "state": "Next",
+      "state": "Done",
       "source": "stance-return.md",
       "ask": "",
-      "finding": "All three foot geometries reached the top. Only the middle one has a simulated return.",
-      "next": "Compare one and two readings on the two other drawings at both time steps. Check against their saved ascents. Stop at the first model limit or after the final pause. Report floor force, contact loss and wall pressure before any further tuning."
+      "finding": "At 120 kg all three foot geometries recovered about 99.9% of their starting support by 24 seconds with two readings. The largest floor force error during the final second stayed below 2.16 N. Earlier contact loss and 110 to 123 N of final wall force remain.",
+      "next": "Keep the single-reading comparison and the 55 to 57 ms contact interruptions. Check whether the start can use one shared setting."
     },
     {
       "id": 382,
@@ -3854,6 +3874,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 384,
+      "text": "Completed eight additional 60 kg returns and found earlier unloading at the start on the shorter drawing. The second reading slightly worsened that landing."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 383,
+      "text": "Compared 120 kg landings on three drawings. The tall drawing showed the largest change, from about 73% to 99.9% of starting foot support. After two timeouts we ran the mass batches separately with the original time limits."
+    },
     {
       "date": "2026-12-15",
       "id": 382,

@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Two readings during landing let the simulated feet take the weight back](docs/stance-return.md).** At 120 kg the feet recovered 99.9% of their starting support by the end, up from 83%. The feet briefly lost contact earlier and the model still pressed on the wall. Next we will compare landings on the shorter and taller drawings.
+**[The 120 kg model recovered foot support with three different foot geometries](docs/stance-return.md).** Two ideal readings raised final foot support from 73–92% to about 99.9% of its starting value. The model still briefly lost contact and finished pressing against the wall. Next we will check whether starting the climb requires a different setting for every drawing.
 
 The [separate interruption test](docs/limited-stop.md) is incomplete. The [partial price with holding brakes](docs/stop-cost.md) is still $2,232.28.
 
@@ -21,7 +21,7 @@ The [separate interruption test](docs/limited-stop.md) is incomplete. The [parti
 | Define the rig | The wearer carries power and drive. [Video review](docs/reference-weight.md) found no confirmed weight for the reference rig. |
 | Model the full body | One adjustable base remains the comparison. More sizes showed little benefit on the current drawings. Fit under load is unknown. |
 | Simulate supported travel | [Half-metre climbs](docs/continuous-climb.md) finished at 60, 90 and 120 kg with 30 kg of assumed gear. Changing foot geometry at 60 and 120 kg altered rise by less than 0.8 mm with individually prepared starts. |
-| Connect standing and climbing | The [climb](docs/continuous-climb.md) starts with taut lines. The [two-reading return](docs/stance-return.md) recovered nearly all foot support at three masses on one drawing. Returning to the original stance, starting from slack and recovery remain open. |
+| Connect standing and climbing | The [climb](docs/continuous-climb.md) starts with taut lines. The [two-reading return](docs/stance-return.md) recovered nearly all foot support across three foot geometries at 60 and 120 kg and the middle drawing at 90 kg. Returning to the original stance, starting from slack and recovery remain open. |
 | Select hardware | Open. [Earlier examples](docs/line-inventory.md) reach 24.7–25.5 kg. The [robot joint comparison](docs/joint-cost.md) exceeds 20.79 kg before missing parts. The complete weight and cost are unknown. No human use has been approved. |
 
 <details>

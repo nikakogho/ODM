@@ -196,16 +196,20 @@ function landingNote(kg){
   return `The floor carried <strong>${first.loadN.toFixed(0)} N</strong> at the start and <strong>${end.loadN.toFixed(0)} N</strong> at the last sample. ${run.stop?'The run stopped at '+run.end.toFixed(2)+' s when line tension fell below the model minimum. The last pause was never reached.':'The motors stayed active throughout.'}`;
 }
 function shapeResults(){
-  const rows=data['shape-climb'];
   const names={short:'Shorter',middle:'Middle',tall:'Taller'};
-  return `<details id="shape-study" class="source-list"><summary>Compare the ascent on three drawings</summary>
-    <p>The feet and starting lengths vary. The frame, body inertia at each mass and 30 kg of equipment stay the same. Each climb starts with tension on both lines.</p>
-    <table><thead><tr><th>Wearer</th><th>Drawing</th><th>Body rise</th></tr></thead>
-    <tbody>${[60,120].map(kg=>Object.entries(names).map(([key,name])=>{
-      const r=rows.find(x=>x.kg===kg&&x.profile===key);
-      return `<tr><th scope="row">${kg} kg</th><td>${name}</td><td>${r.stop?'Stopped at '+r.end.toFixed(2)+' s':r.riseMm.toFixed(1)+' mm'}</td></tr>`;
-    }).join('')).join('')}</tbody></table>
-    <p>Rise is measured at the combined centre of mass. This comparison ends at the top after 12 seconds.</p>
+  const profiles=Object.keys(names);
+  const rows=[...data['shape-climb']].sort((a,b)=>b.kg-a.kg||profiles.indexOf(a.profile)-profiles.indexOf(b.profile));
+  const table=(a,b,values)=>`<table><thead><tr><th>Drawing</th><th>${a}</th><th>${b}</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr><th scope="row">${r.kg} kg · ${names[r.profile]}</th>${values(r).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const error=r=>r.errorN===null?'Ended at '+r.end.toFixed(2)+' s':r.errorN.toFixed(1)+' N';
+  return `<details id="shape-study" class="source-list system-screen"><summary>Compare the full trip on three drawings</summary>
+    <p>How close did the feet get to their starting load? The first table shows the largest difference over the final second. Smaller is closer.</p>
+    ${table('One reading','Two readings',r=>[error(r.one),error(r.two)])}
+    <p>The second reading helped most at 120 kg. On the shorter 60 kg drawing it added less than 0.09 N of error. All six still pressed against the wall.</p>
+    ${source('stance-return.md','Landing and wall contact')}
+    <p>The feet and starting lengths vary. The frame, body inertia at each mass and 30 kg of equipment stay the same.</p>
+    ${table('Feet unload','Body rise',r=>[r.release.toFixed(3)+' s',r.riseMm.toFixed(1)+' mm'])}
+    <p>The shorter 60 kg model lost floor force early. At the first pause the gap was only 0.02 mm. All six reached 5 mm of clearance in the same recorded frame.</p>
     ${source('continuous-climb.md','Compare the ascent results')}
   </details>`;
 }
@@ -768,7 +772,7 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>1 · Fit model</b><span>13 virtual builds. Adjustment under load is unverified.</span></li>
     <li><b>2 · Climb</b><span>Half a metre at 60, 90 and 120 kg with 30 kg of assumed gear. Also varied foot position and size at both mass limits.</span></li>
-    <li><b>3 · Return</b><span>Two readings restored nearly all foot support on the middle drawing. The model still pressed on the wall.</span></li>
+    <li><b>3 · Return</b><span>The feet took nearly all their starting load back on all three drawings at 60 and 120 kg. The model still pressed on the wall.</span></li>
     <li class="now"><b>4 · Next test</b><span>${esc(sorted().find(t=>['Active','Next'].includes(t.state))?.title||'Review remaining constraints')}</span></li>
     <li><b>5 · Decide</b><span>Check carry weight, cost and recovery before choosing a design. No human testing.</span></li>
   </ol>`;

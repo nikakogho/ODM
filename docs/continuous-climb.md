@@ -15,7 +15,13 @@
 
 These are final rises at 0.25 ms. We reused the middle runs. Across all six combinations at the common 25 ms samples, changing the step from 0.50 to 0.25 ms changed rise by less than 0.005 mm, clearance by less than 0.007 mm and line tension by less than 1.57 N. The weaker wall contact row carried at least 24.1% of the wall load after release on both grids.
 
-In the [underlying body model](../project/posture-path.json), the sole endpoints are the only fields that change between drawings at a given mass. Their vertical offset in the local frame ranges from about 919 to 1,104 mm in magnitude. The torso, inertia, attachment locations and frame stay fixed. These [extra runs](../project/shape-climb.json) end at the top. They provide a reference for the next return comparison. They cannot establish full-body fit or population coverage.
+In the [underlying body model](../project/posture-path.json), the sole endpoints are the only fields that change between drawings at a given mass. Their vertical offset in the local frame ranges from about 919 to 1,104 mm in magnitude. The torso, inertia, attachment locations and frame stay fixed. These [extra runs](../project/shape-climb.json) end at the top. The [full returns](stance-return.md) check each ascent against its matching reference. They cannot establish full-body fit or population coverage.
+
+## The first pause exposed a difference
+
+At 60 kg the shorter drawing first lost floor force at 0.877–0.879 s during the first ramp. For all five other combinations of drawing and endpoint mass, the floor still carried more than 100 N at 1.5 s. The shorter example had just 0.021 mm of clearance then. At 25 ms sampling intervals all six first reached at least 5 mm at 2.025 s on both time grids. First loss of force and clear separation are different events.
+
+The absolute lengths above vary with starting height. Measuring take-up **relative to each tensioned start** gives a smaller range. The first request at 60 kg took up 1.809–1.818 mm across drawings, versus 2.673–2.887 mm at 120 kg. The 90 kg middle reference used 2.349 mm. This suggests a direct test of whether the model needs the separate lookup for this phase. A near match in final height alone could hide a different transfer of load.
 
 ## Original middle drawing
 
