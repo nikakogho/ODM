@@ -21,7 +21,7 @@ In the [underlying body model](../project/posture-path.json), the sole endpoints
 
 At 60 kg the shorter drawing first lost floor force at 0.877–0.879 s during the first ramp. For all five other combinations of drawing and endpoint mass, the floor still carried more than 100 N at 1.5 s. The shorter example had just 0.021 mm of clearance then. At 25 ms sampling intervals all six first reached at least 5 mm at 2.025 s on both time grids. First loss of force and clear separation are different events.
 
-The absolute lengths above vary with starting height. Measuring take-up **relative to each tensioned start** gives a smaller range. The first request at 60 kg took up 1.809–1.818 mm across drawings, versus 2.673–2.887 mm at 120 kg. The 90 kg middle reference used 2.349 mm. This suggests a direct test of whether the model needs the separate lookup for this phase. A near match in final height alone could hide a different transfer of load.
+The absolute lengths above vary with starting height. Measuring take-up **relative to each tensioned start** gives a smaller range. The first request at 60 kg took up 1.809–1.818 mm across drawings, versus 2.673–2.887 mm at 120 kg. The 90 kg middle reference used 2.349 mm. The [shared request](shared-pickup.md) removes the separate lookup for this phase. A near match in final height can hide a different transfer of load.
 
 ## Original middle drawing
 

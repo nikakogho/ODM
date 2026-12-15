@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "All three drawings recovered nearly all their starting foot support",
-  "brief": "At 120 kg, one reading left the feet carrying 73% to 92% of their starting load. Two ideal readings brought all three to about 99.9%. The feet briefly lost contact earlier and the body still pressed on the wall.",
+  "focus": "One setting got all six models off the floor. Landing changed at 120 kg.",
+  "brief": "All eight full trips finished. At 120 kg the feet stayed down after landing, but the floor delivered three to four times the earlier impulse in the first 50 milliseconds. We will compare a setting based on wearer mass alone.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,54 @@
   ],
   "tasks": [
     {
+      "id": 389,
+      "title": "Can a setting based on wearer mass alone improve the landing?",
+      "owner": 2,
+      "state": "Next",
+      "source": "shared-pickup.md",
+      "ask": "",
+      "finding": "A single starting request moved the first landing reading ahead of contact at 60 kg and increased floor impulse at 120 kg.",
+      "next": "Use the middle drawing at each mass to set relative travel on the shorter and taller drawings. Compare full trips on both grids with shared and individual requests. Stop at a model limit or 24 seconds. Check the first 50 ms, contact loss, wall force and final support."
+    },
+    {
+      "id": 388,
+      "title": "What changes on landing after one shared starting request?",
+      "owner": 2,
+      "state": "Done",
+      "source": "shared-pickup.md",
+      "ask": "",
+      "finding": "All eight trips completed. The feet stayed down after first contact but the 120 kg floor impulse rose three to four times. Peak forces depended strongly on time step.",
+      "next": "Keep the original settings as controls. Test whether mass alone captures the difference."
+    },
+    {
+      "id": 387,
+      "title": "Does moving the pause change energy use?",
+      "owner": 2,
+      "state": "Done",
+      "source": "shared-pickup.md",
+      "ask": "",
+      "finding": "With both ramps unchanged, moving the pause to the start saved 9 J at 60 kg and 15 to 17 J at 120 kg in the first three seconds.",
+      "next": "Retain as a comparison. Keep the original timing while testing shared settings."
+    },
+    {
+      "id": 386,
+      "title": "Does one smooth motion simplify the start?",
+      "owner": 2,
+      "state": "Done",
+      "source": "shared-pickup.md",
+      "ask": "",
+      "finding": "Release times were closer together and peak speed was lower. Battery energy increased in every comparison.",
+      "next": "Compare the same ramps with the pause moved to isolate the change in timing."
+    },
+    {
       "id": 385,
       "title": "Can the climb start without a separate length lookup for each drawing?",
       "owner": 2,
-      "state": "Next",
-      "source": "continuous-climb.md",
+      "state": "Done",
+      "source": "shared-pickup.md",
       "ask": "",
-      "finding": "At 60 kg the shorter drawing unloaded the floor during the first ramp. Others still had over 100 N on the floor at the first pause. The absolute line lengths differ by about 184 mm, but the initial take-up differs by about 1 mm.",
-      "next": "Compare the relative take-up from the middle 90 kg case against the individual settings at 60 and 120 kg. Stop at the first model limit or after three seconds. Check the first pause, release, wall contact and foot clearance on both grids. The lines still start taut."
+      "finding": "All 12 starts reached three seconds. At the intermediate pause the feet were clear at 60 kg and still carried 346 to 388 N at 120 kg. Each model began balanced with tension in both lines.",
+      "next": "Keep this request as the shared comparison. Check the effect on landing."
     },
     {
       "id": 384,
@@ -3874,6 +3914,26 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 388,
+      "text": "Completed eight round trips with a shared request. Kept the higher initial impulse at 120 kg and the time-step sensitivity of peak force visible."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 387,
+      "text": "Moved the pause without reshaping either ramp. The virtual battery supplied less energy during the first three seconds."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 386,
+      "text": "Tested a single smooth motion on both grids. Lower peak speed came with greater battery demand."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 385,
+      "text": "Replaced the separate transfer lengths with a common relative movement. All twelve virtual starts finished."
+    },
     {
       "date": "2026-12-15",
       "id": 384,

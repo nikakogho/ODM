@@ -48,7 +48,7 @@ The table compares the **largest absolute difference from starting floor force**
 
 There was no hindsight run at 60 kg. At 120 kg the extra reading added about 0.265 mm to the request. Its final floor force was within 1.2 N of the starting value on both grids, but the worst difference over the pause increased on the finer grid. The feet had moved about 9.8 mm along the floor and the wall still carried about 117 N horizontally. The earlier gap was below 0.008 mm. The rigid contact model cannot establish whether real feet would leave the floor.
 
-**Next comparison.** The [ascents](continuous-climb.md) exposed an early change in support at 60 kg. Test whether a single initial take-up measured from the tensioned start can replace the separate lookup for each case. Keep the same model limits and check the first pause separately from final clearance. Measurement error, fit under load and recovery remain open.
+**Follow-up.** The [shared request](shared-pickup.md) replaces the separate transfer lookup and compares initial contact as well as the final pause. Measurement error, fit under load and recovery remain open.
 
 ## Original single-reading comparison
 

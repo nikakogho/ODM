@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The 120 kg model recovered foot support with three different foot geometries](docs/stance-return.md).** Two ideal readings raised final foot support from 73–92% to about 99.9% of its starting value. The model still briefly lost contact and finished pressing against the wall. Next we will check whether starting the climb requires a different setting for every drawing.
+**[One starting request got all six models off the floor](docs/shared-pickup.md).** We ran the shorter and taller drawings at 60 and 120 kg through the full trip. All finished, but at 120 kg the floor delivered three to four times the earlier impulse during the first 50 ms of landing. Next we will compare a setting based on wearer mass alone.
 
 The [separate interruption test](docs/limited-stop.md) is incomplete. The [partial price with holding brakes](docs/stop-cost.md) is still $2,232.28.
 

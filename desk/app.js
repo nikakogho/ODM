@@ -195,6 +195,25 @@ function landingNote(kg){
   }
   return `The floor carried <strong>${first.loadN.toFixed(0)} N</strong> at the start and <strong>${end.loadN.toFixed(0)} N</strong> at the last sample. ${run.stop?'The run stopped at '+run.end.toFixed(2)+' s when line tension fell below the model minimum. The last pause was never reached.':'The motors stayed active throughout.'}`;
 }
+function pickupStudy(){
+  const {trips,...methods}=data.pickup;
+  const names={shared:'Pause midway',smooth:'One motion',pause:'Pause first'};
+  const range=(rows,k,n)=>[Math.min,Math.max].map(fn=>fn(...rows.map(r=>r[k])).toFixed(n)).join('–');
+  const results=[120,60].map(kg=>`<table><thead><tr><th>${kg} kg</th><th>Feet unload</th><th>Battery</th></tr></thead>
+    <tbody>${Object.entries(methods).map(([key,runs])=>{
+      const rows=runs.filter(r=>r.kg===kg);
+      return `<tr><th scope="row">${names[key]}</th><td>${range(rows,'release',2)} s</td><td>${range(rows,'packJ',0)} J</td></tr>`;
+    }).join('')}</tbody></table>`).join('');
+  return `<details id="pickup-study" class="source-list system-screen"><summary>Compare three ways to start the climb</summary>
+    <p>Each model starts balanced with tension in the lines. All three motions take in the same amount of line. These ranges cover the first three seconds on three drawings at two time steps.</p>
+    ${results}
+    <p>One motion brought the release times closer together but drew more energy. We kept the original pause midway for the full trip to isolate the effect of changing the starting request.</p>
+    <table><thead><tr><th>Full trip</th><th>Impulse</th><th>Floor error</th></tr></thead>
+    <tbody>${trips.map(r=>`<tr><th scope="row">${r.kg} kg · ${r.profile==='short'?'Shorter':'Taller'}</th><td>${r.impulseNs==null?'—':r.impulseNs.toFixed(2)+' N·s'}</td><td>${r.errorN==null?'Incomplete':r.errorN.toFixed(1)+' N'}</td></tr>`).join('')}</tbody></table>
+    <p>Impulse adds up floor force over the first 50 ms of landing. At 120 kg it was 3–4 times the earlier value. Floor error compares foot load with the start over the final second. This table uses the finer time step.</p>
+    ${source('shared-pickup.md','How we tested one starting request')}
+  </details>`;
+}
 function shapeResults(){
   const names={short:'Shorter',middle:'Middle',tall:'Taller'};
   const profiles=Object.keys(names);
@@ -202,7 +221,7 @@ function shapeResults(){
   const table=(a,b,values)=>`<table><thead><tr><th>Drawing</th><th>${a}</th><th>${b}</th></tr></thead>
     <tbody>${rows.map(r=>`<tr><th scope="row">${r.kg} kg · ${names[r.profile]}</th>${values(r).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const error=r=>r.errorN===null?'Ended at '+r.end.toFixed(2)+' s':r.errorN.toFixed(1)+' N';
-  return `<details id="shape-study" class="source-list system-screen"><summary>Compare the full trip on three drawings</summary>
+  return `<details id="shape-study" class="source-list system-screen"><summary>Compare the individually adjusted trips</summary>
     <p>How close did the feet get to their starting load? The first table shows the largest difference over the final second. Smaller is closer.</p>
     ${table('One reading','Two readings',r=>[error(r.one),error(r.two)])}
     <p>The second reading helped most at 120 kg. On the shorter 60 kg drawing it added less than 0.09 N of error. All six still pressed against the wall.</p>
@@ -216,7 +235,7 @@ function shapeResults(){
 function climbSequence(){
   const key='second-120',end=landingRows(key).length-1;
   return `<section id="sequence-study">
-    <h3>Can the model settle back on the floor?</h3>
+    <h3>Replay the individually adjusted climb</h3>
     <p>The middle drawing carries 30 kg of assumed gear. Both lines start taut and the motors stay active. Shading marks lift-off and landing.</p>
     <label>Return method and wearer<select id="sequence-mass">
       <optgroup label="Read length and tension at 22 and 22.8 s">${[60,90,120].map(v=>`<option value="second-${v}" ${v===120?'selected':''}>Two readings · ${v} kg</option>`).join('')}</optgroup>
@@ -1376,6 +1395,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${pickupStudy()}
       ${climbSequence()}
       ${shapeResults()}
       ${stopComparison()}
