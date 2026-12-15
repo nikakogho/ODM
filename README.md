@@ -12,6 +12,12 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
+**[None of the 15 tested pelvis layouts matches the motion simulation.](docs/nine-lower-match.md)** Even the lowest surface in those drawings sits more than 45 mm above the point where the model puts the line weight. Every layout also overlaps moving parts. The next comparison will check space near the hips and upper legs, then account for how much line is stored and how much is deployed.
+
+On the [tall 120 kg model](docs/nine-range-motion.md), the 32 m comparison with 29.04 kg of gear finished twice. The minimum wall force in the final second was only 0.41 to 0.44 N. The model still lost floor contact twice after landing. All inventory comparisons cover the same half-metre trip.
+
+## Earlier comparison of equipment weight and hand clearance
+
 **[The tall 120 kg model finished the return with 3.28 kg less equipment.](docs/nine-stock-motion.md)** Both simulations finished the half-metre trip with 27.23 kg of gear. A shift of just [0.30 mm in the projected foot position](docs/nine-stock-return.md) kept the model in contact with the wall. The feet still lost contact with the floor twice. We reduced the inventory from 50 m to 10 m for this comparison. [The shorter case cannot represent the earlier range goal.](docs/nine-inventory-scope.md)
 
 **[See the missed reach on the dashboard.](http://127.0.0.1:8765/#turn-view)** The new 2.16 L box cleared 730 poses, then caught the right hand between samples. [Shrinking it to 1.90 L](docs/nine-box-trim.md) still left a crossing in a different recording. The return simulation keeps this mass on the lower body. It cannot establish that a chest location would work.

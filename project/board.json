@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "A lighter model finished the return. The storage box still catches a hand.",
-  "brief": "The tall 120 kg model finished with 3.28 kg less equipment, but a fraction of a millimetre decided wall contact. The simulation keeps that weight on the lower body. We still need a place to carry everything without blocking movement.",
+  "focus": "The simulation puts the line weight below every layout we tested.",
+  "brief": "The tall 120 kg model finished with 29.04 kg and 27.23 kg of gear. It stopped with 30.51 kg. All 15 storage layouts near the pelvis also blocked movement. Next we will check the space around the hips and upper legs.",
   "roles": [
     {
       "name": "Project lead",
@@ -31,24 +31,44 @@
   ],
   "tasks": [
     {
+      "id": 588,
+      "owner": 1,
+      "state": "Next",
+      "ask": "",
+      "source": "nine-lower-match.md",
+      "title": "Where can the wearer carry the line without blocking movement?",
+      "finding": "The five original placements and ten other pelvis layouts all overlap moving parts. The smaller chest box also failed between samples.",
+      "next": "Map open space around the pelvis and upper legs on the three drawings. Include the missed reaches and the existing equipment. Test whether space on both sides could reproduce the simulated mass centre before choosing a shape."
+    },
+    {
+      "id": 589,
+      "owner": 5,
+      "state": "Next",
+      "ask": "",
+      "source": "nine-range-motion.md",
+      "title": "How sensitive is the return to where the weight sits?",
+      "finding": "Even the 32 m case relies on very little wall contact. The motion model keeps all line weight at one point.",
+      "next": "Separate deployed and stored mass in the archived records. Bound the shift in centre and inertia from moving the stored portion. Keep the 50 m control and avoid retuning the model."
+    },
+    {
       "id": 586,
       "owner": 4,
-      "state": "Active",
+      "state": "Done",
       "ask": "",
-      "source": "nine-inventory-scope.md",
+      "source": "nine-range-motion.md",
       "title": "Does the return still work with 32 m of line?",
-      "finding": "The lighter simulation carried 10 m. That covers the local exercise but misses the earlier provisional distance.",
-      "next": "Run both time steps with the same lower-body model and the intermediate mass. Preserve any stop."
+      "finding": "Both 32 m runs finished the half-metre return on the tall 120 kg model. Final wall force fell to about 0.41 N and the feet lost contact twice.",
+      "next": "Keep this as a mass sensitivity. Neither the provisional 32 m nor its placement establishes usable range."
     },
     {
       "id": 587,
       "owner": 5,
-      "state": "Next",
+      "state": "Done",
       "ask": "",
-      "source": "nine-stock-moments.md",
+      "source": "nine-lower-match.md",
       "title": "Can the same mass distribution work for motion and fit?",
-      "finding": "The motion solver carries the line mass on the lower body. The tested chest volume would move with the torso.",
-      "next": "Use the recorded mass split and lower-body model to check whether any previously tested region remains viable. Stop before replaying incompatible geometry."
+      "finding": "All 15 pelvis layouts sit too high to reproduce the line weight in the motion model. Even their lowest surface is over 45 mm above the modelled centre.",
+      "next": "Check lower-body space against motion and the equipment already there. Recalculate mass distribution for any surviving volume."
     },
     {
       "id": 585,
@@ -5902,6 +5922,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 587,
+      "text": "All 15 pelvis layouts sit too high to reproduce the line weight in the motion model. Even their lowest surface is over 45 mm above the modelled centre."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 586,
+      "text": "Both 32 m runs finished the half-metre return on the tall 120 kg model. Final wall force fell to about 0.41 N and the feet lost contact twice."
+    },
     {
       "date": "2026-12-15",
       "id": 585,

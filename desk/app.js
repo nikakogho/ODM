@@ -44,12 +44,12 @@ function spend(){
     <progress max="${preferredTotal}" value="${c.paid}" aria-label="Spent compared with preferred total"></progress>
     <div class="line fine"><span>Preferred total</span><b>${money(preferredTotal)} USD</b></div>
     <div class="line fine"><span>Stretch for planning</span><b>About ${money(stretchTotal)}</b></div>
-    <div class="basket-note"><b>RobStride estimate</b>
+    <div class="basket-note"><b>RobStride estimate · 50 m</b>
       <div class="line fine"><span>Additional priced items</span><b>${money(gear.listedNewUsd)}</b></div>
       <div class="line fine"><span>Including past spending</span><b>${money(gear.withPaidUsd)}</b></div>
       <p>That’s ${difference(preferredTotal)} the preferred total and ${difference(stretchTotal)} the stretch figure.</p>
-      <p>The full cost is unknown. The harness, frame, controls, protection, tests, taxes and delivery still need prices.</p>
-      ${source('nine-scope.md','What the estimate covers')} &middot; ${source('nine-package.md','Room for a matched system')} &middot; ${source('nine-reuse-evidence.md','Will the cheaper drive fit?')}</div></div>`;
+      <p>Shorter stock cuts the subtotal by ${source('nine-stock-budget.md','$65')}. The harness, frame, controls, protection, tests, taxes and delivery still need prices.</p>
+      ${source('nine-scope.md','What the estimate covers')} ${source('nine-package.md','Room for a matched system')} ${source('nine-reuse-evidence.md','Will the cheaper drive fit?')}</div></div>`;
 }
 function surveyChart(grid){
   const rows=data['current-survey'][grid],all=rows.either,n=x=>x.toLocaleString('en-GB');
@@ -2790,16 +2790,18 @@ function stockMotion(){
   const rows=data.stockMotion;
   const compact=run=>run.stop?'Stopped at '+run.endS+' s':'Finished at '+run.endS+' s';
   const pair=list=>list.every(r=>compact(r)===compact(list[0]))?compact(list[0]):'Steps disagree';
-  const first=rows.slice(0,2),second=rows.slice(2);
-  const metric=list=>`<li><b>${list[0].gearKg.toFixed(2)} kg of gear</b><span>${pair(list)}</span></li>`;
-  const wall=Math.min(...second.map(r=>r.minWallN));
+  const groups=[50,32,10].map(length=>rows.filter(r=>r.carriedM===length));
+  const metric=list=>{
+    const forces=list.map(r=>r.minWallN);
+    const wall=forces.every(n=>n!==null)?' · '+Math.min(...forces).toFixed(2)+' N':'';
+    return `<li><b>${list[0].carriedM} m · ${list[0].gearKg.toFixed(2)} kg of gear</b><span>${pair(list)}${wall}</span></li>`;
+  };
   return `<details class="source-list" id="lighter-trip">
     <summary>What changed for the tall 120 kg model?</summary>
-    <p>We kept the same half-metre climb and compared 50 m of line with 10 m. Each case ran twice.</p>
-    <ul class="return-results">${metric(first)}${metric(second)}</ul>
-    <p>With less gear, the model kept contact with the wall in the final second. The force fell as low as ${wall.toFixed(2)} N. The feet lost contact twice after landing.</p>
-    <p>Both runs place line mass on the lower body. They cannot tell us how the chest box affects the return. The 10 m case only tests the short climb.</p>
-    ${source('nine-stock-motion.md','Compare the runs')} · ${source('nine-stock-return.md','Check the landing')}
+    <p>We ran the same half-metre climb twice at each equipment weight. For completed returns, the last number shows the lowest wall force in the final second.</p>
+    <ul class="return-results">${groups.map(metric).join('')}</ul>
+    <p>Finishing still included two brief losses of floor contact. The model carries line mass on the lower body. None of the ${source('nine-lower-match.md','storage positions tested')} match that assumption.</p>
+    ${source('nine-range-motion.md','32 m comparison')} · ${source('nine-stock-motion.md','10 m comparison')} · ${source('nine-stock-return.md','Landing check')}
   </details>`;
 }
 function returnMatrix(){

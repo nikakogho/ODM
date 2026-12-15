@@ -87,7 +87,12 @@ class DeskTests(unittest.TestCase):
             earlier = excluded
 
     def test_lighter_motion(self):
-        rows = self.data['stockMotion']
+        all_rows = self.data['stockMotion']
+        self.assertEqual([r['carriedM'] for r in all_rows],[50,50,32,32,10,10])
+        self.assertEqual([round(r['gearKg'],2) for r in all_rows[2:4]],[29.04,29.04])
+        self.assertTrue(all(r['endS']==24 and r['stop'] is None and .41 < r['minWallN'] < .45
+                            for r in all_rows[2:4]))
+        rows = all_rows[:2]+all_rows[4:]
         self.assertEqual([r['endS'] for r in rows],[22,22,24,24])
         self.assertEqual([round(r['gearKg'],2) for r in rows],[30.51,30.51,27.23,27.23])
         self.assertEqual([r['stepMs'] for r in rows],[.25,.50,.25,.50])
