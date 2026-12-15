@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Lowering the brake pair helped balance but still obstructed movement](docs/nine-pelvis.md).** The short 60 kg case ruled out placing both shapes side by side near the pelvis within the tested limits. Next, reconsider the equipment size and weight assumptions before drawing more layouts.
+**[The smaller priced brake example saves $200.41 but halves the operating rating](docs/small-brake.md).** The subtotal including prior spending is $2,284.93 before a harness and other omissions. We are checking how the same virtual interruption changes at 16 and 20 Nm.
+
+[Lowering the brake pair helped balance but still obstructed movement](docs/nine-pelvis.md). The short 60 kg case ruled out placing both shapes side by side near the pelvis within the tested limits.
 
 [The battery and two brakes cannot share the current front space](docs/nine-stagger.md). On the short virtual body, all eight checks ruled out a fixed setting, even with no gaps. The brake pair alone remains unresolved.
 

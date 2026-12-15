@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The lower brake pair still got in the way.",
-  "brief": "The model could balance with the brakes near the pelvis, but leaning forward put the hands in their way. Next, check whether smaller equipment could meet the weight and budget goals before drawing another layout.",
+  "focus": "Would smaller brakes change the simulated stop?",
+  "brief": "The smaller priced example saves $200 but halves the operating rating. We are comparing the two lower ratings against the earlier virtual stop before drawing another layout.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 438,
+      "title": "How does the same interruption change at 16 and 20 Nm?",
+      "owner": 2,
+      "state": "Next",
+      "source": "small-brake.md",
+      "ask": "",
+      "finding": "The 32 Nm response stopped the 120 kg virtual wearer in the earlier powered-bus interruption. It does not establish a minimum or represent a particular brake.",
+      "next": "Replay both lower ceilings at 0.25 ms with the same 30 kg equipment and initial motion. Verify the control, energy and work histories. Keep any timeout or missing reversal. Stop at a failed check or a decision on a finer replay."
+    },
+    {
       "id": 437,
       "title": "Could smaller equipment change the result within budget?",
       "owner": 3,
-      "state": "Next",
-      "source": "brake-options.md",
+      "state": "Done",
+      "source": "small-brake.md",
       "ask": "",
-      "finding": "The 150 mm brake example dominates the front space and costs $872.77 a pair. Previously priced cheaper pairs weighed more. The remaining upper mass and its position are unresolved.",
-      "next": "Revisit the size, mass and cost assumptions together. Compare the existing operating requirement against manufacturer evidence for smaller or lighter examples, separating holding and service data. Preserve unknown prices and include past spending. Stop at a credible alternative for virtual comparison or a documented constraint that redirects the design."
+      "finding": "The priced 16 Nm pair saves $200.41 and brings listed new items to $1,868.64, or $2,284.93 with prior spending. Manufacturer and seller weights disagree. The 20 Nm example lacks a matched price. No smaller example checked retained both a 32 Nm operating rating and the earlier upper mass allocation.",
+      "next": "Compare the lower ceilings in the existing powered-bus interruption model before changing the equipment drawing."
     },
     {
       "id": 436,
@@ -4394,6 +4404,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 437,
+      "text": "Compared six published brake examples and kept operating and holding ratings separate. The cheaper smaller pair saves $200.41, with an unresolved 5.8 kg discrepancy between two weight sources. Started lower-ceiling virtual comparisons."
+    },
     {
       "date": "2026-12-15",
       "id": 436,

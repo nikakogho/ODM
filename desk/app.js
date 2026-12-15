@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${smallerBrakes()}
       ${pelvisReplay()}
       ${staggerReplay()}
       ${columnReplay()}
@@ -2487,6 +2488,22 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function smallerBrakes(){
+  const d=data['small-brake'];
+  if(!d)return '';
+  return `<details id="small-brake" class="source-list">
+    <summary>What would smaller brakes save?</summary>
+    <p>The smaller priced pair saves ${money(d[0].pair-d[1].pair)} but halves the operating rating. We found a third option with a 20 Nm rating and no confirmed price.</p>
+    <div class="stock-check">
+      <table aria-label="Regular rope comparison before harness and missing costs">
+        <thead><tr><th scope="col">Rating</th><th scope="col">Gear</th><th scope="col">Subtotal</th></tr></thead>
+        <tbody>${d.map(r=>`<tr><th scope="row">${r.nm} Nm</th><td>${r.kg.toFixed(2)} kg</td><td>${money(r.total)}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <p>Subtotals include past spending and regular rope. Weights use catalogue figures. The seller's weight would put the 16 Nm example at 29.86 kg. All three omit the harness and unfinished work.</p>
+    ${source('small-brake.md','Compare listings and missing costs')}
+  </details>`;
+}
 function pelvisReplay(){
   const d=data['nine-pelvis'];
   if(!d?.ruledOut)return '';
@@ -2784,7 +2801,7 @@ function harnessRoom(key,index){
     ${nineBoxes(example)}
     ${boxAudit(example)}
     ${layoutSplit(example,room)}
-    ${source('brake-options.md','Compare the cheaper listings')} · ${source('harness-room.md','Cost and weight assumptions')}
+    ${source('small-brake.md','Smaller brake comparison')} · ${source('brake-options.md','Compare the cheaper listings')} · ${source('harness-room.md','Cost and weight assumptions')}
   </div>`;
 }
 function jointPanel(){
