@@ -390,6 +390,44 @@ function startPanel(){
     ${source('start-floor.md','See the floor and balance checks')}
   </section>`;
 }
+function entryResult(layout){
+  const r=data['entry-panels'].find(c=>c.layout===layout);
+  const points=r.tiltDeg.map((deg,i)=>`${(300*i/(r.count-1)).toFixed(2)},${(85-5*deg).toFixed(2)}`).join(' ');
+  const bars=[['Upright and start',r.startPair],['Motion only',r.moving],['Upright and motion',r.combined]];
+  return `<div class="entry-grid">
+    <div><h3>Torso tilt from vertical</h3>
+      <p>The simulation starts at <b>${r.startDeg.toFixed(2)}°</b>. During lift-off it ranges from ${r.minDeg.toFixed(2)}° to ${r.maxDeg.toFixed(2)}°.</p>
+      <div class="entry-plot">
+        <svg viewBox="0 0 300 94" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 85 L${points.replaceAll(' ',' L')} L300 85 Z" fill="#def0ec"/>
+          <polyline points="${points}" fill="none" stroke="#167568" stroke-width="3" vector-effect="non-scaling-stroke"/>
+          <path d="M0 85H300" stroke="#8192a2" stroke-dasharray="5 3"/>
+        </svg>
+        <span>0° · Upright drawing</span>
+      </div>
+      <div class="line fine"><span>Start</span><span>3 seconds</span></div>
+    </div>
+    <div><h3>Upper panel length error</h3>
+      <p>Smallest possible worst error if every edge had its own fixed length, chosen after the replay.</p>
+      ${bars.map(([label,s],i)=>`<div class="scope-row"><span>${label}</span>
+        <svg viewBox="0 0 10 1" preserveAspectRatio="none" aria-hidden="true"><rect width="${s.local.worst}" height="1" fill="${i===1?'#167568':'#5c7891'}"/></svg>
+        <b>${s.local.worst.toFixed(2)}%</b></div>`).join('')}
+      <p>One scale set upright instead gives <b>${r.combined.standingChoice.worst.toFixed(2)}%</b> across all poses shown.</p>
+    </div>
+  </div>`;
+}
+function entryStudy(){
+  return `<details class="source-list" id="entry-study"><summary>Why the starting pose matters for fit</summary>
+    <section>
+      <label>Gear below the waist
+        <select id="entry-layout">${data['entry-panels'].map(r=>`<option value="${esc(r.layout)}">${Number(r.lowerKg.toFixed(3))} kg</option>`).join('')}</select>
+      </label>
+      <div id="entry-result" aria-live="polite">${entryResult('prior')}</div>
+      <p>One simulated 120 kg wearer with 30 kg of gear. We replayed the tilt on 13 drawings. The transition from upright to the start was never simulated. Fabric stretch remains unknown.</p>
+      ${source('entry-panels.md','How the comparison works')}
+    </section>
+  </details>`;
+}
 function climbLengthBars(metric){
   const d=data['ascent-panels'],rows=[['16 climbing poses',d.control],
     ...d.cases.map(c=>[c.kg+' kg · straight lift',c.withStanding])];
@@ -1459,6 +1497,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${entryStudy()}
       ${pickupStudy()}
       ${climbSequence()}
       ${shapeResults()}
@@ -2585,6 +2624,7 @@ document.addEventListener('change',e=>{
   if(['slip-mass','slip-mu'].includes(e.target.id))$('#slip-result').innerHTML=slipResult($('#slip-mass').value,$('#slip-mu').value);
   if(['transfer-mass','transfer-shape'].includes(e.target.id))$('#transfer-bars').innerHTML=transferResult($('#transfer-mass').value,$('#transfer-shape').value);
   if(e.target.id==='floor-kg')$('#floor-bars').innerHTML=startGaps(e.target.value);
+  if(e.target.id==='entry-layout')$('#entry-result').innerHTML=entryResult(e.target.value);
   if(e.target.id==='lift-metric')$('#lift-bars').innerHTML=climbLengthBars(e.target.value);
   if(e.target.id==='panel-metric')$('#panel-bars').innerHTML=panelBars(e.target.value);
   if(e.target.id==='span-error')$('#span-results').innerHTML=spanResults(Number(e.target.value));

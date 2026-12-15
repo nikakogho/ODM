@@ -4,6 +4,8 @@
 
 [Dashboard](http://127.0.0.1:8765/#overview) · [Replay data](../project/ascent-panels.json) · [Target bounds](../project/fixed-targets.json) · [Nine choices](../project/setting-motion.json)
 
+The [floor transfer replay](entry-panels.md) follows the first three seconds of a moving start. It separates the difference between the upright drawing and the initial simulated stance from motion after that first stance.
+
 ## What the half-metre lift exercises
 
 Each entry is the largest upper-panel edge length error across the same 13 drawings. The first column of errors uses one uniform upper scale chosen while standing. The last two use the best fixed target for every edge independently after seeing every posture in the comparison. The first two error columns include standing. The last removes it to isolate the motion during the lift.

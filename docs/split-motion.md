@@ -29,7 +29,7 @@ On the finer grid, samples on **both sides** of all three force levels used the 
 
 The original split reproduced all 121 saved samples and all contact mode changes through three seconds on each [earlier ascent](continuous-climb.md). Peak mechanical energy discrepancies fell from 0.00154 to 0.00077 J and from 0.00152 to 0.00076 J as the step halved. Acceleration discrepancies stayed below 0.0000001 in the model coordinates and penetration below 0.000001 mm. The weaker wall row took at least 37% of wall force once the feet unloaded.
 
-The two models distribute the same total mass between rigid segments. Neither locates the gear or simulates harness deformation. The result covers the first three seconds of symmetric motion only. It says nothing about the interrupted return, human use or actual fit. The saved segment angles at 25 ms intervals let us check how much this transition changes the [upper panel geometry](ascent-panels.md) compared with a lift that started already supported.
+The two models distribute the same total mass between rigid segments. Neither locates the gear or simulates harness deformation. The result covers the first three seconds of symmetric motion only. It says nothing about the interrupted return, human use or actual fit. The [upper panel comparison](entry-panels.md) uses the saved segment angles at 25 ms intervals to separate the initial tilt from the recorded motion.
 
 ## Reproduce
 

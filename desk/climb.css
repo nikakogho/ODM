@@ -149,6 +149,16 @@
 .room-summary b{display:block;font-size:22px;color:#164964}
 .room-summary svg{width:100%;height:auto;margin:6px 0}
 .room-summary strong{color:#96401c}
+#entry-study section{background:#f3f7f9;border-radius:12px;padding:16px;margin:12px 0;color:#314860}
+#entry-study label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-weight:600}
+#entry-study select{width:auto;margin:0;font-size:14px}
+#entry-study h3{font-size:17px;color:#172e44;margin:0}
+#entry-study p{margin:9px 0;line-height:1.5}
+.entry-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:16px 0 0}
+.entry-plot{position:relative}
+.entry-plot svg{display:block;width:100%;height:104px}
+.entry-plot span{position:absolute;left:8px;bottom:15px;font-size:13px}
+@media(min-width:950px){.entry-grid{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:30px}}
 .system-screen label{display:flex;gap:9px;align-items:center;padding:5px 0;cursor:pointer}
 .system-screen input{accent-color:#23665c;flex:none;width:16px;height:16px;margin:0}
 :is(#panel-study,#lift-study,#floor-study,#transfer-study,#slip-study,#timed-study,#sequence-study){width:100%;padding:16px;background:#f3f7f9;border-radius:12px;margin:12px 0;font-size:14px;color:#314860}

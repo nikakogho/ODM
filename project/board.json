@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Both moving models left the floor from the front of the foot.",
-  "brief": "Shifting 1.03 kg lower changed the last contact in static balance. That difference disappeared in motion. Next, check how the full-body harness drawing changes during lift-off.",
+  "focus": "The simulation starts with the torso already tilted about 13 degrees.",
+  "brief": "On all 13 drawings, the difference between upright and the starting pose mattered more for panel lengths than the next three seconds of motion. Next, compare when to set the adjustment.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 409,
+      "title": "Does setting the upper panels in the starting pose help?",
+      "owner": 1,
+      "state": "Next",
+      "source": "entry-panels.md",
+      "ask": "",
+      "finding": "One uniform scale chosen upright leaves up to 27.17% error across the drawing and the recorded motion. The best single scale chosen with hindsight leaves 21.01%. Neither establishes fit.",
+      "next": "On the same 13 drawings, choose one upper scale using only upright or only the first simulated stance. Freeze each through the transfer. Compare paired changes during motion and back at upright, keeping failures visible. Stop after both splits and a grid check. No physical adjustment advice."
+    },
+    {
       "id": 408,
       "title": "Does lift-off change what the upper panels must accommodate?",
       "owner": 1,
-      "state": "Next",
-      "source": "split-motion.md",
+      "state": "Done",
+      "source": "entry-panels.md",
       "ask": "",
-      "finding": "The earlier straight ascent comparison skipped the entry from the floor. We now have segment angles for the first three seconds on both weight splits, sampled every 25 ms on two grids.",
-      "next": "Replay relative torso rotation in drawing coordinates on the same 13 profiles used in ascent-panels. Compare the setting chosen in standing and the best fixed edge lengths. Separate the change during entry from the difference between the drawing and the initial simulated stance. Stop after both splits and a grid check, preserving geometry limits."
+      "finding": "With 7.01 kg below, ideal fixed upper edges gave 9.06% worst error between upright and the first stance, 0.90% during motion alone and 9.68% including both. The second weight split showed the same pattern. The move into the first stance was never simulated.",
+      "next": "Keep the upright drawing and simulated start separate. Check the cost of changing the initial setting before redesigning panels."
     },
     {
       "id": 407,
@@ -4104,6 +4114,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 408,
+      "text": "Replayed the first three seconds on 13 drawings with two weight splits and two time steps. The original 16-pose controls matched. The initial tilt dominated ideal edge differences across all drawings. The upright transition remains unmodelled."
+    },
     {
       "date": "2026-12-15",
       "id": 407,

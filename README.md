@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Both moving models left the floor from the front edge](docs/split-motion.md).** A change of contact seen in static balance disappeared in motion. Moving 1.03 kg lower changed the first unloaded sample by at most one time step. Next, use the recorded motion to check full-body adjustment as the wearer leaves the floor.
+**[The virtual wearer already leans about 13° at lift-off](docs/entry-panels.md).** On all 13 drawings, the gap between upright and the simulated start mattered more to fixed upper-panel lengths than the next three seconds of motion. Next, compare when to set the adjustment and check what happens back at upright.
+
+**[Both moving models left the floor from the front edge](docs/split-motion.md).** A change of contact seen in static balance disappeared in motion. Moving 1.03 kg lower changed the first unloaded sample by at most one time step. The upper-panel comparison uses these same motion traces.
 
 **[The lighter catalogue example leaves 1.42 kg for missing equipment](docs/layout-split.md)** after one reference harness within the 30 kg assumption. The seller weight would put it 3.58 kg over. In 36 static comparisons, moving weight lower changed foot contact for the shorter drawing at 120 kg just before unloading. The moving comparison above tests that pair.
 
