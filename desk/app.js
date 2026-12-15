@@ -49,7 +49,7 @@ function spend(){
       <div class="line fine"><span>Including past spending</span><b>${money(gear.withPaidUsd)}</b></div>
       <p>That’s ${difference(preferredTotal)} the preferred total and ${difference(stretchTotal)} the stretch figure.</p>
       <p>The full cost is unknown. The harness, frame, controls, protection, tests, taxes and delivery still need prices.</p>
-      ${source('nine-scope.md','What the estimate covers')}</div></div>`;
+      ${source('nine-scope.md','What the estimate covers')} &middot; ${source('nine-package.md','Room for a matched system')} &middot; ${source('nine-reuse-evidence.md','Will the cheaper drive fit?')}</div></div>`;
 }
 function surveyChart(grid){
   const rows=data['current-survey'][grid],all=rows.either,n=x=>x.toLocaleString('en-GB');
@@ -2576,7 +2576,7 @@ function landingStudy(){
     const group=samples.filter(r=>r.kg===kg&&r.policy===policy);
     const values=group.map(r=>r.free);
     const valid=values.length===2&&group.every(r=>!r.stop&&Number.isFinite(r.free));
-    const label=policy==='matched'?'Original':'Slower';
+    const label={matched:'Missed',slower:'Instant',sampled:'5 ms poll',delayed:'20 ms late'}[policy];
     if(!valid)return `<p>${label} · Incomplete</p>`;
     const low=Math.min(...values),high=Math.max(...values);
     return `<div class="landing-time"><span>${label}</span>
@@ -2585,10 +2585,10 @@ function landingStudy(){
   };
   return `<details id="nine-contact" class="source-list">
     <summary>How long did the feet lose contact after landing?</summary>
-    <p>The revised model slowed down after first contact. Each range shows total time off the floor at two time steps. Bars show the higher total. Shorter is better.</p>
-    ${[60,120].map(kg=>`<h3>${kg} kg wearer</h3>${line(kg,'matched')}${line(kg,'slower')}`).join('')}
-    <p>The first interruption remained. At 60 kg, minimum support during the final second fell from about 97% to 96%. The simulation can sense floor contact directly. Real detection and landing forces remain unresolved.</p>
-    ${source('nine-contact.md','Compare all eight returns')} &middot; ${source('nine-loss-cross.md','What changed the energy estimate?')}
+    <p>The short model slowed after sensing contact. We compared a missed signal, immediate detection, checking every 5 ms and delivering the signal 20 ms late. Each bar shows the longer total from two time steps. Shorter is better.</p>
+    ${[60,120].map(kg=>`<h3>${kg} kg wearer</h3>${line(kg,'matched')}${line(kg,'delayed')}${line(kg,'sampled')}${line(kg,'slower')}`).join('')}
+    <p>Checking every 5 ms missed the first brief contact in all four simulations. The model reacted when the feet touched again. Real detection and landing forces remain unresolved.</p>
+    ${source('nine-sample.md','Checking every 5 ms')} &middot; ${source('nine-delay.md','Delayed or missed signals')} &middot; ${source('nine-contact.md','Original comparison')}
   </details>`;
 }
 function rowMotion(){
@@ -2602,7 +2602,7 @@ function rowMotion(){
       <thead><tr><th>Layout</th><th>Gap left</th><th>Off floor</th><th>Lowest support</th></tr></thead>
       <tbody id="motion-comparison" aria-live="polite">${motionRows(60)}</tbody></table></div>
     <p>We ran each layout twice at different time steps. Off floor counts the time the feet lost contact after landing. Support compares the last second with the starting foot load. Both layouts use the earlier simulated drive.</p>
-    ${source('nine-row-motion.md','See the return and its limits')}
+    ${source('nine-row-motion.md','See the return and its limits')} &middot; ${source('nine-duty.md','Load at low speed')}
   </details>`;
 }
 function motionRows(kg){
@@ -2633,8 +2633,9 @@ function combinedFit(){
     </select></label></div>
     <div id="row-result" aria-live="polite">${rowResult('nominal','paired')}</div>
     <p>Each group has 64 different virtual bodies. Balance uses a drawn foot at the start. These counts do not test powered motion or physical fit.</p>
-    <p>With one setting per drawing, ${data['nine-donning'].both} of ${data['nine-donning'].total} passed the static checks across 60&ndash;120 kg at both equipment estimates. ${data['nine-donning'].clear} cleared the sampled poses before the standing test.</p>
-    ${source('nine-donning.md','One setting across weights')} &middot; ${source('nine-row-choice.md','See the model and results')} · ${source('nine-system-gaps.md','Weight and cost limits')}
+    <p>With fixed equipment placement and finer checks at the thigh, curving the right hip panel raised the combined count from ${data['nine-hip-joint'].refined} to ${data['nine-hip-joint'].bow} of 128. ${source('nine-hip-joint.md','Compare both panels')}</p>
+    <p>With the earlier panel and a choice of setting per drawing, ${data['nine-donning'].both} of ${data['nine-donning'].total} passed the static checks across 60&ndash;120 kg at both equipment estimates. ${data['nine-donning'].clear} cleared the sampled poses before the standing test.</p>
+    ${source('nine-fit-misses.md','Where the harness crossed the body')} &middot; ${source('nine-donning.md','One setting across weights')} &middot; ${source('nine-row-choice.md','See the model and results')} · ${source('nine-system-gaps.md','Weight and cost limits')}
   </details>`;
 }
 function rowResult(pack,mass){

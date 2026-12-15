@@ -12,11 +12,17 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Slowing after first contact](docs/nine-contact.md)** reduced time off the floor from 33–34 to 1–2.25 ms at 60 kg and from 58.5–59 to 38–38.25 ms at 120 kg. The first interruption remained. Test delayed and missed readings next. In the [separate fit comparison](docs/nine-donning.md), 105 of 128 virtual drawings cleared the static checks across the wearer range with either equipment estimate.
+**[The curved hip panel](docs/nine-hip-joint.md)** increased the combined count from 103 to 108 of 128 drawings across the 60–120 kg wearer range at both equipment estimates. The comparison keeps the pack placement fixed. Check the opposite turn before extending this result.
 
-[Remaining costs](docs/nine-cost-room.md) · [Drive evidence](docs/nine-drive-gap.md) · [Effect of drive losses](docs/nine-loss-cross.md)
+**[Checking every 5 ms](docs/nine-sample.md)** missed the first touch in every replay but still shortened the time the feet spent off the floor. A [20 ms delay](docs/nine-delay.md) lost most of the benefit at 60 kg. Neither test establishes a real measurement.
+
+[Drive load at low speed](docs/nine-duty.md) · [Room for a matched package](docs/nine-package.md) · [Why the cheaper reuse example needs a different layout](docs/nine-reuse-evidence.md)
 
 ## Earlier comparisons
+
+**[Slowing after first contact](docs/nine-contact.md)** reduced time off the floor from 33–34 to 1–2.25 ms at 60 kg and from 58.5–59 to 38–38.25 ms at 120 kg. The first interruption remained. In the [separate fit comparison](docs/nine-donning.md), 105 of 128 virtual drawings cleared the static checks across the wearer range with either equipment estimate.
+
+[Remaining costs](docs/nine-cost-room.md) · [Drive evidence](docs/nine-drive-gap.md) · [Effect of drive losses](docs/nine-loss-cross.md)
 
 **[The revised pack cleared the frame during a simulated half-metre climb](docs/nine-row-motion.md)** on a short body model tested at 60 kg and 120 kg, each with 30.51 kg of equipment. The gap dropped from at least 22.67 mm to 14.88 mm. The feet briefly lost contact twice after landing at both weights.
 

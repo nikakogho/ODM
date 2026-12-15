@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Slowing down after landing shortened the bounce.",
-  "brief": "On the short virtual body carrying 30.51 kg, the feet lost contact for about 2 ms at 60 kg and 38 ms at 120 kg. Both improved, but the simulation senses contact instantly. Real detection and the priced drive remain unverified.",
+  "focus": "Five more virtual bodies cleared the fit and balance checks.",
+  "brief": "Curving one hip panel raised the result from 103 to 108 of 128 drawings across the 60-120 kg wearer range with both gear estimates. Twelve drawings still had harness conflicts and eight more missed a standing check. The opposite turn remains untested.",
   "roles": [
     {
       "name": "Project lead",
@@ -31,14 +31,104 @@
   ],
   "tasks": [
     {
+      "id": 531,
+      "title": "Does the curved panel still help when turning the other way?",
+      "owner": 1,
+      "state": "Next",
+      "source": "nine-hip-joint.md",
+      "ask": "",
+      "finding": "The latest screen sampled left turns only. A right step does not test the opposite turn.",
+      "next": "Compare the original, right-side change and mirrored changes on paired turns. Count each body once and retain the fixed-placement standing controls."
+    },
+    {
+      "id": 532,
+      "title": "Can the priced drive reproduce the slow, loaded parts of the return?",
+      "owner": 5,
+      "state": "Next",
+      "source": "nine-duty.md",
+      "ask": "",
+      "finding": "The current drive spends over five seconds under high load near zero speed. The priced comparison has no matched response there.",
+      "next": "Check published low-speed data against the signed duty measurements. Separate measured limits from extrapolation and stop if the evidence cannot distinguish candidates."
+    },
+    {
+      "id": 530,
+      "title": "Do the five recovered drawings also pass standing balance?",
+      "owner": 1,
+      "state": "Done",
+      "source": "nine-hip-joint.md",
+      "ask": "",
+      "finding": "Yes. Counts rose from 103 to 108 of 128 at the same placement and resolution. The assumed heel position still moves the result from 101 to 114.",
+      "next": "Keep this shape for a comparison in the other direction."
+    },
+    {
+      "id": 529,
+      "title": "Does the cheaper reuse option fit the current layout?",
+      "owner": 3,
+      "state": "Done",
+      "source": "nine-reuse-evidence.md",
+      "ask": "",
+      "finding": "Two gearboxes cost $118.34 less than the integrated drive pair before other costs. Their rectangular envelopes do not fit the current drawing. Installed mass remains unknown.",
+      "next": "Keep reuse separate unless a complete alternative layout and price are available."
+    },
+    {
+      "id": 528,
+      "title": "Does a curved hip panel clear more drawings?",
+      "owner": 1,
+      "state": "Done",
+      "source": "nine-hip-cell.md",
+      "ask": "",
+      "finding": "On the refined screen, the count of drawings with harness conflicts fell from 17 to 12. No new conflicts were detected.",
+      "next": "Combine geometry and balance on the same fixed placement."
+    },
+    {
+      "id": 527,
+      "title": "Will checking every 5 ms catch the first touch?",
+      "owner": 4,
+      "state": "Done",
+      "source": "nine-sample.md",
+      "ask": "",
+      "finding": "The controller missed the first touch in all four runs. It responded at the next contact. Time off the floor fell to 1-2.25 ms at 60 kg and 36.75-37 ms at 120 kg.",
+      "next": "Keep this as an ideal observation comparison. A physical source for the reading is unresolved."
+    },
+    {
+      "id": 526,
+      "title": "How much can a matched drive and supply cost?",
+      "owner": 3,
+      "state": "Done",
+      "source": "nine-package.md",
+      "ask": "",
+      "finding": "Removing both placeholders leaves $177.99 to the preferred total and $1,177.99 to the stretch figure. That must cover the entire package plus all omissions.",
+      "next": "Check the lower-priced reuse example against available space and mass."
+    },
+    {
+      "id": 525,
+      "title": "How long is the drive heavily loaded at low speed?",
+      "owner": 5,
+      "state": "Done",
+      "source": "nine-duty.md",
+      "ask": "",
+      "finding": "Each 24-second trip spent over five seconds within 1 rpm at 90% or more of peak line torque. Rated peak power cannot describe that part of the cycle.",
+      "next": "Check whether the priced model has low-speed loss and reverse-flow evidence."
+    },
+    {
+      "id": 524,
+      "title": "Which part of the harness caused the most crossings?",
+      "owner": 1,
+      "state": "Done",
+      "source": "nine-fit-misses.md",
+      "ask": "",
+      "finding": "All 16 initial misses appeared during left turns. Six involved the right hip panel crossing the right thigh. A finer check found a seventh.",
+      "next": "Try a local curve and repeat the other poses."
+    },
+    {
       "id": 523,
       "title": "Does a late contact signal still shorten the bounce?",
       "owner": 4,
-      "state": "Next",
-      "source": "nine-contact.md",
+      "state": "Done",
+      "source": "nine-delay.md",
       "ask": "",
-      "finding": "The first interruption survived every replay. The later interruption mostly accounts for the improvement.",
-      "next": "Compare delayed and missed readings with both previous returns at 60 and 120 kg. Stop if shorter gaps cost more impulse or the final reading fails."
+      "finding": "A 20 ms delay erased most of the improvement at 60 kg. At 120 kg most of it survived. Neither kept constant foot contact.",
+      "next": "Compare with observations taken only at controller samples."
     },
     {
       "id": 522,
@@ -5262,6 +5352,46 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 530,
+      "text": "The curved hip panel recovered five drawings on the combined screen, from 103 to 108 of 128. Moving the assumed heel changed the revised result to 101 or 114."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 529,
+      "text": "Two gearboxes cost $118.34 less than the integrated drive pair before other costs. Their rectangular envelopes do not fit the current drawing. Installed mass remains unknown."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 528,
+      "text": "On the refined screen, the count of drawings with harness conflicts fell from 17 to 12. No new conflicts were detected."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 527,
+      "text": "The controller missed the first touch in all four runs. It responded at the next contact. Time off the floor fell to 1-2.25 ms at 60 kg and 36.75-37 ms at 120 kg."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 526,
+      "text": "Removing both placeholders leaves $177.99 to the preferred total and $1,177.99 to the stretch figure. That must cover the entire package plus all omissions."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 525,
+      "text": "Each 24-second trip spent over five seconds within 1 rpm at 90% or more of peak line torque. Rated peak power cannot describe that part of the cycle."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 524,
+      "text": "All 16 initial misses appeared during left turns. Six involved the right hip panel crossing the right thigh. A finer check found a seventh."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 523,
+      "text": "A 20 ms delay erased most of the improvement at 60 kg. At 120 kg most of it survived. Neither kept constant foot contact."
+    },
     {
       "date": "2026-12-15",
       "id": 522,

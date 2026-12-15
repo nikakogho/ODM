@@ -1,0 +1,1747 @@
+{
+  "sources": {
+    "project/budget.json": "ddc66f7c46a2f7189863cc50509428208ac8581d19b22687f088368a2b8e29e3",
+    "project/budget-preferences.json": "b1702353e4d3f1bd3166a5646547a0ae2a36b8f2ff79b9667c1d1b3f3ba087d2",
+    "project/cost-options.json": "a65c112f4aee74e8a81f8ee4fc56d7180a9a1a92adb3e3b6b4093e5412d0c89d",
+    "project/drive-inputs.json": "68540c8e897220ec880ea2054b6c91f540e28d9c74c76c33b70b8f0ea44fa797",
+    "project/joint-inputs.json": "71ff0dbf8db2d25855f6e2dc34d463ab554d60bb521eaa3e708f4d389362a6eb",
+    "project/price-inputs.json": "02e2e686227565f852c062b244cddc9e8d43804645bc5ac9cb893a8bf26ba31d",
+    "project/stop-room-inputs.json": "0604dc9ed07442d31585833a3c5521f922e888f94e0dd9aa602ee53b221596ad",
+    "project/technic-inputs.json": "7c9fb779a375379fefc84d4c9d6d6e3380247372cf26c6051540dd7893241647",
+    "project/harness-height.json": "12e4540df5db61d230bc01de41f7463db4f2dca37f01d4af539890c0ea26e615",
+    "project/technic-budget.json": "d9076ca30c01601bf4599c6608be3c90498465c7dcc8e4bd4f78e233f48e13c8",
+    "project/stop-room.json": "26fd06c6940682be632d16f096bf198d567715fcff4287d0944b9a950e1f1ed7",
+    "project/harness-room.json": "2a61bebc0a83fbe58a930b7e8f0fb331ea5bc30a58c1de06e099704ea51ad98a",
+    "project/nine-ledger.json": "8693800de5b7292b69b5e6c51fa618d9f612c05e38f20820718bf1a39a30ca90",
+    "scripts/nine_cost_room.py": "e0087b1cd8e33602ed13ce4c7c15e8bc8570744369e782bc62238434ff30f8ed",
+    "project/nine-cost-room.json": "a7e86a54e1fcac0ee3846a6f7e4375e489a5cd176a5e0921412cf2f251555b87",
+    "scripts/nine_package.py": "25af5d10f2f6c80fe3304db27009254cf8a5c94df0294669d189a0cd20fb9e4e",
+    "project/geared-inputs.json": "481c26a99a4d754fdcf59d8a574b0ca4fb6cf1de528bc951c4aba3540a17f723",
+    "project/geared-screen.json": "db55ff413be1b8f7b5923732158bcddc3669adc46a7952b27ba9985a7e6a4b47",
+    "project/system-inputs.json": "54b05b955255369ee8e4e5e3301e7391d90f53bffa54be06bdc3fb91abdbb6a8"
+  },
+  "paidUsd": 416.29,
+  "preferredUsd": 2000.0,
+  "stretchUsd": 3000.0,
+  "brakePairUsd": 872.77,
+  "limiterPairUsd": 258.0,
+  "scope": "Room for both drive sides, supply, integrated controls and all omissions. Each example is a separate partial cost. Exclusion means that the listed items exceed the stretch figure with the retained costs. The merged sensitivity also removes both brake and limiter pair prices without evidence of replacement. No credit is included in the main comparison.",
+  "rows": [
+    {
+      "rope": "regular",
+      "count": 0,
+      "measurement": false,
+      "retainedNewUsd": 1405.72,
+      "retainedWithPaidUsd": 1822.01,
+      "preferredRoomUsd": 177.99,
+      "stretchRoomUsd": 1177.99,
+      "comparisons": [
+        {
+          "key": "RS04 with priced pack",
+          "priceUsd": 663.33,
+          "leftUsd": 514.66,
+          "excluded": false,
+          "mergedLeftUsd": 1645.43,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Reuse with priced pack",
+          "priceUsd": 784.97,
+          "leftUsd": 393.02,
+          "excluded": false,
+          "mergedLeftUsd": 1523.79,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robokits",
+          "priceUsd": 135.76,
+          "leftUsd": 1042.23,
+          "excluded": false,
+          "mergedLeftUsd": 2173.0,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Xrobo",
+          "priceUsd": 134.49,
+          "leftUsd": 1043.5,
+          "excluded": false,
+          "mergedLeftUsd": 2174.27,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robodo",
+          "priceUsd": 150.39,
+          "leftUsd": 1027.6,
+          "excluded": false,
+          "mergedLeftUsd": 2158.37,
+          "mergedExcluded": false
+        },
+        {
+          "key": "EGL34-G16",
+          "priceUsd": 240.0,
+          "leftUsd": 937.99,
+          "excluded": false,
+          "mergedLeftUsd": 2068.76,
+          "mergedExcluded": false
+        },
+        {
+          "key": "ZPLF90",
+          "priceUsd": 398.0,
+          "leftUsd": 779.99,
+          "excluded": false,
+          "mergedLeftUsd": 1910.76,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Unbranded",
+          "priceUsd": 2198.0,
+          "leftUsd": -1020.01,
+          "excluded": true,
+          "mergedLeftUsd": 110.76,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Unbranded coupon",
+          "priceUsd": 2088.1,
+          "leftUsd": -910.11,
+          "excluded": true,
+          "mergedLeftUsd": 220.66,
+          "mergedExcluded": false
+        },
+        {
+          "key": "ACE-51",
+          "priceUsd": 5000.0,
+          "leftUsd": -3822.01,
+          "excluded": true,
+          "mergedLeftUsd": -2691.24,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ICX",
+          "priceUsd": 16305.88,
+          "leftUsd": -15127.89,
+          "excluded": true,
+          "mergedLeftUsd": -13997.12,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACX",
+          "priceUsd": 38924.68,
+          "leftUsd": -37746.69,
+          "excluded": true,
+          "mergedLeftUsd": -36615.92,
+          "mergedExcluded": true
+        }
+      ]
+    },
+    {
+      "rope": "regular",
+      "count": 0,
+      "measurement": true,
+      "retainedNewUsd": 1560.72,
+      "retainedWithPaidUsd": 1977.01,
+      "preferredRoomUsd": 22.99,
+      "stretchRoomUsd": 1022.99,
+      "comparisons": [
+        {
+          "key": "RS04 with priced pack",
+          "priceUsd": 663.33,
+          "leftUsd": 359.66,
+          "excluded": false,
+          "mergedLeftUsd": 1490.43,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Reuse with priced pack",
+          "priceUsd": 784.97,
+          "leftUsd": 238.02,
+          "excluded": false,
+          "mergedLeftUsd": 1368.79,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robokits",
+          "priceUsd": 135.76,
+          "leftUsd": 887.23,
+          "excluded": false,
+          "mergedLeftUsd": 2018.0,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Xrobo",
+          "priceUsd": 134.49,
+          "leftUsd": 888.5,
+          "excluded": false,
+          "mergedLeftUsd": 2019.27,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robodo",
+          "priceUsd": 150.39,
+          "leftUsd": 872.6,
+          "excluded": false,
+          "mergedLeftUsd": 2003.37,
+          "mergedExcluded": false
+        },
+        {
+          "key": "EGL34-G16",
+          "priceUsd": 240.0,
+          "leftUsd": 782.99,
+          "excluded": false,
+          "mergedLeftUsd": 1913.76,
+          "mergedExcluded": false
+        },
+        {
+          "key": "ZPLF90",
+          "priceUsd": 398.0,
+          "leftUsd": 624.99,
+          "excluded": false,
+          "mergedLeftUsd": 1755.76,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Unbranded",
+          "priceUsd": 2198.0,
+          "leftUsd": -1175.01,
+          "excluded": true,
+          "mergedLeftUsd": -44.24,
+          "mergedExcluded": true
+        },
+        {
+          "key": "Unbranded coupon",
+          "priceUsd": 2088.1,
+          "leftUsd": -1065.11,
+          "excluded": true,
+          "mergedLeftUsd": 65.66,
+          "mergedExcluded": false
+        },
+        {
+          "key": "ACE-51",
+          "priceUsd": 5000.0,
+          "leftUsd": -3977.01,
+          "excluded": true,
+          "mergedLeftUsd": -2846.24,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ICX",
+          "priceUsd": 16305.88,
+          "leftUsd": -15282.89,
+          "excluded": true,
+          "mergedLeftUsd": -14152.12,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACX",
+          "priceUsd": 38924.68,
+          "leftUsd": -37901.69,
+          "excluded": true,
+          "mergedLeftUsd": -36770.92,
+          "mergedExcluded": true
+        }
+      ]
+    },
+    {
+      "rope": "regular",
+      "count": 1,
+      "measurement": false,
+      "retainedNewUsd": 1580.71,
+      "retainedWithPaidUsd": 1997.0,
+      "preferredRoomUsd": 3.0,
+      "stretchRoomUsd": 1003.0,
+      "comparisons": [
+        {
+          "key": "RS04 with priced pack",
+          "priceUsd": 663.33,
+          "leftUsd": 339.67,
+          "excluded": false,
+          "mergedLeftUsd": 1470.44,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Reuse with priced pack",
+          "priceUsd": 784.97,
+          "leftUsd": 218.03,
+          "excluded": false,
+          "mergedLeftUsd": 1348.8,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robokits",
+          "priceUsd": 135.76,
+          "leftUsd": 867.24,
+          "excluded": false,
+          "mergedLeftUsd": 1998.01,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Xrobo",
+          "priceUsd": 134.49,
+          "leftUsd": 868.51,
+          "excluded": false,
+          "mergedLeftUsd": 1999.28,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robodo",
+          "priceUsd": 150.39,
+          "leftUsd": 852.61,
+          "excluded": false,
+          "mergedLeftUsd": 1983.38,
+          "mergedExcluded": false
+        },
+        {
+          "key": "EGL34-G16",
+          "priceUsd": 240.0,
+          "leftUsd": 763.0,
+          "excluded": false,
+          "mergedLeftUsd": 1893.77,
+          "mergedExcluded": false
+        },
+        {
+          "key": "ZPLF90",
+          "priceUsd": 398.0,
+          "leftUsd": 605.0,
+          "excluded": false,
+          "mergedLeftUsd": 1735.77,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Unbranded",
+          "priceUsd": 2198.0,
+          "leftUsd": -1195.0,
+          "excluded": true,
+          "mergedLeftUsd": -64.23,
+          "mergedExcluded": true
+        },
+        {
+          "key": "Unbranded coupon",
+          "priceUsd": 2088.1,
+          "leftUsd": -1085.1,
+          "excluded": true,
+          "mergedLeftUsd": 45.67,
+          "mergedExcluded": false
+        },
+        {
+          "key": "ACE-51",
+          "priceUsd": 5000.0,
+          "leftUsd": -3997.0,
+          "excluded": true,
+          "mergedLeftUsd": -2866.23,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ICX",
+          "priceUsd": 16305.88,
+          "leftUsd": -15302.88,
+          "excluded": true,
+          "mergedLeftUsd": -14172.11,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACX",
+          "priceUsd": 38924.68,
+          "leftUsd": -37921.68,
+          "excluded": true,
+          "mergedLeftUsd": -36790.91,
+          "mergedExcluded": true
+        }
+      ]
+    },
+    {
+      "rope": "regular",
+      "count": 1,
+      "measurement": true,
+      "retainedNewUsd": 1735.71,
+      "retainedWithPaidUsd": 2152.0,
+      "preferredRoomUsd": -152.0,
+      "stretchRoomUsd": 848.0,
+      "comparisons": [
+        {
+          "key": "RS04 with priced pack",
+          "priceUsd": 663.33,
+          "leftUsd": 184.67,
+          "excluded": false,
+          "mergedLeftUsd": 1315.44,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Reuse with priced pack",
+          "priceUsd": 784.97,
+          "leftUsd": 63.03,
+          "excluded": false,
+          "mergedLeftUsd": 1193.8,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robokits",
+          "priceUsd": 135.76,
+          "leftUsd": 712.24,
+          "excluded": false,
+          "mergedLeftUsd": 1843.01,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Xrobo",
+          "priceUsd": 134.49,
+          "leftUsd": 713.51,
+          "excluded": false,
+          "mergedLeftUsd": 1844.28,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robodo",
+          "priceUsd": 150.39,
+          "leftUsd": 697.61,
+          "excluded": false,
+          "mergedLeftUsd": 1828.38,
+          "mergedExcluded": false
+        },
+        {
+          "key": "EGL34-G16",
+          "priceUsd": 240.0,
+          "leftUsd": 608.0,
+          "excluded": false,
+          "mergedLeftUsd": 1738.77,
+          "mergedExcluded": false
+        },
+        {
+          "key": "ZPLF90",
+          "priceUsd": 398.0,
+          "leftUsd": 450.0,
+          "excluded": false,
+          "mergedLeftUsd": 1580.77,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Unbranded",
+          "priceUsd": 2198.0,
+          "leftUsd": -1350.0,
+          "excluded": true,
+          "mergedLeftUsd": -219.23,
+          "mergedExcluded": true
+        },
+        {
+          "key": "Unbranded coupon",
+          "priceUsd": 2088.1,
+          "leftUsd": -1240.1,
+          "excluded": true,
+          "mergedLeftUsd": -109.33,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACE-51",
+          "priceUsd": 5000.0,
+          "leftUsd": -4152.0,
+          "excluded": true,
+          "mergedLeftUsd": -3021.23,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ICX",
+          "priceUsd": 16305.88,
+          "leftUsd": -15457.88,
+          "excluded": true,
+          "mergedLeftUsd": -14327.11,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACX",
+          "priceUsd": 38924.68,
+          "leftUsd": -38076.68,
+          "excluded": true,
+          "mergedLeftUsd": -36945.91,
+          "mergedExcluded": true
+        }
+      ]
+    },
+    {
+      "rope": "regular",
+      "count": 2,
+      "measurement": false,
+      "retainedNewUsd": 1755.7,
+      "retainedWithPaidUsd": 2171.99,
+      "preferredRoomUsd": -171.99,
+      "stretchRoomUsd": 828.01,
+      "comparisons": [
+        {
+          "key": "RS04 with priced pack",
+          "priceUsd": 663.33,
+          "leftUsd": 164.68,
+          "excluded": false,
+          "mergedLeftUsd": 1295.45,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Reuse with priced pack",
+          "priceUsd": 784.97,
+          "leftUsd": 43.04,
+          "excluded": false,
+          "mergedLeftUsd": 1173.81,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robokits",
+          "priceUsd": 135.76,
+          "leftUsd": 692.25,
+          "excluded": false,
+          "mergedLeftUsd": 1823.02,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Xrobo",
+          "priceUsd": 134.49,
+          "leftUsd": 693.52,
+          "excluded": false,
+          "mergedLeftUsd": 1824.29,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robodo",
+          "priceUsd": 150.39,
+          "leftUsd": 677.62,
+          "excluded": false,
+          "mergedLeftUsd": 1808.39,
+          "mergedExcluded": false
+        },
+        {
+          "key": "EGL34-G16",
+          "priceUsd": 240.0,
+          "leftUsd": 588.01,
+          "excluded": false,
+          "mergedLeftUsd": 1718.78,
+          "mergedExcluded": false
+        },
+        {
+          "key": "ZPLF90",
+          "priceUsd": 398.0,
+          "leftUsd": 430.01,
+          "excluded": false,
+          "mergedLeftUsd": 1560.78,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Unbranded",
+          "priceUsd": 2198.0,
+          "leftUsd": -1369.99,
+          "excluded": true,
+          "mergedLeftUsd": -239.22,
+          "mergedExcluded": true
+        },
+        {
+          "key": "Unbranded coupon",
+          "priceUsd": 2088.1,
+          "leftUsd": -1260.09,
+          "excluded": true,
+          "mergedLeftUsd": -129.32,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACE-51",
+          "priceUsd": 5000.0,
+          "leftUsd": -4171.99,
+          "excluded": true,
+          "mergedLeftUsd": -3041.22,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ICX",
+          "priceUsd": 16305.88,
+          "leftUsd": -15477.87,
+          "excluded": true,
+          "mergedLeftUsd": -14347.1,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACX",
+          "priceUsd": 38924.68,
+          "leftUsd": -38096.67,
+          "excluded": true,
+          "mergedLeftUsd": -36965.9,
+          "mergedExcluded": true
+        }
+      ]
+    },
+    {
+      "rope": "regular",
+      "count": 2,
+      "measurement": true,
+      "retainedNewUsd": 1910.7,
+      "retainedWithPaidUsd": 2326.99,
+      "preferredRoomUsd": -326.99,
+      "stretchRoomUsd": 673.01,
+      "comparisons": [
+        {
+          "key": "RS04 with priced pack",
+          "priceUsd": 663.33,
+          "leftUsd": 9.68,
+          "excluded": false,
+          "mergedLeftUsd": 1140.45,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Reuse with priced pack",
+          "priceUsd": 784.97,
+          "leftUsd": -111.96,
+          "excluded": true,
+          "mergedLeftUsd": 1018.81,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robokits",
+          "priceUsd": 135.76,
+          "leftUsd": 537.25,
+          "excluded": false,
+          "mergedLeftUsd": 1668.02,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Xrobo",
+          "priceUsd": 134.49,
+          "leftUsd": 538.52,
+          "excluded": false,
+          "mergedLeftUsd": 1669.29,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robodo",
+          "priceUsd": 150.39,
+          "leftUsd": 522.62,
+          "excluded": false,
+          "mergedLeftUsd": 1653.39,
+          "mergedExcluded": false
+        },
+        {
+          "key": "EGL34-G16",
+          "priceUsd": 240.0,
+          "leftUsd": 433.01,
+          "excluded": false,
+          "mergedLeftUsd": 1563.78,
+          "mergedExcluded": false
+        },
+        {
+          "key": "ZPLF90",
+          "priceUsd": 398.0,
+          "leftUsd": 275.01,
+          "excluded": false,
+          "mergedLeftUsd": 1405.78,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Unbranded",
+          "priceUsd": 2198.0,
+          "leftUsd": -1524.99,
+          "excluded": true,
+          "mergedLeftUsd": -394.22,
+          "mergedExcluded": true
+        },
+        {
+          "key": "Unbranded coupon",
+          "priceUsd": 2088.1,
+          "leftUsd": -1415.09,
+          "excluded": true,
+          "mergedLeftUsd": -284.32,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACE-51",
+          "priceUsd": 5000.0,
+          "leftUsd": -4326.99,
+          "excluded": true,
+          "mergedLeftUsd": -3196.22,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ICX",
+          "priceUsd": 16305.88,
+          "leftUsd": -15632.87,
+          "excluded": true,
+          "mergedLeftUsd": -14502.1,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACX",
+          "priceUsd": 38924.68,
+          "leftUsd": -38251.67,
+          "excluded": true,
+          "mergedLeftUsd": -37120.9,
+          "mergedExcluded": true
+        }
+      ]
+    },
+    {
+      "rope": "regular",
+      "count": 3,
+      "measurement": false,
+      "retainedNewUsd": 1930.69,
+      "retainedWithPaidUsd": 2346.98,
+      "preferredRoomUsd": -346.98,
+      "stretchRoomUsd": 653.02,
+      "comparisons": [
+        {
+          "key": "RS04 with priced pack",
+          "priceUsd": 663.33,
+          "leftUsd": -10.31,
+          "excluded": true,
+          "mergedLeftUsd": 1120.46,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Reuse with priced pack",
+          "priceUsd": 784.97,
+          "leftUsd": -131.95,
+          "excluded": true,
+          "mergedLeftUsd": 998.82,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robokits",
+          "priceUsd": 135.76,
+          "leftUsd": 517.26,
+          "excluded": false,
+          "mergedLeftUsd": 1648.03,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Xrobo",
+          "priceUsd": 134.49,
+          "leftUsd": 518.53,
+          "excluded": false,
+          "mergedLeftUsd": 1649.3,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robodo",
+          "priceUsd": 150.39,
+          "leftUsd": 502.63,
+          "excluded": false,
+          "mergedLeftUsd": 1633.4,
+          "mergedExcluded": false
+        },
+        {
+          "key": "EGL34-G16",
+          "priceUsd": 240.0,
+          "leftUsd": 413.02,
+          "excluded": false,
+          "mergedLeftUsd": 1543.79,
+          "mergedExcluded": false
+        },
+        {
+          "key": "ZPLF90",
+          "priceUsd": 398.0,
+          "leftUsd": 255.02,
+          "excluded": false,
+          "mergedLeftUsd": 1385.79,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Unbranded",
+          "priceUsd": 2198.0,
+          "leftUsd": -1544.98,
+          "excluded": true,
+          "mergedLeftUsd": -414.21,
+          "mergedExcluded": true
+        },
+        {
+          "key": "Unbranded coupon",
+          "priceUsd": 2088.1,
+          "leftUsd": -1435.08,
+          "excluded": true,
+          "mergedLeftUsd": -304.31,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACE-51",
+          "priceUsd": 5000.0,
+          "leftUsd": -4346.98,
+          "excluded": true,
+          "mergedLeftUsd": -3216.21,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ICX",
+          "priceUsd": 16305.88,
+          "leftUsd": -15652.86,
+          "excluded": true,
+          "mergedLeftUsd": -14522.09,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACX",
+          "priceUsd": 38924.68,
+          "leftUsd": -38271.66,
+          "excluded": true,
+          "mergedLeftUsd": -37140.89,
+          "mergedExcluded": true
+        }
+      ]
+    },
+    {
+      "rope": "regular",
+      "count": 3,
+      "measurement": true,
+      "retainedNewUsd": 2085.69,
+      "retainedWithPaidUsd": 2501.98,
+      "preferredRoomUsd": -501.98,
+      "stretchRoomUsd": 498.02,
+      "comparisons": [
+        {
+          "key": "RS04 with priced pack",
+          "priceUsd": 663.33,
+          "leftUsd": -165.31,
+          "excluded": true,
+          "mergedLeftUsd": 965.46,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Reuse with priced pack",
+          "priceUsd": 784.97,
+          "leftUsd": -286.95,
+          "excluded": true,
+          "mergedLeftUsd": 843.82,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robokits",
+          "priceUsd": 135.76,
+          "leftUsd": 362.26,
+          "excluded": false,
+          "mergedLeftUsd": 1493.03,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Xrobo",
+          "priceUsd": 134.49,
+          "leftUsd": 363.53,
+          "excluded": false,
+          "mergedLeftUsd": 1494.3,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robodo",
+          "priceUsd": 150.39,
+          "leftUsd": 347.63,
+          "excluded": false,
+          "mergedLeftUsd": 1478.4,
+          "mergedExcluded": false
+        },
+        {
+          "key": "EGL34-G16",
+          "priceUsd": 240.0,
+          "leftUsd": 258.02,
+          "excluded": false,
+          "mergedLeftUsd": 1388.79,
+          "mergedExcluded": false
+        },
+        {
+          "key": "ZPLF90",
+          "priceUsd": 398.0,
+          "leftUsd": 100.02,
+          "excluded": false,
+          "mergedLeftUsd": 1230.79,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Unbranded",
+          "priceUsd": 2198.0,
+          "leftUsd": -1699.98,
+          "excluded": true,
+          "mergedLeftUsd": -569.21,
+          "mergedExcluded": true
+        },
+        {
+          "key": "Unbranded coupon",
+          "priceUsd": 2088.1,
+          "leftUsd": -1590.08,
+          "excluded": true,
+          "mergedLeftUsd": -459.31,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACE-51",
+          "priceUsd": 5000.0,
+          "leftUsd": -4501.98,
+          "excluded": true,
+          "mergedLeftUsd": -3371.21,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ICX",
+          "priceUsd": 16305.88,
+          "leftUsd": -15807.86,
+          "excluded": true,
+          "mergedLeftUsd": -14677.09,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACX",
+          "priceUsd": 38924.68,
+          "leftUsd": -38426.66,
+          "excluded": true,
+          "mergedLeftUsd": -37295.89,
+          "mergedExcluded": true
+        }
+      ]
+    },
+    {
+      "rope": "sale",
+      "count": 0,
+      "measurement": false,
+      "retainedNewUsd": 1350.73,
+      "retainedWithPaidUsd": 1767.02,
+      "preferredRoomUsd": 232.98,
+      "stretchRoomUsd": 1232.98,
+      "comparisons": [
+        {
+          "key": "RS04 with priced pack",
+          "priceUsd": 663.33,
+          "leftUsd": 569.65,
+          "excluded": false,
+          "mergedLeftUsd": 1700.42,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Reuse with priced pack",
+          "priceUsd": 784.97,
+          "leftUsd": 448.01,
+          "excluded": false,
+          "mergedLeftUsd": 1578.78,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robokits",
+          "priceUsd": 135.76,
+          "leftUsd": 1097.22,
+          "excluded": false,
+          "mergedLeftUsd": 2227.99,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Xrobo",
+          "priceUsd": 134.49,
+          "leftUsd": 1098.49,
+          "excluded": false,
+          "mergedLeftUsd": 2229.26,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robodo",
+          "priceUsd": 150.39,
+          "leftUsd": 1082.59,
+          "excluded": false,
+          "mergedLeftUsd": 2213.36,
+          "mergedExcluded": false
+        },
+        {
+          "key": "EGL34-G16",
+          "priceUsd": 240.0,
+          "leftUsd": 992.98,
+          "excluded": false,
+          "mergedLeftUsd": 2123.75,
+          "mergedExcluded": false
+        },
+        {
+          "key": "ZPLF90",
+          "priceUsd": 398.0,
+          "leftUsd": 834.98,
+          "excluded": false,
+          "mergedLeftUsd": 1965.75,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Unbranded",
+          "priceUsd": 2198.0,
+          "leftUsd": -965.02,
+          "excluded": true,
+          "mergedLeftUsd": 165.75,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Unbranded coupon",
+          "priceUsd": 2088.1,
+          "leftUsd": -855.12,
+          "excluded": true,
+          "mergedLeftUsd": 275.65,
+          "mergedExcluded": false
+        },
+        {
+          "key": "ACE-51",
+          "priceUsd": 5000.0,
+          "leftUsd": -3767.02,
+          "excluded": true,
+          "mergedLeftUsd": -2636.25,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ICX",
+          "priceUsd": 16305.88,
+          "leftUsd": -15072.9,
+          "excluded": true,
+          "mergedLeftUsd": -13942.13,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACX",
+          "priceUsd": 38924.68,
+          "leftUsd": -37691.7,
+          "excluded": true,
+          "mergedLeftUsd": -36560.93,
+          "mergedExcluded": true
+        }
+      ]
+    },
+    {
+      "rope": "sale",
+      "count": 0,
+      "measurement": true,
+      "retainedNewUsd": 1505.73,
+      "retainedWithPaidUsd": 1922.02,
+      "preferredRoomUsd": 77.98,
+      "stretchRoomUsd": 1077.98,
+      "comparisons": [
+        {
+          "key": "RS04 with priced pack",
+          "priceUsd": 663.33,
+          "leftUsd": 414.65,
+          "excluded": false,
+          "mergedLeftUsd": 1545.42,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Reuse with priced pack",
+          "priceUsd": 784.97,
+          "leftUsd": 293.01,
+          "excluded": false,
+          "mergedLeftUsd": 1423.78,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robokits",
+          "priceUsd": 135.76,
+          "leftUsd": 942.22,
+          "excluded": false,
+          "mergedLeftUsd": 2072.99,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Xrobo",
+          "priceUsd": 134.49,
+          "leftUsd": 943.49,
+          "excluded": false,
+          "mergedLeftUsd": 2074.26,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robodo",
+          "priceUsd": 150.39,
+          "leftUsd": 927.59,
+          "excluded": false,
+          "mergedLeftUsd": 2058.36,
+          "mergedExcluded": false
+        },
+        {
+          "key": "EGL34-G16",
+          "priceUsd": 240.0,
+          "leftUsd": 837.98,
+          "excluded": false,
+          "mergedLeftUsd": 1968.75,
+          "mergedExcluded": false
+        },
+        {
+          "key": "ZPLF90",
+          "priceUsd": 398.0,
+          "leftUsd": 679.98,
+          "excluded": false,
+          "mergedLeftUsd": 1810.75,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Unbranded",
+          "priceUsd": 2198.0,
+          "leftUsd": -1120.02,
+          "excluded": true,
+          "mergedLeftUsd": 10.75,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Unbranded coupon",
+          "priceUsd": 2088.1,
+          "leftUsd": -1010.12,
+          "excluded": true,
+          "mergedLeftUsd": 120.65,
+          "mergedExcluded": false
+        },
+        {
+          "key": "ACE-51",
+          "priceUsd": 5000.0,
+          "leftUsd": -3922.02,
+          "excluded": true,
+          "mergedLeftUsd": -2791.25,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ICX",
+          "priceUsd": 16305.88,
+          "leftUsd": -15227.9,
+          "excluded": true,
+          "mergedLeftUsd": -14097.13,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACX",
+          "priceUsd": 38924.68,
+          "leftUsd": -37846.7,
+          "excluded": true,
+          "mergedLeftUsd": -36715.93,
+          "mergedExcluded": true
+        }
+      ]
+    },
+    {
+      "rope": "sale",
+      "count": 1,
+      "measurement": false,
+      "retainedNewUsd": 1525.72,
+      "retainedWithPaidUsd": 1942.01,
+      "preferredRoomUsd": 57.99,
+      "stretchRoomUsd": 1057.99,
+      "comparisons": [
+        {
+          "key": "RS04 with priced pack",
+          "priceUsd": 663.33,
+          "leftUsd": 394.66,
+          "excluded": false,
+          "mergedLeftUsd": 1525.43,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Reuse with priced pack",
+          "priceUsd": 784.97,
+          "leftUsd": 273.02,
+          "excluded": false,
+          "mergedLeftUsd": 1403.79,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robokits",
+          "priceUsd": 135.76,
+          "leftUsd": 922.23,
+          "excluded": false,
+          "mergedLeftUsd": 2053.0,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Xrobo",
+          "priceUsd": 134.49,
+          "leftUsd": 923.5,
+          "excluded": false,
+          "mergedLeftUsd": 2054.27,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robodo",
+          "priceUsd": 150.39,
+          "leftUsd": 907.6,
+          "excluded": false,
+          "mergedLeftUsd": 2038.37,
+          "mergedExcluded": false
+        },
+        {
+          "key": "EGL34-G16",
+          "priceUsd": 240.0,
+          "leftUsd": 817.99,
+          "excluded": false,
+          "mergedLeftUsd": 1948.76,
+          "mergedExcluded": false
+        },
+        {
+          "key": "ZPLF90",
+          "priceUsd": 398.0,
+          "leftUsd": 659.99,
+          "excluded": false,
+          "mergedLeftUsd": 1790.76,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Unbranded",
+          "priceUsd": 2198.0,
+          "leftUsd": -1140.01,
+          "excluded": true,
+          "mergedLeftUsd": -9.24,
+          "mergedExcluded": true
+        },
+        {
+          "key": "Unbranded coupon",
+          "priceUsd": 2088.1,
+          "leftUsd": -1030.11,
+          "excluded": true,
+          "mergedLeftUsd": 100.66,
+          "mergedExcluded": false
+        },
+        {
+          "key": "ACE-51",
+          "priceUsd": 5000.0,
+          "leftUsd": -3942.01,
+          "excluded": true,
+          "mergedLeftUsd": -2811.24,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ICX",
+          "priceUsd": 16305.88,
+          "leftUsd": -15247.89,
+          "excluded": true,
+          "mergedLeftUsd": -14117.12,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACX",
+          "priceUsd": 38924.68,
+          "leftUsd": -37866.69,
+          "excluded": true,
+          "mergedLeftUsd": -36735.92,
+          "mergedExcluded": true
+        }
+      ]
+    },
+    {
+      "rope": "sale",
+      "count": 1,
+      "measurement": true,
+      "retainedNewUsd": 1680.72,
+      "retainedWithPaidUsd": 2097.01,
+      "preferredRoomUsd": -97.01,
+      "stretchRoomUsd": 902.99,
+      "comparisons": [
+        {
+          "key": "RS04 with priced pack",
+          "priceUsd": 663.33,
+          "leftUsd": 239.66,
+          "excluded": false,
+          "mergedLeftUsd": 1370.43,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Reuse with priced pack",
+          "priceUsd": 784.97,
+          "leftUsd": 118.02,
+          "excluded": false,
+          "mergedLeftUsd": 1248.79,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robokits",
+          "priceUsd": 135.76,
+          "leftUsd": 767.23,
+          "excluded": false,
+          "mergedLeftUsd": 1898.0,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Xrobo",
+          "priceUsd": 134.49,
+          "leftUsd": 768.5,
+          "excluded": false,
+          "mergedLeftUsd": 1899.27,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robodo",
+          "priceUsd": 150.39,
+          "leftUsd": 752.6,
+          "excluded": false,
+          "mergedLeftUsd": 1883.37,
+          "mergedExcluded": false
+        },
+        {
+          "key": "EGL34-G16",
+          "priceUsd": 240.0,
+          "leftUsd": 662.99,
+          "excluded": false,
+          "mergedLeftUsd": 1793.76,
+          "mergedExcluded": false
+        },
+        {
+          "key": "ZPLF90",
+          "priceUsd": 398.0,
+          "leftUsd": 504.99,
+          "excluded": false,
+          "mergedLeftUsd": 1635.76,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Unbranded",
+          "priceUsd": 2198.0,
+          "leftUsd": -1295.01,
+          "excluded": true,
+          "mergedLeftUsd": -164.24,
+          "mergedExcluded": true
+        },
+        {
+          "key": "Unbranded coupon",
+          "priceUsd": 2088.1,
+          "leftUsd": -1185.11,
+          "excluded": true,
+          "mergedLeftUsd": -54.34,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACE-51",
+          "priceUsd": 5000.0,
+          "leftUsd": -4097.01,
+          "excluded": true,
+          "mergedLeftUsd": -2966.24,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ICX",
+          "priceUsd": 16305.88,
+          "leftUsd": -15402.89,
+          "excluded": true,
+          "mergedLeftUsd": -14272.12,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACX",
+          "priceUsd": 38924.68,
+          "leftUsd": -38021.69,
+          "excluded": true,
+          "mergedLeftUsd": -36890.92,
+          "mergedExcluded": true
+        }
+      ]
+    },
+    {
+      "rope": "sale",
+      "count": 2,
+      "measurement": false,
+      "retainedNewUsd": 1700.71,
+      "retainedWithPaidUsd": 2117.0,
+      "preferredRoomUsd": -117.0,
+      "stretchRoomUsd": 883.0,
+      "comparisons": [
+        {
+          "key": "RS04 with priced pack",
+          "priceUsd": 663.33,
+          "leftUsd": 219.67,
+          "excluded": false,
+          "mergedLeftUsd": 1350.44,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Reuse with priced pack",
+          "priceUsd": 784.97,
+          "leftUsd": 98.03,
+          "excluded": false,
+          "mergedLeftUsd": 1228.8,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robokits",
+          "priceUsd": 135.76,
+          "leftUsd": 747.24,
+          "excluded": false,
+          "mergedLeftUsd": 1878.01,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Xrobo",
+          "priceUsd": 134.49,
+          "leftUsd": 748.51,
+          "excluded": false,
+          "mergedLeftUsd": 1879.28,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robodo",
+          "priceUsd": 150.39,
+          "leftUsd": 732.61,
+          "excluded": false,
+          "mergedLeftUsd": 1863.38,
+          "mergedExcluded": false
+        },
+        {
+          "key": "EGL34-G16",
+          "priceUsd": 240.0,
+          "leftUsd": 643.0,
+          "excluded": false,
+          "mergedLeftUsd": 1773.77,
+          "mergedExcluded": false
+        },
+        {
+          "key": "ZPLF90",
+          "priceUsd": 398.0,
+          "leftUsd": 485.0,
+          "excluded": false,
+          "mergedLeftUsd": 1615.77,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Unbranded",
+          "priceUsd": 2198.0,
+          "leftUsd": -1315.0,
+          "excluded": true,
+          "mergedLeftUsd": -184.23,
+          "mergedExcluded": true
+        },
+        {
+          "key": "Unbranded coupon",
+          "priceUsd": 2088.1,
+          "leftUsd": -1205.1,
+          "excluded": true,
+          "mergedLeftUsd": -74.33,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACE-51",
+          "priceUsd": 5000.0,
+          "leftUsd": -4117.0,
+          "excluded": true,
+          "mergedLeftUsd": -2986.23,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ICX",
+          "priceUsd": 16305.88,
+          "leftUsd": -15422.88,
+          "excluded": true,
+          "mergedLeftUsd": -14292.11,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACX",
+          "priceUsd": 38924.68,
+          "leftUsd": -38041.68,
+          "excluded": true,
+          "mergedLeftUsd": -36910.91,
+          "mergedExcluded": true
+        }
+      ]
+    },
+    {
+      "rope": "sale",
+      "count": 2,
+      "measurement": true,
+      "retainedNewUsd": 1855.71,
+      "retainedWithPaidUsd": 2272.0,
+      "preferredRoomUsd": -272.0,
+      "stretchRoomUsd": 728.0,
+      "comparisons": [
+        {
+          "key": "RS04 with priced pack",
+          "priceUsd": 663.33,
+          "leftUsd": 64.67,
+          "excluded": false,
+          "mergedLeftUsd": 1195.44,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Reuse with priced pack",
+          "priceUsd": 784.97,
+          "leftUsd": -56.97,
+          "excluded": true,
+          "mergedLeftUsd": 1073.8,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robokits",
+          "priceUsd": 135.76,
+          "leftUsd": 592.24,
+          "excluded": false,
+          "mergedLeftUsd": 1723.01,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Xrobo",
+          "priceUsd": 134.49,
+          "leftUsd": 593.51,
+          "excluded": false,
+          "mergedLeftUsd": 1724.28,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robodo",
+          "priceUsd": 150.39,
+          "leftUsd": 577.61,
+          "excluded": false,
+          "mergedLeftUsd": 1708.38,
+          "mergedExcluded": false
+        },
+        {
+          "key": "EGL34-G16",
+          "priceUsd": 240.0,
+          "leftUsd": 488.0,
+          "excluded": false,
+          "mergedLeftUsd": 1618.77,
+          "mergedExcluded": false
+        },
+        {
+          "key": "ZPLF90",
+          "priceUsd": 398.0,
+          "leftUsd": 330.0,
+          "excluded": false,
+          "mergedLeftUsd": 1460.77,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Unbranded",
+          "priceUsd": 2198.0,
+          "leftUsd": -1470.0,
+          "excluded": true,
+          "mergedLeftUsd": -339.23,
+          "mergedExcluded": true
+        },
+        {
+          "key": "Unbranded coupon",
+          "priceUsd": 2088.1,
+          "leftUsd": -1360.1,
+          "excluded": true,
+          "mergedLeftUsd": -229.33,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACE-51",
+          "priceUsd": 5000.0,
+          "leftUsd": -4272.0,
+          "excluded": true,
+          "mergedLeftUsd": -3141.23,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ICX",
+          "priceUsd": 16305.88,
+          "leftUsd": -15577.88,
+          "excluded": true,
+          "mergedLeftUsd": -14447.11,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACX",
+          "priceUsd": 38924.68,
+          "leftUsd": -38196.68,
+          "excluded": true,
+          "mergedLeftUsd": -37065.91,
+          "mergedExcluded": true
+        }
+      ]
+    },
+    {
+      "rope": "sale",
+      "count": 3,
+      "measurement": false,
+      "retainedNewUsd": 1875.7,
+      "retainedWithPaidUsd": 2291.99,
+      "preferredRoomUsd": -291.99,
+      "stretchRoomUsd": 708.01,
+      "comparisons": [
+        {
+          "key": "RS04 with priced pack",
+          "priceUsd": 663.33,
+          "leftUsd": 44.68,
+          "excluded": false,
+          "mergedLeftUsd": 1175.45,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Reuse with priced pack",
+          "priceUsd": 784.97,
+          "leftUsd": -76.96,
+          "excluded": true,
+          "mergedLeftUsd": 1053.81,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robokits",
+          "priceUsd": 135.76,
+          "leftUsd": 572.25,
+          "excluded": false,
+          "mergedLeftUsd": 1703.02,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Xrobo",
+          "priceUsd": 134.49,
+          "leftUsd": 573.52,
+          "excluded": false,
+          "mergedLeftUsd": 1704.29,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robodo",
+          "priceUsd": 150.39,
+          "leftUsd": 557.62,
+          "excluded": false,
+          "mergedLeftUsd": 1688.39,
+          "mergedExcluded": false
+        },
+        {
+          "key": "EGL34-G16",
+          "priceUsd": 240.0,
+          "leftUsd": 468.01,
+          "excluded": false,
+          "mergedLeftUsd": 1598.78,
+          "mergedExcluded": false
+        },
+        {
+          "key": "ZPLF90",
+          "priceUsd": 398.0,
+          "leftUsd": 310.01,
+          "excluded": false,
+          "mergedLeftUsd": 1440.78,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Unbranded",
+          "priceUsd": 2198.0,
+          "leftUsd": -1489.99,
+          "excluded": true,
+          "mergedLeftUsd": -359.22,
+          "mergedExcluded": true
+        },
+        {
+          "key": "Unbranded coupon",
+          "priceUsd": 2088.1,
+          "leftUsd": -1380.09,
+          "excluded": true,
+          "mergedLeftUsd": -249.32,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACE-51",
+          "priceUsd": 5000.0,
+          "leftUsd": -4291.99,
+          "excluded": true,
+          "mergedLeftUsd": -3161.22,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ICX",
+          "priceUsd": 16305.88,
+          "leftUsd": -15597.87,
+          "excluded": true,
+          "mergedLeftUsd": -14467.1,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACX",
+          "priceUsd": 38924.68,
+          "leftUsd": -38216.67,
+          "excluded": true,
+          "mergedLeftUsd": -37085.9,
+          "mergedExcluded": true
+        }
+      ]
+    },
+    {
+      "rope": "sale",
+      "count": 3,
+      "measurement": true,
+      "retainedNewUsd": 2030.7,
+      "retainedWithPaidUsd": 2446.99,
+      "preferredRoomUsd": -446.99,
+      "stretchRoomUsd": 553.01,
+      "comparisons": [
+        {
+          "key": "RS04 with priced pack",
+          "priceUsd": 663.33,
+          "leftUsd": -110.32,
+          "excluded": true,
+          "mergedLeftUsd": 1020.45,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Reuse with priced pack",
+          "priceUsd": 784.97,
+          "leftUsd": -231.96,
+          "excluded": true,
+          "mergedLeftUsd": 898.81,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robokits",
+          "priceUsd": 135.76,
+          "leftUsd": 417.25,
+          "excluded": false,
+          "mergedLeftUsd": 1548.02,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Xrobo",
+          "priceUsd": 134.49,
+          "leftUsd": 418.52,
+          "excluded": false,
+          "mergedLeftUsd": 1549.29,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Robodo",
+          "priceUsd": 150.39,
+          "leftUsd": 402.62,
+          "excluded": false,
+          "mergedLeftUsd": 1533.39,
+          "mergedExcluded": false
+        },
+        {
+          "key": "EGL34-G16",
+          "priceUsd": 240.0,
+          "leftUsd": 313.01,
+          "excluded": false,
+          "mergedLeftUsd": 1443.78,
+          "mergedExcluded": false
+        },
+        {
+          "key": "ZPLF90",
+          "priceUsd": 398.0,
+          "leftUsd": 155.01,
+          "excluded": false,
+          "mergedLeftUsd": 1285.78,
+          "mergedExcluded": false
+        },
+        {
+          "key": "Unbranded",
+          "priceUsd": 2198.0,
+          "leftUsd": -1644.99,
+          "excluded": true,
+          "mergedLeftUsd": -514.22,
+          "mergedExcluded": true
+        },
+        {
+          "key": "Unbranded coupon",
+          "priceUsd": 2088.1,
+          "leftUsd": -1535.09,
+          "excluded": true,
+          "mergedLeftUsd": -404.32,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACE-51",
+          "priceUsd": 5000.0,
+          "leftUsd": -4446.99,
+          "excluded": true,
+          "mergedLeftUsd": -3316.22,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ICX",
+          "priceUsd": 16305.88,
+          "leftUsd": -15752.87,
+          "excluded": true,
+          "mergedLeftUsd": -14622.1,
+          "mergedExcluded": true
+        },
+        {
+          "key": "ACX",
+          "priceUsd": 38924.68,
+          "leftUsd": -38371.67,
+          "excluded": true,
+          "mergedLeftUsd": -37240.9,
+          "mergedExcluded": true
+        }
+      ]
+    }
+  ],
+  "completePackageUsd": null,
+  "completeNewUsd": null,
+  "completeProjectUsd": null,
+  "compatible": null
+}
