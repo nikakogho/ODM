@@ -697,17 +697,46 @@ function chargeView(){
   </section>`;
 }
 function stopComparison(){
-  const d=data['limited-stop'];
-  const result=(label,r)=>`<div class="line fine"><span>${label}</span>
-    <b>${r.dropMm.toFixed(1)} mm</b></div>`;
+  const study=data['lower-stop'],rows=study.rows;
+  const end=Math.round(1/study.displayStepS);
+  const labels=['Original',...rows.slice(1).map(r=>r.limitNm+' Nm')];
+  const styles=['pulse-shared','pulse-separate','pulse-mid'];
+  const max=50*Math.ceil(Math.max(...rows.map(r=>r.dropMm))/50);
+  const y=mm=>14+114*mm/max;
+  const lines=rows.map((r,i)=>{
+    const points=r.dropSeriesMm.slice(0,end+1).map((mm,t)=>[42+280*t/end,y(mm).toFixed(2)].join(','));
+    return `<polyline class="${styles[i]}" stroke="currentColor" stroke-width="2.6" stroke-dasharray="${['none','7 4','2 3'][i]}" fill="none" points="${points.join(' ')}"/>`;
+  });
   return `<details class="source-list" id="stop-comparison">
-    <summary>What changed when we limited braking?</summary>
-    <p>We interrupted the descent at the same instant in two virtual runs. Both used the earlier 120 kg model with 30 kg of gear and no floor. These are the largest drops after the interruption.</p>
-    ${result('Original',d.original)}
-    ${result(d.limitNm+' Nm limit',d.limited)}
-    <p>The first low point came at ${d.first.original.toFixed(3)} s with the original response and ${d.first.limited.toFixed(3)} s with the limit. Peak line tension changed from ${d.original.peakTensionN.toFixed(0)} to ${d.limited.peakTensionN.toFixed(0)} N. ${d.passed===null?'The finer run timed out before interruption.':d.passed?'The two finer time steps agreed.':'The numerical checks did not all pass.'} The electrical system remained powered. This comparison cannot predict a real stop.</p>
-    ${source('limited-stop.md','See the comparison')}
+    <summary>How far did the model drop after interruption?</summary>
+    <p>Each run interrupted the same descent. The 120 kg model carried 30 kg of simulated equipment. Ground contact was disabled and electrical power stayed on.</p>
+    <figure class="pulse-chart">
+      <figcaption>Drop in the first second (mm)</figcaption>
+      <svg viewBox="0 0 334 157" role="img" aria-label="Drop in millimetres over one second. Downward on the chart means farther below the starting height.">
+        ${[0,max/2,max].map(mm=>`<text x="35" y="${y(mm)+4}" text-anchor="end">${mm}</text><path stroke="#cddee5" d="M42 ${y(mm)}h280"/>`).join('')}
+        ${[0,.5,1].map(t=>`<text y="150" text-anchor="middle" x="${42+280*t}">${t} s</text>`).join('')}
+        ${lines.join('')}
+        <path id="stop-marker" stroke="#243c50" d="M0 9V132"/>
+      </svg>
+      <label for="stop-time">Time after interruption · <output id="stop-readout" for="stop-time"></output></label>
+      <input id="stop-time" type="range" min="0" max="${end}" value="${end/2}" step="1">
+      <div>${rows.map((r,i)=>`<b class="${styles[i]}">${labels[i]}</b><span data-drop="${i}"></span>`).join('')}</div>
+    </figure>
+    <p><strong>Largest drop over three seconds</strong></p>
+    ${rows.map((r,i)=>`<div class="line fine"><span>${labels[i]}</span><b>${r.dropMm.toFixed(1)} mm</b></div>`).join('')}
+    <p>${rows.every(r=>r.passed)?'All three settled in this simulation.':'One or more runs failed the model checks.'} Only one time step is available for comparison. The finer 40 Nm run timed out before interruption. These results cannot verify real braking.</p>
+    ${source('lower-stop.md','See motion, forces and limitations')}
   </details>`;
+}
+function mountStop(){
+  const slider=$('#stop-time'),study=data['lower-stop'];
+  slider.oninput=()=>{
+    const i=Number(slider.value);
+    $('#stop-marker').setAttribute('transform',`translate(${42+280*i/slider.max} 0)`);
+    $('#stop-readout').textContent=(i*study.displayStepS).toFixed(3)+' s';
+    study.rows.forEach((r,j)=>$(`[data-drop="${j}"]`).textContent=r.dropSeriesMm[i].toFixed(1)+' mm');
+  };
+  slider.oninput();
 }
 function returnPanel(){
   return `<details class="source-list trip-panel"><summary>See the return trip</summary>
@@ -2248,6 +2277,7 @@ function render(){
     drawRoutes();
     mountEqual();
     mountReturn();
+    mountStop();
     guidedView.mount($('.guided-panel'),data);
     const sizing=location.hash==='#sizing',panels=location.hash==='#panels';
     if(location.hash==='#packsize'){

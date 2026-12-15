@@ -36,7 +36,7 @@ For each side on both numerically accepted 120 kg grids we reused the same [50 m
 
 These are fixed-motion comparisons. A different response changes the motion, as the [limited replay](limited-stop.md) showed. The manufacturer's 100 rpm values do not establish the response through a simulated reversal or an interruption. No hardware was simulated, selected or approved.
 
-**Next decision.** Check whether a lower virtual ceiling can still arrest the 120 kg descent in the model. Reuse the pre-event state only if the original trajectory can be reproduced. Keep the existing time limits and the earlier timeout visible. A negative result would redirect the design effort before further price searches.
+**Follow-up.** The [lower ceiling replay](lower-stop.md) recovered the original approach and stopped later in the unoccupied model. The actual hardware response is still unknown.
 
 ## Reproduce
 

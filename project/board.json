@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The smaller service brake pair brings the subtotal to $3,010.",
-  "brief": "That includes three harness sizes and prior spending. Even with sale rope, just $44.68 remains to about $3,000. The two published weights give 28.58 or 33.58 kg before missing parts. Stopping remains unverified.",
+  "focus": "The 120 kg model stopped after a 9.6 cm drop.",
+  "brief": "With the lower braking limit it dropped 1.8 cm farther than the original. Peak tension fell but braking absorbed more energy. We are checking the result at a finer time step. No hardware has been verified.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 395,
+      "title": "Does the longer drop persist at half the time step?",
+      "owner": 2,
+      "state": "Active",
+      "source": "lower-stop.md",
+      "ask": "",
+      "finding": "The 32 Nm replay took 269 seconds. A half-step check may now fit within the original ten-minute limit.",
+      "next": "Compare with the 0.25 ms case using the existing numerical, outcome, height and tension checks. Stop after this single run. Record a timeout or disagreement without substituting other results."
+    },
+    {
       "id": 394,
       "title": "Can the virtual descent still stop with a lower output ceiling?",
       "owner": 2,
-      "state": "Next",
-      "source": "stop-room.md",
+      "state": "Done",
+      "source": "lower-stop.md",
       "ask": "",
-      "finding": "At 120 kg the 32 Nm comparison leaves about 4.23 J per side unexplained in one 50 ms window of the prior motion. A changed response changes the motion.",
-      "next": "Check whether the original interruption can be reproduced from a saved state. Compare the 32 Nm ceiling with the original and 40 Nm cases in the unoccupied model. Stop on numerical failure, a mismatch or the existing time limits. Preserve the earlier fine-grid timeout."
+      "finding": "The archives lacked a complete restart state. Rerunning the approach matched the prior history until the 32 Nm limit took effect. Maximum drop rose to 96.1 mm from 83.2 at 40 Nm and 78.4 originally. All three met the model checks at 0.25 ms.",
+      "next": "Check step sensitivity at 32 Nm only. Preserve the prior 40 Nm timeout and the failed original coarse grid."
     },
     {
       "id": 393,
@@ -3964,6 +3974,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 394,
+      "text": "Replayed the 120 kg interruption at 32 Nm. Compared the three drops and work on the same grid and added a time slider to the overview."
+    },
     {
       "date": "2026-12-15",
       "id": 393,
