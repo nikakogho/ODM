@@ -17,7 +17,7 @@ We froze each drawing's two [waist-matched alternatives](panel-waist.md) once, t
 
 The short body drawing set the one-scale maximum in every replay. With two settings the maximum came from the middle-waist, larger-thigh drawing at 60 kg and the broad-hip drawing at 120 kg. These are labels for groups that differ in multiple dimensions. Thigh circumference alone cannot explain that result.
 
-A possible way to choose between settings while putting the rig on is to compare the two **upright** edge errors after matching the waist. On these examples the smaller upright error also gave the smaller moving error. We noticed this after seeing the results. On the broad-chest drawing the two upright errors differ by less than 0.001 percentage points. Before relying on the rule even in the drawing model, test it on paired survey measurements and keep both fixed-choice comparisons.
+A possible way to choose between settings while putting the rig on is to compare the two **upright** edge errors after matching the waist. On these examples the smaller upright error also gave the smaller moving error. We noticed this after seeing the results. On the broad-chest drawing the two upright errors differ by less than 0.001 percentage points. The [paired survey pilot](panel-pilot.md) found exceptions on 18 of 64 drawings.
 
 ## What was checked?
 

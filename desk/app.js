@@ -440,11 +440,30 @@ function panelEndResult(id){
     ${source('panel-ends.md','Check the geometry and limits')}
     </details>`;
 }
+function panelPilot(){
+  const p=data['panel-pilot'], rows=p.comparisons;
+  const options=[['One scale','uniform'],['Width + length','separate'],['Choose upright','upright']];
+  return `<div id="panel-pilot" class="stock-check">
+    <h3>Standing still sometimes gave the wrong answer</h3>
+    <p>We tried both settings on ${p.paired} drawings made from individual sets of measurements. Each drawing went through the same four virtual movements. We also tried picking whichever setting looked better standing up.</p>
+    <table aria-label="Peak moving edge errors for three ways of choosing panel settings">
+      <thead><tr><th scope="col">Method</th><th scope="col">Average</th><th scope="col">Worst</th><th scope="col">Missed</th></tr></thead>
+      <tbody>${options.map(([label,k])=>`<tr><th scope="row">${label}</th>
+        <td>${rows[k].meanPeak.toFixed(2)}%</td><td>${rows[k].worstPeak.toFixed(2)}%</td>
+        <td>${rows[k].ever}/${p.paired}</td></tr>`).join('')}</tbody>
+    </table>
+    <p>Smaller is better. We measured the largest edge length error in each replay. “Missed” counts drawings where another setting did better in at least one movement.</p>
+    <p>Adjusting width and length separately gave the lowest average. Choosing upright had a slightly lower worst error. These are virtual comparisons. Physical fit is untested.</p>
+    ${source('panel-pilot.md','See the survey comparison')}
+  </div>`;
+}
 function panelEnds(){
   const d=data['panel-ends'];
   return `<details class="source-list" id="panel-ends"><summary>Which panel settings helped at 60 and 120 kg?</summary>
     <section>
-      <p>Choose a body shape to compare the panel settings. Smaller percentages mean the panel edges stayed closer to their target lengths during the first three seconds. Physical fit remains untested.</p>
+      ${panelPilot()}
+      <h3>Explore the original 13 drawings</h3>
+      <p>Each example combines typical measurements from a group. Compare the first three seconds of motion for the same drawing at both wearer masses.</p>
       <label>Drawing <select id="ends-drawing">${d.drawings.map(r=>`<option value="${esc(r.id)}" ${r.id==='chest-broad'?'selected':''}>${esc(r.label)}</option>`).join('')}</select></label>
       <div id="ends-result" aria-live="polite">${panelEndResult('chest-broad')}</div>
     </section>

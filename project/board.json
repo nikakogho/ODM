@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Panel preferences held at 60 and 120 kg in the simulation.",
-  "brief": "Separate width and length helped 11 of 13 body drawings. One scale worked better for the broader chest. Next, check whether a choice made while standing predicts the better setting in motion on other body shapes.",
+  "focus": "Standing still missed the better moving setting on 18 of 64 drawings.",
+  "brief": "Separate width and length gave the lowest average error. Choosing a setting while standing had a slightly smaller worst error. Next, check whether the resized panels still reach the chest band.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 415,
+      "title": "Do the resized panels still reach the chest band?",
+      "owner": 1,
+      "state": "Next",
+      "source": "panel-pilot.md",
+      "ask": "",
+      "finding": "Matching the waist left the upper ends free. The earlier chest study used the original panel ends. Scoring edge lengths alone cannot show whether the resized ends overlap the band or cross it.",
+      "next": "Compare original, one-scale and two-scale targets on the same 64 drawings, starting upright. Check coverage along the chest band separately from surface separation and triangle crossings. Keep the original geometry as a control, report failures and publish aggregates only. Stop at a broken interface or paired comparison before assuming how a free edge moves. Keep this virtual."
+    },
+    {
       "id": 414,
       "title": "Can the upright drawing predict the better setting for motion?",
       "owner": 2,
-      "state": "Next",
-      "source": "panel-range.md",
+      "state": "Done",
+      "source": "panel-pilot.md",
       "ask": "",
-      "finding": "The 13 synthetic drawings combine group medians and do not test individual proportions. The earlier survey comparison has 5,428 paired dimension records. Some of the same records contributed to the medians.",
-      "next": "Freeze the rule before scoring. Choose the smaller upright joined edge error, using one scale on numerical ties. Test a deterministic sample of 64 paired records chosen independently of outcomes against the four fine entry replays. Compare with always choosing each method and quantify losses. Reproduce the 13 controls, retain geometry failures and publish aggregates only. Stop after the pilot or a failed control."
+      "finding": "The upright choice missed the better moving setting at least once on 18 of 64 survey drawings. Using separate width and length throughout missed on 12 and had a lower average peak error, 13.85% versus 14.03%. Choosing upright had the smaller worst peak, 24.41% versus 24.67%. Six drawings switched preference between motions.",
+      "next": "Keep separate settings as the comparison baseline and retain one scale for exceptions. Pause tuning the choice rule. The upper ends can move when we match the waist, and their position relative to the chest band remains unverified."
     },
     {
       "id": 413,
@@ -4164,6 +4174,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 414,
+      "text": "Reproduced 13 controls and tested the frozen upright rule on 64 paired survey drawings with four replays each. All 64 scored. The upright rule missed the better setting in 60 of 256 replays. Separate settings missed in 36. Six drawings changed preference across motions."
+    },
     {
       "date": "2026-12-15",
       "id": 413,
