@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${brakeBalance()}
       ${returnPower()}
       ${brakeWeights()}
       ${rigLedger()}
@@ -2515,6 +2516,51 @@ function nineDrawings(){
     </div>`;
   }
   return {card,palette};
+}
+function heelCases(key){
+  const rows=data[key];
+  return Array.isArray(rows)&&rows.length===27&&rows.every(r=>Number.isFinite(r.heelMm))?rows:[];
+}
+function heelComparison(kg,shape,pack='nine-load'){
+  const rows=heelCases(pack).filter(r=>r.kg===kg&&r.shape===shape).sort((a,b)=>a.pairKg-b.pairKg);
+  if(rows.length!==3)return '<p>Comparison unavailable for this model.</p>';
+  // Keep the heel at zero on the same scale across all models and both packs.
+  const all=[...heelCases('nine-load'),...heelCases('nine-pack')];
+  const span=Math.max(1,...all.map(r=>Math.abs(r.heelMm)));
+  const format=x=>x===0?'0':(x<0?'−':'+')+(Math.abs(x)<.005?Math.abs(x).toPrecision(1):Math.abs(x).toFixed(2));
+  const complete=rows.filter(r=>r.stop===null&&r.fullShare!=null).length;
+  const flatStop=kg===60&&shape==='short'&&rows.some(r=>r.stop==='flat start');
+  return `<div class="heel-grid">
+    <b>Brakes</b><b>All gear</b><b class="heel-axis">Heel</b><b>Margin</b>
+    ${rows.map(r=>`<span>${r.pairKg.toFixed(2)} kg</span><span>${r.gearKg.toFixed(2)} kg</span>
+      <svg class="heel-track" aria-hidden="true" viewBox="0 0 100 22" preserveAspectRatio="none">
+        <rect y="5" width="100" height="12" fill="#e8eff4"/>
+        <rect y="5" height="12" x="${50+50*Math.min(0,r.heelMm)/span}" width="${50*Math.abs(r.heelMm)/span}" fill="${r.heelMm<0?'#aa471e':'#147869'}"/>
+        <path d="M50 0V22" stroke="#345974" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <strong>${format(r.heelMm)} mm</strong>`).join('')}
+    </div>
+    <p>The ${shape} ${kg} kg model reached full line support in <strong>${complete} of 3</strong> static checks. These checks do not test a moving climb.</p>
+    ${flatStop?`<p>The flat-foot failures occurred before the lines took any load. The simulated climb starts with tension already on the lines. The separate ${source('nine-stance.md','balance check under tension')} leaves the transition into that stance untested.</p>`:''}`;
+}
+function brakeBalance(){
+  if(!heelCases('nine-load').length)return '';
+  const compare=heelCases('nine-pack').length>0;
+  return `<details id="nine-load" class="source-list">
+    <summary>How do ${compare?'brake and battery weights':'heavier brakes'} affect standing balance?</summary>
+    <p>All gear includes both brakes and the battery. The wearer’s weight is separate.</p>
+    ${compare?`<div class="heel-select"><label>Battery pack estimate<select id="heel-pack">
+      <option value="nine-load">2.50 kg · Original model</option>
+      <option value="nine-pack">1.45 kg · Nominal pack</option>
+    </select></label></div>`:''}
+    <div class="heel-select">
+      <label>Wearer<select id="heel-kg"><option value="60">60 kg</option><option value="90">90 kg</option><option value="120">120 kg</option></select></label>
+      <label>Body shape<select id="heel-shape"><option value="short">Short</option><option value="middle">Middle</option><option value="tall">Tall</option></select></label>
+    </div>
+    <p>With no line tension, a positive margin puts the required floor support ahead of the heel. A negative margin puts it behind the heel, so the model cannot stand flat in that pose.</p>
+    <div id="heel-result" aria-live="polite">${heelComparison(60,'short')}</div>
+    ${source('nine-load.md','Brake comparison')}${compare?' · '+source('nine-pack.md','Battery comparison'):''}
+  </details>`;
 }
 function returnPower(){
   const d=data['nine-power'];
@@ -3799,6 +3845,8 @@ function toast(text){
 $('#log').innerHTML=icon('history')+' History';
 $('#log').onclick=()=>{if(b)historyPanel()};
 document.addEventListener('change',e=>{
+  if(['heel-kg','heel-shape','heel-pack'].includes(e.target.id))
+    $('#heel-result').innerHTML=heelComparison(Number($('#heel-kg').value),$('#heel-shape').value,$('#heel-pack')?.value);
   if(e.target.id==='route-probe')$('#route-gap-result').innerHTML=routeGapResult(Number(e.target.value));
   if(['point-height','point-probe'].includes(e.target.id))
     $('#point-result').innerHTML=locationResult(Number($('#point-height').value),$('#point-probe').value);

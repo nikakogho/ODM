@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Power flowed back toward the battery for 4 to 5 seconds on each simulated return.",
-  "brief": "The priced drive and battery have no matched replay. The controller allowance also covers cooling. Next, check balance with the heavier brake estimates and no assumed weight savings.",
+  "focus": "The short 60 kg model could hold all six starting poses with the lines already pulling.",
+  "brief": "Two heavier setups failed before the lines took any load. A lighter battery estimate restored both flat starts. Next, test the changed weight in motion.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,44 @@
   ],
   "tasks": [
     {
+      "id": 488,
+      "title": "Does the revised weight change the simulated climb and return?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-stance.md",
+      "ask": "",
+      "finding": "The earlier moving model used 30 kg of equipment. A static pose cannot predict the landing. The priced electrical response is still unknown.",
+      "next": "Compare the short 60 kg control to the 8.56 kg pair and nominal pack using the same virtual drive. Verify masses, centres and inertias in the moving solver. Stop at the first mismatch or compare lift, landing contact and final foot load at two time steps. In parallel, check what evidence constrains the foot outline and adjustment range."
+    },
+    {
+      "id": 487,
+      "title": "Can the lightest short model hold the first pose of the climb?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-stance.md",
+      "ask": "",
+      "finding": "All six versions balanced at the same foot location under tension. Two failed to enter normally with the original battery allowance.",
+      "next": "Keep failed entries separate from the direct pose. Compare motion only for cases that can start normally."
+    },
+    {
+      "id": 486,
+      "title": "Does the published pack weight change the balance result?",
+      "owner": 3,
+      "state": "Done",
+      "source": "nine-pack.md",
+      "ask": "",
+      "finding": "The estimated 1.45 kg pack restored both failed starts. All 27 comparisons completed. The smallest simulated margin ahead of the heel was 2.25 mm. Installed mass is unknown.",
+      "next": "Separate balance with line tension from the ability to start."
+    },
+    {
       "id": 485,
       "title": "Does the revised frame still balance with heavier brakes?",
       "owner": 2,
-      "state": "Next",
-      "source": "nine-power.md",
+      "state": "Done",
+      "source": "nine-load.md",
       "ask": "",
-      "finding": "The 30 kg moving model used the 7 kg catalogue pair. Technical descriptions suggest 8.46 or 8.56 kg. Neither is an installed measurement.",
-      "next": "Rebuild all nine static cases with the original 7 kg pair as a control. Keep the other allocations fixed and add the mass difference at the two brake boxes. Check contact and balance from standing to full support. Stop if the control changes or after reporting the first failure or completion in each case."
+      "finding": "All nine controls matched. Both heavier brake estimates stopped the short 60 kg drawing before line support. The other 25 cases completed 201 static checks each.",
+      "next": "Keep both failures. Compare the lighter battery at the same positions."
     },
     {
       "id": 484,
@@ -4874,6 +4904,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 487,
+      "text": "Separated entry from balance with tension on the short 60 kg model. Six poses balanced directly and four started normally."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 486,
+      "text": "Compared the published pack weight in all nine drawings and added both batteries to the dashboard. All 27 lighter-pack cases balanced."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 485,
+      "text": "Checked 27 brake comparisons. Retained two short 60 kg failures and reproduced the nine controls."
+    },
     {
       "date": "2026-12-15",
       "id": 484,

@@ -17,7 +17,7 @@ Code, CAD, simulation, sourcing searches and UI work are assignments under those
 
 ## One work cycle
 
-1. **Open one decision.** The lead names the alternatives and the observation that would change the recommendation. Parallel tasks must answer the same question. Give each agent its own files and a stopping condition.
+1. **Plan the milestone.** Name the decision, the evidence that could change it and the longest dependency. Start that work first. In parallel, assign independent questions to specialists with separate files, agreed inputs and a stopping condition. A second team can prepare the next comparison or test an assumption while the first runs. The lead owns integration and the board. Reassign available agents to useful work as results arrive, without waiting for the next scheduled check.
 2. **Check existing work first.** The [October comparison](contact-first-decision-2026-10-23.md) supports a conditional motion baseline. Its seven mass samples leave adjustment and body shape open. The [free-suspension investigation](n11-coupled-suspension.md) stays parked until a live choice depends on it. Preserve failed cases so they can rule out repeating a dead end.
 3. **Stop when the decision is clear or blocked.** If an investigation hits its limit, record what remains unknown and the smallest useful check. Reopen it only with a changed assumption, new evidence or a changed goal. Keep [existing simulation time limits](engineering-model-reset.md) for exploratory runs.
 4. **Close the loop.** The lead checks the evidence, updates the board and gives the user the change, next step and any decision needed. Ask only for consequential tradeoffs, external commitments or missing facts only the user can supply. Bundle requests and continue independent work.

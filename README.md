@@ -12,9 +12,13 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Power flowed back toward the battery for 4.0 to 4.8 seconds in each simulated return](docs/nine-power.md).** We cannot transfer that result to the priced drive and battery. The old controller allowance includes cooling, so no weight saving has been credited.
+**[The short 60 kg model balanced under tension in all six cases](docs/nine-stance.md).** Two failed the earlier step of standing with no line pull. We still need a moving comparison with the revised mass.
 
-[The seller's 12 kg figure is shipping weight](docs/nine-weights.md). The parts descriptions suggest an 8.46 to 8.56 kg brake pair. That puts the partial rig about 0.9 kg over the 30 kg assumption with a reference harness. The catalogue comparison still leaves 0.58 kg. Neither mass is verified.
+[The lighter battery estimate restored flat starts in both cases](docs/nine-load.md). The smallest simulated margin was just 2.25 mm. The [battery weight](docs/nine-pack.md) is provisional.
+
+[Power flowed back toward the battery for 4.0 to 4.8 seconds in each simulated return](docs/nine-power.md). We cannot transfer that result to the priced drive and battery. The old controller allowance includes cooling, so no weight saving has been credited.
+
+[The seller's 12 kg figure is shipping weight](docs/nine-weights.md). The parts descriptions suggest an 8.46 to 8.56 kg brake pair. With the original battery allowance that puts the partial rig about 0.9 kg over the 30 kg assumption with a reference harness. The catalogue comparison still leaves 0.58 kg. Neither mass is verified.
 
 [The simulation and the partial budget use different drives and batteries](docs/nine-ledger.md). The $2,485.34 subtotal leaves $514.66 for every unpriced item at the stretch figure.
 
