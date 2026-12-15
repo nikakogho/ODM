@@ -29,7 +29,7 @@ We [transformed all the reference vertices](../scripts/panel_proportions.js) and
 
 ## What remains open
 
-Each panel has consistent internal lengths, but its ends may no longer agree with the waist and upper boundaries. Check both ends together against the original single-scale case. A smaller edge error alone cannot establish a connected full-body drawing, adjustment range, fit under load or safety. The transition from upright into the simulated stance is still missing.
+Each panel has consistent internal lengths, but its ends may no longer agree with the waist and upper boundaries. The [endpoint check](panel-ends.md) compares both ends with the original single-scale case. Only the waist is a shared rim in this drawing. A smaller edge error alone cannot establish a connected full-body drawing, adjustment range, fit under load or safety. The transition from upright into the simulated stance is still missing.
 
 ## Reproduce
 

@@ -151,11 +151,16 @@
 .room-summary strong{color:#96401c}
 #stance-scale th[scope="rowgroup"]{background:#dfebf0;color:#254763;padding:6px}
 #stance-scale th[scope="row"]{font-weight:400}
-#entry-study section{background:#f3f7f9;border-radius:12px;padding:16px;margin:12px 0;color:#314860}
-#entry-study label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-weight:600}
-#entry-study select{width:auto;margin:0;font-size:14px}
-#entry-study h3{font-size:17px;color:#172e44;margin:0}
-#entry-study p{margin:9px 0;line-height:1.5}
+:is(#entry-study,#panel-ends) section{background:#f3f7f9;border-radius:12px;padding:16px;margin:12px 0;color:#314860}
+:is(#entry-study,#panel-ends) label{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-weight:600}
+:is(#entry-study,#panel-ends) select{width:auto;margin:0;font-size:14px}
+:is(#entry-study,#panel-ends) h3{font-size:17px;color:#172e44;margin:0}
+:is(#entry-study,#panel-ends) p{margin:9px 0;line-height:1.5}
+#panel-ends select{min-width:0;max-width:100%}
+#panel-ends h3{margin:16px 0 12px}
+#panel-ends .scope-row b{white-space:nowrap}
+#panel-ends th[scope="row"]{font-weight:400}
+@media(min-width:601px){#panel-ends .scope-row{grid-template-columns:130px 1fr 85px}}
 .entry-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:16px 0 0}
 .entry-plot{position:relative}
 .entry-plot svg{display:block;width:100%;height:104px}

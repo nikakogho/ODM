@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Separate width and length settings helped 11 of 13 drawings.",
-  "brief": "Choosing both settings upright reduced panel errors upright and in motion on 11 drawings. One tied. The broad-chest drawing got worse in motion. Next, check whether the resized panels still meet at both ends.",
+  "focus": "The resized panels came closer, but only the reference lined up exactly.",
+  "brief": "The largest endpoint mismatch fell from 12.92 to 3.38 mm across the upright drawings. The broad-chest example got worse. Next, hold the waist join fixed and see how the panels change.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 412,
+      "title": "Does keeping the waist join fixed preserve the improvement?",
+      "owner": 1,
+      "state": "Next",
+      "source": "panel-ends.md",
+      "ask": "",
+      "finding": "The original waist points are shared. Under separate scaling, eight drawings need more spacing between at least one neighbouring pair than the resized edge supplies. The upper panel ends overlap the chest band.",
+      "next": "Rebuild both upright choices on all 13 drawings. Keep the original five waist points per panel, let the upper overlap move and compare the change in edge errors upright and through the recorded entry. Keep baseline controls, report the broad-chest exception and check for folds. Stop after the paired comparison or a broken interface."
+    },
+    {
       "id": 411,
       "title": "Do the resized panels still meet the waist and upper boundaries?",
       "owner": 1,
-      "state": "Next",
-      "source": "panel-proportions.md",
+      "state": "Done",
+      "source": "panel-ends.md",
       "ask": "",
-      "finding": "The diagonal and side lengths agree with the transformed vertices. The calculation resizes each upper panel about its own axis. That can change the distance between its ends and the shape of each rim.",
-      "next": "Rebuild the uniform and two-factor upright choices for all 13 drawings. Check whether a single rigid placement of each panel can match both original interface rows, preserving point correspondence. Separate boundary mismatch from interior error. Stop after the paired comparison or a specific missing interface. Keep this virtual."
+      "finding": "Separate width and length reduced the largest endpoint miss on 11 drawings. Only the middle reference matched exactly with either method. On the broad-chest drawing, a 2.25 mm lower bound for the two-factor case exceeds the 1.54 mm achieved with one scale.",
+      "next": "Keep both alternatives. Only the waist row shares a boundary with a band. Treat the overlapping upper end separately. These are rigid drawing errors with no established physical tolerance."
     },
     {
       "id": 410,
@@ -4134,6 +4144,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 411,
+      "text": "Aligned 104 rigid panels using both endpoint rows. Pair distances independently ruled out exact agreement on all 12 non-reference drawings under either choice. The waist is shared and the upper end overlaps the chest band."
+    },
     {
       "date": "2026-12-15",
       "id": 410,

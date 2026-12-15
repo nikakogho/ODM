@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Separate width and length settings helped 11 of 13 drawings](docs/panel-proportions.md)** when chosen upright. With the original mass split the worst motion error fell from 27.17% to 18.78%. One drawing tied and the broad-chest drawing got worse. Next, check whether the resized panels still meet the waist and upper boundaries.
+**[Only the reference drawing lined up exactly at both ends](docs/panel-ends.md).** Separate width and length settings reduced the largest endpoint miss from 12.92 to 3.38 drawing mm across 13 builds. The broad-chest case got worse. Next, hold the shared waist points fixed and check the panel lengths again.
+
+**[Separate width and length settings helped 11 of 13 drawings](docs/panel-proportions.md)** when chosen upright. With the original mass split the worst motion error fell from 27.17% to 18.78%. One drawing tied and the broad-chest drawing got worse. The alignment comparison above tests the resized panels.
 
 **[The tilted setting improved motion but made upright agreement worse](docs/stance-scale.md)** on all 13 drawings. With the original weight split, the largest panel error in motion fell from 27.17% to 21.40%. Upright it rose from 11.58% to 20.41%. The panel proportions comparison keeps both settings as controls.
 

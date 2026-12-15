@@ -390,6 +390,36 @@ function startPanel(){
     ${source('start-floor.md','See the floor and balance checks')}
   </section>`;
 }
+function panelEndResult(id){
+  const row=data['panel-ends'].drawings.find(r=>r.id===id);
+  const bars=[['One scale',row.uniform],['Width + length',row.separate]];
+  const caption=id==='middle'?'Both reproduce the reference drawing.':
+    id==='chest-broad'?'Here even the best possible rigid placement with two settings must miss by more than the one-scale example.':
+    'Separate width and length brought the endpoints closer. Some mismatch remains.';
+  return `<h3>Largest miss at either end</h3>
+    ${bars.map(([label,r])=>`<div class="scope-row"><span>${label}</span>
+      <svg viewBox="0 0 13 1" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="${r.endMax}" height="1" fill="#8dbbae"/><rect width="${r.bound}" height="1" fill="#126455"/>
+      </svg><b>${r.endMax.toFixed(2)} mm</b></div>`).join('')}
+    <p>${caption}</p>
+    <p>Dark green shows the minimum mismatch we can prove from distances between points. The full bar shows the largest miss after matching both ends by least squares.</p>
+    <div class="stock-check"><table aria-label="Panel mismatch in drawing millimetres">
+      <thead><tr><th scope="col">Drawing mm</th><th scope="col">One scale</th><th scope="col">Width + length</th></tr></thead>
+      <tbody>${[['Lower bound','bound'],['Largest interior miss','interiorMax']].map(([label,key])=>
+        `<tr><th scope="row">${label}</th><td>${row.uniform[key].toFixed(2)}</td><td>${row.separate[key].toFixed(2)}</td></tr>`).join('')}</tbody>
+    </table></div>`;
+}
+function panelEnds(){
+  const d=data['panel-ends'];
+  return `<details class="source-list" id="panel-ends"><summary>Do the resized panels line up?</summary>
+    <section>
+      <p>Only the middle drawing lined up exactly. We rotated and moved each upright panel without bending it. The waist joins the belt. The upper end overlaps the chest band.</p>
+      <label>Drawing <select id="ends-drawing">${d.drawings.map(r=>`<option value="${esc(r.id)}" ${r.id==='chest-broad'?'selected':''}>${esc(r.label)}</option>`).join('')}</select></label>
+      <div id="ends-result" aria-live="polite">${panelEndResult('chest-broad')}</div>
+      ${source('panel-ends.md','Check the geometry and limits')}
+    </section>
+  </details>`;
+}
 function stanceScale(layout){
   const c=data['stance-scale'][layout], p=data['panel-proportions'][layout];
   const groups=[['Set upright','worstUprightChoice',p.uprightChoice],['Set tilted','worstStartChoice',p.startChoice]];
@@ -1514,6 +1544,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${panelEnds()}
       ${entryStudy()}
       ${pickupStudy()}
       ${climbSequence()}
@@ -2641,6 +2672,7 @@ document.addEventListener('change',e=>{
   if(['slip-mass','slip-mu'].includes(e.target.id))$('#slip-result').innerHTML=slipResult($('#slip-mass').value,$('#slip-mu').value);
   if(['transfer-mass','transfer-shape'].includes(e.target.id))$('#transfer-bars').innerHTML=transferResult($('#transfer-mass').value,$('#transfer-shape').value);
   if(e.target.id==='floor-kg')$('#floor-bars').innerHTML=startGaps(e.target.value);
+  if(e.target.id==='ends-drawing')$('#ends-result').innerHTML=panelEndResult(e.target.value);
   if(e.target.id==='entry-layout')$('#entry-result').innerHTML=entryResult(e.target.value);
   if(e.target.id==='lift-metric')$('#lift-bars').innerHTML=climbLengthBars(e.target.value);
   if(e.target.id==='panel-metric')$('#panel-bars').innerHTML=panelBars(e.target.value);
