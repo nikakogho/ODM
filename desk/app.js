@@ -2428,7 +2428,8 @@ function roomExamples(){
 }
 function nineBoxes(example){
   if(example.name!==data['box-audit'].brake)return '';
-  const layouts=data['nine-boxes'];
+  const layouts=data['nine-boxes'],motion=data['nine-motion'],axes=data['nine-axes'];
+  const checks=[['Scheduled','scheduled'],['Of those, left turns','turn'],['Earlier misses','missed']];
   const palette={brake:['Brakes','#3669a3'],drive:['Drives','#148878'],power:['Power','#c67b27'],
     limiter:['Limiters','#735697'],controller:['Electronics','#697b8e']};
   function draw(item){
@@ -2464,6 +2465,18 @@ function nineBoxes(example){
     <div class="box-key">${Object.values(palette).map(([label,color])=>`<span><svg viewBox="0 0 12 12" aria-hidden="true"><rect width="12" height="12" rx="3" fill="${color}"/></svg>${label}</span>`).join('')}</div>
     <div class="box-faces nine-layouts">${card('flat','Flat')}${card('stack','Stack')}</div>
     <p>The counts compare one fixed position with an adjustment made once while standing. We checked 13 body shapes in 17 poses each. With the adjustment, both layouts still crossed the waist belt in one left turn.</p>
+    <div class="stock-check" id="nine-motion">
+      <h3>What happened in recorded motion?</h3>
+      <p>Both layouts crossed the same harness surfaces at the same times. Each count pairs one body shape with one recorded instant.</p>
+      <table aria-label="Equipment crossings on both meshes">
+        <thead><tr><th scope="col">Selection</th><th scope="col">Flat</th><th scope="col">Stack</th></tr></thead>
+        <tbody>${checks.map(([label,key])=>`<tr><th scope="row">${label}</th>
+          ${['flat','stack'].map(k=>`<td>${motion[key][k].both} / ${motion[key].samples.toLocaleString('en-US')}</td>`).join('')}</tr>`).join('')}
+        </tbody>
+      </table>
+      <p>We separately checked three instants that an earlier sample missed. Using a fourth waist marker to estimate the pose changed the count from ${axes.missed.original} to ${axes.missed.alternative}. The crossings depend on how we reconstruct the movement.</p>
+      ${source('nine-motion.md','Check the recordings and their limits')}
+    </div>
     <p>The harness is a thin surface here. The frame, rollers and line still need space. Loaded motion remains untested.</p>
     ${source('nine-boxes.md','See the adjustment and weight comparison')}
   </details>`;

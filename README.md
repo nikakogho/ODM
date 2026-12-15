@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Both nine-box layouts still crossed the belt in one left turn](docs/nine-boxes.md).** Adjusting the position once per virtual body reduced crossings from 55 to one for Flat and 71 to one for Stack. Next, check recorded movement. These drawings exclude the frame, rollers, line and harness mass.
+**[Both layouts crossed the harness in the same 25 of 8,606 scheduled drawings](docs/nine-motion.md).** The waist estimate changed which poses showed crossings. Next, compare both estimates throughout the first recording.
+
+[The original nine-box comparison](docs/nine-boxes.md) found one belt crossing after a single adjustment on each virtual body. The frame, rollers and line still need space.
 
 [The equipment comparison](docs/box-audit.md) found that neither new brake box fits an old slot in the six axis-aligned orientations.
 
