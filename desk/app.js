@@ -705,7 +705,7 @@ function stopComparison(){
   const [early,late]=data['floor-interrupt'].rows,refined=data['floor-refine'];
   const {original,trial}=data['floor-line'];
   const {faster,original:slower,commonS}=data['floor-ramp'];
-  const moving=data['late-floor'],work=data['contact-work'].rows;
+  const moving=data['late-floor'],motion=data['free-motion'].rows;
   const end=Math.round(1/study.displayStepS);
   const labels=['Original',...rows.slice(1).map(r=>r.limitNm+' Nm')];
   const styles=['pulse-shared','pulse-separate','pulse-mid'];
@@ -721,8 +721,9 @@ function stopComparison(){
     <p><strong>Moving down with ${moving.original.start.gapMm.toFixed(2)} mm underfoot</strong> · Both original runs reached the floor and ended at zero line pull.</p>
     <div class="line fine"><span>Original · time to zero pull</span><b>${(1000*moving.original.end.afterS).toFixed(1)} ms</b></div>
     <div class="line fine"><span>Faster · time to zero pull</span><b>${(1000*moving.faster.end.afterS).toFixed(1)} ms</b></div>
-    <p>Both runs failed the energy check. A revised calculation reduced the errors but still exceeded the limit. It stopped with ${work.original.coupled.end.pullN.toFixed(2)} and ${work.faster.coupled.end.pullN.toFixed(2)} N per line because the proposed step fell outside the model’s traction range. Whether the feet regain stable support remains unknown.</p>
-    ${source('contact-work.md','Why the revised simulation stopped')}
+    <p><strong>Latest calculation</strong> · Using average velocity before touchdown kept the energy error within the limit. Both runs still stopped at the traction limit, with ${motion.original.mean.end.pullN.toFixed(2)} and ${motion.faster.mean.end.pullN.toFixed(2)} N per line left. We cannot tell whether the feet regain stable support.</p>
+    ${source('free-motion.md','See what changed before touchdown')}
+    ${source('contact-work.md','Compare the earlier line calculations')}
     ${source('late-floor.md','See what happened after touchdown')}
     <p><strong>Nearly stationary one second earlier</strong> · The original response lost tension after touchdown. With a faster response the feet stayed above the floor for three seconds.</p>
     <div class="line fine"><span>Starting clearance</span><b>${faster.start.gapMm.toFixed(2)} mm</b></div>

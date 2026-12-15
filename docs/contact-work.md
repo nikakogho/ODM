@@ -43,7 +43,7 @@ The terms partly cancel. In each coupled replay the sum of absolute cable work d
 
 The [articulated model](../simulation/src/odm_sim/r13_articulated_hybrid.py) keeps distributed material coordinates, additional rotor states, friction modes and event history. Its [short reference](r13-articulated-hybrid.md) shows rope motion continuing after rotor arrest. Our reduced restart has body position and rates, paid length, a shared drive, battery and work totals. Those quantities cannot reconstruct the earlier model's complete contact and material history. The [one-dimensional alternative](../simulation/src/odm_sim/stage04_dynamics.py) handles an upper traction limit. The failed step here crosses the lower limit. Neither supplies a verified continuation of this floor return.
 
-**Next decision.** Test whether using the average body velocity during free motion reduces the error already present before touchdown. Keep the contact and traction checks, and retain each failed control.
+**Follow-up.** [Using average velocity during free motion](free-motion.md) reduced both errors below the limit on this grid. Both runs still stopped at the traction boundary.
 
 ## Reproduce
 

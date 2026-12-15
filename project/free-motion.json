@@ -1,0 +1,321 @@
+{
+  "sources": {
+    "project/second-reading.json": "5fc3601e7057b3588020e85dd044d30a247940eb8b3e47e1994139cde79ef57a",
+    "simulation/scenarios/integration_i2_supported_ascent_3d.json": "8958baa5df85f959f1cd5ee0b8ea2309e95f4514a21a5d3ebcbb45f140f5b4c2",
+    "project/return-clearance.json": "1cdf05b3223d9317d8b6ceab0f6faaa7cf469b304e7f8d84eb67321eb3ef598c",
+    "project/lower-stop.json": "21b1ea2bda5454360a4b1af2079fb0a61620f05b83493c5cc5a566b33b381e9b",
+    "scripts/floor_interrupt_cases.py": "4de5a6b607e6201f6cc83fc6340682f6cb50af2f44d5c40598f03819d3df6914",
+    "scripts/landing_check.py": "d7af47fd5017163dc014381f7a9cddad66967db188615c306fd78a6d801cb32c",
+    "simulation/src/odm_sim/stage12a2_energy_ports.py": "9d0ba2293502cfad7cab8a98da657b8d5881c8c2977a1165a3386941e8c41c04",
+    "simulation/src/odm_sim/stage12a2_owned_kernel.py": "74efe336e01219d33fd491dcc517b6d8d4ef4c21c82698f677b2d4ac3f3f07ba",
+    "project/floor-interrupt.json": "1616daa5d04ebc6a7dd5799aef739e166af26cca74be9a51b256434bb481b664",
+    "scripts/floor_restart.py": "4717a42356c417fdc8744d736a785456215171db66a19ea287271cde98ab2385",
+    "scripts/timed_floor.py": "9d1b1a8f01a0a12cbffd005f27a24c7046d14e562100d6777deff9836a769333",
+    "scripts/floor_return.py": "4c34989231a311b8af986fb6de17cb96908489ab96b61230d649d2f2f09b0b0d",
+    "scripts/continuous_climb.py": "8e11fed2110dc6685dd9c7324982fd48a015197e066df1076d02e32b479e7171",
+    "simulation/src/odm_sim/stage09b3_changed_geometry_motion_3d.py": "cc892f1e541b35853fe4263b1b2153b31c00c11d8b264d1e941f67828cfae01f",
+    "scripts/floor_line_step.py": "599ba298ec1c95abf8fa59ae5e187647f0276e8e0e7eb0b4bc7e39d7ed03a865",
+    "scripts/floor_line.py": "6239441e27222d5c6b988bf1ccea9c9a4d7153aabd7ca1da719b47bd406428dc",
+    "simulation/src/odm_sim/stage10b_guides_terminations_capstan_storage.py": "f8d4bc636f4a42221c64a38fd4c7b7f3a9e7f54eca08197a631615c4a85ba0cb",
+    "project/floor-line.json": "51b02defcfe643a01d5cd82d5dbc0823c768a6fbe6119274de4c77712bbdb478",
+    "scripts/floor_ramp_cases.py": "35f83094643aff188fd25dda705a972685fa73eb2fae7086f10aac47b3d3fcca",
+    "scripts/floor_ramp.py": "bdd0e380301469025944159da155dd507c47330ba07d9afd7c842cb97837b1f3",
+    "project/floor-ramp.json": "0e477055285feec2f99aeb5b28305de818093be38fc1666ec7906fccba75296f",
+    "scripts/late_floor_cases.py": "16fc4ecaad6587a952d26b6729581ece43be09cde303807744e69074db6badad",
+    "scripts/late_floor.py": "8f91d5e249b5358aa6cc2f9a01f1abf71f1cebd3f66b04a5d6abc616aca7501a",
+    "project/late-floor.json": "2961b2faa62b1c3211fd10a9605d50580cb2b33dd5b6c5277e70077760847c4c",
+    "scripts/contact_work_cases.py": "8e9a1469c7790f9342a64d5264610090a1d0d31ad51431c4618f65ed7b7949c1",
+    "scripts/contact_work.py": "1e9169ee0c0b6b0c837c203588b0df571df4199472101383a1e0041cb7ff8cc0",
+    "simulation/src/odm_sim/r13_articulated_hybrid.py": "802e267bf87b8be3ebe58792454dd3648ee5d502b46893f60beb4cc6dd9361a7",
+    "simulation/src/odm_sim/stage04_dynamics.py": "9d8c5d202ca5dd9493108fb419cc0621bca67704934092f6cf52c0e86204a8ce",
+    "project/contact-work.json": "c0681f3cf74390ffb8122525c4f6dc7f1e1a1b3e390a5e4ea3a16c0e0d90d53b",
+    "scripts/free_motion_cases.py": "50bc23a35cc3e98b7c4b2d92a1c26ac49609e8b0c3934a06530576fb32c6543f",
+    "scripts/free_motion.py": "debd1622a904df4f613a337a0be532ebae3266dd9fefa361a70cd64c3ac1c60c"
+  },
+  "stateHash": "e94ddae1ea02f4c3067bc68c48c6da3138b087e15f43ce607422420f6e592c13",
+  "plan": {
+    "kg": 120,
+    "gearKg": 30,
+    "profile": "middle",
+    "events": [
+      21
+    ],
+    "observeS": 3,
+    "capNm": 32,
+    "step": 0.00025,
+    "period": 0.005,
+    "ramp": 0.75,
+    "caseSeconds": 600
+  },
+  "eventS": 21,
+  "limits": {
+    "body": 0.003,
+    "drive": 1e-07,
+    "depth": 1e-06,
+    "acceleration": 1e-07,
+    "rotor": 1e-09,
+    "line": 1e-10
+  },
+  "rows": {
+    "original": {
+      "rampS": 0.75,
+      "control": {
+        "samples": 354,
+        "traceHash": "cc55d81f433d42e94ca9d91a2791edc70cf822d8bb4eca563716a64ba99e6065",
+        "freeSteps": 295,
+        "contactSteps": 58,
+        "initial": {
+          "afterS": 0.0,
+          "gapMm": 5.131539392136767,
+          "errorJ": 0.0005652269712147569,
+          "pullN": 742.7412643290086,
+          "extensionMm": 1.6658083869884877,
+          "payoutMps": 0.01911765402082005
+        },
+        "firstReaction": {
+          "afterS": 0.07375,
+          "gapMm": 0.013456068246963868,
+          "errorJ": -0.0031288955158891222,
+          "pullN": 733.1067761166169,
+          "extensionMm": 1.6416117765314375,
+          "payoutMps": 0.11519587393978785
+        },
+        "peak": {
+          "afterS": 0.07375,
+          "gapMm": 0.013456068246963868,
+          "errorJ": -0.0031288955158891222,
+          "pullN": 733.1067761166169,
+          "extensionMm": 1.6416117765314375,
+          "payoutMps": 0.11519587393978785
+        },
+        "end": {
+          "afterS": 0.08825,
+          "gapMm": 1.2174289180932885e-07,
+          "errorJ": -0.0022815715202040288,
+          "pullN": 3.8111858271196724,
+          "extensionMm": 0.10747099856933673,
+          "payoutMps": 0.11878567077068983
+        },
+        "stop": "applied pull below traction interval",
+        "rejected": {
+          "index": 353,
+          "incomingN": 3.8111858271196724,
+          "proposedN": 0.0,
+          "floorN": 0.43386842152640687
+        },
+        "errors": {
+          "body": 0.0031288955158891222,
+          "drive": 8.881784197001252e-15,
+          "depth": 0.0,
+          "acceleration": 2.2737367544323206e-13,
+          "rotor": 9.809861256648844e-16,
+          "line": 2.4311702312064954e-12
+        },
+        "complete": false,
+        "checks": {
+          "body": false,
+          "drive": true,
+          "depth": true,
+          "acceleration": true,
+          "rotor": true,
+          "line": true
+        },
+        "passed": false
+      },
+      "mean": {
+        "samples": 354,
+        "traceHash": "0e5c5e2aa150efdc70e9f7abb4044c29c26a9b2fe4accf7e900d1ef1b48af2bc",
+        "freeSteps": 295,
+        "contactSteps": 58,
+        "initial": {
+          "afterS": 0.0,
+          "gapMm": 5.131539392136767,
+          "errorJ": 0.0005652269712147569,
+          "pullN": 742.7412643290086,
+          "extensionMm": 1.6658083869884877,
+          "payoutMps": 0.01911765402082005
+        },
+        "firstReaction": {
+          "afterS": 0.07375,
+          "gapMm": 0.011099712909612078,
+          "errorJ": 0.0005656452836460065,
+          "pullN": 735.4292495672694,
+          "extensionMm": 1.6467855951489696,
+          "payoutMps": 0.11518829141468893
+        },
+        "peak": {
+          "afterS": 0.07675,
+          "gapMm": 6.166093677317797e-08,
+          "errorJ": 0.0019121026374446792,
+          "pullN": 550.9508345368841,
+          "extensionMm": 1.3398701389237822,
+          "payoutMps": 0.11836554267707025
+        },
+        "end": {
+          "afterS": 0.08825,
+          "gapMm": 1.2155224916876595e-07,
+          "errorJ": 0.0013754968838628479,
+          "pullN": 5.0122681094364445,
+          "extensionMm": 0.1102209720964531,
+          "payoutMps": 0.11882807247122004
+        },
+        "stop": "applied pull below traction interval",
+        "rejected": {
+          "index": 353,
+          "incomingN": 5.0122681094364445,
+          "proposedN": 0.0,
+          "floorN": 0.43386842152640687
+        },
+        "errors": {
+          "body": 0.0019121026374446792,
+          "drive": 6.217248937900877e-15,
+          "depth": 0.0,
+          "acceleration": 2.2737367544323206e-13,
+          "rotor": 1.0417014473240727e-15,
+          "line": 2.6062915910162203e-12
+        },
+        "complete": false,
+        "checks": {
+          "body": true,
+          "drive": true,
+          "depth": true,
+          "acceleration": true,
+          "rotor": true,
+          "line": true
+        },
+        "passed": false
+      }
+    },
+    "faster": {
+      "rampS": 0.375,
+      "control": {
+        "samples": 393,
+        "traceHash": "1a4183765c7554ac6ff0352544d4d96f98863a67718cc6d2dc07372ef96b6579",
+        "freeSteps": 305,
+        "contactSteps": 87,
+        "initial": {
+          "afterS": 0.0,
+          "gapMm": 5.131539392136767,
+          "errorJ": 0.0005652269712147569,
+          "pullN": 742.7412643290086,
+          "extensionMm": 1.6658083869884877,
+          "payoutMps": 0.01911765402082005
+        },
+        "firstReaction": {
+          "afterS": 0.07625,
+          "gapMm": 0.004034188616145254,
+          "errorJ": -0.0026388081862850836,
+          "pullN": 795.5064277669783,
+          "extensionMm": 1.7813483229547344,
+          "payoutMps": 0.09736323045050872
+        },
+        "peak": {
+          "afterS": 0.098,
+          "gapMm": 1.3248952629441035e-07,
+          "errorJ": -0.0037444750548581984,
+          "pullN": 1.2828744576458622,
+          "extensionMm": 0.0586077714017641,
+          "payoutMps": 0.07467309185898138
+        },
+        "end": {
+          "afterS": 0.098,
+          "gapMm": 1.3248952629441035e-07,
+          "errorJ": -0.0037444750548581984,
+          "pullN": 1.2828744576458622,
+          "extensionMm": 0.0586077714017641,
+          "payoutMps": 0.07467309185898138
+        },
+        "stop": "applied pull below traction interval",
+        "rejected": {
+          "index": 392,
+          "incomingN": 1.2828744576458622,
+          "proposedN": 0.0,
+          "floorN": 0.43386842152640687
+        },
+        "errors": {
+          "body": 0.0037444750548581984,
+          "drive": 8.43769498715119e-15,
+          "depth": 0.0,
+          "acceleration": 1.3233858453531866e-13,
+          "rotor": 4.597017211338539e-16,
+          "line": 2.236332034438488e-12
+        },
+        "complete": false,
+        "checks": {
+          "body": false,
+          "drive": true,
+          "depth": true,
+          "acceleration": true,
+          "rotor": true,
+          "line": true
+        },
+        "passed": false
+      },
+      "mean": {
+        "samples": 393,
+        "traceHash": "f0ef06074759d7b506217cd08ad0e9cbc36456ae829a96845d22fcf78c7edcbb",
+        "freeSteps": 305,
+        "contactSteps": 87,
+        "initial": {
+          "afterS": 0.0,
+          "gapMm": 5.131539392136767,
+          "errorJ": 0.0005652269712147569,
+          "pullN": 742.7412643290086,
+          "extensionMm": 1.6658083869884877,
+          "payoutMps": 0.01911765402082005
+        },
+        "firstReaction": {
+          "afterS": 0.07625,
+          "gapMm": 0.0009224268967909094,
+          "errorJ": 0.0005677662482951392,
+          "pullN": 797.957794597545,
+          "extensionMm": 1.7870001814275227,
+          "payoutMps": 0.09738884568779677
+        },
+        "peak": {
+          "afterS": 0.07625,
+          "gapMm": 0.0009224268967909094,
+          "errorJ": 0.0005677662482951392,
+          "pullN": 797.957794597545,
+          "extensionMm": 1.7870001814275227,
+          "payoutMps": 0.09738884568779677
+        },
+        "end": {
+          "afterS": 0.098,
+          "gapMm": 1.3207986440666453e-07,
+          "errorJ": -0.000493836099432432,
+          "pullN": 1.7981962816923964,
+          "extensionMm": 0.0598657759995902,
+          "payoutMps": 0.0747516282941174
+        },
+        "stop": "applied pull below traction interval",
+        "rejected": {
+          "index": 392,
+          "incomingN": 1.7981962816923964,
+          "proposedN": 0.0,
+          "floorN": 0.43386842152640687
+        },
+        "errors": {
+          "body": 0.0005677662482951392,
+          "drive": 9.325873406851315e-15,
+          "depth": 0.0,
+          "acceleration": 1.5187850976872141e-13,
+          "rotor": 4.597017211338539e-16,
+          "line": 2.1792613968719965e-12
+        },
+        "complete": false,
+        "checks": {
+          "body": true,
+          "drive": true,
+          "depth": true,
+          "acceleration": true,
+          "rotor": true,
+          "line": true
+        },
+        "passed": false
+      }
+    }
+  },
+  "gridAgreement": null,
+  "hardwareVerified": null
+}

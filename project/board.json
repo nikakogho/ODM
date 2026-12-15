@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The simulation still ends before the feet take over reliably.",
-  "brief": "A revised line calculation cut both energy errors but still missed the limit. Both runs stopped before accepting a step with zero pull. We cannot yet predict recovery after touchdown.",
+  "focus": "The energy check passed up to the point where the drive model stops.",
+  "brief": "Both revised runs still ended before stable foot support could be confirmed. We are pausing landing calculations to check how much money and carrying capacity remain for the full-body harness.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 404,
+      "title": "How much money and carrying capacity remain for a custom harness?",
+      "owner": 3,
+      "state": "Next",
+      "source": "stop-room.md",
+      "ask": "",
+      "finding": "The cost examples include several commercial harness sizes. Only one harness counts toward carried mass. A custom full-body design needs its own cost and mass allowance.",
+      "next": "Remove the priced harnesses and the one worn harness from the current examples. Compare all recorded rope, brake and weight variants. Show upper and lower mass room, additional cash and total costs against the preferred and stretch totals. Preserve unpriced work. Stop after one comparison and identify which equipment assumption matters most."
+    },
+    {
       "id": 403,
       "title": "Does the simulated body move too far between steps before touchdown?",
       "owner": 2,
-      "state": "Next",
-      "source": "contact-work.md",
+      "state": "Done",
+      "source": "free-motion.md",
       "ask": "",
-      "finding": "The line work now balances closely, but updating body position using only the final velocity may bias the approach. The error appears before contact in one case.",
-      "next": "Replay the two coupled controls. Compare one change using the average of incoming and outgoing body velocity in free motion, with a consistent line displacement. Preserve contact and traction checks. Stop on mismatch, an invalid step, one comparison or the time cap. If this fails, pause further solver tuning and review the design assumptions."
+      "finding": "Using average velocity before touchdown reduced both peak energy errors below 0.003 J. It slightly decreased clearance at the first floor reaction. The simulated drive still reached its traction limit at the same sample in each comparison.",
+      "next": "Keep the numerical improvement as a candidate on this grid. Both returns remain incomplete. Resume only with a model for continued line motion at low tension or new evidence about the drive."
     },
     {
       "id": 402,
@@ -4054,6 +4064,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 403,
+      "text": "Using average velocity in free motion brought the recorded energy errors below the limit. Both returns still stopped at the traction boundary. Paused landing calculations to check what the carried equipment leaves for the harness."
+    },
     {
       "date": "2026-12-15",
       "id": 402,
