@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The model still loses tension just after touchdown.",
-  "brief": "Halving the time step cut both energy errors roughly in half. Both checks still failed. Near the floor, line pull reached zero before the brake limit took effect. The landing force remains unknown.",
+  "focus": "The model keeps feeding out line after touchdown.",
+  "brief": "Both calculations lost tension 11.25 ms after contact. The line was still slightly stretched. The new calculation reduced the peak energy error, but both missed the limit. We will test whether earlier braking changes the outcome.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 400,
+      "title": "Can earlier braking keep the model from paying out line after touchdown?",
+      "owner": 2,
+      "state": "Next",
+      "source": "floor-line.md",
+      "ask": "",
+      "finding": "When the simulated feet met the floor, the drive continued feeding out line. The earlier tests changed the maximum braking effort, which had no effect before this exit.",
+      "next": "Use the matched 20 s restart. Compare one faster virtual response with the original at the same ceiling and time step. Check clearance, line pull, motion, energy and all stops over the same three seconds. Stop at the first limit, a completed pair or the existing time cap. Keep hardware selection open."
+    },
+    {
       "id": 399,
       "title": "Does a different way of integrating line forces change the loss of tension?",
       "owner": 2,
-      "state": "Next",
-      "source": "floor-refine.md",
+      "state": "Done",
+      "source": "floor-line.md",
       "ask": "",
-      "finding": "The line unloads rapidly at floor contact. Using initial force over the full change in length accounts for much of the local energy discrepancy. The earlier case also has a separate error without floor contact.",
-      "next": "Reproduce the original short virtual interval first. Test a consistent force and work calculation on both the line and moving body. Compare line pull, energy and timing against the unchanged baseline. Stop on a mismatch, one matched comparison or the existing time limit. Do not adjust only the reported residual."
+      "finding": "Reproduced all 553 original samples. Changing the force applied to the body and drive reduced peak energy error from 0.01933 to 0.00454 J. Both exceeded 0.003 J and stopped at 138 ms. Damping cancelled the pull while the line still had about 0.11 mm of extension.",
+      "next": "Keep both failed results. Neither shows a fully slack line or a reliable landing force. The revised calculation crossed the energy bound before contact."
     },
     {
       "id": 398,
@@ -4014,6 +4024,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 399,
+      "text": "Reproduced the near-floor interruption and changed the line forces on both body and drive. Both calculations stopped at 138 ms with positive extension. Both exceeded the original energy bound."
+    },
     {
       "date": "2026-12-15",
       "id": 398,

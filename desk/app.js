@@ -703,6 +703,7 @@ function stopComparison(){
     check.gridAgreement?'Halving the time step changed the 32 Nm drop by '+check.pair.dropDifferenceMm.toFixed(2)+' mm.':
     'The 32 Nm comparison failed at least one check across time steps.';
   const [early,late]=data['floor-interrupt'].rows,refined=data['floor-refine'];
+  const {original,trial}=data['floor-line'];
   const end=Math.round(1/study.displayStepS);
   const labels=['Original',...rows.slice(1).map(r=>r.limitNm+' Nm')];
   const styles=['pulse-shared','pulse-separate','pulse-mid'];
@@ -735,7 +736,10 @@ function stopComparison(){
     <p>Halving the time step roughly halved both errors. The model still lost tension on the finer grid.</p>
     <div class="line fine"><span>Energy error limit</span><b>${refined.bodyLimitJ.toFixed(3)} J</b></div>
     ${refined.rows.map((r,i)=>`<div class="line fine"><span>${i?'Near the floor':'Earlier in descent'}</span><b>${r.bodyErrorJ.toFixed(5)} J</b></div>`).join('')}
-    ${source('floor-refine.md','See why both checks still failed')}
+    <p><strong>Why did the pull disappear?</strong> After touchdown the drive fed out line faster than the distance between its ends grew. The simulated damping cancelled the pull while the line was still stretched by ${trial.end.extensionMm.toFixed(2)} mm.</p>
+    <p>Changing how the simulation applies line force reduced the largest energy error near the floor from ${Math.abs(original.peak.errorJ).toFixed(5)} to ${Math.abs(trial.peak.errorJ).toFixed(5)} J. It still exceeded the limit. Both calculations lost tension ${(trial.windowS*1000).toFixed(2)} ms after contact.</p>
+    ${source('floor-line.md','Compare the two calculations')}
+    ${source('floor-refine.md','See the smaller time step test')}
     ${source('floor-interrupt.md','Read the original test')}
     ${source('return-clearance.md','Compare the two moments on the way down')}
   </details>`;
