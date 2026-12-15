@@ -66,6 +66,26 @@ class DeskTests(unittest.TestCase):
             self.assertEqual(stop['freeMs'],held['freeMs'])
         self.assertEqual({round(r['gearKg'],2) for r in rows},{30.51})
 
+    def test_chest_space(self):
+        data = self.data['chestSpace']
+        self.assertEqual(data['dims'],[16,12,8])
+        self.assertTrue(26<data['cellMm']<27)
+        self.assertNotIn('nine-sweep-map',self.data)
+        self.assertNotIn('nine-map-transfer',self.data)
+        earlier = set()
+        self.assertEqual([v['samples'] for v in data['views']],[51,122,730])
+        for v,clear,volume in zip(data['views'],[420,236,153],[150,48,48],strict=True):
+            excluded = set(v['blocked'])
+            self.assertTrue(earlier < excluded)
+            self.assertEqual(1536-len(excluded),clear)
+            box = v['box']
+            x,y,z = [range(a,b) for a,b in zip(box['lo'],box['hi'],strict=True)]
+            cells = {i+16*(j+12*k) for i in x for j in y for k in z}
+            self.assertFalse(cells&excluded)
+            self.assertEqual(len(cells),volume)
+            self.assertAlmostEqual(box['litres'],volume*data['cellMm']**3/1e6)
+            earlier = excluded
+
     def test_position_overlay(self):
         position = json.loads(self.request('/api/position-view')[1])['variants']
         high = json.loads(self.request('/api/high-view')[1])

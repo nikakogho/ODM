@@ -1682,7 +1682,7 @@ function overview(){
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
-      <div class="motion-links"><a class="link" href="#turn-view">See the storage clash ${icon('arrow')}</a><a class="link" href="#rig-view">Explore earlier harnesses ${icon('arrow')}</a><a class="link" href="#motion">Play the climb ${icon('arrow')}</a><a class="link" href="#budget">Compare costs ${icon('arrow')}</a></div>
+      <div class="motion-links"><a class="link" href="#chest-space">See the space left ${icon('arrow')}</a><a class="link" href="#turn-view">See the storage clash ${icon('arrow')}</a><a class="link" href="#rig-view">Explore earlier harnesses ${icon('arrow')}</a><a class="link" href="#motion">Play the climb ${icon('arrow')}</a><a class="link" href="#budget">Compare costs ${icon('arrow')}</a></div>
       ${returnMatrix()}
       ${landingStudy()}
       ${rowMotion()}
@@ -1819,6 +1819,7 @@ function overview(){
       <div class="survey-chart" aria-live="polite">${surveyChart(28)}</div>
     </section>`:''}
     ${turnPreview()}
+    ${chestSpace()}
     <section class="card wide" id="rig-view" aria-label="Full-body design comparison"></section>
     <section class="card wide" id="motion" aria-label="Climb replay"></section>
     <details class="card wide"><summary class="inset">Earlier step comparison · 7 builds</summary><section id="system-view"></section></details>
@@ -2570,6 +2571,61 @@ function heelComparison(kg,shape,pack='nine-load'){
     </div>
     <p>The ${shape} ${kg} kg model reached full line support in <strong>${complete} of 3</strong> static checks. These checks do not test a moving climb.</p>
     ${flatStop?`<p>The flat-foot failures occurred before the lines took any load. The simulated climb starts with tension already on the lines. The separate ${source('nine-stance.md','balance check under tension')} leaves the transition into that stance untested.</p>`:''}`;
+}
+function chestSpace(){
+  return `<section class="card wide chest-space" id="chest-space" aria-labelledby="chest-space-title">
+    <div>
+      <div class="eyebrow">Storage study &middot; All three drawings</div>
+      <h2 id="chest-space-title">What fits in front of the chest?</h2>
+      <p>We divided the space into small cubes. If any drawing touched a cube or might surround it, we set the cube aside. Add more movements to see what stays open.</p>
+      <div role="group" class="space-samples" aria-label="Movement samples">
+        ${data.chestSpace.views.map((v,i)=>`<button type="button" data-sample="${i}" aria-pressed="${i===2}">${v.samples} samples</button>`).join('')}
+      </div>
+      <div class="space-stats" aria-live="polite"></div>
+      <p class="turn-note">Purple shows a slice through one of the largest boxes made of whole cubes. A finer check lets the edges fall between grid lines. Even then, the short drawing limits a single box aligned with this grid to at most 3.77 L. The line needs an estimated 4.24 L in this comparison.</p>
+      <div class="motion-links">${source('nine-map-transfer.md','Read comparison')}${source('nine-map-adjust.md','Adjustment limits')}</div>
+    </div>
+    <div class="space-slice">
+      <svg viewBox="0 0 320 240" role="img" aria-label="Chest space seen from the front"></svg>
+      <div class="space-key"><span>Excluded</span><span>Open</span><span>Box</span></div>
+      <label><span>Near chest</span><input type="range" min="1" max="8" value="2" aria-label="Depth layer"><span>Farther out</span></label>
+      <div class="space-layer"></div>
+    </div>
+  </section>`;
+}
+function mountChestSpace(){
+  const root=$('#chest-space');
+  if(!root)return;
+  const {views,dims:[nx,ny,nz],cellMm}=data.chestSpace;
+  const slider=root.querySelector('input'),map=root.querySelector('.space-slice svg');
+  const buttons=root.querySelectorAll('[data-sample]');
+  let current=2;
+  function draw(){
+    const view=views[current],box=view.box,z=Number(slider.value)-1;
+    const blocked=new Set(view.blocked),square=[];
+    let open=0,shown=0;
+    for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){
+      const used=blocked.has(x+nx*(y+ny*z));
+      const inside=[x,y,z].every((v,k)=>v>=box.lo[k]&&v<box.hi[k]);
+      if(!used)open++;
+      if(inside)shown++;
+      const fill=used?'#ced8df':inside?'#774da7':'#1a8679';
+      square.push(`<rect x="${20*x+1}" y="${20*(ny-1-y)+1}" width="18" height="18" rx="3" fill="${fill}"/>`);
+    }
+    map.innerHTML=square.join('');
+    const msg=`Layer ${z+1} of ${nz} · ${open} open cubes, ${shown} in the box`;
+    map.setAttribute('aria-label',msg);
+    root.querySelector('.space-layer').textContent=msg;
+    const total=(nx*ny*nz-blocked.size)*cellMm**3/1e6;
+    root.querySelector('.space-stats').innerHTML=`<span><b>${total.toFixed(2)} L</b>All open cubes</span><span><b>${box.litres.toFixed(2)} L</b>Largest box</span>`;
+  }
+  buttons.forEach(button=>button.onclick=()=>{
+    current=Number(button.dataset.sample);
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    draw();
+  });
+  slider.oninput=draw;
+  draw();
 }
 function turnPreview(){
   const counts=data['nine-turn-joint'];
@@ -4105,6 +4161,7 @@ function render(){
     ${page==='Overview'||page==='Work'?button:''}</div>`+({Overview:overview,Work:work,Fit:fit,Evidence:evidence,Budget:budget,Team:team}[page])();
   if(page==='Overview'){
     mountTurnPreview();
+    mountChestSpace();
     drawRoutes();
     mountEqual();
     mountReturn();
@@ -4162,7 +4219,7 @@ function render(){
     if(sizing||panels)requestAnimationFrame(()=>$(panels?'#panels':'#sizing')?.scrollIntoView({block:'center'}));
     const releaseMap=systemView.mount($('#system-view'),data);
     const releaseClimb=climbPlayer.mount($('#motion'));
-    if(['#motion','#rig-view','#turn-view'].includes(location.hash)){
+    if(['#motion','#rig-view','#turn-view','#chest-space'].includes(location.hash)){
       const target=$(location.hash);
       requestAnimationFrame(()=>target?.scrollIntoView({block:'start'}));
     }

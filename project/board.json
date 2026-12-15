@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The chest layout cleared standing but caught the moving hand.",
-  "brief": "Raising the storage box cut conflicts to 2 or 3 of 51 poses per drawing. The overlaps also appear in neighbouring frames. We need to check which reaches occur on the simulated climb before choosing a layout.",
+  "focus": "One chest box is too small on the shortest model.",
+  "brief": "The 50 m comparison needs at least 4.24 litres. Across 730 poses, even a box adjusted just for the short drawing is limited to 3.77 litres in the orientation and space tested. Next we will compare split storage and check how much inventory the simulated trip actually uses.",
   "roles": [
     {
       "name": "Project lead",
@@ -31,24 +31,124 @@
   ],
   "tasks": [
     {
-      "id": 564,
-      "owner": 4,
+      "id": 574,
+      "owner": 5,
       "state": "Next",
       "ask": "",
-      "source": "nine-hand-review.md",
+      "source": "nine-inventory-runs.md",
+      "title": "What changes if the wearer carries less inventory?",
+      "finding": "The simulated trip changes only part of the inventory. We still lack a fixed reserve requirement.",
+      "next": "Reproduce the original mass and moments, then compare lighter virtual cases across the recorded trips. Keep drives and power on the wearer and preserve stopped runs."
+    },
+    {
+      "id": 575,
+      "owner": 1,
+      "state": "Next",
+      "ask": "",
+      "source": "nine-map-adjust.md",
+      "title": "Could two separate spaces recover the missing volume?",
+      "finding": "One rectangular box fails on the short drawing. Other shapes and split volumes remain open.",
+      "next": "Bound two disjoint boxes using the same fine grid and 730 samples. Compare to the original ideal volume and the catalogue estimates."
+    },
+    {
+      "id": 573,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-map-adjust.md",
+      "title": "Would individual adjustment solve the space problem?",
+      "finding": "The short drawing alone rules out 4.24 litres in one box aligned with the chest grid. The middle and tall drawings remain unresolved.",
+      "next": "Keep the region and orientation explicit. Check separate volumes."
+    },
+    {
+      "id": 572,
+      "owner": 4,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-inventory-runs.md",
+      "title": "Does the short trip represent all simulated wearers?",
+      "finding": "The combined range across completed runs is about 1.377 m. The stopped tall 120 kg runs raise the minimum to 1.3791 m and leave the upper bound unknown.",
+      "next": "Distinguish change within a run from differences between starting positions."
+    },
+    {
+      "id": 571,
+      "owner": 3,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-inventory-span.md",
+      "title": "What drives the storage demand?",
+      "finding": "On the short drawing, at least 43.59 m stays stored. Its ideal volume alone is 4.14 litres. Required reserve is unknown.",
+      "next": "Check the motion range across other wearers before comparing inventory assumptions."
+    },
+    {
+      "id": 570,
+      "owner": 1,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-map-bound.md",
+      "title": "Could a box fit between the grid lines?",
+      "finding": "Even if we ignore equipment and uncertain interiors, one common rectangular box aligned with this region cannot exceed 3.77 litres.",
+      "next": "Separate the drawings to test adjustment."
+    },
+    {
+      "id": 569,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-map-transfer.md",
+      "title": "How much open space remains across 730 poses?",
+      "finding": "The extra groups cut open cells from 4.63 to 3.00 litres across the drawings. The largest whole block stayed at 0.94 litres.",
+      "next": "Compare a finer grid and allow fractional edges."
+    },
+    {
+      "id": 568,
+      "owner": 3,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-stock-trade.md",
+      "title": "Would carrying less cut the bill?",
+      "finding": "The lower stock price saves $65. It leaves $2,004.05 additional and $2,420.34 including past spending, before unpriced items.",
+      "next": "Keep the 50 m comparison and test the effect of stored volume."
+    },
+    {
+      "id": 567,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-pose-holdout.md",
+      "title": "What did the first turns miss?",
+      "finding": "Among 608 extra frames from the same performer, the original chest box overlaps 32, 7 and 2 frames on the short, middle and tall drawings.",
+      "next": "Use the wider sample, including forward leans, in the map."
+    },
+    {
+      "id": 566,
+      "owner": 5,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-sweep-balance.md",
+      "title": "Does standing balance narrow the search?",
+      "finding": "All 432 corner checks clear the standing balance test over 60 to 120 kg. The field still includes occupied space.",
+      "next": "Use motion to screen locations. Keep moving balance separate."
+    },
+    {
+      "id": 564,
+      "owner": 4,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-wall-range.md",
       "title": "Which reaches are compatible with the simulated wall?",
-      "finding": "The independent turn samples can put the hand or body through the wall at the original joint position.",
-      "next": "Compare sampled reaches with the range of joint positions and angles in the recorded climb. Report compatibility bounds without inventing a synchronized motion."
+      "finding": "Three consecutive hand conflicts on the short drawing survive the wall check at both endpoint weights. The recordings and climb have separate clocks.",
+      "next": "Keep those reaches in the space comparison without claiming they occurred on the climb."
     },
     {
       "id": 565,
       "owner": 1,
-      "state": "Next",
+      "state": "Done",
       "ask": "",
-      "source": "nine-elevation.md",
+      "source": "nine-sweep-map.md",
       "title": "Is there room for storage outside the hand path?",
-      "finding": "The hand crossings recur over consecutive frames. The space left by the recorded reaches has not been mapped.",
-      "next": "Map swept free space for the torso across original poses and neighbouring frames before testing another shape. Preserve the larger volume uncertainty."
+      "finding": "Adding neighbouring frames reduced the largest common rectangular block of whole cells from 2.94 to 0.94 litres.",
+      "next": "Add other movements and check whether partial cells could change the decision."
     },
     {
       "id": 563,
@@ -5682,6 +5782,56 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 573,
+      "text": "The short drawing alone rules out 4.24 litres in one box aligned with the chest grid. The middle and tall drawings remain unresolved."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 572,
+      "text": "The combined range across completed runs is about 1.377 m. The stopped tall 120 kg runs raise the minimum to 1.3791 m and leave the upper bound unknown."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 571,
+      "text": "On the short drawing, at least 43.59 m stays stored. Its ideal volume alone is 4.14 litres. Required reserve is unknown."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 570,
+      "text": "Even if we ignore equipment and uncertain interiors, one common rectangular box aligned with this region cannot exceed 3.77 litres."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 569,
+      "text": "The extra groups cut open cells from 4.63 to 3.00 litres across the drawings. The largest whole block stayed at 0.94 litres."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 568,
+      "text": "The lower stock price saves $65. It leaves $2,004.05 additional and $2,420.34 including past spending, before unpriced items."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 567,
+      "text": "Among 608 extra frames from the same performer, the original chest box overlaps 32, 7 and 2 frames on the short, middle and tall drawings."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 566,
+      "text": "All 432 corner checks clear the standing balance test over 60 to 120 kg. The field still includes occupied space."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 565,
+      "text": "Adding neighbouring frames reduced the largest common rectangular block of whole cells from 2.94 to 0.94 litres."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 564,
+      "text": "Three consecutive hand conflicts on the short drawing survive the wall check at both endpoint weights. The recordings and climb have separate clocks."
+    },
     {
       "date": "2026-12-15",
       "id": 563,

@@ -12,6 +12,12 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
+**[Even with individual adjustment, one chest box is too small on the shortest model.](docs/nine-map-adjust.md)** The 50 m comparison needs 4.24 litres even with ideal packing. Across 730 poses the upper bound for one box aligned with the mapped region is 3.77 litres on the short drawing. The [interactive map](http://127.0.0.1:8765/#chest-space) shows how the open space breaks up as we add [more movements](docs/nine-pose-holdout.md). Three [hand conflicts also survive the wall check](docs/nine-wall-range.md).
+
+Next, compare separate storage volumes and check how much of that [assumed inventory](docs/nine-inventory-span.md) drives the problem. The [range across completed simulations](docs/nine-inventory-runs.md) is about 1.38 m. That range measures change during and between trips. Required reserve and usable packing space are still unknown. All comparisons keep the drive and power on the wearer.
+
+## Earlier reach comparison
+
 **[The closest storage layout still catches the hand.](docs/nine-location-link.md)** In the [viewer](http://127.0.0.1:8765/#turn-view), switch between Reach and Standing to see the difference. The chest volume overlaps hands or forearms in two or three of 51 samples per drawing. The [same crossings recur on adjacent frames](docs/nine-hand-review.md). Some of those free-space turns would cross the wall if the hip stayed at its initial position. Check the moving geometry before treating them as part of the climb.
 
 [Storage size uncertainty](docs/nine-packspace.md) · [Five original locations](docs/nine-place.md) · [Height and motion comparisons](docs/nine-elevation.md) · [Standing balance](docs/nine-raised-balance.md)

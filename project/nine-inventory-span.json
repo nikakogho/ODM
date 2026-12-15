@@ -1,0 +1,144 @@
+{
+  "sources": {
+    "project/box-audit-inputs.json": "6ed2c899baee2a498ff86ea9a81cd1d893178490d12453392d8e443a69b17459",
+    "project/box-audit.json": "62c16ab16e45a53db2ffd74e77758ce338e8c289fde31a234d1a6cd64f91c8fe",
+    "project/nine-boxes.json": "11346dcf47cdb44b85dc7bc5e9ab0cce03bcb5f0e83819d3bd524e655c5ee6e6",
+    "project/block-volume.json": "056ad3bb3a88f112339bc1a522f694281a412a18e68edfd6dd32df401268105a",
+    "project/nine-line-cost.json": "d753d3331c84bda54bcbcc2313bb581399082889733333b3a38ec787be721edf",
+    "project/nine-stock.json": "3750b202fbc3ed980c6ea13bf8c727b96ad326d2e95e8d9a793d1aa43e99b533",
+    "scripts/nine_volume.py": "ec0c3936b430a95f9b693fb3aab656fef64dd3b6fdc18cecf7e981fc0e333f38",
+    "project/nine-volume.json": "f78116f0afe8770709a0ef2d3c5e7a3c7ce23d9c8fdcbf89861b724ff7fe5317",
+    "project/nine-packspace-inputs.json": "1820823723b1171776d051c445b000ffafcf28840c00f2a01ee2ced734038591",
+    "project/budget-preferences.json": "b1702353e4d3f1bd3166a5646547a0ae2a36b8f2ff79b9667c1d1b3f3ba087d2",
+    "project/budget.json": "ddc66f7c46a2f7189863cc50509428208ac8581d19b22687f088368a2b8e29e3",
+    "scripts/nine_packspace.py": "de5edc285b967ad20918d8e3fdd385dad52b71c5537a25e06b4bb71ea2a4310f",
+    "project/nine-packspace.json": "b1099ebf6bb68b02e879f7b95e8647c4510206dff2ce6be8cf5b7ba718e614c8",
+    "project/nine-sweep-map.json": "cb445a7638ebff4be09e7a26b4f2cf4920e509da24763b30bb8a3544e7eab135",
+    "project/system-inputs.json": "54b05b955255369ee8e4e5e3301e7391d90f53bffa54be06bdc3fb91abdbb6a8",
+    "scripts/nine_stock_trade.py": "9309718acdd981911fa225f908c09c2bbe17515da870bc18d10b99dab90b260d",
+    "project/nine-map-bound.json": "79a127e2a7042906c8129ed3e01a5517d4aaa24635218c6abf1f793b307acdad",
+    "project/nine-stock-trade.json": "9418b21c057a9c4b6ae0fbe86a6a88979e77843a7afc2003b479e738b98a84a7",
+    "scripts/nine_inventory_span.py": "6274fcf6e997392ab14cded5e739f34565fbbde9a179685d7de7bf9908fa5bca"
+  },
+  "activeMinM": 5.3987247321389065,
+  "activeMaxM": 6.4092141582081315,
+  "swingM": 1.010489426069225,
+  "baselineAlwaysStoredM": 43.59078584179187,
+  "baselineMaxStoredM": 44.6012752678611,
+  "limitsL": [
+    0.9419113158551152,
+    3.767645263420461,
+    4.238600921348018
+  ],
+  "limitOrder": [
+    "sampled box",
+    "refined upper bound",
+    "ideal reference"
+  ],
+  "rows": [
+    {
+      "name": "Ideal",
+      "litresPerM": 0.09503317777109124,
+      "swingL": 0.09603002126344462,
+      "roomL": [
+        0.8458812945916706,
+        3.6716152421570163,
+        4.142570900084573
+      ],
+      "baselineMinL": 4.142570900084574,
+      "baselineMaxL": 4.238600921348018,
+      "baselineRoomL": [
+        -3.296689605492903,
+        -0.47095565792755734,
+        0.0
+      ]
+    },
+    {
+      "name": "Petzl BUCKET 15",
+      "litresPerM": 0.3333333333333333,
+      "swingL": 0.33682980868974166,
+      "roomL": [
+        0.6050815071653736,
+        3.4308154547307192,
+        3.9017711126582766
+      ],
+      "baselineMinL": 14.530261947263956,
+      "baselineMaxL": 14.867091755953698,
+      "baselineRoomL": [
+        -13.925180440098583,
+        -11.099446492533238,
+        -10.62849083460568
+      ]
+    },
+    {
+      "name": "Petzl BUCKET 30",
+      "litresPerM": 0.2608695652173913,
+      "swingL": 0.26360593723545,
+      "roomL": [
+        0.6783053786196652,
+        3.504039326185011,
+        3.974994984112568
+      ],
+      "baselineMinL": 11.371509350032662,
+      "baselineMaxL": 11.635115287268112,
+      "baselineRoomL": [
+        -10.693203971412997,
+        -7.867470023847652,
+        -7.396514365920094
+      ]
+    },
+    {
+      "name": "CMC Rope Bag #2 Black 430205",
+      "litresPerM": 0.3815789473684211,
+      "swingL": 0.3855814915264148,
+      "roomL": [
+        0.5563298243287005,
+        3.382063771894046,
+        3.8530194298216034
+      ],
+      "baselineMinL": 16.633326176473215,
+      "baselineMaxL": 17.018907667999628,
+      "baselineRoomL": [
+        -16.076996352144512,
+        -13.251262404579167,
+        -12.78030674665161
+      ]
+    }
+  ],
+  "paidUsd": 416.29,
+  "baseline": {
+    "carriedM": 50,
+    "lineKg": 4.1,
+    "stockM": 60.96,
+    "lineUsd": 274.95,
+    "listedNewUsd": 2069.05,
+    "listedWithPaidUsd": 2485.34,
+    "preferredRoomUsd": -485.34,
+    "stretchRoomUsd": 514.66,
+    "productPageDrive": {
+      "listedNewUsd": 2220.71,
+      "listedWithPaidUsd": 2637.0,
+      "preferredRoomUsd": -637.0,
+      "stretchRoomUsd": 363.0
+    },
+    "idealL": 4.238600921348018,
+    "labelL": [
+      14.867091755953698,
+      11.635115287268112,
+      17.018907667999628
+    ],
+    "counts": [
+      0,
+      1,
+      2,
+      0,
+      0
+    ]
+  },
+  "scope": "Four short traces only. Both active spans remain carried. Room after the cross-run swing must cover unknown additional reserve and overhead. Stock bill and onboard power held fixed. No motion replay.",
+  "unavoidableReserveM": null,
+  "requiredM": null,
+  "physicalFit": null,
+  "completeNewUsd": null,
+  "completeProjectUsd": null
+}
