@@ -1080,7 +1080,7 @@ function projectSteps(){
     <li><b>Fit goal</b><span>Across 60–120 kg, ${data['nine-turn-joint'].all.right} of 128 drawings passed before we added storage. Adjustment when putting it on is still unproven.</span></li>
     <li><b>Climb</b><span>Virtual bodies at 60, 90 and 120 kg climbed half a metre with 30 kg of gear.</span></li>
     <li><b>Return</b><span>With 27.23 kg of gear both the ${source('nine-short-stock.md','short 60 kg')} and ${source('nine-stock-return.md','tall 120 kg')} models finished. Floor contact broke twice after landing.</span></li>
-    <li><b>Equipment</b><span>The priced drive lacks ${source('nine-low-speed.md','loaded power data')}. Even the lower ${source('nine-stock-budget.md','$2,420 subtotal')} leaves the custom harness unpriced.</span></li>
+    <li><b>Equipment</b><span>With two reference harness sizes, the ${source('nine-package-room.md','best priced combination')} leaves under $100 before the $3,000 stretch. Loaded drive data and costs are missing.</span></li>
     <li class="now"><b>Next</b><span>${esc(sorted().find(t=>['Active','Next'].includes(t.state))?.title||'Review remaining constraints')}</span></li>
   </ol>`;
 }
@@ -1683,6 +1683,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#chest-space">See the space left ${icon('arrow')}</a><a class="link" href="#turn-view">See the hand conflict ${icon('arrow')}</a><a class="link" href="#rig-view">Explore earlier harnesses ${icon('arrow')}</a><a class="link" href="#motion">Play the climb ${icon('arrow')}</a><a class="link" href="#budget">Compare costs ${icon('arrow')}</a></div>
+      ${reachTransfer()}
       ${stockMotion()}
       ${transferView()}
       ${returnMatrix()}
@@ -2804,7 +2805,7 @@ async function mountTurnPreview(){
     });
     angle.oninput=gear.onchange=paint;
     where.onchange=()=>{
-      angle.value=where.value==='lower'?20:where.value.startsWith('rear')||where.value==='sides'?36:-140;
+      angle.value=where.value==='adjust'?-70:where.value==='lower'?20:where.value.startsWith('rear')||where.value==='sides'?36:-140;
       reserve.checked=true;
       changeShape();
     };
@@ -2816,6 +2817,24 @@ async function mountTurnPreview(){
     turnAssets=null;
     status.textContent='Model unavailable. The comparison is still shown.';
   }
+}
+function reachTransfer(){
+  const d=data.handTransfer,v=data.freeVolume;
+  const bar=(label,value)=>`<div class="transfer-label"><span>${label}</span><b>${value} of ${d.drawings} clear</b></div>
+    <svg width="100%" height="14" aria-hidden="true">
+      <rect width="100%" height="14" rx="4" fill="#e1e7ed"/>
+      <rect width="${100*value/d.drawings}%" height="14" rx="4" fill="#137669"/>
+    </svg>`;
+  return `<details class="source-list" id="hand-transfer">
+    <summary>Why did a single reach change the fit result?</summary>
+    <p>We took the ${d.drawings} drawings that had passed the earlier fit and balance checks. The blue storage boxes cleared all of them in 58 poses. Then we added the <a class="link" href="#turn-view">reach in frame 3817</a>.</p>
+    ${bar('Before the reach',d.drawings)}
+    ${bar('Choose by stature',d.nearest)}
+    ${bar('Use the lowest setting',d.tall)}
+    <p>The left hand crossed every setting on ${d.drawings-d.oracle} drawings. These counts measure interference in a model. They cannot tell someone how to adjust the rig.</p>
+    <p>Allowing an irregular shape instead leaves ${v.guarded.toFixed(2)} L per side across the longer recordings on three reference bodies. Counting uncertain space as empty gives ${v.surface.toFixed(2)} L. Neither figure measures packing capacity.</p>
+    ${source('nine-band-transfer.md','Compare heights')} &middot; ${source('nine-free-frames.md','Check all available frames')}
+  </details>`;
 }
 function transferView(){
   const row=r=>{

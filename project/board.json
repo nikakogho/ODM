@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "A single reach ruled out all three height settings on 20 drawings.",
-  "brief": "The smaller boxes cleared 58 sample poses. On the next test, the left hand crossed every setting on 20 of the 108 drawings that had passed earlier checks. We are testing how much space remains across the full recordings.",
+  "focus": "The storage estimate depends on how we draw the body.",
+  "brief": "Across 7,910 frames, the cautious model leaves about a litre per side. Removing one layer of grid cells cuts that below half a litre. We need to check which of the excluded cells are actually inside the body.",
   "roles": [
     {
       "name": "Project lead",
@@ -31,34 +31,94 @@
   ],
   "tasks": [
     {
-      "id": 624,
-      "owner": 0,
-      "state": "Active",
+      "id": 627,
+      "owner": 1,
+      "state": "Next",
       "ask": "",
-      "source": "nine-free-shape.md",
-      "title": "How much space survives the full recordings?",
-      "finding": "The sample leaves room for the three original 10 m estimates. That sample missed the left hand.",
-      "next": "Compare connected space with and without the uncertain cells. Stop if even the smallest estimate fails."
+      "source": "nine-exterior.md",
+      "title": "Which uncertain cells are actually inside the body?",
+      "finding": "The current check uses rectangular bounds around each body part. Counting every uncertain cell as empty or occupied gives very different results.",
+      "next": "Test the cells against closed body surfaces across all available frames. Check caps, contact at shared faces and ambiguous cases. Compare volume with the same one-layer loss."
     },
     {
-      "id": 621,
-      "owner": 4,
-      "state": "Active",
+      "id": 629,
+      "owner": 3,
+      "state": "Next",
       "ask": "",
-      "source": "nine-short-stock.md",
-      "title": "What if unused line stayed at the prepared site?",
-      "finding": "The drive and battery remain on the wearer. A separate mass comparison can isolate the effect of the unused stock.",
-      "next": "Check both weight extremes at two time steps. Keep purchases unchanged and record any excess deployment."
+      "source": "nine-package-room.md",
+      "title": "Which cost could actually bring the project closer to $2,000?",
+      "finding": "The two-size subtotal exceeds the preferred budget even without a drive or power supply.",
+      "next": "Review the largest retained cost against the current mission. Compare a documented equivalent if one exists and keep unsupported substitutions out of the total."
+    },
+    {
+      "id": 628,
+      "owner": 5,
+      "state": "Next",
+      "ask": "",
+      "source": "nine-package-room.md",
+      "title": "Does the recovered region still work with the full equipment weight?",
+      "finding": "The nominal space omits enclosure weight, access and movement. A lower quoted price alone cannot establish that a drive fits or works.",
+      "next": "If space remains, use one shared geometry and mass distribution with matched enclosure estimates. Check both endpoints before any loaded replay. Keep the 10 m comparison separate from longer travel."
+    },
+    {
+      "id": 626,
+      "owner": 1,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-free-margin.md",
+      "title": "What happens if one layer of cells is lost?",
+      "finding": "Even the mildest one-layer comparison leaves 0.471 L per side. The lowest original 10 m catalogue estimate needs 0.648 L. This is a sensitivity, not a physical tolerance.",
+      "next": "Repeat only if a more precise check changes which cells are excluded."
+    },
+    {
+      "id": 625,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-exterior.md",
+      "title": "Are the uncertain spaces sealed inside the body?",
+      "finding": "Starting in the conservative open region reached another 2,909 cells by crossing shared faces. This preserves the optimistic 5.217 L, conditional on no missed surfaces.",
+      "next": "Test interior occupancy directly before counting any recovered space."
+    },
+    {
+      "id": 624,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-free-frames.md",
+      "title": "How much space survives the full recordings?",
+      "finding": "All 7,910 recorded frames and two controls leave 1.011 L of irregular mirrored space per side when possible body interiors are excluded. Surface checks alone leave 5.217 L.",
+      "next": "Check the uncertain cells and test how much one boundary layer changes the result."
+    },
+    {
+      "id": 623,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-site-scope.md",
+      "title": "What would site storage leave unresolved?",
+      "finding": "The two mass comparisons charge different lengths to the wearer. About a metre still changes between stored and deployed, and the site adds unknown forces and cost.",
+      "next": "Keep this as a sensitivity only. Drive and power stay on the wearer."
     },
     {
       "id": 622,
       "owner": 3,
-      "state": "Active",
+      "state": "Done",
       "ask": "",
-      "source": "nine-stock-budget.md",
+      "source": "nine-package-room.md",
       "title": "Can a complete drive and power package fit the budget?",
-      "finding": "The lower subtotal still omits the harness and other costs.",
-      "next": "Compare both replacements together after past spending, harness and storage. Keep missing prices visible."
+      "finding": "With two reference harness sizes, $580 to $763 remains for drives, power and all missing costs at the $3,000 stretch. No matching electrical record is available.",
+      "next": "Keep complete purchase cost open. Test which existing costs dominate even without drive and power."
+    },
+    {
+      "id": 621,
+      "owner": 4,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-site-stock.md",
+      "title": "What if unused line stayed at the prepared site?",
+      "finding": "Moving about 0.3 kg to the site had opposite effects on wall force for the short 60 kg and tall 120 kg models. Both still lost floor contact twice.",
+      "next": "Retain the fully carried reference. The separate mass comparison gives no clear landing gain."
     },
     {
       "id": 620,
@@ -6262,6 +6322,36 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 626,
+      "text": "Even the mildest one-layer comparison leaves 0.471 L per side. The lowest original 10 m catalogue estimate needs 0.648 L. This is a sensitivity, not a physical tolerance."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 625,
+      "text": "Starting in the conservative open region reached another 2,909 cells by crossing shared faces. This preserves the optimistic 5.217 L, conditional on no missed surfaces."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 624,
+      "text": "All 7,910 recorded frames and two controls leave 1.011 L of irregular mirrored space per side when possible body interiors are excluded. Surface checks alone leave 5.217 L."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 623,
+      "text": "The two mass comparisons charge different lengths to the wearer. About a metre still changes between stored and deployed, and the site adds unknown forces and cost."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 622,
+      "text": "With two reference harness sizes, $580 to $763 remains for drives, power and all missing costs at the $3,000 stretch. No matching electrical record is available."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 621,
+      "text": "Moving about 0.3 kg to the site had opposite effects on wall force for the short 60 kg and tall 120 kg models. Both still lost floor contact twice."
+    },
     {
       "date": "2026-12-15",
       "id": 620,

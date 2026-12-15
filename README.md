@@ -12,6 +12,12 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
+**[A full replay leaves about one litre of irregular space per side.](docs/nine-free-frames.md)** The conservative grid covers 7,910 available frames and two controls on three drawings. [Losing a single layer](docs/nine-free-margin.md) brings it below the smallest 10 m catalogue estimate. The next check will distinguish cells inside the body from [cells excluded only by a rectangular bound](docs/nine-exterior.md).
+
+[Moving unused line to a prepared site](docs/nine-site-stock.md) changed wall force in opposite directions at the two weight extremes. It did not prevent either interruption in floor contact. The [fully carried system remains the reference](docs/nine-site-scope.md). With two example harness sizes and paired storage, the [lowest priced comparison](docs/nine-package-room.md) leaves less than $100 to the $3,000 stretch before missing items. The electrical behaviour of that package under load is unknown.
+
+## Why adjustable boxes failed
+
 **[The adjustable boxes still interfere with the left hand.](docs/nine-band-replay.md)** [Rotate the drawing](http://127.0.0.1:8765/#turn-view) to see the hand in orange and the two boxes in blue. All 128 drawings cleared the storage check in 58 poses. [One additional reach](docs/nine-band-transfer.md) eliminated 20 of the 108 earlier passes at all three settings. [Shrinking the boxes](docs/nine-band-inset.md) moved the crossing to the very next frame.
 
 A separate [short 60 kg comparison](docs/nine-short-stock.md) completed the virtual trip at both time steps, with two interruptions in floor contact after touchdown. It used the original mass location. No simulation has shown a single layout that clears the full-body checks and meets the motion and cost goals together.

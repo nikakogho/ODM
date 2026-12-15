@@ -112,6 +112,13 @@ class DeskTests(unittest.TestCase):
             hits = [t for t in range(0,1000,100) if any(a<=t<b for a,b in gaps)]
             self.assertEqual(hits,[800] if r['stepMs']==.25 else [])
 
+    def test_reach_transfer(self):
+        d = self.data['handTransfer']
+        self.assertEqual((d['drawings'],d['nearest'],d['tall'],d['oracle']),(108,62,88,88))
+        self.assertEqual((d['short'],d['middle']),(77,50))
+        self.assertEqual(round(self.data['freeVolume']['guarded'],3),1.011)
+        self.assertEqual(round(self.data['freeVolume']['surface'],3),5.217)
+
     def test_adjust_conflict(self):
         raw = json.loads(self.request('/api/adjust-hit')[1])['conflict']
         self.assertEqual((raw['profile'],raw['clip'],raw['frame']),('tall','01_04',3817))
