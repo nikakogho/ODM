@@ -1682,17 +1682,27 @@ function overview(){
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
-      <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      <div class="motion-links"><a class="link" href="#rig-view">Explore earlier harnesses ${icon('arrow')}</a><a class="link" href="#motion">Play the climb ${icon('arrow')}</a><a class="link" href="#budget">Compare costs ${icon('arrow')}</a></div>
+      ${sideDip()}
       ${depthStance()}
+      <details class="source-list study-library"><summary>Browse earlier simulations and design comparisons</summary>
+      <details class="source-list"><summary>Pack fit and standing balance</summary>
       ${depthFit()}
       ${depthBalance()}
+      </details>
+      <details class="source-list"><summary>Returning to the floor</summary>
       ${nearReturn()}
       ${reverseReturn()}
       ${weightedReturn()}
+      </details>
+      <details class="source-list"><summary>Equipment weight, energy and costs</summary>
+      <div class="motion-links"><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
       ${brakeBalance()}
       ${returnPower()}
       ${brakeWeights()}
       ${rigLedger()}
+      </details>
+      <details class="source-list"><summary>Climbing, reach and foot contact</summary>
       ${expandedReturn()}
       ${pullWarning()}
       ${estimatedReturn()}
@@ -1710,6 +1720,8 @@ function overview(){
       ${tripReplay()}
       ${riseReplay()}
       ${holdReplay()}
+      </details>
+      <details class="source-list"><summary>Frame and pack layouts</summary>
       ${branchReplay()}
       ${endsReplay()}
       ${spacingReplay()}
@@ -1727,12 +1739,16 @@ function overview(){
       ${nineBalance()}
       ${boxShift()}
       ${secondRecording()}
+      </details>
+      <details class="source-list"><summary>Harness adjustment and movement</summary>
       ${chestTurn()}
       ${chestEntry()}
       ${panelChest()}
       ${panelEnds()}
       ${entryStudy()}
       ${pickupStudy()}
+      </details>
+      <details class="source-list"><summary>Earlier motion and sizing studies</summary>
       ${climbSequence()}
       ${shapeResults()}
       ${stopComparison()}
@@ -1779,6 +1795,8 @@ function overview(){
       <details class="source-list"><summary>Study notes</summary><div class="motion-links">
         ${source('block-volume.md','Equipment size')}${source('belt-front.md','Belt shapes')}${source('chest-rim.md','Chest joins')}${source('panel-opposition.md','Panel motion')}${source('panel-share.md','Panel lengths')}${source('path-clips.md','Recorded sizes')}${source('path-menu.md','Size settings')}${source('step-replay.md','Band adjustment')}${source('turn-check.md','Left turn')}${source('hip-origin.md','Leg movement')}${source('head-motion.md','Head movement')}${source('choice-motion.md','Shoulder settings')}${source('shoulder-front.md','Front curves')}${source('panel-exception.md','Panel fold')}${source('current-survey.md','Size range')}${source('belt-curve.md','Curved belt')}${source('shoulder-map.md','Shoulder strips')}${source('waist-width.md','Belt width')}${source('waist-rims.md','Belt edges')}${source('band-joins.md','Waist')}${source('torso-markers.md','Torso')}${source('panel-motion.md','Back panel')}${source('band-settings.md','Sizing')}
         ${source('carried-middle.md','Balance')}${source('thigh-shape.md','Thigh shape')}${source('combined.md','Full body')}${source('carried-motion.md','Video')}</div></details>
+      </details>
+      </details>
     </section>
     <section class="card summary">${spend()}
     ${asks.length?`<button class="request pending" data-asks>${asks.length} decision${asks.length===1?'':'s'} for you ${icon('arrow')}</button>`:
@@ -2548,6 +2566,33 @@ function heelComparison(kg,shape,pack='nine-load'){
     <p>The ${shape} ${kg} kg model reached full line support in <strong>${complete} of 3</strong> static checks. These checks do not test a moving climb.</p>
     ${flatStop?`<p>The flat-foot failures occurred before the lines took any load. The simulated climb starts with tension already on the lines. The separate ${source('nine-stance.md','balance check under tension')} leaves the transition into that stance untested.</p>`:''}`;
 }
+function sideDip(){
+  const d=data['nine-chest-dip'];
+  if(!d)return '';
+  // Unroll the right half of the chest band by angle. Vertical coordinates
+  // follow the same smooth transition as the virtual chest comparison.
+  const edge=(dip,base)=>Array.from({length:101},(_,i)=>{
+    const t=Math.max(0,Math.min(1,(Math.sin(Math.PI*i/100)-.8)/.2));
+    return (12+i*3)+','+(base+2*dip*t*t*(3-2*t)).toFixed(2);
+  });
+  const rows=[['Chest and arm',d.arm],['Gear crossings',d.gear],['Any issue',d.issues],['Bodies affected',d.affected]];
+  return `<details id="nine-chest-dip" class="source-list">
+    <summary>What changed under the arms?</summary>
+    <p>We lowered both edges at the sides of the chest band. The joins at the front and back stayed put.</p>
+    <svg role="img" aria-label="One side of the chest band laid flat. The dotted orange lines show the earlier shape above the new teal edges under the arm." viewBox="0 0 324 102" class="chest-curve">
+      <g fill="#38556b" font-size="11"><text x="12" y="18">Front</text><text text-anchor="middle" x="162" y="18">Under the arm</text><text text-anchor="end" x="312" y="18">Back</text></g>
+      <polygon fill="#bde2df" stroke="#117671" stroke-width="1.8" points="${edge(d.dips[1],28).concat(edge(d.dips[1],70).reverse()).join(' ')}"/>
+      ${[28,70].map(y=>`<polyline fill="none" stroke="#a9471e" stroke-width="2" stroke-dasharray="4 3" points="${edge(d.dips[0],y).slice(29,72).join(' ')}"/>`).join('')}
+    </svg>
+    <p>The dotted line shows the earlier shape. The first three rows count poses out of ${d.samples.toLocaleString('en-US')}. The last counts bodies out of ${d.drawings}.</p>
+    <div class="comparison-card"><table>
+      <thead><tr><th>Check</th><th>Earlier</th><th>Lower sides</th></tr></thead>
+      <tbody>${rows.map(([name,pair])=>`<tr><th scope="row">${name}</th><td>${pair[0]}</td><td>${pair[1]}</td></tr>`).join('')}</tbody>
+    </table></div>
+    <p>In ${d.overlap} of the ${d.arm[0]} original arm conflicts, the mannequin’s arm also crossed its torso at the height of the band. Those poses need a separate check.</p>
+    ${source('nine-chest-dip.md','How we checked the band')}
+  </details>`;
+}
 function stanceResult(pack,mass){
   const d=data['nine-depth-stance'],c=d.cases[pack][mass],last=c.rows.at(-1);
   return `<p>With the pack 10 mm farther back, <strong>${last.clear} of ${d.drawings} drawings</strong> cleared the equipment, harness and standing checks together. ${mass==='paired'?'Each drawing keeps its survey weight.':'We gave every drawing the same weight to test the end of the range.'}</p>
@@ -2562,8 +2607,8 @@ function depthStance(){
   const d=data['nine-depth-stance'];
   if(!d)return '';
   return `<details id="nine-depth-stance" class="source-list">
-    <summary>Can the pack clear the body and still balance?</summary>
-    <p>Each virtual body got its own pack position while standing. We tried three amounts of extra space behind it. We checked for crossings during movement and balance only while standing with no line pull.</p>
+    <summary>Can the pack clear the body and still balance? · Earlier band</summary>
+    <p>This comparison uses the earlier chest band. Each virtual body got its own pack position while standing. We tried three amounts of extra space behind it. We checked for crossings during movement and balance only while standing with no line pull.</p>
     <div class="heel-select"><label>Wearer weight<select id="stance-mass">
       <option value="paired">Survey weights</option><option value="60">All at 60 kg</option><option value="120">All at 120 kg</option>
     </select></label><label>Carried equipment<select id="stance-pack">
@@ -3847,6 +3892,10 @@ function render(){
     if(sizing||panels)requestAnimationFrame(()=>$(panels?'#panels':'#sizing')?.scrollIntoView({block:'center'}));
     const releaseMap=systemView.mount($('#system-view'),data);
     const releaseClimb=climbPlayer.mount($('#motion'));
+    if(['#motion','#rig-view'].includes(location.hash)){
+      const target=$(location.hash);
+      requestAnimationFrame(()=>target?.scrollIntoView({block:'start'}));
+    }
     releaseMotion=()=>{releaseMap();releaseClimb();releaseRig()};
   }
   if(page==='Fit'){

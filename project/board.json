@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "37 of 64 virtual bodies passed all three checks.",
-  "brief": "At their survey weights with 30.51 kg of gear, all 64 cleared the pack and standing checks. The harness still crossed other surfaces on 27. Giving every shape a 60 kg wearer also caused seven standing failures.",
+  "focus": "The harness and gear cleared 43 of 64 virtual bodies.",
+  "brief": "Lowering the chest band at the sides cleared all 34 arm conflicts. That raised the number of bodies with no crossings from 37 to 43. The other 21 still have conflicts at the waist, hips or thighs. Standing balance remains sensitive to weight and heel position.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 503,
+      "owner": 1,
+      "title": "Does the new chest band still help when arm positions change?",
+      "source": "nine-chest-dip.md",
+      "ask": "",
+      "state": "Next",
+      "finding": "The previous standing comparison was sensitive to five degrees of arm movement. The deeper side curve has only been checked at the original angles.",
+      "next": "Compare both side curves with the earlier closer and wider arm positions on the same 64 standing drawings. Preserve mannequin overlaps and any new issues. Then prioritize the remaining waist and thigh conflicts."
+    },
+    {
+      "id": 502,
+      "owner": 1,
+      "title": "Does lowering the chest band sides make room for the arms?",
+      "source": "nine-chest-dip.md",
+      "ask": "",
+      "state": "Done",
+      "finding": "All 34 chest and arm conflicts cleared with no new crossing pairs. Flagged poses fell from 88 to 55 and affected drawings from 27 to 21. The gear remained clear.",
+      "next": "Keep the deeper curve as a virtual candidate. Test a different arm assumption before adopting it."
+    },
+    {
       "id": 501,
       "title": "Why does the chest band cross the arms during turns?",
-      "owner": 1,
-      "state": "Active",
-      "source": "nine-depth-stance.md",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-chest-dip.md",
       "ask": "",
-      "finding": "Chest and arm crossings remain after lowering the thigh bands. The mannequin may itself overlap at band height.",
-      "next": "Check the trunk against the arms at chest band height on both meshes before moving the band."
+      "finding": "The chest band crossed the arms in 34 poses. In 26 the arm only crossed the torso higher up. Eight right-arm turns also had mannequin overlap at band height.",
+      "next": "Keep all poses, including ambiguous overlaps. Compare a deeper side curve at unchanged panel joins."
     },
     {
       "id": 500,
@@ -5034,6 +5054,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 502,
+      "text": "Lowering the band sides cleared all 34 chest and arm conflicts. 43 of 64 drawings cleared the sampled geometry checks. The dashboard now groups earlier studies by topic."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 501,
+      "text": "Checked the 34 chest and arm crossings at the local height of the band. Eight poses also had body overlap there."
+    },
     {
       "date": "2026-12-15",
       "id": 500,

@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[37 of 64 virtual bodies passed three checks together](docs/nine-depth-stance.md)** for equipment clearance, harness clearance and standing balance. With 30.51 kg of gear and each body's survey weight, the [individual pack settings](docs/nine-depth-fit.md) cleared all equipment and standing checks. [Harness crossings](docs/nine-depth-lower.md) remained on 27 drawings. Assigning 60 kg to every shape caused seven standing failures. The [heel edge](docs/nine-heel-evidence.md) is still a drawing assumption.
+**[Lowering the sides of the chest band](docs/nine-chest-dip.md) cleared all 34 chest and arm crossings.** The number of drawings clear of equipment and harness conflicts rose from 37 to 43 of 64. This comparison checks geometry only.
+
+With the earlier band, [37 of 64 virtual bodies passed three checks together](docs/nine-depth-stance.md) for equipment clearance, harness clearance and standing balance. With 30.51 kg of gear and each body's survey weight, the [individual pack settings](docs/nine-depth-fit.md) cleared all equipment and standing checks. [Harness crossings](docs/nine-depth-lower.md) remained on 27 drawings. Assigning 60 kg to every shape caused seven standing failures. The [heel edge](docs/nine-heel-evidence.md) is still a drawing assumption.
 
 [All 16 nearby return simulations finished](docs/nine-near.md). Feet lost contact twice in every run. The [priced equipment and the simulation](docs/nine-scope.md) still use different drives and batteries.
 
