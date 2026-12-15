@@ -19,7 +19,7 @@ const paths = {
 };
 const icon = name => `<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[name]}"/></svg>`;
 const pages = ['Overview','Work','Fit','Evidence','Budget','Team'];
-const short = ['PL','FD','EV','CS'];
+const short = ['PL','FD','EV','CS','MO','SI'];
 const avatar = i=>`<span class="avatar a${i}">${short[i]}</span>`;
 const link = (url, label) => `<a class="link" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ${icon('out')}</a>`;
 const source = (file,label='Read source')=>link('/docs/'+file,label);
@@ -3889,10 +3889,23 @@ function budget(){
    ${c.costs.map(x=>`<details><summary>${esc(x.name)} <span>${money(x.estimate)}</span></summary><p>${esc(x.phase)} · ${esc(x.note)}</p></details>`).join('')}</section></div>`;
 }
 function team(){
-  return `<section class="card inset"><div class="line"><h2>Responsibilities</h2>${source('operating-model.md','Operating model')}</div>
-  <p>One lead assigns work as needed. Roles show who owns each decision. Agents run only when assigned a task.</p>
-  ${b.roles.map((r,i)=>`<button data-role="${i}" class="role">${avatar(i)}<div><b>${esc(r.name)}</b><p>${esc(r.brief)}</p></div>${icon('right')}</button>`).join('')}
-  <h3>Independent review</h3><p>A separate reviewer checks decisions that would commit funds, rule out a credible option or expand a claim. You control spending and scope. Workshop ownership stays open until physical work is arranged.</p></section>`;
+  const queue=sorted();
+  const department=i=>{
+    const role=b.roles[i],work=queue.filter(t=>t.owner===i);
+    const task=work.find(t=>['Active','Next'].includes(t.state))
+      || b.tasks.find(t=>t.owner===i&&t.state!=='Parked');
+    return `<article class="card inset department">
+      <div class="department-head">${avatar(i)}<h3>${esc(role.name)}</h3>${task?state(task.state):''}</div>
+      ${task?`<button class="department-task" data-id="${task.id}">${esc(task.title)} ${icon('right')}</button>
+      <p>${esc(task.state==='Done'?task.finding:task.next||task.finding)}</p>`:`<p>${esc(role.brief)}</p>`}
+      <div class="department-links"><button class="link" data-role="${i}">All work (${work.length})</button>
+      ${task?.source?source(task.source,'Evidence'):''}</div></article>`;
+  };
+  return `<div class="line"><h2>Department decisions</h2>${source('operating-model.md','How we work')}</div>
+    <div class="departments">${[4,1,3,5].map(department).join('')}</div>
+    <section class="card inset"><h2>Direction and review</h2>
+    ${[0,2].map(i=>`<button data-role="${i}" class="role">${avatar(i)}<span><b>${esc(b.roles[i].name)}</b><span class="role-brief">${esc(b.roles[i].brief)}</span></span>${icon('right')}</button>`).join('')}
+    </section>`;
 }
 let releaseMotion;
 function render(){

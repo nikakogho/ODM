@@ -6,31 +6,69 @@
   "roles": [
     {
       "name": "Project lead",
-      "brief": "Choose the next decision, check evidence, maintain the board and bring you only consequential tradeoffs."
+      "brief": "Choose priorities, reconcile results across departments and publish reviewed work."
     },
     {
       "name": "Fit & design",
-      "brief": "Own the experience of putting the rig on, the body measurements it must accommodate and the alternatives."
+      "brief": "Check fit, adjustment and balance across different body shapes and wearer weights."
     },
     {
       "name": "Evidence",
-      "brief": "Reproduce results, keep failures visible and identify which claims each comparison can support."
+      "brief": "Independently check assumptions, reproduce results and preserve failures."
     },
     {
       "name": "Cost & sourcing",
-      "brief": "Compare reuse and replacement on total added cost. Track actual purchases separately from estimates."
+      "brief": "Compare complete costs, money already spent and what each extra dollar buys."
+    },
+    {
+      "name": "Motion",
+      "brief": "Simulate the climb, return and landing. Track contact, timing and uncertainty."
+    },
+    {
+      "name": "Systems integration",
+      "brief": "Check whether one equipment set can meet the weight, geometry and power assumptions together."
     }
   ],
   "tasks": [
     {
       "id": 518,
       "title": "Can the return respond to contact instead of relying on a preset length?",
-      "owner": 2,
-      "state": "Next",
+      "owner": 4,
+      "state": "Active",
       "source": "nine-row-motion.md",
       "ask": "",
       "finding": "A preset length failed when swapped between layouts. Paying out more shortened the gaps but nearly doubled the initial impulse in one comparison.",
       "next": "Compare a contact-based slowdown with the matched returns at both weights. Keep the measured timing, impulse, support and peak disagreement. Stop if shorter gaps cost more impulse or the reading fails."
+    },
+    {
+      "id": 519,
+      "title": "Can one setting per body cover the whole weight range?",
+      "owner": 1,
+      "state": "Active",
+      "source": "nine-row-choice.md",
+      "ask": "",
+      "finding": "The earlier checks applied each weight separately.",
+      "next": "Keep one setting through all poses and check both equipment estimates."
+    },
+    {
+      "id": 520,
+      "title": "How much room is left for missing costs?",
+      "owner": 3,
+      "state": "Done",
+      "source": "nine-cost-room.md",
+      "ask": "",
+      "finding": "The partial $2,485.34 includes $416.29 paid. An optional $155 measurement example and two reference harness sizes would leave only $9.68 under $3,000. Many costs remain open.",
+      "next": "Allow for the actual power supply, harness and all omissions together. Avoid counting the placeholder supply twice."
+    },
+    {
+      "id": 521,
+      "title": "Does the priced drive cover the simulated return?",
+      "owner": 5,
+      "state": "Done",
+      "source": "nine-drive-gap.md",
+      "ask": "",
+      "finding": "The 120 kg replay stayed below the lowest archived moving test speed. It sent 139 J back toward the battery during the return. The priced equipment has no matched response here.",
+      "next": "Require low-speed response and reverse power evidence before treating the priced drive as a match."
     },
     {
       "id": 517,
@@ -5204,6 +5242,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 521,
+      "text": "The simulated output stayed under 37 rpm. The archived moving tests start at 50 rpm and leave the return unresolved."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 520,
+      "text": "The usual partial estimate leaves $514.66 for all omissions. Adding measurement and two reference sizes would leave $9.68."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 518,
+      "text": "Started parallel work on landing, adjustment, missing costs and drive compatibility. Each department owns one decision."
+    },
     {
       "date": "2026-12-15",
       "id": 517,

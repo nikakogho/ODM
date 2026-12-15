@@ -2,7 +2,7 @@
 
 The goal is a low-cost, full-body system for contact-assisted climbing. A wearer in the 60–120 kg range should be able to adjust it when putting it on. **The wearer carries both the drive and its power supply.** Equipment mass is separate. Owned parts are optional.
 
-**[Open the dashboard](http://127.0.0.1:8765/#overview)** · [Whole project](docs/system-scope.md) · [Full-body evidence](docs/full-body-evidence.md) · [Compare harnesses](docs/full-body-catalogue.md)
+**[Open the dashboard](http://127.0.0.1:8765/#overview)** · [Departments and decisions](http://127.0.0.1:8765/#team) · [Whole project](docs/system-scope.md) · [Full-body evidence](docs/full-body-evidence.md) · [Compare harnesses](docs/full-body-catalogue.md)
 
 ![One step comparing torso motion, panel motion with an overlap in red, and panel rotation alone](concepts/fixed-motion.png)
 

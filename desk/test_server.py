@@ -45,6 +45,19 @@ class DeskTests(unittest.TestCase):
         return self.request('/api/task', dict(revision=self.data['revision'], task=self.task),
                             **kwargs)[0]
 
+    def test_department_ownership(self):
+        board = self.data['board']
+        names = [r['name'] for r in board['roles']]
+        self.assertEqual(names[:4], ['Project lead','Fit & design','Evidence','Cost & sourcing'])
+        self.assertEqual(names[4:6], ['Motion','Systems integration'])
+        self.assertTrue(all(0 <= t['owner'] < len(names) for t in board['tasks']))
+        for doc in ('nine-row-motion.md','nine-drive-gap.md','nine-cost-room.md'):
+            self.assertEqual(self.request('/docs/'+doc)[0], 200)
+        self.task.update(owner=5, source='nine-drive-gap.md')
+        self.assertEqual(self.save(), 200)
+        new = json.loads(self.request('/api/board')[1])['board']['tasks'][-1]
+        self.assertEqual((new['owner'],new['source']), (5,'nine-drive-gap.md'))
+
     def test_persistence_conflict_and_history(self):
         self.assertEqual(self.save(), 200)
         self.assertEqual(self.save(), 409)

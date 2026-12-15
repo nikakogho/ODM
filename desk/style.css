@@ -262,6 +262,20 @@ time{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}
 .role .avatar{width:42px;height:42px;font-size:14px}
 .role p,.item p,.review p{margin:4px 0;font-size:14px}
 .role b{font-size:16px}
+.role-brief{display:block;margin-top:4px;color:var(--muted);font-size:14px}
+.a4{background:#ffe7d5;color:#973d13}
+.a5{background:#f9e4eb;color:#893553}
+.departments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+@media(max-width:760px){.departments{grid-template-columns:1fr}}
+.department{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.department-head,.department-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.department-head h3{font-size:15px;margin:0;flex:1;min-width:11ch}
+.department-task{font-size:clamp(18px,2vw,21px);line-height:1.3;letter-spacing:-.35px;font-weight:650;padding:0;margin-top:18px;text-align:left}
+.department-task:hover{text-decoration:underline}
+.department-task .icon{width:14px}
+.department p{font-size:14px;margin:10px 0 18px}
+.department-links{margin-top:auto;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line)}
+.department-links .link{padding:0;font-size:13px}
 .wide{grid-column:1/-1}
 .big{font-size:26px;margin-top:14px}
 .review,.item,.compare,details{padding:16px 0;border-top:1px solid var(--line)}

@@ -8,12 +8,20 @@ The project lead runs the work. The user owns the goal and the money. Start each
 | --- | --- | --- |
 | Project lead | Choose the next question, assign one owner per item, resolve conflicts, maintain the board and report to the user | A recommendation, its limits and the next action |
 | Fit & design | Describe the experience of putting it on and adjusting it over the 60–120 kg person range. Keep body dimensions, person mass and equipment mass separate. | Comparable concepts, what varies between users, and how to tell if the adjustment works |
+| Motion | Compare loaded virtual climbs and returns. | Contact, timing, force and energy records with paired controls, stops and numerical uncertainty |
+| Systems integration | Check that the same equipment assumptions hold across departments. | One matched configuration or the specific differences that prevent joining results |
 | Evidence | Check which existing results apply to each concept. Run a new comparison only when the result could change the choice. | A reproducible result, assumptions, failure cases and what remains untested |
 | Cost & sourcing | Compare reuse of owned Flipsky parts with alternatives on the same scope. Keep cash already spent, remaining cash and whole-project cost distinct. | Dated, sourced costs and explicit unknowns. Use the [current budget preferences](../project/budget-preferences.json). Prefer USD 2,000 or less including past spending. Show the added value of each increase and the room left to about USD 3,000 for unpriced work. Spending needs separate approval. |
 
 These are responsibilities. One agent can cover several. The lead brings in a separate reviewer when a conclusion would commit money, discard a plausible alternative or expand a claim. The reviewer checks the source and strongest counterexample, then hands back the finding. An unresolved objection stays visible. Agents cannot approve human use or certify hardware.
 
-Code, CAD, simulation, sourcing searches and UI work are assignments under those owners. Skip standing departments for individual tools, a second management layer and permanent agents for parked ideas. A workshop owner is needed when physical work is actually arranged. Leave that role unfilled until someone accepts it.
+## Parallel departments
+
+Motion, Fit & design, Cost & sourcing and Systems integration work concurrently whenever each has a decision to change. Each department has one working lead. That lead takes part in the work, assigns separate files to specialists, checks their output and returns one result. Evidence independently challenges the strongest combined claim. The project lead reconciles conflicts and owns the board, dashboard and public repository.
+
+Count leads and specialists together against the available slots, up to 20 subagents. A typical first wave gives each busy lead an implementer and an independent tester. Start long runs first. Split additional cases when they are independent and the machine has room. Share recorded runs. Keep each worker's output separate. If a lead cannot delegate, the project lead assigns its specialists directly. Release or reassign people when their check is finished.
+
+Show each department's current question and latest finding on the [Team page](http://127.0.0.1:8765/#team). A work item's state describes the decision. It does not indicate a live process count. Keep physical work unassigned.
 
 ## One work cycle
 
