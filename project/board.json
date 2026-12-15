@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The brake estimate puts us $232 above the historical $2,000 target",
-  "brief": "The partial project estimate is $2,232 including past spending. The listed brakes have a holding rating. How they would stop a moving load is unknown. A second example adds 20.8 kg for the pair. Neither is selected.",
+  "focus": "At 120 kg the feet took the weight back with help from a previous landing",
+  "brief": "Using the earlier foot position brought each line back to its starting load. With one reading during the return, each still carried nearly four times that load. We are testing whether the model can correct this without advance knowledge.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 381,
+      "title": "Can the feet regain support using only readings from the current return?",
+      "owner": 2,
+      "state": "Next",
+      "source": "limited-stop.md",
+      "ask": "",
+      "finding": "The 120 kg case is sensitive to the final line length. The hindsight result needs information that a single reading misses.",
+      "next": "Test a correction based on later observations in the same virtual return. Compare the full final pause with the one-reading and hindsight controls on both grids. Preserve any loss of contact and residual wall force. Then test shorter and taller drawings before further refinement."
+    },
+    {
+      "id": 380,
+      "title": "Could the 120 kg model regain foot support at the earlier landing position?",
+      "owner": 2,
+      "state": "Done",
+      "source": "stance-return.md",
+      "ask": "",
+      "finding": "The largest floor load error over the final second fell from about 235 N to at most 1.30 N using a reference from the earlier landing. The line length changed by about 0.2665 mm. The model still pressed on the wall and had briefly lost floor contact.",
+      "next": "Keep this as a diagnostic comparison. Test whether the model can correct the error with current observations."
+    },
+    {
       "id": 379,
       "title": "How much does the virtual stop depend on the assumed braking response?",
       "owner": 2,
-      "state": "Next",
-      "source": "stop-cost.md",
+      "state": "Done",
+      "source": "limited-stop.md",
       "ask": "",
-      "finding": "A 40 Nm comparison cannot account for all the work over the original travel. The model could follow a different stopping trajectory.",
-      "next": "Compare the older 120 kg interruption with a hypothetical 40 Nm ceiling on the equivalent brake term only after the event. Preserve the approach and both finer time steps. Report drop, motion, loads and numerical failures. This is a sensitivity test, not a product model. Stop after this comparison and reassess the full-body model and unresolved 120 kg return."
+      "finding": "At 0.25 ms the limited virtual stop dropped 83.22 mm versus 78.41 mm and peak tension fell by 117 N. The 0.125 ms case timed out before the event after matching 567 frames. There is no two-step verdict.",
+      "next": "Preserve the incomplete comparison. Only revisit on a faster run or with a verified way to resume from the identical approach. No product is selected."
     },
     {
       "id": 378,
@@ -3814,6 +3834,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 380,
+      "text": "Replayed both 120 kg landings using the prior foot position. The feet recovered near their original load, but wall pressure and earlier contact loss remained."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 379,
+      "text": "Measured an additional 4.8 mm of drop with limited braking at 0.25 ms. Retained the timeout before interruption at 0.125 ms."
+    },
     {
       "date": "2026-12-15",
       "id": 378,

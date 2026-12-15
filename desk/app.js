@@ -187,8 +187,8 @@ function climbReading(kg,i){
 function landingNote(kg){
   const run=landingRun(kg),first=run.trace[0],end=run.trace.at(-1);
   if(!run.stop && run.end===24 && run.pause?.count===4001){
-    const p=run.pause,base=data['landing-check'][kg==='hindsight'?90:kg];
-    return `<strong>Finished 24 s.</strong> The original stopped at ${base.end.toFixed(2)} s. During the last second each line carried ${p.minPullN.toFixed(1)}–${p.maxPullN.toFixed(1)} N (start 40 N). Floor force differed from the start by up to ${p.maxLoadErrorN.toFixed(1)} N.${String(kg)==='120'?' The feet briefly lost contact earlier. The lines still carry nearly four times their starting load.':''}`;
+    const p=run.pause,base=data['landing-check'][kg==='hindsight'?90:kg==='hindsight120'?120:kg];
+    return `<strong>Finished 24 s.</strong> The original stopped at ${base.end.toFixed(2)} s. During the last second each line carried ${p.minPullN.toFixed(1)}–${p.maxPullN.toFixed(1)} N (start 40 N). Floor force differed from the start by up to ${p.maxLoadErrorN.toFixed(1)} N.${String(kg)==='120'?' The feet briefly lost contact earlier. The lines still carry nearly four times their starting load.':kg==='hindsight120'?' The earlier contact loss remains. This run uses the foot position from a previous simulation.':''}`;
   }
   return `The floor carried <strong>${first.loadN.toFixed(0)} N</strong> at the start and <strong>${end.loadN.toFixed(0)} N</strong> at the last sample. ${run.stop?'The run stopped at '+run.end.toFixed(2)+' s when line tension fell below the model minimum. The last pause was never reached.':'The motors stayed active throughout.'}`;
 }
@@ -199,7 +199,7 @@ function climbSequence(){
     <p>Both lines start taut. Shading marks lift-off and the return to the floor. The motors stay active. Each run adds 30 kg of assumed gear.</p>
     <label>Return method and wearer<select id="sequence-mass">
       <optgroup label="Use line length and tension at 22 s">${[60,90,120].map(v=>`<option value="${v}" ${v===90?'selected':''}>Adjusted · ${v} kg</option>`).join('')}</optgroup>
-      <optgroup label="Use the earlier landing position"><option value="hindsight">Hindsight · 90 kg</option></optgroup>
+      <optgroup label="Use the earlier landing position"><option value="hindsight">Hindsight · 90 kg</option><option value="hindsight120">Hindsight · 120 kg</option></optgroup>
       <optgroup label="Reverse the climb">${[60,90,120].map(v=>`<option value="base-${v}">Original · ${v} kg</option>`).join('')}</optgroup>
     </select></label>
     <p id="landing-note">${landingNote(90)}</p>
@@ -650,6 +650,19 @@ function chargeView(){
     <p id="charge-outcome" aria-live="polite"></p>
     <p class="fine">This separate check keeps the recorded power demand fixed. The trip above starts near 80% charge. Changing this setting leaves its motion and energy figures unchanged.</p>
   </section>`;
+}
+function stopComparison(){
+  const d=data['limited-stop'];
+  const result=(label,r)=>`<div class="line fine"><span>${label}</span>
+    <b>${r.dropMm.toFixed(1)} mm</b></div>`;
+  return `<details class="source-list" id="stop-comparison">
+    <summary>What changed when we limited braking?</summary>
+    <p>We interrupted the descent at the same instant in two virtual runs. Both used the earlier 120 kg model with 30 kg of gear and no floor. These are the largest drops after the interruption.</p>
+    ${result('Original',d.original)}
+    ${result(d.limitNm+' Nm limit',d.limited)}
+    <p>The first low point came at ${d.first.original.toFixed(3)} s with the original response and ${d.first.limited.toFixed(3)} s with the limit. Peak line tension changed from ${d.original.peakTensionN.toFixed(0)} to ${d.limited.peakTensionN.toFixed(0)} N. ${d.passed===null?'The finer run timed out before interruption.':d.passed?'The two finer time steps agreed.':'The numerical checks did not all pass.'} The electrical system remained powered. This comparison cannot predict a real stop.</p>
+    ${source('limited-stop.md','See the comparison')}
+  </details>`;
 }
 function returnPanel(){
   return `<details class="source-list trip-panel"><summary>See the return trip</summary>
@@ -1341,6 +1354,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${stopComparison()}
       ${climbSequence()}
       <details class="source-list earlier-timed"><summary>Compare the first three seconds</summary>${timedPanel()}</details>
       <details class="source-list earlier-slip"><summary>Why line length alone is ambiguous</summary>${slipPanel()}</details>

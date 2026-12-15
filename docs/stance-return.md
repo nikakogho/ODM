@@ -23,6 +23,12 @@ The table uses all 4,001 points at 0.25 ms. All four comparisons also finished a
 
 Peak body energy discrepancy stayed below 0.003 J and drive discrepancy below 0.00000001 J. Both lines act symmetrically with a separate assumed tension source. This is one body shape with 30 kg of assumed equipment, ideal measurements, active motors and a rigid floor. Neither numerical agreement nor a complete trace validates physical fit, impact forces or human use.
 
+## What if the 120 kg model knows where the feet finish?
+
+**The feet can recover almost all their initial load in the simulation.** The [two hindsight runs](../project/heavy-return.json) kept the original motion through 22 s and changed only the last requested length. The static reference at the previously observed foot position was about 0.2665 mm longer than the single-reading estimate. Per-line tension returned to 40 N by 24 s on both grids. During the full final second, the largest floor load discrepancy fell from about 235 N to 1.30 N at 0.50 ms and 0.26 N at 0.25 ms.
+
+This isolates the choice of endpoint in this one case. The prior observation supplied information the single-reading method lacked. The earlier loss of contact still occurred. The body still pressed on the wall with about 117 N at the end. Nothing here establishes a repeatable return to the original posture. The [separate interruption comparison](limited-stop.md) has no floor and cannot answer the landing question.
+
 ## Does a low-cost example cover this climb?
 
 **None of the three priced examples has evidence for the full range.** The [earlier demand study](geared-screen.md) used a different motion. We checked the common ascent here, including the actual speed of line travel. On each of the two time grids there were 303 saved samples per wearer after the initial transfer with take-up above 1 mm/s. Each sample represents one instant, 25 ms apart. The largest corresponding output speed was below 37 rpm.
@@ -45,5 +51,6 @@ Use the [same dependencies](posture-path.md) and a fresh path. Tests check the t
 
 ```sh
 python -B -m scripts.stance_return --output tmp/check-stance-return.json
+python -B -m scripts.heavy_return --output tmp/check-heavy.json
 python -B -m unittest scripts.test_stance_return scripts.test_floor_return scripts.test_line_inventory scripts.test_geared_screen
 ```

@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Adding the lower-priced brake pair brings the partial project cost to $2,232.28](docs/stop-cost.md).** That includes $416.29 already paid. The listing gives a holding rating. It leaves stopping under motion unverified. Next we will check how much the simulated stop depends on the assumed brake response.
+**[The 120 kg model regained foot support when given the previous landing position](docs/limited-stop.md).** Next we will test whether it can do that from its own readings. In a separate interruption test the model dropped 4.8 mm farther with limited braking. The finer run timed out. The [partial price with holding brakes](docs/stop-cost.md) is still $2,232.28.
 
 | Major step | Where it stands |
 | --- | --- |

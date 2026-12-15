@@ -35,7 +35,7 @@ The [calculation](../scripts/stop_cost.py) verifies all five trace hashes, recon
 
 ## Decision
 
-The 40 Nm comparison tests whether an assumed output could reproduce **this particular motion**. It is neither a required hardware rating nor a measured ceiling for a product. A different braking response would change the motion. Test that consequence once in the unoccupied model before doing more catalogue work. Keep the failed landing at 120 kg and startup from slack open. No hardware is selected and no human use is authorised.
+The 40 Nm comparison tests whether an assumed output could reproduce **this particular motion**. It is neither a required hardware rating nor a measured ceiling for a product. A different braking response would change the motion. The [limited output replay](limited-stop.md) tests that consequence in the unoccupied model. Keep the failed landing at 120 kg and startup from slack open. No hardware is selected and no human use is authorised.
 
 ## Reproduce
 
