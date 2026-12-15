@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Both weights completed the climb. Landing is still uneven.",
-  "brief": "The same short body shape carried 30.51 kg of gear at 60 and 120 kg wearer weights. The revised pack cleared the frame by at least 22.67 and 14.88 mm respectively. Both models briefly lost foot contact twice after landing. Other shapes and the priced drive remain untested in this comparison.",
+  "focus": "Slowing down after landing shortened the bounce.",
+  "brief": "On the short virtual body carrying 30.51 kg, the feet lost contact for about 2 ms at 60 kg and 38 ms at 120 kg. Both improved, but the simulation senses contact instantly. Real detection and the priced drive remain unverified.",
   "roles": [
     {
       "name": "Project lead",
@@ -31,24 +31,44 @@
   ],
   "tasks": [
     {
+      "id": 523,
+      "title": "Does a late contact signal still shorten the bounce?",
+      "owner": 4,
+      "state": "Next",
+      "source": "nine-contact.md",
+      "ask": "",
+      "finding": "The first interruption survived every replay. The later interruption mostly accounts for the improvement.",
+      "next": "Compare delayed and missed readings with both previous returns at 60 and 120 kg. Stop if shorter gaps cost more impulse or the final reading fails."
+    },
+    {
+      "id": 522,
+      "title": "Could different drive losses reverse the energy flow?",
+      "owner": 5,
+      "state": "Done",
+      "source": "nine-loss-cross.md",
+      "ask": "",
+      "finding": "With the same mechanical work, 20% lower drive losses would reverse the net electrical flow at 60 kg but leave a net draw at 120 kg. Actual losses are unknown.",
+      "next": "Compare signed output work and stationary holds with the evidence for each drive candidate."
+    },
+    {
       "id": 518,
       "title": "Can the return respond to contact instead of relying on a preset length?",
       "owner": 4,
-      "state": "Active",
-      "source": "nine-row-motion.md",
+      "state": "Done",
+      "source": "nine-contact.md",
       "ask": "",
-      "finding": "A preset length failed when swapped between layouts. Paying out more shortened the gaps but nearly doubled the initial impulse in one comparison.",
-      "next": "Compare a contact-based slowdown with the matched returns at both weights. Keep the measured timing, impulse, support and peak disagreement. Stop if shorter gaps cost more impulse or the reading fails."
+      "finding": "In four comparisons, slowing after contact cut time off the floor from 33-34 to 1-2.25 ms at 60 kg and from 58.5-59 to 38-38.25 ms at 120 kg. The first interruption remained.",
+      "next": "Repeat with delayed and missed readings. Preserve the matched controls, impulse and support tradeoff."
     },
     {
       "id": 519,
       "title": "Can one setting per body cover the whole weight range?",
       "owner": 1,
-      "state": "Active",
-      "source": "nine-row-choice.md",
+      "state": "Done",
+      "source": "nine-donning.md",
       "ask": "",
-      "finding": "The earlier checks applied each weight separately.",
-      "next": "Keep one setting through all poses and check both equipment estimates."
+      "finding": "One setting per drawing cleared the static checks for 105 of 128 shapes at both gear estimates. A fixed 10 mm setting cleared 104. The assumed heel location mattered more.",
+      "next": "Keep 10 mm for the next motion comparison. Check the assumed foot boundary before adding more pack positions."
     },
     {
       "id": 520,
@@ -5242,6 +5262,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 522,
+      "text": "Reducing assumed drive losses by 20% reverses the net flow only at 60 kg. The priced response remains unknown."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 519,
+      "text": "One setting per drawing cleared 105 of 128 drawings at both equipment estimates. Perfect foresight gained no further cases."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 518,
+      "text": "All eight runs finished. Feedback shortened the interruptions at both weights, but left the initial peaks unchanged."
+    },
     {
       "date": "2026-12-15",
       "id": 521,

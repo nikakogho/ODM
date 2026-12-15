@@ -51,7 +51,8 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(names[:4], ['Project lead','Fit & design','Evidence','Cost & sourcing'])
         self.assertEqual(names[4:6], ['Motion','Systems integration'])
         self.assertTrue(all(0 <= t['owner'] < len(names) for t in board['tasks']))
-        for doc in ('nine-row-motion.md','nine-drive-gap.md','nine-cost-room.md'):
+        for doc in ('nine-row-motion.md','nine-drive-gap.md','nine-cost-room.md',
+                    'nine-contact.md','nine-donning.md','nine-loss-cross.md'):
             self.assertEqual(self.request('/docs/'+doc)[0], 200)
         self.task.update(owner=5, source='nine-drive-gap.md')
         self.assertEqual(self.save(), 200)
@@ -789,6 +790,14 @@ class DeskTests(unittest.TestCase):
         self.assertEqual((ledger['motionAh'],ledger['pricedAh']),(9,5))
         first,reuse = ledger['rows']
         self.assertAlmostEqual(first['beforeHarnessRoomKg'][0],ledger['allowance']+ledger['unassigned'],6)
+        self.assertEqual(self.data['nine-donning'],dict(total=128,clear=112,both=105))
+        contact = self.data['nine-contact']
+        self.assertEqual(len(contact),8)
+        for kg in (60,120):
+            for dt in (.00025,.0005):
+                pair = {r['policy']:r for r in contact if r['kg']==kg and r['dt']==dt}
+                self.assertFalse(any(r['stop'] for r in pair.values()))
+                self.assertTrue(0 < pair['slower']['free'] < pair['matched']['free'] <= 60)
         motion = self.data['nine-row-motion']
         self.assertEqual(motion['radius'],10)
         self.assertEqual(len(motion['rows']),8)

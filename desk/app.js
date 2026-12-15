@@ -1683,6 +1683,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#rig-view">Explore earlier harnesses ${icon('arrow')}</a><a class="link" href="#motion">Play the climb ${icon('arrow')}</a><a class="link" href="#budget">Compare costs ${icon('arrow')}</a></div>
+      ${landingStudy()}
       ${rowMotion()}
       ${combinedFit()}
       <details class="source-list study-library"><summary>Browse earlier simulations and design comparisons</summary>
@@ -2568,6 +2569,28 @@ function heelComparison(kg,shape,pack='nine-load'){
     <p>The ${shape} ${kg} kg model reached full line support in <strong>${complete} of 3</strong> static checks. These checks do not test a moving climb.</p>
     ${flatStop?`<p>The flat-foot failures occurred before the lines took any load. The simulated climb starts with tension already on the lines. The separate ${source('nine-stance.md','balance check under tension')} leaves the transition into that stance untested.</p>`:''}`;
 }
+function landingStudy(){
+  const samples=data['nine-contact'];
+  if(!samples)return '';
+  const line=(kg,policy)=>{
+    const group=samples.filter(r=>r.kg===kg&&r.policy===policy);
+    const values=group.map(r=>r.free);
+    const valid=values.length===2&&group.every(r=>!r.stop&&Number.isFinite(r.free));
+    const label=policy==='matched'?'Original':'Slower';
+    if(!valid)return `<p>${label} · Incomplete</p>`;
+    const low=Math.min(...values),high=Math.max(...values);
+    return `<div class="landing-time"><span>${label}</span>
+      <progress max="60" value="${high}" aria-label="${kg} kg, ${label}, longest time off floor in milliseconds"></progress>
+      <b>${low}&ndash;${high} ms</b></div>`;
+  };
+  return `<details id="nine-contact" class="source-list">
+    <summary>How long did the feet lose contact after landing?</summary>
+    <p>The revised model slowed down after first contact. Each range shows total time off the floor at two time steps. Bars show the higher total. Shorter is better.</p>
+    ${[60,120].map(kg=>`<h3>${kg} kg wearer</h3>${line(kg,'matched')}${line(kg,'slower')}`).join('')}
+    <p>The first interruption remained. At 60 kg, minimum support during the final second fell from about 97% to 96%. The simulation can sense floor contact directly. Real detection and landing forces remain unresolved.</p>
+    ${source('nine-contact.md','Compare all eight returns')} &middot; ${source('nine-loss-cross.md','What changed the energy estimate?')}
+  </details>`;
+}
 function rowMotion(){
   const d=data['nine-row-motion'];
   if(!d)return '';
@@ -2610,7 +2633,8 @@ function combinedFit(){
     </select></label></div>
     <div id="row-result" aria-live="polite">${rowResult('nominal','paired')}</div>
     <p>Each group has 64 different virtual bodies. Balance uses a drawn foot at the start. These counts do not test powered motion or physical fit.</p>
-    ${source('nine-row-choice.md','See the model and results')} · ${source('nine-system-gaps.md','Weight and cost limits')}
+    <p>With one setting per drawing, ${data['nine-donning'].both} of ${data['nine-donning'].total} passed the static checks across 60&ndash;120 kg at both equipment estimates. ${data['nine-donning'].clear} cleared the sampled poses before the standing test.</p>
+    ${source('nine-donning.md','One setting across weights')} &middot; ${source('nine-row-choice.md','See the model and results')} · ${source('nine-system-gaps.md','Weight and cost limits')}
   </details>`;
 }
 function rowResult(pack,mass){

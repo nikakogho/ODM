@@ -12,11 +12,15 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The revised pack cleared the frame during a simulated half-metre climb](docs/nine-row-motion.md)** on a short body model tested at 60 kg and 120 kg, each with 30.51 kg of equipment. The gap dropped from at least 22.67 mm to 14.88 mm. The feet briefly lost contact twice after landing at both weights. The next virtual test will compare ways to slow down near contact.
+**[Slowing after first contact](docs/nine-contact.md)** reduced time off the floor from 33–34 to 1–2.25 ms at 60 kg and from 58.5–59 to 38–38.25 ms at 120 kg. The first interruption remained. Test delayed and missed readings next. In the [separate fit comparison](docs/nine-donning.md), 105 of 128 virtual drawings cleared the static checks across the wearer range with either equipment estimate.
 
-**[112 of 128 virtual bodies passed the three checks](docs/nine-row-choice.md)** with the [new waist and thigh contours](docs/nine-bands-together.md), revised pack, 30.51 kg of equipment and paired survey weights. The checks cover gear clearance, harness clearance and standing balance. The second pack choice saved only one start in the 60 kg comparison. [Powered motion and the priced equipment](docs/nine-system-gaps.md) still differ.
+[Remaining costs](docs/nine-cost-room.md) · [Drive evidence](docs/nine-drive-gap.md) · [Effect of drive losses](docs/nine-loss-cross.md)
 
 ## Earlier comparisons
+
+**[The revised pack cleared the frame during a simulated half-metre climb](docs/nine-row-motion.md)** on a short body model tested at 60 kg and 120 kg, each with 30.51 kg of equipment. The gap dropped from at least 22.67 mm to 14.88 mm. The feet briefly lost contact twice after landing at both weights.
+
+**[112 of 128 virtual bodies passed the three checks](docs/nine-row-choice.md)** with the [new waist and thigh contours](docs/nine-bands-together.md), revised pack, 30.51 kg of equipment and paired survey weights. The checks cover gear clearance, harness clearance and standing balance. The second pack choice saved only one start in the 60 kg comparison. [Powered motion and the priced equipment](docs/nine-system-gaps.md) still differ.
 
 **[Lowering the sides of the chest band](docs/nine-chest-dip.md) cleared all 34 chest and arm crossings.** The number of drawings clear of equipment and harness conflicts rose from 37 to 43 of 64. This comparison checks geometry only.
 
