@@ -1,0 +1,351 @@
+{
+  "sources": {
+    "project/nine-region-mass.json": "6d4f41087f88fb9d9b4f1d656c024260097abd60f4418ba544132ce478e6e66a",
+    "project/nine-region-interior.json": "ca23f733b6c73428904a2e8afc05f426b07910f6e978fbec04368b5c7a301edf",
+    "project/nine-turn-joint.json": "0df923957c14f754b221b91507c1d4a1c4ebca15023689dd7b6e3f16062e47c8",
+    "project/nine-turn-pair.json": "a3927049bc5f425d22af362ffdcc4fb4f1bcbba072fb9f521bfd52b1ceb9026c",
+    "project/rig-profiles.json": "1b972c8f0e4d6a1596aca43c9383d598091676be41552eaca48135710354112d",
+    "scripts/nine_depth_stance.py": "db2af6378e2bcad63a34018c08fbb29ff2d0b05c6a3f4298265eab436f6d4261",
+    "scripts/nine_rows.py": "2c033913f48e95996caacdae9164d9af2420cac394e0969e5b20a0fa4497fe25",
+    "scripts/nine_donning.py": "590f596cb98f0e4fba9e8ec86b3635026e8ba4bd427ed8c24e5ccf3244d93bed",
+    "scripts/nine_hip_joint.py": "913cef95fee9726f17929def47a68b32a4d548e49083688752bbfd39faa70db8",
+    "scripts/nine_turn_joint.py": "7a2fb3eba052e3b238421316aa1674ec5d639a2a23c577ee5a6f1c2c4f170317",
+    "scripts/nine_region_stance.py": "9458285998ec8ed9f8573e754b9a49319e71615262d07631d6f9afd1d609ccf5",
+    "scripts/nine_region_interior.py": "dd142bfbcb81aa3cd6b618c05fff0754194ae0840bfb614db77c94e615d35bfc",
+    "scripts/nine_region_mass.py": "836ef2c54b993237757b08cbc02441ae77aabc5ace85db46f3db8e90f3c51e3f"
+  },
+  "controls": [
+    {
+      "shape": "short",
+      "kg": 60,
+      "dt": 0.00025,
+      "storedKg": 0.2949058529685393,
+      "heelMm": 2.786265132865225,
+      "errorMm": 3.197442310920451e-14
+    },
+    {
+      "shape": "short",
+      "kg": 60,
+      "dt": 0.0005,
+      "storedKg": 0.2949058540268194,
+      "heelMm": 2.7862651314382774,
+      "errorMm": 3.019806626980426e-14
+    },
+    {
+      "shape": "tall",
+      "kg": 120,
+      "dt": 0.00025,
+      "storedKg": 0.32549559218747054,
+      "heelMm": 23.329730464407305,
+      "errorMm": 7.105427357601002e-15
+    },
+    {
+      "shape": "tall",
+      "kg": 120,
+      "dt": 0.0005,
+      "storedKg": 0.32549559272014256,
+      "heelMm": 23.329730463979935,
+      "errorMm": 1.0658141036401503e-14
+    }
+  ],
+  "gearKg": 28.161495584,
+  "addedKg": 0.93,
+  "priorNominal60": 127,
+  "wearerKg": [
+    60,
+    120
+  ],
+  "framesPerDrawing": 9,
+  "rows": [
+    {
+      "case": "short-0.25ms",
+      "all128": {
+        "drawings": 128,
+        "pass60": 120,
+        "minimumKg": 71.0,
+        "pairedPass": 128,
+        "gained": 0,
+        "lost": 7,
+        "worst60Mm": -4.194950883020326
+      },
+      "prior108": {
+        "drawings": 108,
+        "pass60": 108,
+        "minimumKg": 60.0,
+        "pairedPass": 108,
+        "gained": 0,
+        "lost": 0,
+        "worst60Mm": 0.9251361271484484
+      },
+      "geometry": {
+        "drawings": 116,
+        "pass60": 109,
+        "minimumKg": 71.0,
+        "pairedPass": 116,
+        "gained": 0,
+        "lost": 6,
+        "worst60Mm": -4.194950883020326
+      },
+      "storage": {
+        "drawings": 102,
+        "pass60": 98,
+        "minimumKg": 66.7,
+        "pairedPass": 102,
+        "gained": 0,
+        "lost": 4,
+        "worst60Mm": -2.4626591545240117
+      },
+      "matched": {
+        "drawings": 93,
+        "pass60": 89,
+        "minimumKg": 66.7,
+        "pairedPass": 93,
+        "gained": 0,
+        "lost": 4,
+        "worst60Mm": -2.4626591545240117
+      },
+      "priorMatched": {
+        "drawings": 88,
+        "pass60": 88,
+        "minimumKg": 60.0,
+        "pairedPass": 88,
+        "gained": 0,
+        "lost": 0,
+        "worst60Mm": 0.9251361271484484
+      }
+    },
+    {
+      "case": "short-0.5ms",
+      "all128": {
+        "drawings": 128,
+        "pass60": 120,
+        "minimumKg": 71.0,
+        "pairedPass": 128,
+        "gained": 0,
+        "lost": 7,
+        "worst60Mm": -4.194950884447266
+      },
+      "prior108": {
+        "drawings": 108,
+        "pass60": 108,
+        "minimumKg": 60.0,
+        "pairedPass": 108,
+        "gained": 0,
+        "lost": 0,
+        "worst60Mm": 0.925136125721508
+      },
+      "geometry": {
+        "drawings": 116,
+        "pass60": 109,
+        "minimumKg": 71.0,
+        "pairedPass": 116,
+        "gained": 0,
+        "lost": 6,
+        "worst60Mm": -4.194950884447266
+      },
+      "storage": {
+        "drawings": 102,
+        "pass60": 98,
+        "minimumKg": 66.7,
+        "pairedPass": 102,
+        "gained": 0,
+        "lost": 4,
+        "worst60Mm": -2.462659155950952
+      },
+      "matched": {
+        "drawings": 93,
+        "pass60": 89,
+        "minimumKg": 66.7,
+        "pairedPass": 93,
+        "gained": 0,
+        "lost": 4,
+        "worst60Mm": -2.462659155950952
+      },
+      "priorMatched": {
+        "drawings": 88,
+        "pass60": 88,
+        "minimumKg": 60.0,
+        "pairedPass": 88,
+        "gained": 0,
+        "lost": 0,
+        "worst60Mm": 0.925136125721508
+      }
+    },
+    {
+      "case": "tall-0.25ms",
+      "all128": {
+        "drawings": 128,
+        "pass60": 120,
+        "minimumKg": 71.1,
+        "pairedPass": 128,
+        "gained": 0,
+        "lost": 7,
+        "worst60Mm": -4.236197092964389
+      },
+      "prior108": {
+        "drawings": 108,
+        "pass60": 108,
+        "minimumKg": 60.0,
+        "pairedPass": 108,
+        "gained": 0,
+        "lost": 0,
+        "worst60Mm": 0.8838899172043995
+      },
+      "geometry": {
+        "drawings": 116,
+        "pass60": 109,
+        "minimumKg": 71.1,
+        "pairedPass": 116,
+        "gained": 0,
+        "lost": 6,
+        "worst60Mm": -4.236197092964389
+      },
+      "storage": {
+        "drawings": 102,
+        "pass60": 98,
+        "minimumKg": 66.9,
+        "pairedPass": 102,
+        "gained": 0,
+        "lost": 4,
+        "worst60Mm": -2.5039053644680678
+      },
+      "matched": {
+        "drawings": 93,
+        "pass60": 89,
+        "minimumKg": 66.9,
+        "pairedPass": 93,
+        "gained": 0,
+        "lost": 4,
+        "worst60Mm": -2.5039053644680678
+      },
+      "priorMatched": {
+        "drawings": 88,
+        "pass60": 88,
+        "minimumKg": 60.0,
+        "pairedPass": 88,
+        "gained": 0,
+        "lost": 0,
+        "worst60Mm": 0.8838899172043995
+      }
+    },
+    {
+      "case": "tall-0.5ms",
+      "all128": {
+        "drawings": 128,
+        "pass60": 120,
+        "minimumKg": 71.1,
+        "pairedPass": 128,
+        "gained": 0,
+        "lost": 7,
+        "worst60Mm": -4.23619709368262
+      },
+      "prior108": {
+        "drawings": 108,
+        "pass60": 108,
+        "minimumKg": 60.0,
+        "pairedPass": 108,
+        "gained": 0,
+        "lost": 0,
+        "worst60Mm": 0.8838899164861544
+      },
+      "geometry": {
+        "drawings": 116,
+        "pass60": 109,
+        "minimumKg": 71.1,
+        "pairedPass": 116,
+        "gained": 0,
+        "lost": 6,
+        "worst60Mm": -4.23619709368262
+      },
+      "storage": {
+        "drawings": 102,
+        "pass60": 98,
+        "minimumKg": 66.9,
+        "pairedPass": 102,
+        "gained": 0,
+        "lost": 4,
+        "worst60Mm": -2.5039053651863057
+      },
+      "matched": {
+        "drawings": 93,
+        "pass60": 89,
+        "minimumKg": 66.9,
+        "pairedPass": 93,
+        "gained": 0,
+        "lost": 4,
+        "worst60Mm": -2.5039053651863057
+      },
+      "priorMatched": {
+        "drawings": 88,
+        "pass60": 88,
+        "minimumKg": 60.0,
+        "pairedPass": 88,
+        "gained": 0,
+        "lost": 0,
+        "worst60Mm": 0.8838899164861544
+      }
+    },
+    {
+      "case": "joint",
+      "all128": {
+        "drawings": 128,
+        "pass60": 120,
+        "minimumKg": 71.1,
+        "pairedPass": 128,
+        "gained": 0,
+        "lost": 7,
+        "worst60Mm": -4.23619709368262
+      },
+      "prior108": {
+        "drawings": 108,
+        "pass60": 108,
+        "minimumKg": 60.0,
+        "pairedPass": 108,
+        "gained": 0,
+        "lost": 0,
+        "worst60Mm": 0.8838899164861544
+      },
+      "geometry": {
+        "drawings": 116,
+        "pass60": 109,
+        "minimumKg": 71.1,
+        "pairedPass": 116,
+        "gained": 0,
+        "lost": 6,
+        "worst60Mm": -4.23619709368262
+      },
+      "storage": {
+        "drawings": 102,
+        "pass60": 98,
+        "minimumKg": 66.9,
+        "pairedPass": 102,
+        "gained": 0,
+        "lost": 4,
+        "worst60Mm": -2.5039053651863057
+      },
+      "matched": {
+        "drawings": 93,
+        "pass60": 89,
+        "minimumKg": 66.9,
+        "pairedPass": 93,
+        "gained": 0,
+        "lost": 4,
+        "worst60Mm": -2.5039053651863057
+      },
+      "priorMatched": {
+        "drawings": 88,
+        "pass60": 88,
+        "minimumKg": 60.0,
+        "pairedPass": 88,
+        "gained": 0,
+        "lost": 0,
+        "worst60Mm": 0.8838899164861544
+      }
+    }
+  ],
+  "actualPacking": null,
+  "physicalFit": null,
+  "adjustmentVerified": null,
+  "loadedMotion": null,
+  "scope": "Floor only. Gains and losses compare nominal 50 m standing on the same subset. Geometry uses 51 earlier poses and storage only the 10 selected poses. Four frozen 22 s allocations, no prediction of contents for a survey drawing."
+}

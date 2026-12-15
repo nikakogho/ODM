@@ -1,0 +1,1589 @@
+{
+  "sources": {
+    "project/nine-region.json": "5772dc2781cf7e067f9aa78b0d7c11af8467c04f35587374be738740a0c75572",
+    "project/nine-free-shape.json": "7bf894e2cc08bffd3cbabff19cfada01861ef865a0d2a08d435a2e905ff60e3b",
+    "project/nine-short-stock.json": "3b9448877aa44ee08f78d0ccddf36fbf74ff2c104cd7f712d8919a249f29ae63",
+    "project/nine-stock-motion.json": "1ceb3a5d0e1508f68497e0ac4a8e4451a97aa6a7c4711d575c7d46cce8a43f00",
+    "project/nine-enclosure-mass.json": "40234277a7444d2f38fdfb6a5de4ba153eaab9cd53a4d73b4af90201e3587feb",
+    "project/nine-band-pair.json": "513125c047bc74ebf815a945c1da63e31f85c6f1202f5639951f3bd9b853ae24",
+    "project/nine-offset-shift.json": "550ed93e1bcbc1fe72ceff243657d6906b44dce59f6fb05dc9c3862f1ff6047d",
+    "project/posture-path.json": "317a5ee7d75d34fa3002f6cf5632dd83262d7209d914bc76ba2a65b790458263",
+    "project/system-inputs.json": "54b05b955255369ee8e4e5e3301e7391d90f53bffa54be06bdc3fb91abdbb6a8",
+    "project/nine-stock-scope.json": "10940f45048fc99c29f6480430c2a493386d71b136e227fb830f20734121ea09",
+    "scripts/nine_region_mass.py": "836ef2c54b993237757b08cbc02441ae77aabc5ace85db46f3db8e90f3c51e3f",
+    "scripts/nine_short_stock.py": "b634ac360532158a1553789e88c4143c9c8c2484708f2a86f30fcc5501ffaad5",
+    "scripts/nine_stock_motion.py": "292680fc0aae5af812f0841fbddb096022c1bc6e3cc64a90d00049cc9baa1eb8",
+    "scripts/nine_offset_motion.py": "cfc42bb2b41061e2aaada2b8553524627b5814b1da123eb44176e8fde037178b",
+    "scripts/nine_lower_shift.py": "6ed8ea05c414f05fdbddef038e79ff06e4bca8d1f2520807b0df4e5d7c364b67",
+    "scripts/nine_enclosure_mass.py": "4d05588d1b3de4b7c4bd4ebd91515d46d75bd9d0fd23566b6aefa443a17945db"
+  },
+  "region": {
+    "cellsPerSide": 881,
+    "perSideL": 2.160999659553012,
+    "centreMm": [
+      -272.41806104096383,
+      -137.13488205072485
+    ],
+    "spreadM2": 0.008525946482571368
+  },
+  "matches": [
+    {
+      "basis": "Petzl BUCKET 15",
+      "addedKg": 0.93,
+      "cellsPerSide": 338,
+      "perSideL": 0.828349298949045,
+      "within": true
+    },
+    {
+      "basis": "Petzl BUCKET 30",
+      "addedKg": 1.47,
+      "cellsPerSide": 265,
+      "perSideL": 0.6482733643949048,
+      "within": true
+    }
+  ],
+  "eligible": [
+    0.93,
+    1.47
+  ],
+  "selected": null,
+  "controls": [
+    {
+      "case": "revised",
+      "order": "LBD",
+      "stepMm": 10,
+      "planeMm": 155,
+      "gearKg": 27.231495584,
+      "upper": [
+        0.23863571171537987,
+        -0.0758747410966192
+      ],
+      "upperKg": 47.00871450889164,
+      "lowerKg": 40.22278107510836,
+      "upperInertia": [
+        2.7722170809304703,
+        4.523143651274943,
+        4.504764256653189
+      ],
+      "heelMm": 4.028963920321544,
+      "start": {
+        "paidMm": 3204.6070791040656,
+        "pullN": 40.0,
+        "loadN": 776.2095812679387,
+        "mode": "flat",
+        "linear": 2.0593408866443306e-13,
+        "angular": 1.832413788179193e-12
+      },
+      "full": {
+        "lineShare": 1.0,
+        "paidMm": 3201.7604091418525,
+        "pullN": 431.67478383111046,
+        "loadN": 0.0,
+        "wallN": 99.90203759580041,
+        "mode": "slide",
+        "stationary": false,
+        "changeMm": 0.0,
+        "pitch": [
+          {
+            "stepDeg": 0.01,
+            "roots": 0,
+            "feasible": 0,
+            "uniqueWithWall": false,
+            "positionErrorMm": []
+          },
+          {
+            "stepDeg": 0.005,
+            "roots": 0,
+            "feasible": 0,
+            "uniqueWithWall": false,
+            "positionErrorMm": []
+          }
+        ],
+        "targetStop": "No stationary contact",
+        "finalEstimateMm": null,
+        "linear": 2.21042368041462e-12,
+        "angular": 1.9780077741088156e-11
+      },
+      "outbound": {
+        "lineShare": 0.995,
+        "paidMm": 3201.7407818197253,
+        "pullN": 429.5174043575161,
+        "loadN": 4.277243730844171,
+        "wallN": 98.13618298343928,
+        "mode": "slide",
+        "stationary": false,
+        "changeMm": -0.019627322127124813,
+        "pitch": [
+          {
+            "stepDeg": 0.01,
+            "roots": 1,
+            "feasible": 1,
+            "uniqueWithWall": true,
+            "positionErrorMm": [
+              -2.6645352591003757e-12
+            ]
+          },
+          {
+            "stepDeg": 0.005,
+            "roots": 1,
+            "feasible": 1,
+            "uniqueWithWall": true,
+            "positionErrorMm": [
+              -2.6645352591003757e-12
+            ]
+          }
+        ],
+        "targetStop": "No stationary contact",
+        "finalEstimateMm": null,
+        "linear": 2.1975252230732862e-12,
+        "angular": 1.9660924985303227e-11
+      },
+      "reverse": {
+        "lineShare": 0.995,
+        "paidMm": 3201.787528856353,
+        "pullN": 429.51784761287695,
+        "loadN": 4.277243730844171,
+        "wallN": 98.80119088120142,
+        "mode": "stick",
+        "stationary": true,
+        "changeMm": 0.02711971450075623,
+        "pitch": [
+          {
+            "stepDeg": 0.01,
+            "roots": 1,
+            "feasible": 1,
+            "uniqueWithWall": true,
+            "positionErrorMm": [
+              -8.881784197001252e-13
+            ]
+          },
+          {
+            "stepDeg": 0.005,
+            "roots": 1,
+            "feasible": 1,
+            "uniqueWithWall": true,
+            "positionErrorMm": [
+              -2.6645352591003757e-12
+            ]
+          }
+        ],
+        "targetStop": null,
+        "finalEstimateMm": 3204.4088816503204,
+        "linear": 2.217175726842006e-12,
+        "angular": 1.9891151944608895e-11
+      },
+      "matchM": 3.2017604091418526,
+      "referenceM": 3.2017875288563533,
+      "stop": null,
+      "kg": 60
+    },
+    {
+      "case": "revised",
+      "order": "LBD",
+      "stepMm": 10,
+      "planeMm": 160,
+      "gearKg": 27.231495584,
+      "upper": [
+        0.2537284274134879,
+        -0.049528438910528945
+      ],
+      "upperKg": 74.01467926718247,
+      "lowerKg": 73.21681631681754,
+      "upperInertia": [
+        4.426436701103335,
+        7.1531157372917775,
+        7.1517631608238394
+      ],
+      "heelMm": 24.142494235927707,
+      "start": {
+        "paidMm": 3020.7588169339474,
+        "pullN": 40.0,
+        "loadN": 1364.7045231719023,
+        "mode": "flat",
+        "linear": 1.2870754037987028e-13,
+        "angular": 1.0520332200551478e-12
+      },
+      "full": {
+        "lineShare": 1.0,
+        "paidMm": 3015.2203492213025,
+        "pullN": 729.2484826287732,
+        "loadN": 0.0,
+        "wallN": 175.89586505868394,
+        "mode": "slide",
+        "stationary": false,
+        "changeMm": 0.0,
+        "pitch": [
+          {
+            "stepDeg": 0.01,
+            "roots": 0,
+            "feasible": 0,
+            "uniqueWithWall": false,
+            "positionErrorMm": []
+          },
+          {
+            "stepDeg": 0.005,
+            "roots": 0,
+            "feasible": 0,
+            "uniqueWithWall": false,
+            "positionErrorMm": []
+          }
+        ],
+        "targetStop": "No stationary contact",
+        "finalEstimateMm": null,
+        "linear": 2.345629288598567e-12,
+        "angular": 1.9152646920131343e-11
+      },
+      "outbound": {
+        "lineShare": 0.995,
+        "paidMm": 3015.157595585042,
+        "pullN": 725.6045592786893,
+        "loadN": 7.219238730844175,
+        "wallN": 172.8873222247973,
+        "mode": "slide",
+        "stationary": false,
+        "changeMm": -0.06275363626029318,
+        "pitch": [
+          {
+            "stepDeg": 0.01,
+            "roots": 1,
+            "feasible": 1,
+            "uniqueWithWall": true,
+            "positionErrorMm": [
+              0.0
+            ]
+          },
+          {
+            "stepDeg": 0.005,
+            "roots": 1,
+            "feasible": 1,
+            "uniqueWithWall": true,
+            "positionErrorMm": [
+              -1.7763568394002505e-12
+            ]
+          }
+        ],
+        "targetStop": "No stationary contact",
+        "finalEstimateMm": null,
+        "linear": 2.3352568238482076e-12,
+        "angular": 1.9068647257337336e-11
+      },
+      "reverse": {
+        "lineShare": 0.995,
+        "paidMm": 3015.264671480304,
+        "pullN": 725.6066059676398,
+        "loadN": 7.219238730844175,
+        "wallN": 174.04555068401885,
+        "mode": "stick",
+        "stationary": true,
+        "changeMm": 0.044322259001639,
+        "pitch": [
+          {
+            "stepDeg": 0.01,
+            "roots": 1,
+            "feasible": 1,
+            "uniqueWithWall": true,
+            "positionErrorMm": [
+              7.993605777301127e-12
+            ]
+          },
+          {
+            "stepDeg": 0.005,
+            "roots": 1,
+            "feasible": 1,
+            "uniqueWithWall": true,
+            "positionErrorMm": [
+              5.329070518200751e-12
+            ]
+          }
+        ],
+        "targetStop": null,
+        "finalEstimateMm": 3020.6633551385758,
+        "linear": 2.332082578727469e-12,
+        "angular": 1.9053327807455098e-11
+      },
+      "matchM": 3.0152203492213023,
+      "referenceM": 3.015264671480304,
+      "stop": null,
+      "kg": 120
+    }
+  ],
+  "rows": [
+    {
+      "kg": 60,
+      "shape": "short",
+      "dt": 0.00025,
+      "paidEachM": 3.2017935794601264,
+      "rawHash": "4a88388a2991534da4bbf0f7f4e605ad1b85534f023f4b8487e93e4567c44a11",
+      "preMm": [
+        -293.9639970535134,
+        -18.26078738080139
+      ],
+      "activeKg": 0.5250941470314607,
+      "storedKg": 0.2949058529685393,
+      "lowerKg": 41.15278107510836,
+      "addedKg": 0.93,
+      "gearKg": 28.161495584,
+      "totalKg": 88.161495584,
+      "lowerMm": [
+        -261.65189558163235,
+        -17.688630558479755
+      ],
+      "shiftMm": [
+        -0.09095619799537324,
+        -3.6333062077282263
+      ],
+      "heightKgM": -0.24699477413030985,
+      "depthKgM": -0.16259210659167078,
+      "pitchKgM2": 3.7180904057934034,
+      "spreadKgM2": 0.010443481748598198,
+      "heelMm": 2.786265132865257,
+      "static": {
+        "case": "revised",
+        "order": "LBD",
+        "stepMm": 10,
+        "planeMm": 155,
+        "gearKg": 28.161495584,
+        "upper": [
+          0.23863571171537987,
+          -0.0758747410966192
+        ],
+        "upperKg": 47.00871450889164,
+        "lowerKg": 41.15278107510835,
+        "upperInertia": [
+          2.7722170809304703,
+          4.523143651274943,
+          4.504764256653189
+        ],
+        "heelMm": 2.786265132865257,
+        "start": {
+          "paidMm": 3204.607079104066,
+          "pullN": 40.0,
+          "loadN": 785.3297657679385,
+          "mode": "flat",
+          "linear": 2.035568556911034e-13,
+          "angular": 1.7954556347316795e-12
+        },
+        "full": {
+          "lineShare": 1.0,
+          "paidMm": 3201.8289728345267,
+          "pullN": 436.2777880954729,
+          "loadN": 0.0,
+          "wallN": 100.98170371724002,
+          "mode": "slide",
+          "stationary": false,
+          "changeMm": 0.0,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 0,
+              "feasible": 0,
+              "uniqueWithWall": false,
+              "positionErrorMm": []
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 0,
+              "feasible": 0,
+              "uniqueWithWall": false,
+              "positionErrorMm": []
+            }
+          ],
+          "targetStop": "No stationary contact",
+          "finalEstimateMm": null,
+          "linear": 2.2212277059138782e-12,
+          "angular": 1.9690382209321543e-11
+        },
+        "outbound": {
+          "lineShare": 0.995,
+          "paidMm": 3201.8092801770526,
+          "pullN": 434.0974216777644,
+          "loadN": 4.322844653344171,
+          "wallN": 99.19724666668905,
+          "mode": "slide",
+          "stationary": false,
+          "changeMm": -0.019692657474035258,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                7.105427357601002e-12
+              ]
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                7.105427357601002e-12
+              ]
+            }
+          ],
+          "targetStop": "No stationary contact",
+          "finalEstimateMm": null,
+          "linear": 2.2040456070871336e-12,
+          "angular": 1.952285857205085e-11
+        },
+        "reverse": {
+          "lineShare": 0.995,
+          "paidMm": 3201.856454715928,
+          "pullN": 434.09786943439724,
+          "loadN": 4.322844653344171,
+          "wallN": 99.86758906384009,
+          "mode": "stick",
+          "stationary": true,
+          "changeMm": 0.02748188140166974,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                2.6645352591003757e-12
+              ]
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                8.881784197001252e-13
+              ]
+            }
+          ],
+          "targetStop": null,
+          "finalEstimateMm": 3204.5442398914774,
+          "linear": 2.1961276397670958e-12,
+          "angular": 1.9450550222662583e-11
+        },
+        "matchM": 3.2018289728345266,
+        "referenceM": 3.2018564547159283,
+        "stop": null,
+        "kg": 60
+      }
+    },
+    {
+      "kg": 60,
+      "shape": "short",
+      "dt": 0.00025,
+      "paidEachM": 3.2017935794601264,
+      "rawHash": "4a88388a2991534da4bbf0f7f4e605ad1b85534f023f4b8487e93e4567c44a11",
+      "preMm": [
+        -293.9639970535134,
+        -18.26078738080139
+      ],
+      "activeKg": 0.5250941470314607,
+      "storedKg": 0.2949058529685393,
+      "lowerKg": 41.69278107510836,
+      "addedKg": 1.47,
+      "gearKg": 28.701495584,
+      "totalKg": 88.701495584,
+      "lowerMm": [
+        -261.79133769122836,
+        -19.23568436833753
+      ],
+      "shiftMm": [
+        -0.23039830759141733,
+        -5.1803600175860005
+      ],
+      "heightKgM": -0.3941005270924303,
+      "depthKgM": -0.2366449428990622,
+      "pitchKgM2": 3.73036081108464,
+      "spreadKgM2": 0.015047492849186737,
+      "heelMm": 2.3061392009545782,
+      "static": {
+        "case": "revised",
+        "order": "LBD",
+        "stepMm": 10,
+        "planeMm": 155,
+        "gearKg": 28.701495584,
+        "upper": [
+          0.23863571171537987,
+          -0.0758747410966192
+        ],
+        "upperKg": 47.00871450889164,
+        "lowerKg": 41.69278107510836,
+        "upperInertia": [
+          2.7722170809304703,
+          4.523143651274943,
+          4.504764256653189
+        ],
+        "heelMm": 2.3061392009545782,
+        "start": {
+          "paidMm": 3204.6070791040656,
+          "pullN": 40.0,
+          "loadN": 790.6253567679386,
+          "mode": "flat",
+          "linear": 2.0249199451410765e-13,
+          "angular": 1.7739869414077943e-12
+        },
+        "full": {
+          "lineShare": 1.0,
+          "paidMm": 3201.852893908724,
+          "pullN": 438.95015784115856,
+          "loadN": 0.0,
+          "wallN": 101.60254417693525,
+          "mode": "slide",
+          "stationary": false,
+          "changeMm": 0.0,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 0,
+              "feasible": 0,
+              "uniqueWithWall": false,
+              "positionErrorMm": []
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 0,
+              "feasible": 0,
+              "uniqueWithWall": false,
+              "positionErrorMm": []
+            }
+          ],
+          "targetStop": "No stationary contact",
+          "finalEstimateMm": null,
+          "linear": 2.2117839792744097e-12,
+          "angular": 1.946821299049329e-11
+        },
+        "outbound": {
+          "lineShare": 0.995,
+          "paidMm": 3201.8331525029803,
+          "pullN": 436.75644507891303,
+          "loadN": 4.349322608344171,
+          "wallN": 99.80730314583575,
+          "mode": "slide",
+          "stationary": false,
+          "changeMm": -0.019741405743900486,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                -8.881784197001252e-13
+              ]
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                -8.881784197001252e-13
+              ]
+            }
+          ],
+          "targetStop": "No stationary contact",
+          "finalEstimateMm": null,
+          "linear": 2.22790588397058e-12,
+          "angular": 1.9708394157128236e-11
+        },
+        "reverse": {
+          "lineShare": 0.995,
+          "paidMm": 3201.8805702244526,
+          "pullN": 436.75689587543076,
+          "loadN": 4.349322608344171,
+          "wallN": 100.48112859613934,
+          "mode": "stick",
+          "stationary": true,
+          "changeMm": 0.02767631572853091,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                -5.329070518200751e-12
+              ]
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                -6.217248937900877e-12
+              ]
+            }
+          ],
+          "targetStop": null,
+          "finalEstimateMm": 3204.600939450129,
+          "linear": 2.199128768414741e-12,
+          "angular": 1.9359074029923197e-11
+        },
+        "matchM": 3.201852893908724,
+        "referenceM": 3.2018805702244526,
+        "stop": null,
+        "kg": 60
+      }
+    },
+    {
+      "kg": 60,
+      "shape": "short",
+      "dt": 0.0005,
+      "paidEachM": 3.201793573007199,
+      "rawHash": "84d82fd7e76a36f6a3a94b8daf48860d876560bf961fbad7f97a6b08591f36ca",
+      "preMm": [
+        -293.9639970535134,
+        -18.26078738080139
+      ],
+      "activeKg": 0.5250941459731806,
+      "storedKg": 0.2949058540268194,
+      "lowerKg": 41.15278107510836,
+      "addedKg": 0.93,
+      "gearKg": 28.161495584,
+      "totalKg": 88.161495584,
+      "lowerMm": [
+        -261.6518955810783,
+        -17.688630561536705
+      ],
+      "shiftMm": [
+        -0.09095619744131644,
+        -3.633306210785177
+      ],
+      "heightKgM": -0.2469947741075082,
+      "depthKgM": -0.16259210671747287,
+      "pitchKgM2": 3.7180904058165423,
+      "spreadKgM2": 0.010443481757621038,
+      "heelMm": 2.7862651314383076,
+      "static": {
+        "case": "revised",
+        "order": "LBD",
+        "stepMm": 10,
+        "planeMm": 155,
+        "gearKg": 28.161495584,
+        "upper": [
+          0.23863571171537987,
+          -0.0758747410966192
+        ],
+        "upperKg": 47.00871450889164,
+        "lowerKg": 41.15278107510835,
+        "upperInertia": [
+          2.7722170809304703,
+          4.523143651274943,
+          4.504764256653189
+        ],
+        "heelMm": 2.7862651314383076,
+        "start": {
+          "paidMm": 3204.6070791040656,
+          "pullN": 40.0,
+          "loadN": 785.3297657679385,
+          "mode": "flat",
+          "linear": 2.0392482540216135e-13,
+          "angular": 1.7954693265583508e-12
+        },
+        "full": {
+          "lineShare": 1.0,
+          "paidMm": 3201.828972834624,
+          "pullN": 436.277788095475,
+          "loadN": 0.0,
+          "wallN": 100.98170371728,
+          "mode": "slide",
+          "stationary": false,
+          "changeMm": 0.0,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 0,
+              "feasible": 0,
+              "uniqueWithWall": false,
+              "positionErrorMm": []
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 0,
+              "feasible": 0,
+              "uniqueWithWall": false,
+              "positionErrorMm": []
+            }
+          ],
+          "targetStop": "No stationary contact",
+          "finalEstimateMm": null,
+          "linear": 2.2080997658843615e-12,
+          "angular": 1.9556368336786953e-11
+        },
+        "outbound": {
+          "lineShare": 0.995,
+          "paidMm": 3201.809280177149,
+          "pullN": 434.0974216777665,
+          "loadN": 4.322844653344171,
+          "wallN": 99.1972466667157,
+          "mode": "slide",
+          "stationary": false,
+          "changeMm": -0.019692657474923436,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                3.552713678800501e-12
+              ]
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                0.0
+              ]
+            }
+          ],
+          "targetStop": "No stationary contact",
+          "finalEstimateMm": null,
+          "linear": 2.1983772306831026e-12,
+          "angular": 1.9463785047693057e-11
+        },
+        "reverse": {
+          "lineShare": 0.995,
+          "paidMm": 3201.8564547160254,
+          "pullN": 434.0978694343994,
+          "loadN": 4.322844653344171,
+          "wallN": 99.8675890638534,
+          "mode": "stick",
+          "stationary": true,
+          "changeMm": 0.02748188140166974,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                8.881784197001252e-13
+              ]
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                0.0
+              ]
+            }
+          ],
+          "targetStop": null,
+          "finalEstimateMm": 3204.5442398916225,
+          "linear": 2.2184385190303804e-12,
+          "angular": 1.9700218734413596e-11
+        },
+        "matchM": 3.201828972834624,
+        "referenceM": 3.2018564547160255,
+        "stop": null,
+        "kg": 60
+      }
+    },
+    {
+      "kg": 60,
+      "shape": "short",
+      "dt": 0.0005,
+      "paidEachM": 3.201793573007199,
+      "rawHash": "84d82fd7e76a36f6a3a94b8daf48860d876560bf961fbad7f97a6b08591f36ca",
+      "preMm": [
+        -293.9639970535134,
+        -18.26078738080139
+      ],
+      "activeKg": 0.5250941459731806,
+      "storedKg": 0.2949058540268194,
+      "lowerKg": 41.69278107510836,
+      "addedKg": 1.47,
+      "gearKg": 28.701495584,
+      "totalKg": 88.701495584,
+      "lowerMm": [
+        -261.7913376906815,
+        -19.235684371354886
+      ],
+      "shiftMm": [
+        -0.23039830704452147,
+        -5.1803600206033575
+      ],
+      "heightKgM": -0.39410052706962867,
+      "depthKgM": -0.2366449430248643,
+      "pitchKgM2": 3.730360811107397,
+      "spreadKgM2": 0.015047492858209577,
+      "heelMm": 2.3061391995363167,
+      "static": {
+        "case": "revised",
+        "order": "LBD",
+        "stepMm": 10,
+        "planeMm": 155,
+        "gearKg": 28.701495584,
+        "upper": [
+          0.23863571171537987,
+          -0.0758747410966192
+        ],
+        "upperKg": 47.00871450889164,
+        "lowerKg": 41.69278107510836,
+        "upperInertia": [
+          2.7722170809304703,
+          4.523143651274943,
+          4.504764256653189
+        ],
+        "heelMm": 2.3061391995363167,
+        "start": {
+          "paidMm": 3204.6070791040656,
+          "pullN": 40.0,
+          "loadN": 790.6253567679386,
+          "mode": "flat",
+          "linear": 2.0248294641101506e-13,
+          "angular": 1.7738445382281082e-12
+        },
+        "full": {
+          "lineShare": 1.0,
+          "paidMm": 3201.8528939088214,
+          "pullN": 438.9501578411607,
+          "loadN": 0.0,
+          "wallN": 101.60254417696191,
+          "mode": "slide",
+          "stationary": false,
+          "changeMm": 0.0,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 0,
+              "feasible": 0,
+              "uniqueWithWall": false,
+              "positionErrorMm": []
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 0,
+              "feasible": 0,
+              "uniqueWithWall": false,
+              "positionErrorMm": []
+            }
+          ],
+          "targetStop": "No stationary contact",
+          "finalEstimateMm": null,
+          "linear": 2.210862256798456e-12,
+          "angular": 1.9466459960434155e-11
+        },
+        "outbound": {
+          "lineShare": 0.995,
+          "paidMm": 3201.8331525030794,
+          "pullN": 436.75644507891514,
+          "loadN": 4.349322608344171,
+          "wallN": 99.80730314590235,
+          "mode": "slide",
+          "stationary": false,
+          "changeMm": -0.01974140574212413,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                3.552713678800501e-12
+              ]
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                4.440892098500626e-12
+              ]
+            }
+          ],
+          "targetStop": "No stationary contact",
+          "finalEstimateMm": null,
+          "linear": 2.1989872449958555e-12,
+          "angular": 1.935851182756777e-11
+        },
+        "reverse": {
+          "lineShare": 0.995,
+          "paidMm": 3201.88057022455,
+          "pullN": 436.7568958754329,
+          "loadN": 4.349322608344171,
+          "wallN": 100.4811285961793,
+          "mode": "stick",
+          "stationary": true,
+          "changeMm": 0.02767631572853091,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                -5.329070518200751e-12
+              ]
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                -2.6645352591003757e-12
+              ]
+            }
+          ],
+          "targetStop": null,
+          "finalEstimateMm": 3204.600939450276,
+          "linear": 2.2139685664536883e-12,
+          "angular": 1.964135655332749e-11
+        },
+        "matchM": 3.2018528939088213,
+        "referenceM": 3.20188057022455,
+        "stop": null,
+        "kg": 60
+      }
+    },
+    {
+      "kg": 120,
+      "shape": "tall",
+      "dt": 0.00025,
+      "paidEachM": 3.015270779344692,
+      "rawHash": "2bfbec4640efb554673978c3354dbf0c42a901ea6207df26a6561edc423383e7",
+      "preMm": [
+        -293.9639758758505,
+        -18.261128297760827
+      ],
+      "activeKg": 0.4945044078125295,
+      "storedKg": 0.32549559218747054,
+      "lowerKg": 74.14681631681754,
+      "addedKg": 0.93,
+      "gearKg": 28.161495584,
+      "totalKg": 148.161495584,
+      "lowerMm": [
+        -276.045631048067,
+        -17.980541323783953
+      ],
+      "shiftMm": [
+        0.14186277056987828,
+        -2.0419683246331277
+      ],
+      "heightKgM": -0.24633569645969416,
+      "depthKgM": -0.1662283231805427,
+      "pitchKgM2": 6.521716068715259,
+      "spreadKgM2": 0.010704288228094622,
+      "heelMm": 23.329730464407298,
+      "static": {
+        "case": "revised",
+        "order": "LBD",
+        "stepMm": 10,
+        "planeMm": 160,
+        "gearKg": 28.161495584,
+        "upper": [
+          0.2537284274134879,
+          -0.049528438910528945
+        ],
+        "upperKg": 74.01467926718247,
+        "lowerKg": 74.14681631681752,
+        "upperInertia": [
+          4.426436701103335,
+          7.1531157372917775,
+          7.1517631608238394
+        ],
+        "heelMm": 23.329730464407298,
+        "start": {
+          "paidMm": 3020.7588169339474,
+          "pullN": 40.0,
+          "loadN": 1373.8247076719022,
+          "mode": "flat",
+          "linear": 1.2792569807946406e-13,
+          "angular": 1.0403564918357964e-12
+        },
+        "full": {
+          "lineShare": 1.0,
+          "paidMm": 3015.302435441043,
+          "pullN": 733.856375746561,
+          "loadN": 0.0,
+          "wallN": 177.0342565803329,
+          "mode": "slide",
+          "stationary": false,
+          "changeMm": 0.0,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 0,
+              "feasible": 0,
+              "uniqueWithWall": false,
+              "positionErrorMm": []
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 0,
+              "feasible": 0,
+              "uniqueWithWall": false,
+              "positionErrorMm": []
+            }
+          ],
+          "targetStop": "No stationary contact",
+          "finalEstimateMm": null,
+          "linear": 2.3425710020663424e-12,
+          "angular": 1.90575249694443e-11
+        },
+        "outbound": {
+          "lineShare": 0.995,
+          "paidMm": 3015.239592276203,
+          "pullN": 730.1894700121914,
+          "loadN": 7.264839653344175,
+          "wallN": 174.00726444821046,
+          "mode": "slide",
+          "stationary": false,
+          "changeMm": -0.06284316483995411,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                4.440892098500626e-12
+              ]
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                4.440892098500626e-12
+              ]
+            }
+          ],
+          "targetStop": "No stationary contact",
+          "finalEstimateMm": null,
+          "linear": 2.333930492776427e-12,
+          "angular": 1.8971664196422303e-11
+        },
+        "reverse": {
+          "lineShare": 0.995,
+          "paidMm": 3015.347167478565,
+          "pullN": 730.1915211175371,
+          "loadN": 7.264839653344175,
+          "wallN": 175.1693631508644,
+          "mode": "stick",
+          "stationary": true,
+          "changeMm": 0.04473203752208832,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                8.881784197001252e-13
+              ]
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                1.7763568394002505e-12
+              ]
+            }
+          ],
+          "targetStop": null,
+          "finalEstimateMm": 3020.5805247010408,
+          "linear": 2.3471587470498106e-12,
+          "angular": 1.9119107698924907e-11
+        },
+        "matchM": 3.015302435441043,
+        "referenceM": 3.015347167478565,
+        "stop": null,
+        "kg": 120
+      }
+    },
+    {
+      "kg": 120,
+      "shape": "tall",
+      "dt": 0.00025,
+      "paidEachM": 3.015270779344692,
+      "rawHash": "2bfbec4640efb554673978c3354dbf0c42a901ea6207df26a6561edc423383e7",
+      "preMm": [
+        -293.9639758758505,
+        -18.261128297760827
+      ],
+      "activeKg": 0.4945044078125295,
+      "storedKg": 0.32549559218747054,
+      "lowerKg": 74.68681631681753,
+      "addedKg": 1.47,
+      "gearKg": 28.701495584,
+      "totalKg": 148.70149558399999,
+      "lowerMm": [
+        -276.01940302148296,
+        -18.842050050030995
+      ],
+      "shiftMm": [
+        0.16809079715390807,
+        -2.9034770508801695
+      ],
+      "heightKgM": -0.3934414494218146,
+      "depthKgM": -0.2402811594879341,
+      "pitchKgM2": 6.533938490822005,
+      "spreadKgM2": 0.015308299328683158,
+      "heelMm": 23.013555201182644,
+      "static": {
+        "case": "revised",
+        "order": "LBD",
+        "stepMm": 10,
+        "planeMm": 160,
+        "gearKg": 28.701495584,
+        "upper": [
+          0.2537284274134879,
+          -0.049528438910528945
+        ],
+        "upperKg": 74.01467926718247,
+        "lowerKg": 74.68681631681751,
+        "upperInertia": [
+          4.426436701103335,
+          7.1531157372917775,
+          7.1517631608238394
+        ],
+        "heelMm": 23.013555201182644,
+        "start": {
+          "paidMm": 3020.7588169339474,
+          "pullN": 40.0,
+          "loadN": 1379.1202986719022,
+          "mode": "flat",
+          "linear": 1.273255845812863e-13,
+          "angular": 1.03250770244291e-12
+        },
+        "full": {
+          "lineShare": 1.0,
+          "paidMm": 3015.3308291140916,
+          "pullN": 736.5312328942592,
+          "loadN": 0.0,
+          "wallN": 177.68340416567162,
+          "mode": "slide",
+          "stationary": false,
+          "changeMm": 0.0,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 0,
+              "feasible": 0,
+              "uniqueWithWall": false,
+              "positionErrorMm": []
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 0,
+              "feasible": 0,
+              "uniqueWithWall": false,
+              "positionErrorMm": []
+            }
+          ],
+          "targetStop": "No stationary contact",
+          "finalEstimateMm": null,
+          "linear": 2.3442343801147745e-12,
+          "angular": 1.9002681269047288e-11
+        },
+        "outbound": {
+          "lineShare": 0.995,
+          "paidMm": 3015.2679153587433,
+          "pullN": 732.8509821839981,
+          "loadN": 7.2913176083441735,
+          "wallN": 174.64569755227365,
+          "mode": "slide",
+          "stationary": false,
+          "changeMm": -0.06291375534850374,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                1.7763568394002505e-12
+              ]
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                0.0
+              ]
+            }
+          ],
+          "targetStop": "No stationary contact",
+          "finalEstimateMm": null,
+          "linear": 2.331846455175853e-12,
+          "angular": 1.8901145574193515e-11
+        },
+        "reverse": {
+          "lineShare": 0.995,
+          "paidMm": 3015.37577001678,
+          "pullN": 732.8530380572505,
+          "loadN": 7.2913176083441735,
+          "wallN": 175.81079711705974,
+          "mode": "stick",
+          "stationary": true,
+          "changeMm": 0.04494090268813977,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                8.881784197001252e-13
+              ]
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                0.0
+              ]
+            }
+          ],
+          "targetStop": null,
+          "finalEstimateMm": 3020.5466325351626,
+          "linear": 2.3426256138000997e-12,
+          "angular": 1.89993298217297e-11
+        },
+        "matchM": 3.0153308291140917,
+        "referenceM": 3.01537577001678,
+        "stop": null,
+        "kg": 120
+      }
+    },
+    {
+      "kg": 120,
+      "shape": "tall",
+      "dt": 0.0005,
+      "paidEachM": 3.015270776096692,
+      "rawHash": "3ac76903207d63f600dcd853d7fb33da8e76343b46bc6b3b27194431813c6b4f",
+      "preMm": [
+        -293.9639758758505,
+        -18.261128297760827
+      ],
+      "activeKg": 0.4945044072798575,
+      "storedKg": 0.32549559272014256,
+      "lowerKg": 74.14681631681754,
+      "addedKg": 0.93,
+      "gearKg": 28.161495584,
+      "totalKg": 148.161495584,
+      "lowerMm": [
+        -276.0456310479122,
+        -17.980541324637947
+      ],
+      "shiftMm": [
+        0.14186277072469888,
+        -2.0419683254871215
+      ],
+      "heightKgM": -0.24633569644821723,
+      "depthKgM": -0.1662283232438634,
+      "pitchKgM2": 6.521716068727201,
+      "spreadKgM2": 0.010704288232636154,
+      "heelMm": 23.329730463979924,
+      "static": {
+        "case": "revised",
+        "order": "LBD",
+        "stepMm": 10,
+        "planeMm": 160,
+        "gearKg": 28.161495584,
+        "upper": [
+          0.2537284274134879,
+          -0.049528438910528945
+        ],
+        "upperKg": 74.01467926718247,
+        "lowerKg": 74.14681631681752,
+        "upperInertia": [
+          4.426436701103335,
+          7.1531157372917775,
+          7.1517631608238394
+        ],
+        "heelMm": 23.329730463979924,
+        "start": {
+          "paidMm": 3020.758816933948,
+          "pullN": 40.0,
+          "loadN": 1373.8247076719022,
+          "mode": "flat",
+          "linear": 1.278610494449699e-13,
+          "angular": 1.0396126678117076e-12
+        },
+        "full": {
+          "lineShare": 1.0,
+          "paidMm": 3015.3024354410963,
+          "pullN": 733.8563757465629,
+          "loadN": 0.0,
+          "wallN": 177.0342565803462,
+          "mode": "slide",
+          "stationary": false,
+          "changeMm": 0.0,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 0,
+              "feasible": 0,
+              "uniqueWithWall": false,
+              "positionErrorMm": []
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 0,
+              "feasible": 0,
+              "uniqueWithWall": false,
+              "positionErrorMm": []
+            }
+          ],
+          "targetStop": "No stationary contact",
+          "finalEstimateMm": null,
+          "linear": 2.3465273586810717e-12,
+          "angular": 1.9074814570490318e-11
+        },
+        "outbound": {
+          "lineShare": 0.995,
+          "paidMm": 3015.2395922762576,
+          "pullN": 730.1894700121932,
+          "loadN": 7.264839653344175,
+          "wallN": 174.00726444825042,
+          "mode": "slide",
+          "stationary": false,
+          "changeMm": -0.06284316483862185,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                8.881784197001252e-13
+              ]
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                0.0
+              ]
+            }
+          ],
+          "targetStop": "No stationary contact",
+          "finalEstimateMm": null,
+          "linear": 2.334850593478655e-12,
+          "angular": 1.8980625874362556e-11
+        },
+        "reverse": {
+          "lineShare": 0.995,
+          "paidMm": 3015.347167478618,
+          "pullN": 730.1915211175391,
+          "loadN": 7.264839653344175,
+          "wallN": 175.16936315090436,
+          "mode": "stick",
+          "stationary": true,
+          "changeMm": 0.04473203752164423,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                -2.6645352591003757e-12
+              ]
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                -1.7763568394002505e-12
+              ]
+            }
+          ],
+          "targetStop": null,
+          "finalEstimateMm": 3020.580524701003,
+          "linear": 2.331368671320861e-12,
+          "angular": 1.894808090820657e-11
+        },
+        "matchM": 3.015302435441096,
+        "referenceM": 3.015347167478618,
+        "stop": null,
+        "kg": 120
+      }
+    },
+    {
+      "kg": 120,
+      "shape": "tall",
+      "dt": 0.0005,
+      "paidEachM": 3.015270776096692,
+      "rawHash": "3ac76903207d63f600dcd853d7fb33da8e76343b46bc6b3b27194431813c6b4f",
+      "preMm": [
+        -293.9639758758505,
+        -18.261128297760827
+      ],
+      "activeKg": 0.4945044072798575,
+      "storedKg": 0.32549559272014256,
+      "lowerKg": 74.68681631681753,
+      "addedKg": 1.47,
+      "gearKg": 28.701495584,
+      "totalKg": 148.70149558399999,
+      "lowerMm": [
+        -276.0194030213293,
+        -18.842050050878814
+      ],
+      "shiftMm": [
+        0.16809079730756293,
+        -2.903477051727988
+      ],
+      "heightKgM": -0.3934414494103377,
+      "depthKgM": -0.24028115955125484,
+      "pitchKgM2": 6.533938490833834,
+      "spreadKgM2": 0.015308299333224694,
+      "heelMm": 23.013555200756812,
+      "static": {
+        "case": "revised",
+        "order": "LBD",
+        "stepMm": 10,
+        "planeMm": 160,
+        "gearKg": 28.701495584,
+        "upper": [
+          0.2537284274134879,
+          -0.049528438910528945
+        ],
+        "upperKg": 74.01467926718247,
+        "lowerKg": 74.68681631681751,
+        "upperInertia": [
+          4.426436701103335,
+          7.1531157372917775,
+          7.1517631608238394
+        ],
+        "heelMm": 23.013555200756812,
+        "start": {
+          "paidMm": 3020.7588169339474,
+          "pullN": 40.0,
+          "loadN": 1379.1202986719022,
+          "mode": "flat",
+          "linear": 1.2739285135189643e-13,
+          "angular": 1.033165780825957e-12
+        },
+        "full": {
+          "lineShare": 1.0,
+          "paidMm": 3015.330829114145,
+          "pullN": 736.5312328942612,
+          "loadN": 0.0,
+          "wallN": 177.68340416569828,
+          "mode": "slide",
+          "stationary": false,
+          "changeMm": 0.0,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 0,
+              "feasible": 0,
+              "uniqueWithWall": false,
+              "positionErrorMm": []
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 0,
+              "feasible": 0,
+              "uniqueWithWall": false,
+              "positionErrorMm": []
+            }
+          ],
+          "targetStop": "No stationary contact",
+          "finalEstimateMm": null,
+          "linear": 2.345561317327557e-12,
+          "angular": 1.9014853796667106e-11
+        },
+        "outbound": {
+          "lineShare": 0.995,
+          "paidMm": 3015.2679153587956,
+          "pullN": 732.8509821839999,
+          "loadN": 7.2913176083441735,
+          "wallN": 174.64569755227367,
+          "mode": "slide",
+          "stationary": false,
+          "changeMm": -0.06291375534983601,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                -8.881784197001252e-13
+              ]
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                -8.881784197001252e-13
+              ]
+            }
+          ],
+          "targetStop": "No stationary contact",
+          "finalEstimateMm": null,
+          "linear": 2.3560879297998225e-12,
+          "angular": 1.916971420516802e-11
+        },
+        "reverse": {
+          "lineShare": 0.995,
+          "paidMm": 3015.375770016833,
+          "pullN": 732.8530380572523,
+          "loadN": 7.2913176083441735,
+          "wallN": 175.81079711708634,
+          "mode": "stick",
+          "stationary": true,
+          "changeMm": 0.04494090268769568,
+          "pitch": [
+            {
+              "stepDeg": 0.01,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                -8.881784197001252e-13
+              ]
+            },
+            {
+              "stepDeg": 0.005,
+              "roots": 1,
+              "feasible": 1,
+              "uniqueWithWall": true,
+              "positionErrorMm": [
+                -8.881784197001252e-13
+              ]
+            }
+          ],
+          "targetStop": null,
+          "finalEstimateMm": 3020.5466325351244,
+          "linear": 2.343946914215461e-12,
+          "angular": 1.9031032612919426e-11
+        },
+        "matchM": 3.0153308291141454,
+        "referenceM": 3.015375770016833,
+        "stop": null,
+        "kg": 120
+      }
+    }
+  ],
+  "actualPacking": null,
+  "physicalFit": null,
+  "installedKg": null,
+  "loadedMotion": null,
+  "scope": "Static only. Uniform stored and empty-pair mass over all mirrored cells. Frozen 22 s allocation from each 10 m control. Only pitch inertia is updated."
+}

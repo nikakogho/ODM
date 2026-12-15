@@ -450,5 +450,14 @@ summary span{display:block;float:none}
 .transfer-strip{display:block;background:#137669;height:22px;border-radius:5px;overflow:hidden;width:100%}
 .transfer-axis{margin-top:4px;gap:0;color:var(--muted)}
 .transfer-axis span{flex:1;text-align:center}
+#region-fit .fit-progress{grid-template-columns:1.5fr 2fr 74px}
+@media(max-width:520px){#region-fit .fit-progress{grid-template-columns:1fr 74px}}
+#region-returns table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+#region-returns th,#region-returns td{padding:8px 2px;text-align:right;border-bottom:1px solid var(--line)}
+#region-returns th:first-child{text-align:left}
+#region-returns tbody th::first-letter{text-transform:uppercase}
+@media(max-width:450px){#region-returns table{font-size:12px}}
 #turn-clash:has(strong){overflow-wrap:anywhere}
+#turn-view:has(#turn-position option[value=region]:checked) #turn-clash{border-color:#13756f;background:#eaf7f5;color:#14504c}
+#turn-view [data-pose="7"][aria-pressed=true]{background:#13756f}
 #turn-view:has(#turn-position option[value=lower]:checked):not(:has([data-pose="5"][aria-pressed=true])) #turn-clash{border-color:#9d6916;background:#fff9e9;color:#634815}

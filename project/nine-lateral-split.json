@@ -1,0 +1,589 @@
+{
+  "sources": {
+    "project/nine-short-stock.json": "3b9448877aa44ee08f78d0ccddf36fbf74ff2c104cd7f712d8919a249f29ae63",
+    "project/nine-light-landing.json": "5f844480fcee1efecdc4a71efafb1d923cbb05dc0513369d5c6c8f3d50852cec",
+    "project/nine-stock-motion.json": "1ceb3a5d0e1508f68497e0ac4a8e4451a97aa6a7c4711d575c7d46cce8a43f00",
+    "project/nine-lateral.json": "6ab44d8a46c38b99ea04b69c19a5249f6c5adcf8752cfc27ff31c56c29f86960",
+    "simulation/configs/contact-fixture-v1.json": "21dc91d48c650e1fb69de20093a85b8efa2c5cc24390af2c522c5de3894bf0dc",
+    "scripts/nine_lateral_split.py": "f4c1f305f1e77e61db683bee755d3c5e13759221ffd63f7f98b554b555952401",
+    "scripts/nine_short_stock.py": "b634ac360532158a1553789e88c4143c9c8c2484708f2a86f30fcc5501ffaad5",
+    "scripts/nine_stock_motion.py": "292680fc0aae5af812f0841fbddb096022c1bc6e3cc64a90d00049cc9baa1eb8",
+    "scripts/nine_tall.py": "e76e934fb87beb8c86b13dc3627dc08d8222b3558dc9add956fec34929fc3315",
+    "scripts/nine_lateral.py": "9fea2d4d386836e652d42707aabdfbb7dae21568d9d2700253f3d6ed83b0ec29",
+    "scripts/contact_rows.py": "25fa4a814633b5881a43d1981d41f231c354aba9353ed99a6925c060a945f85a",
+    "scripts/wide_contact_cases.py": "cbe7fa1abc7dccb9159eefa6a606955313adee15aeee35e08543688dc558841d",
+    "scripts/foot_response.py": "816aca946f4ee1dc96227fb1eb74b4298f54a184ba260ec492d0ab9a1d546b05",
+    "scripts/timed_floor.py": "9d1b1a8f01a0a12cbffd005f27a24c7046d14e562100d6777deff9836a769333",
+    "project/nine-row-motion.json": "01fb77fce0d77e5437d2f4050816a32dfb53c84d5a649773e88d4eeb4d0cb1c3",
+    "project/nine-tall-motion.json": "e68d7518f616aea4fc4461b98c9c01ba5c9c3e513670be6fad471a201f4bf279"
+  },
+  "lateralKgMm": 65.80000000000001,
+  "eyeHalfM": 0.5172681477244025,
+  "anchorHalfM": 0.739833142364628,
+  "wallHalfM": 0.4,
+  "rows": [
+    {
+      "kg": 60,
+      "shape": "short",
+      "gearKg": 27.231495584,
+      "dt": 0.00025,
+      "rawHash": "4a88388a2991534da4bbf0f7f4e605ad1b85534f023f4b8487e93e4567c44a11",
+      "floorHash": "6b8c48d4dddc3299a88d789a36428d1386d0796a47e940273fd13a78d0e2ff06",
+      "hold": {
+        "s": 12,
+        "wallN": 118.22461194386702,
+        "pullN": 433.26166164269745,
+        "footN": 0.0,
+        "gapMm": 504.96991846269447,
+        "speed": 6.367322609289362e-07,
+        "lowerRate": -8.304853916588307e-07,
+        "weightN": 855.4487461688335,
+        "weakRowN": 53.2404807501443
+      },
+      "firstContact": {
+        "s": 21.388,
+        "footN": 875.9451713441102,
+        "wallN": 100.43454249467189,
+        "pullN": 433.93654254472676,
+        "sideBalance": null
+      },
+      "minimumTransferWall": {
+        "s": 22.99975,
+        "footN": 725.5625569047806,
+        "wallN": 16.876452034306766,
+        "pullN": 64.98959431669213,
+        "sideBalance": null
+      },
+      "cases": [
+        {
+          "momentKgMm": 0.0,
+          "gravityNm": -0.0,
+          "fixedAligned": true,
+          "fixedPullPairN": [
+            433.26166164269745,
+            433.26166164269745
+          ],
+          "fixedResidualNm": -0.0,
+          "fixedWallN": [
+            59.11230597193351,
+            59.11230597193351
+          ],
+          "requiredVerticalDifferenceN": 0.0,
+          "necessaryShiftMm": 0.0,
+          "projectedVerticalN": [
+            427.72437308441675,
+            427.72437308441675
+          ],
+          "projectedWallN": [
+            59.11230597193351,
+            59.11230597193351
+          ],
+          "projectedWeakStrongN": [
+            [
+              26.62024037507215,
+              26.62024037507215
+            ],
+            [
+              32.49206559686136,
+              32.49206559686136
+            ]
+          ],
+          "translatedEquilibrium": null
+        },
+        {
+          "momentKgMm": 65.80000000000001,
+          "gravityNm": -0.6452775700000001,
+          "fixedAligned": false,
+          "fixedPullPairN": [
+            433.26166164269745,
+            433.26166164269745
+          ],
+          "fixedResidualNm": -0.6452775700000001,
+          "fixedWallN": [
+            59.11230597193351,
+            59.11230597193351
+          ],
+          "requiredVerticalDifferenceN": 1.247472075825168,
+          "necessaryShiftMm": 0.3245590306997342,
+          "projectedVerticalN": [
+            427.1006370465042,
+            428.34810912232933
+          ],
+          "projectedWallN": [
+            59.00083276759048,
+            59.22377917627654
+          ],
+          "projectedWeakStrongN": [
+            [
+              26.570040278050055,
+              26.67044047209425
+            ],
+            [
+              32.43079248954043,
+              32.55333870418229
+            ]
+          ],
+          "translatedEquilibrium": null
+        },
+        {
+          "momentKgMm": -65.80000000000001,
+          "gravityNm": 0.6452775700000001,
+          "fixedAligned": false,
+          "fixedPullPairN": [
+            433.26166164269745,
+            433.26166164269745
+          ],
+          "fixedResidualNm": 0.6452775700000001,
+          "fixedWallN": [
+            59.11230597193351,
+            59.11230597193351
+          ],
+          "requiredVerticalDifferenceN": -1.247472075825168,
+          "necessaryShiftMm": -0.3245590306997342,
+          "projectedVerticalN": [
+            428.34810912232933,
+            427.1006370465042
+          ],
+          "projectedWallN": [
+            59.22377917627654,
+            59.00083276759048
+          ],
+          "projectedWeakStrongN": [
+            [
+              26.67044047209425,
+              26.570040278050055
+            ],
+            [
+              32.55333870418229,
+              32.43079248954043
+            ]
+          ],
+          "translatedEquilibrium": null
+        }
+      ]
+    },
+    {
+      "kg": 60,
+      "shape": "short",
+      "gearKg": 27.231495584,
+      "dt": 0.0005,
+      "rawHash": "84d82fd7e76a36f6a3a94b8daf48860d876560bf961fbad7f97a6b08591f36ca",
+      "floorHash": "250e9e94176ecede5503038b5b1144fc8b17126b0c025417ad2121092cb41842",
+      "hold": {
+        "s": 12,
+        "wallN": 118.22461061264275,
+        "pullN": 433.2616616995293,
+        "footN": 0.0,
+        "gapMm": 504.96991801224567,
+        "speed": 6.362914585645663e-07,
+        "lowerRate": -8.30087990801744e-07,
+        "weightN": 855.4487461688335,
+        "weakRowN": 53.240477614298285
+      },
+      "firstContact": {
+        "s": 21.388,
+        "footN": 450.3598204173213,
+        "wallN": 100.43434387652236,
+        "pullN": 433.9363658076199,
+        "sideBalance": null
+      },
+      "minimumTransferWall": {
+        "s": 22.9995,
+        "footN": 725.1146557891823,
+        "wallN": 16.835857596069204,
+        "pullN": 65.21897012284252,
+        "sideBalance": null
+      },
+      "cases": [
+        {
+          "momentKgMm": 0.0,
+          "gravityNm": -0.0,
+          "fixedAligned": true,
+          "fixedPullPairN": [
+            433.2616616995293,
+            433.2616616995293
+          ],
+          "fixedResidualNm": -0.0,
+          "fixedWallN": [
+            59.112305306321375,
+            59.112305306321375
+          ],
+          "requiredVerticalDifferenceN": 0.0,
+          "necessaryShiftMm": 0.0,
+          "projectedVerticalN": [
+            427.72437308441675,
+            427.72437308441675
+          ],
+          "projectedWallN": [
+            59.112305306321375,
+            59.112305306321375
+          ],
+          "projectedWeakStrongN": [
+            [
+              26.620238807149143,
+              26.620238807149143
+            ],
+            [
+              32.49206649917223,
+              32.49206649917223
+            ]
+          ],
+          "translatedEquilibrium": null
+        },
+        {
+          "momentKgMm": 65.80000000000001,
+          "gravityNm": -0.6452775700000001,
+          "fixedAligned": false,
+          "fixedPullPairN": [
+            433.2616616995293,
+            433.2616616995293
+          ],
+          "fixedResidualNm": -0.6452775700000001,
+          "fixedWallN": [
+            59.112305306321375,
+            59.112305306321375
+          ],
+          "requiredVerticalDifferenceN": 1.247472075825168,
+          "necessaryShiftMm": 0.3245590306997342,
+          "projectedVerticalN": [
+            427.1006370465042,
+            428.34810912232933
+          ],
+          "projectedWallN": [
+            59.00083210323355,
+            59.2237785094092
+          ],
+          "projectedWeakStrongN": [
+            [
+              26.570038713083814,
+              26.67043890121447
+            ],
+            [
+              32.43079339014973,
+              32.55333960819473
+            ]
+          ],
+          "translatedEquilibrium": null
+        },
+        {
+          "momentKgMm": -65.80000000000001,
+          "gravityNm": 0.6452775700000001,
+          "fixedAligned": false,
+          "fixedPullPairN": [
+            433.2616616995293,
+            433.2616616995293
+          ],
+          "fixedResidualNm": 0.6452775700000001,
+          "fixedWallN": [
+            59.112305306321375,
+            59.112305306321375
+          ],
+          "requiredVerticalDifferenceN": -1.247472075825168,
+          "necessaryShiftMm": -0.3245590306997342,
+          "projectedVerticalN": [
+            428.34810912232933,
+            427.1006370465042
+          ],
+          "projectedWallN": [
+            59.2237785094092,
+            59.00083210323355
+          ],
+          "projectedWeakStrongN": [
+            [
+              26.67043890121447,
+              26.570038713083814
+            ],
+            [
+              32.55333960819473,
+              32.43079339014973
+            ]
+          ],
+          "translatedEquilibrium": null
+        }
+      ]
+    },
+    {
+      "kg": 120,
+      "shape": "tall",
+      "gearKg": 27.231495584,
+      "dt": 0.00025,
+      "rawHash": "2bfbec4640efb554673978c3354dbf0c42a901ea6207df26a6561edc423383e7",
+      "floorHash": "cdcad54c4642e1a6cb331e9c09afd76ddadd9940a95770dc1630c110364dec31",
+      "hold": {
+        "s": 12,
+        "wallN": 209.7133780302629,
+        "pullN": 732.372499813361,
+        "footN": 0.0,
+        "gapMm": 505.0182094218687,
+        "speed": 6.376977181643038e-07,
+        "lowerRate": -6.485258287288786e-07,
+        "weightN": 1443.8477461688337,
+        "weakRowN": 76.46001153644555
+      },
+      "firstContact": {
+        "s": 21.3745,
+        "footN": 1124.7895113524826,
+        "wallN": 177.33787015652166,
+        "pullN": 733.343402272104,
+        "sideBalance": null
+      },
+      "minimumTransferWall": {
+        "s": 22.72225,
+        "footN": 668.0097335480596,
+        "wallN": 0.6976824672522142,
+        "pullN": 379.90621344411227,
+        "sideBalance": null
+      },
+      "cases": [
+        {
+          "momentKgMm": 0.0,
+          "gravityNm": -0.0,
+          "fixedAligned": true,
+          "fixedPullPairN": [
+            732.372499813361,
+            732.372499813361
+          ],
+          "fixedResidualNm": -0.0,
+          "fixedWallN": [
+            104.85668901513145,
+            104.85668901513145
+          ],
+          "requiredVerticalDifferenceN": 0.0,
+          "necessaryShiftMm": 0.0,
+          "projectedVerticalN": [
+            721.9238730844169,
+            721.9238730844169
+          ],
+          "projectedWallN": [
+            104.85668901513145,
+            104.85668901513145
+          ],
+          "projectedWeakStrongN": [
+            [
+              38.230005768222775,
+              38.230005768222775
+            ],
+            [
+              66.62668324690867,
+              66.62668324690867
+            ]
+          ],
+          "translatedEquilibrium": null
+        },
+        {
+          "momentKgMm": 65.80000000000001,
+          "gravityNm": -0.6452775700000001,
+          "fixedAligned": false,
+          "fixedPullPairN": [
+            732.372499813361,
+            732.372499813361
+          ],
+          "fixedResidualNm": -0.6452775700000001,
+          "fixedWallN": [
+            104.85668901513145,
+            104.85668901513145
+          ],
+          "requiredVerticalDifferenceN": 1.247472075825168,
+          "necessaryShiftMm": 0.19229424751091018,
+          "projectedVerticalN": [
+            721.3001370465042,
+            722.5476091223295
+          ],
+          "projectedWallN": [
+            104.73953388283743,
+            104.97384414742547
+          ],
+          "projectedWeakStrongN": [
+            [
+              38.18729183718562,
+              38.27271969925993
+            ],
+            [
+              66.55224204565181,
+              66.70112444816553
+            ]
+          ],
+          "translatedEquilibrium": null
+        },
+        {
+          "momentKgMm": -65.80000000000001,
+          "gravityNm": 0.6452775700000001,
+          "fixedAligned": false,
+          "fixedPullPairN": [
+            732.372499813361,
+            732.372499813361
+          ],
+          "fixedResidualNm": 0.6452775700000001,
+          "fixedWallN": [
+            104.85668901513145,
+            104.85668901513145
+          ],
+          "requiredVerticalDifferenceN": -1.247472075825168,
+          "necessaryShiftMm": -0.19229424751091018,
+          "projectedVerticalN": [
+            722.5476091223295,
+            721.3001370465042
+          ],
+          "projectedWallN": [
+            104.97384414742547,
+            104.73953388283743
+          ],
+          "projectedWeakStrongN": [
+            [
+              38.27271969925993,
+              38.18729183718562
+            ],
+            [
+              66.70112444816553,
+              66.55224204565181
+            ]
+          ],
+          "translatedEquilibrium": null
+        }
+      ]
+    },
+    {
+      "kg": 120,
+      "shape": "tall",
+      "gearKg": 27.231495584,
+      "dt": 0.0005,
+      "rawHash": "3ac76903207d63f600dcd853d7fb33da8e76343b46bc6b3b27194431813c6b4f",
+      "floorHash": "5331c93f6032b1aafc8164bf4c72fbccd63ee5b0a5f7b20d761c14e0699d724c",
+      "hold": {
+        "s": 12,
+        "wallN": 209.71338523223432,
+        "pullN": 732.372547099461,
+        "footN": 0.0,
+        "gapMm": 505.0182075500994,
+        "speed": 6.374800080044457e-07,
+        "lowerRate": -6.487412320580982e-07,
+        "weightN": 1443.8477461688337,
+        "weakRowN": 76.45999281484698
+      },
+      "firstContact": {
+        "s": 21.3745,
+        "footN": 762.4040069197938,
+        "wallN": 177.33734528267303,
+        "pullN": 733.3428682392926,
+        "sideBalance": null
+      },
+      "minimumTransferWall": {
+        "s": 22.722,
+        "footN": 667.9859419970472,
+        "wallN": 0.7028672879449971,
+        "pullN": 379.92516188676944,
+        "sideBalance": null
+      },
+      "cases": [
+        {
+          "momentKgMm": 0.0,
+          "gravityNm": -0.0,
+          "fixedAligned": true,
+          "fixedPullPairN": [
+            732.372547099461,
+            732.372547099461
+          ],
+          "fixedResidualNm": -0.0,
+          "fixedWallN": [
+            104.85669261611716,
+            104.85669261611716
+          ],
+          "requiredVerticalDifferenceN": 0.0,
+          "necessaryShiftMm": 0.0,
+          "projectedVerticalN": [
+            721.9238730844169,
+            721.9238730844169
+          ],
+          "projectedWallN": [
+            104.85669261611716,
+            104.85669261611716
+          ],
+          "projectedWeakStrongN": [
+            [
+              38.22999640742349,
+              38.22999640742349
+            ],
+            [
+              66.62669620869366,
+              66.62669620869366
+            ]
+          ],
+          "translatedEquilibrium": null
+        },
+        {
+          "momentKgMm": 65.80000000000001,
+          "gravityNm": -0.6452775700000001,
+          "fixedAligned": false,
+          "fixedPullPairN": [
+            732.372547099461,
+            732.372547099461
+          ],
+          "fixedResidualNm": -0.6452775700000001,
+          "fixedWallN": [
+            104.85669261611716,
+            104.85669261611716
+          ],
+          "requiredVerticalDifferenceN": 1.247472075825168,
+          "necessaryShiftMm": 0.19229424751091018,
+          "projectedVerticalN": [
+            721.3001370465042,
+            722.5476091223295
+          ],
+          "projectedWallN": [
+            104.73953747979981,
+            104.97384775243451
+          ],
+          "projectedWeakStrongN": [
+            [
+              38.18728248684504,
+              38.27271032800194
+            ],
+            [
+              66.55225499295476,
+              66.70113742443256
+            ]
+          ],
+          "translatedEquilibrium": null
+        },
+        {
+          "momentKgMm": -65.80000000000001,
+          "gravityNm": 0.6452775700000001,
+          "fixedAligned": false,
+          "fixedPullPairN": [
+            732.372547099461,
+            732.372547099461
+          ],
+          "fixedResidualNm": 0.6452775700000001,
+          "fixedWallN": [
+            104.85669261611716,
+            104.85669261611716
+          ],
+          "requiredVerticalDifferenceN": -1.247472075825168,
+          "necessaryShiftMm": -0.19229424751091018,
+          "projectedVerticalN": [
+            722.5476091223295,
+            721.3001370465042
+          ],
+          "projectedWallN": [
+            104.97384775243451,
+            104.73953747979981
+          ],
+          "projectedWeakStrongN": [
+            [
+              38.27271032800194,
+              38.18728248684504
+            ],
+            [
+              66.70113742443256,
+              66.55225499295476
+            ]
+          ],
+          "translatedEquilibrium": null
+        }
+      ]
+    }
+  ],
+  "scope": "Necessary static side balance only. The hypothetical translation relaxes the individual line law and the tension sum. Forces are ordered negative x, positive x.",
+  "dynamicBalance": null,
+  "physicalFit": null
+}

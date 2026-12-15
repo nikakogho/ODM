@@ -12,6 +12,16 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
+**[Both virtual returns finished with 28.16 kg of equipment.](docs/nine-region-motion.md)** The short 60 kg and tall 120 kg models climbed half a metre at a prepared site and returned. Both lost floor contact twice after landing at both simulation time steps. These cases use 10 m of line and a 0.93 kg enclosure allowance. They do not establish longer travel or human safety.
+
+**[Only 89 of 128 drawings passed all three checks.](docs/nine-region-joint.md)** On the same 60 poses, 12 drawings had a harness or equipment conflict. Storage ruled out 23 more. Another four could not balance while standing across the whole 60 to 120 kg range. The [teal region in the viewer](http://127.0.0.1:8765/#turn-view) shows the estimated space around the hips. [The full recordings](docs/nine-direct-field.md) cover three separate reference bodies. Actual packing and adjustment at donning remain unverified.
+
+**The next simulation needs to allow twisting.** The drawing puts more weight on one side. Even [moving the stored contents](docs/nine-region-bias.md) cannot offset that estimate with equal inventory and all other masses centred. In an earlier [reduced hold](docs/nine-roll-hold.md), allowing roll still left a turning moment about the vertical axis. The completed returns assume equal pulls.
+
+The [two-size comparison](docs/nine-package-room.md) costs $2,483.93 additional, or $2,900.22 including $416.29 already paid, before missing costs. It uses different drive and power assumptions from the simulations. The [cheaper price examples](docs/nine-retained.md) lack evidence of equivalent performance.
+
+## Earlier storage estimate
+
 **[A full replay leaves about one litre of irregular space per side.](docs/nine-free-frames.md)** The conservative grid covers 7,910 available frames and two controls on three drawings. [Losing a single layer](docs/nine-free-margin.md) brings it below the smallest 10 m catalogue estimate. The next check will distinguish cells inside the body from [cells excluded only by a rectangular bound](docs/nine-exterior.md).
 
 [Moving unused line to a prepared site](docs/nine-site-stock.md) changed wall force in opposite directions at the two weight extremes. It did not prevent either interruption in floor contact. The [fully carried system remains the reference](docs/nine-site-scope.md). With two example harness sizes and paired storage, the [lowest priced comparison](docs/nine-package-room.md) leaves less than $100 to the $3,000 stretch before missing items. The electrical behaviour of that package under load is unknown.

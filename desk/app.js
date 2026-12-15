@@ -1077,10 +1077,10 @@ function mountReturn(){
 }
 function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
-    <li><b>Fit goal</b><span>Across 60–120 kg, ${data['nine-turn-joint'].all.right} of 128 drawings passed before we added storage. Adjustment when putting it on is still unproven.</span></li>
-    <li><b>Climb</b><span>Virtual bodies at 60, 90 and 120 kg climbed half a metre with 30 kg of gear.</span></li>
-    <li><b>Return</b><span>With 27.23 kg of gear both the ${source('nine-short-stock.md','short 60 kg')} and ${source('nine-stock-return.md','tall 120 kg')} models finished. Floor contact broke twice after landing.</span></li>
-    <li><b>Equipment</b><span>With two reference harness sizes, the ${source('nine-package-room.md','best priced combination')} leaves under $100 before the $3,000 stretch. Loaded drive data and costs are missing.</span></li>
+    <li><b>Fit goal</b><span>${data.regionFit.joint60} of ${data.regionFit.drawings} drawings cleared ${source('nine-region-joint.md','60 poses and standing balance')} across 60 to 120 kg. Adjustment when putting it on remains untested.</span></li>
+    <li><b>Climb</b><span>Earlier models climbed half a metre at 60, 90 and 120 kg. The simulation assumes a prepared site with both lines already attached.</span></li>
+    <li><b>Return</b><span>With 28.16 kg of gear, both the 60 kg and 120 kg models finished the ${source('nine-region-motion.md','short trip')}. Floor contact broke twice after landing.</span></li>
+    <li><b>Equipment</b><span>The ${source('nine-package-room.md','two-size estimate')} totals $2,900 including past spending. Some costs are missing and the priced drive differs from the simulation.</span></li>
     <li class="now"><b>Next</b><span>${esc(sorted().find(t=>['Active','Next'].includes(t.state))?.title||'Review remaining constraints')}</span></li>
   </ol>`;
 }
@@ -1682,7 +1682,9 @@ function overview(){
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
-      <div class="motion-links"><a class="link" href="#chest-space">See the space left ${icon('arrow')}</a><a class="link" href="#turn-view">See the hand conflict ${icon('arrow')}</a><a class="link" href="#rig-view">Explore earlier harnesses ${icon('arrow')}</a><a class="link" href="#motion">Play the climb ${icon('arrow')}</a><a class="link" href="#budget">Compare costs ${icon('arrow')}</a></div>
+      <div class="motion-links"><a class="link" href="#chest-space">Earlier chest study ${icon('arrow')}</a><a class="link" href="#turn-view">Compare storage shapes ${icon('arrow')}</a><a class="link" href="#rig-view">Explore earlier harnesses ${icon('arrow')}</a><a class="link" href="#motion">Play the climb ${icon('arrow')}</a><a class="link" href="#budget">Compare costs ${icon('arrow')}</a></div>
+      ${regionSurvey()}
+      ${regionReturns()}
       ${reachTransfer()}
       ${stockMotion()}
       ${transferView()}
@@ -2636,9 +2638,10 @@ function turnPreview(){
     <div>
       <div class="eyebrow">Full-body model &middot; Fit study</div>
       <h2 id="turn-heading">Where could the line go?</h2>
-      <p>The blue boxes sit at different heights on each drawing. Rotate the model or choose an earlier conflict to see what got in the way.</p>
+      <p>The teal shape shows the space left around the hips as the body moves. Switch to the blue boxes to compare the same reach.</p>
       <label class="turn-profile">Storage test
         <select id="turn-position">
+          <option value="region">Available space &middot; both hips</option>
           <option value="adjust">Adjustable height &middot; 1.50 L</option>
           <option value="lower">Behind hips · 1.90 L</option>
           <option value="small">Chest · 2.16 L</option>
@@ -2660,9 +2663,10 @@ function turnPreview(){
       </div>
       <button class="missed-reach" type="button" data-pose="4" aria-pressed="false">Hand conflict · short model</button>
       <button class="missed-reach" type="button" data-pose="5" aria-pressed="false">Thigh band conflict · tall model</button>
-      <button class="missed-reach" type="button" data-pose="6" aria-pressed="true">Hand conflict &middot; tall model</button>
+      <button class="missed-reach" type="button" data-pose="6" aria-pressed="false">Blue boxes &middot; hand conflict</button>
+      <button class="missed-reach" type="button" data-pose="7" aria-pressed="true">Teal space &middot; same reach</button>
       <div class="turn-controls">
-        <label>Rotate view <input type="range" min="-180" max="180" value="-70" aria-label="Rotate view in degrees"></label>
+        <label>Rotate view <input type="range" min="-180" max="180" value="-45" aria-label="Rotate view in degrees"></label>
         <label><input id="turn-equipment" type="checkbox" checked> Show equipment</label>
         <label><input id="turn-reserve" type="checkbox" checked> Show storage test</label>
       </div>
@@ -2683,7 +2687,7 @@ function turnPreview(){
       <p>We added 24 right-turn poses to the original checks. Each drawing must clear every pose and pass the standing balance test at both gear weights.</p>
       <p>A separate chest change recovered one more drawing. It remains experimental. ${source('nine-chest-turn.md','Chest study')}</p>
       ${source('nine-turn-joint.md','Compare panel shapes')}</details>
-      <div class="motion-links">${source('nine-adjust-hit.md','Highlighted hand')}${source('nine-adjust-view.md','Other poses')}${source('nine-band-view.md','Thigh band')}${source('nine-location-link.md','Earlier storage tests')}</div>
+      <div class="motion-links">${source('nine-region-view.md','Teal shape')}${source('nine-adjust-hit.md','Highlighted hand')}${source('nine-adjust-view.md','Other poses')}${source('nine-band-view.md','Thigh band')}${source('nine-location-link.md','Earlier storage tests')}</div>
     </div>
   </section>`;
 }
@@ -2699,22 +2703,22 @@ async function mountTurnPreview(){
     const shape=section.querySelector('#turn-shape');
     const reading=section.querySelector('#turn-reading'),where=section.querySelector('#turn-position');
     const notice=section.querySelector('#turn-clash');
-    turnAssets??=Promise.all(['/api/turn-view','/api/named-views','/api/reserve-view','/api/position-view','/api/high-view','/api/box-view','/api/lower-view','/api/band-view','/api/adjust-view','/api/adjust-hit'].map(async url=>{
+    turnAssets??=Promise.all(['/api/turn-view','/api/named-views','/api/reserve-view','/api/position-view','/api/high-view','/api/box-view','/api/lower-view','/api/band-view','/api/adjust-view','/api/adjust-hit','/api/region-view'].map(async url=>{
       const r=await fetch(url);
       if(!r.ok)throw new Error('Unavailable turn data');
       return r.json();
     }));
-    const [middle,others,storage,layouts,raised,small,lower,band,adjust,hand]=await turnAssets;
-    const variants={sides:storage,...layouts.variants,raised,small:small.variants,lower:lower.variants,adjust:adjust.variants};
+    const [middle,others,storage,layouts,raised,small,lower,band,adjust,hand,region]=await turnAssets;
+    const variants={sides:storage,...layouts.variants,raised,small:small.variants,lower:lower.variants,adjust:adjust.variants,region:region.variants};
     const views={middle,...others};
     if(!section.isConnected)return;
-    let selected=6;
+    let selected=7;
     function paint(){
       const reach=raised[shape.value][3],key=where.value;
-      const pose=selected===6?hand.conflict:selected===5?band.conflict:selected===4?small.conflict:selected===3?reach:views[shape.value].poses[selected],w=canvas.width,h=canvas.height;
+      const pose=selected>=6?hand.conflict:selected===5?band.conflict:selected===4?small.conflict:selected===3?reach:views[shape.value].poses[selected],w=canvas.width,h=canvas.height;
       const meshes=pose.meshes.filter(m=>m.group!=='reserve'&&(gear.checked||m.group!=='gear'));
-      const blocks=selected>=4?pose.meshes.filter(m=>m.group==='reserve'):
-        selected!==3||key==='small'||key==='lower'||key==='adjust'?variants[key][shape.value][selected].meshes:
+      const blocks=selected===7?region.reach.meshes:selected>=4?pose.meshes.filter(m=>m.group==='reserve'):
+        selected!==3||key==='small'||key==='lower'||key==='adjust'||key==='region'?variants[key][shape.value][selected].meshes:
         key==='raised'?reach.meshes.filter(m=>m.group==='reserve'):reach.alternatives[key];
       if(reserve.checked)meshes.push(...blocks);
       const pixels=fitRender.draw(meshes,w,h,Number(angle.value)*Math.PI/180,.05);
@@ -2724,7 +2728,7 @@ async function mountTurnPreview(){
                           ', storage test '+(reserve.checked?'visible':'hidden'));
     }
     function changeShape(){
-      if(selected===6&&(where.value!=='adjust'||shape.value!=='tall'))selected=0;
+      if(selected>=6)selected=shape.value!=='tall'?0:where.value==='region'?7:where.value==='adjust'?6:0;
       if(selected===5&&(where.value!=='lower'||shape.value!=='tall'))selected=0;
       if(selected===4&&(where.value!=='small'||shape.value!=='short'))selected=3;
       buttons.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.pose)===selected)));
@@ -2740,7 +2744,11 @@ async function mountTurnPreview(){
           'Finished with wall support':runs.every(r=>r.endS===22)?'Stopped at 22 s':'Checks incomplete';
         return `<tr><th scope="row">${kg} kg wearer</th><td class="${runs.every(r=>r.combined)?'finished':'stopped'}">${result}</td></tr>`;
       }).join('');
-      if(where.value==='adjust'){
+      if(where.value==='region'){
+        notice.innerHTML=reserve.checked?
+          `<strong>${data.regionLitres.toFixed(2)} litres per side in the drawing</strong><br>The teal cells show a space estimate after removing one layer at the boundary. The region overlaps other drawings in the survey. ${source('nine-region.md','How we measured space')}`:
+          'Storage is hidden. The volume estimate does not count packaging or access.';
+      }else if(where.value==='adjust'){
         const result=selected===6?
           '<strong>The left hand clips the blue box</strong><br>The entire hand is highlighted. The model overlap is less than half a millimetre at frame 3817.':
           '<strong>No overlap in this pose</strong><br>The boxes cleared 58 sample poses on 128 drawings. A later reach caught the left hand on two of three separate models.';
@@ -2790,11 +2798,11 @@ async function mountTurnPreview(){
         where.value='small';
         reserve.checked=true;
         angle.value=160;
-      }else if(selected===6){
+      }else if(selected>=6){
         shape.value='tall';
-        where.value='adjust';
+        where.value=selected===7?'region':'adjust';
         reserve.checked=true;
-        angle.value=-70;
+        angle.value=-45;
       }else if(selected===5){
         shape.value='tall';
         where.value='lower';
@@ -2805,7 +2813,7 @@ async function mountTurnPreview(){
     });
     angle.oninput=gear.onchange=paint;
     where.onchange=()=>{
-      angle.value=where.value==='adjust'?-70:where.value==='lower'?20:where.value.startsWith('rear')||where.value==='sides'?36:-140;
+      angle.value=['region','adjust'].includes(where.value)?-45:where.value==='lower'?20:where.value.startsWith('rear')||where.value==='sides'?36:-140;
       reserve.checked=true;
       changeShape();
     };
@@ -2818,6 +2826,36 @@ async function mountTurnPreview(){
     status.textContent='Model unavailable. The comparison is still shown.';
   }
 }
+function regionSurvey(){
+  const d=data.regionFit;
+  const stages=[['Harness and equipment',d.geometry60],['Also clear of storage',d.matched60],['Also balanced at every weight',d.joint60]];
+  return `<details class="source-list" id="region-fit">
+    <summary>Where did the other ${d.drawings-d.joint60} drawings fail?</summary>
+    <p>We checked the same ${d.drawings} drawings at each step. Each bar counts the drawings still in the running.</p>
+    ${stages.map(([label,count])=>`<div class="fit-progress"><span>${label}</span>
+      <progress aria-label="${label}" max="${d.drawings}" value="${count}"></progress><b>${count} / ${d.drawings}</b></div>`).join('')}
+    <p>The first ${d.missGeometry} had a harness or equipment conflict. Storage ruled out another ${d.missStorage}. Standing balance ruled out the final ${d.missStanding} at the light end of the range.</p>
+    <p>The survey covers 60 poses. Only three separate reference bodies had storage checked over 7,910 frames from one performer. The moving return used two of those bodies.</p>
+    ${source('nine-region-joint.md','Matched drawings')} &middot; ${source('nine-region-stance.md','Balance by weight')}
+  </details>`;
+}
+function regionReturns(){
+  const rows=data.regionReturns;
+  const reading=(x,k=2)=>x==null?'Unknown':x.toFixed(k);
+  const cases=rows.map(r=>`<tr>
+    <th scope="row">${esc(r.shape)} &middot; ${r.kg} kg<br>${reading(r.stepMs)} ms step</th>
+    <td>${r.stop?'Stopped':r.endS===24?'Finished':'Incomplete'}<br>${reading(r.endS,1)} s</td>
+    <td>${reading(r.beforeN)}<br>${reading(r.wallMinN)} N</td>
+    <td>${r.gaps==null?'Unknown':r.gaps+' gaps'}<br>${reading(r.freeMs)} ms</td></tr>`).join('');
+  return `<details class="source-list" id="region-returns">
+    <summary>What changed with storage weight included?</summary>
+    <p>The virtual trip covers half a metre with 10 m of line. The earlier model counted the line. The new one moves the stored share behind the hips and adds 0.93 kg for two empty containers.</p>
+    <table><thead><tr><th>Drawing</th><th>Return</th><th>Wall min.<br>Old / new</th><th>Time off<br>floor</th></tr></thead><tbody>${cases}</tbody></table>
+    <p>Wall force is the lowest reading during the transfer to the floor. The last column totals interruptions after touchdown in the new run. A finished run can still lose contact.</p>
+    <p>The model fixes the stored mass at one instant and assumes equal pulls. It leaves side-to-side movement and actual packing unresolved.</p>
+    ${source('nine-region-motion.md','Compare returns')} &middot; ${source('nine-region-scope.md','Changing load')} &middot; ${source('nine-lateral-split.md','Side balance')}
+  </details>`;
+}
 function reachTransfer(){
   const d=data.handTransfer,v=data.freeVolume;
   const bar=(label,value)=>`<div class="transfer-label"><span>${label}</span><b>${value} of ${d.drawings} clear</b></div>
@@ -2826,13 +2864,13 @@ function reachTransfer(){
       <rect width="${100*value/d.drawings}%" height="14" rx="4" fill="#137669"/>
     </svg>`;
   return `<details class="source-list" id="hand-transfer">
-    <summary>Why did a single reach change the fit result?</summary>
+    <summary>Earlier blue boxes &middot; what changed on one reach?</summary>
     <p>We took the ${d.drawings} drawings that had passed the earlier fit and balance checks. The blue storage boxes cleared all of them in 58 poses. Then we added the <a class="link" href="#turn-view">reach in frame 3817</a>.</p>
     ${bar('Before the reach',d.drawings)}
     ${bar('Choose by stature',d.nearest)}
     ${bar('Use the lowest setting',d.tall)}
     <p>The left hand crossed every setting on ${d.drawings-d.oracle} drawings. These counts measure interference in a model. They cannot tell someone how to adjust the rig.</p>
-    <p>Allowing an irregular shape instead leaves ${v.guarded.toFixed(2)} L per side across the longer recordings on three reference bodies. Counting uncertain space as empty gives ${v.surface.toFixed(2)} L. Neither figure measures packing capacity.</p>
+    <p>The earlier estimates varied from ${v.guarded.toFixed(2)} to ${v.surface.toFixed(2)} L per side depending on how we counted uncertain space. ${source('nine-direct-field.md','Testing those cells')} narrows the estimate. Actual packing remains unknown.</p>
     ${source('nine-band-transfer.md','Compare heights')} &middot; ${source('nine-free-frames.md','Check all available frames')}
   </details>`;
 }

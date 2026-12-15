@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The storage estimate depends on how we draw the body.",
-  "brief": "Across 7,910 frames, the cautious model leaves about a litre per side. Removing one layer of grid cells cuts that below half a litre. We need to check which of the excluded cells are actually inside the body.",
+  "focus": "Both virtual climbs finished. The model still misses sideways motion.",
+  "brief": "The short and tall models carried 28.16 kg of gear. Both briefly lost floor contact twice after landing. The simulation assumes equal pulls, but the drawn equipment has more weight on one side.",
   "roles": [
     {
       "name": "Project lead",
@@ -31,34 +31,204 @@
   ],
   "tasks": [
     {
-      "id": 627,
+      "id": 644,
+      "owner": 4,
+      "state": "Next",
+      "ask": "",
+      "source": "nine-roll-hold.md",
+      "title": "Can the model balance when it is free to twist?",
+      "finding": "The earlier controls could roll but still could not satisfy every wall reaction. The new 28.16 kg returns assume symmetry.",
+      "next": "Start with the suspended hold from both new returns. Solve the coupled wall, line and moment equations with roll and yaw. Require centred and reflected controls before any moving replay."
+    },
+    {
+      "id": 645,
+      "owner": 5,
+      "state": "Next",
+      "ask": "",
+      "source": "nine-region-bias.md",
+      "title": "How much side bias does the equipment estimate really imply?",
+      "finding": "The bias assumes the centre of each electronics box is its mass centre. Actual centres and installed masses are unknown.",
+      "next": "Bound which plausible centre uncertainties can cancel or reverse the result. Preserve the drawn configuration and compare both signs before committing to a new layout."
+    },
+    {
+      "id": 646,
       "owner": 1,
       "state": "Next",
       "ask": "",
-      "source": "nine-exterior.md",
-      "title": "Which uncertain cells are actually inside the body?",
-      "finding": "The current check uses rectangular bounds around each body part. Counting every uncertain cell as empty or occupied gives very different results.",
-      "next": "Test the cells against closed body surfaces across all available frames. Check caps, contact at shared faces and ambiguous cases. Compare volume with the same one-layer loss."
+      "source": "nine-region-joint.md",
+      "title": "Which part of the storage space causes most failures?",
+      "finding": "Storage rules out 23 additional drawings, but the simulation spreads the contents over all 881 cells per side.",
+      "next": "Use the existing 60-pose masks to locate conflicts. Compare one smaller common region against the 338-cell demand before considering any new mass replay."
+    },
+    {
+      "id": 643,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-region-bias.md",
+      "title": "Can shifting the stored contents cancel the side bias?",
+      "finding": "Even placing all stored material at the most favourable edges leaves a bias on both new returns under equal inventory and centred enclosures.",
+      "next": "Test the nominal and mirrored side moments with the same 28.16 kg equipment."
+    },
+    {
+      "id": 642,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-roll-hold.md",
+      "title": "Can roll balance the off-centre load?",
+      "finding": "Allowing roll corrected the line force difference in a reduced hold. The wall model still leaves a small twist about the vertical axis.",
+      "next": "Include yaw and individual wall reactions in the next simulation."
+    },
+    {
+      "id": 641,
+      "owner": 1,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-region-joint.md",
+      "title": "Which drawings clear all checks on the same poses?",
+      "finding": "Across the same 60 poses, 12 drawings fail the earlier geometry check, 23 more have storage conflicts and four more lose standing balance. That leaves 89 of 128.",
+      "next": "Keep these counts separate from loaded returns. Measure whether the conflicts remain with a smaller occupied share in a future design comparison."
+    },
+    {
+      "id": 640,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-region-complete.md",
+      "title": "Does storage stay clear in all 60 poses?",
+      "finding": "Across all 60 poses, the same 26 survey drawings have storage surface overlaps. The additional 50 poses add no new drawings.",
+      "next": "Check uncertain interiors and rerun the matched intersection."
+    },
+    {
+      "id": 639,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-lateral-law.md",
+      "title": "Can a sideways shift alone balance the two lines?",
+      "finding": "With equal line lengths, a sideways shift alone changes the force difference in the wrong direction on both earlier controls.",
+      "next": "Allow the body to roll in a reduced static comparison."
+    },
+    {
+      "id": 638,
+      "owner": 5,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-region-stance.md",
+      "title": "Does the updated weight change standing balance?",
+      "finding": "Of 93 drawings that passed both geometry checks, 89 balanced across 60 to 120 kg. The two checks used different pose sets.",
+      "next": "Repeat storage and baseline checks across the same 60 poses."
+    },
+    {
+      "id": 637,
+      "owner": 1,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-region-interior.md",
+      "title": "Do more survey drawings fail the interior check?",
+      "finding": "No additional interior crossings appeared. The same ten poses clear the shared storage region on 102 of 128 drawings, including 88 prior passes.",
+      "next": "Join these results to standing balance with the changed weight."
+    },
+    {
+      "id": 636,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-region-access.md",
+      "title": "Do narrow passages account for most of the space?",
+      "finding": "A cube four cells wide could move through 492 of 881 cells on one side. A five-cell cube had no valid placement.",
+      "next": "Do not convert these volume comparisons into actual packing capacity."
+    },
+    {
+      "id": 635,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-lateral-split.md",
+      "title": "Can equal pulls balance the off-centre gear?",
+      "finding": "At the fixed 12-second hold, the estimated side imbalance leaves a turning moment of 0.645 N m under equal pulls. Movement remains unknown.",
+      "next": "Test whether sideways translation alone can produce the required change in line force."
+    },
+    {
+      "id": 634,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-region-transfer.md",
+      "title": "Does the space transfer to 128 other drawings?",
+      "finding": "The region crossed a surface on 26 of 128 survey drawings in ten poses. Twenty were among the 108 earlier passes.",
+      "next": "Resolve the remaining interior flags directly."
+    },
+    {
+      "id": 633,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-region-view.md",
+      "title": "Can we see the new shape in the same reach?",
+      "finding": "The dashboard overlays the same 881 cells per side on 13 views. The halves meet behind the body.",
+      "next": "Compare the teal region and the rejected blue boxes at frame 3817."
+    },
+    {
+      "id": 632,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-region.md",
+      "title": "What remains after removing a layer of cells?",
+      "finding": "The direct check leaves 2.161 L per side across all three reference bodies after a one-layer reduction. The lowest original 32 m estimate needs 3.518 L per side.",
+      "next": "Keep this shape fixed for the 10 m comparison."
+    },
+    {
+      "id": 631,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-region-scope.md",
+      "title": "How much does stored mass change during a trip?",
+      "finding": "Peak stored mass exceeds the amount at 22 seconds by about 82 g in both controls. This is a redistribution within total gear weight.",
+      "next": "Check peak volume on the new trajectories and keep movement of the contents open."
+    },
+    {
+      "id": 630,
+      "owner": 4,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-region-motion.md",
+      "title": "Can both models return with the added storage weight?",
+      "finding": "All four virtual returns finished. Both drawings lost floor contact twice. Minimum floor support in the short model fell from 92.6% to about 88.5% during the final hold.",
+      "next": "Keep these as two-dimensional controls. Check the side imbalance before interpreting stability."
     },
     {
       "id": 629,
       "owner": 3,
-      "state": "Next",
+      "state": "Done",
       "ask": "",
-      "source": "nine-package-room.md",
+      "source": "nine-retained.md",
       "title": "Which cost could actually bring the project closer to $2,000?",
-      "finding": "The two-size subtotal exceeds the preferred budget even without a drive or power supply.",
-      "next": "Review the largest retained cost against the current mission. Compare a documented equivalent if one exists and keep unsupported substitutions out of the total."
+      "finding": "Even an unverified discount leaves the lowest one-size comparison at $2,380.52 including past spending. Two reference sizes already exceed $2,000 before service costs.",
+      "next": "Keep the original costs. Compare combined functions only when the same duty and scope are documented."
     },
     {
       "id": 628,
       "owner": 5,
-      "state": "Next",
+      "state": "Done",
       "ask": "",
-      "source": "nine-package-room.md",
+      "source": "nine-region-mass.md",
       "title": "Does the recovered region still work with the full equipment weight?",
-      "finding": "The nominal space omits enclosure weight, access and movement. A lower quoted price alone cannot establish that a drive fits or works.",
-      "next": "If space remains, use one shared geometry and mass distribution with matched enclosure estimates. Check both endpoints before any loaded replay. Keep the 10 m comparison separate from longer travel."
+      "finding": "Adding 0.93 kg raised equipment to 28.16 kg. Both reverse checks held, with only 2.79 mm of heel margin on the short drawing. The outbound checks slid.",
+      "next": "Use the lighter matched example for both endpoint returns."
+    },
+    {
+      "id": 627,
+      "owner": 1,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-direct-field.md",
+      "title": "Which uncertain cells are actually inside the body?",
+      "finding": "The direct check placed 329 uncertain cells inside a body part and released 2,915. All six runs agreed on the interior cells.",
+      "next": "Repeat the boundary comparison with the recovered cells."
     },
     {
       "id": 626,
@@ -6322,6 +6492,91 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 643,
+      "text": "Even placing all stored material at the most favourable edges leaves a bias on both new returns under equal inventory and centred enclosures."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 642,
+      "text": "Allowing roll corrected the line force difference in a reduced hold. The wall model still leaves a small twist about the vertical axis."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 641,
+      "text": "Across the same 60 poses, 12 drawings fail the earlier geometry check, 23 more have storage conflicts and four more lose standing balance. That leaves 89 of 128."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 640,
+      "text": "Across all 60 poses, the same 26 survey drawings have storage surface overlaps. The additional 50 poses add no new drawings."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 639,
+      "text": "With equal line lengths, a sideways shift alone changes the force difference in the wrong direction on both earlier controls."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 630,
+      "text": "All four virtual returns finished. Both drawings lost floor contact twice. Minimum floor support in the short model fell from 92.6% to about 88.5% during the final hold."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 638,
+      "text": "Of 93 drawings that passed both geometry checks, 89 balanced across 60 to 120 kg. The two checks used different pose sets."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 637,
+      "text": "No additional interior crossings appeared. The same ten poses clear the shared storage region on 102 of 128 drawings, including 88 prior passes."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 636,
+      "text": "A cube four cells wide could move through 492 of 881 cells on one side. A five-cell cube had no valid placement."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 635,
+      "text": "At the fixed 12-second hold, the estimated side imbalance leaves a turning moment of 0.645 N m under equal pulls. Movement remains unknown."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 634,
+      "text": "The region crossed a surface on 26 of 128 survey drawings in ten poses. Twenty were among the 108 earlier passes."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 633,
+      "text": "The dashboard overlays the same 881 cells per side on 13 views. The halves meet behind the body."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 632,
+      "text": "The direct check leaves 2.161 L per side across all three reference bodies after a one-layer reduction. The lowest original 32 m estimate needs 3.518 L per side."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 631,
+      "text": "Peak stored mass exceeds the amount at 22 seconds by about 82 g in both controls. This is a redistribution within total gear weight."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 629,
+      "text": "Even an unverified discount leaves the lowest one-size comparison at $2,380.52 including past spending. Two reference sizes already exceed $2,000 before service costs."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 628,
+      "text": "Adding 0.93 kg raised equipment to 28.16 kg. Both reverse checks held, with only 2.79 mm of heel margin on the short drawing. The outbound checks slid."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 627,
+      "text": "The direct check placed 329 uncertain cells inside a body part and released 2,915. All six runs agreed on the interior cells."
+    },
     {
       "date": "2026-12-15",
       "id": 626,

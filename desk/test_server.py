@@ -15,7 +15,7 @@ class DeskTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.folder = Path(tmp.name)
-        for name in ('board', 'nine-adjust-hit', 'nine-adjust-view', 'nine-band-view', 'nine-lower-view', 'nine-box-view', 'nine-high-view', 'nine-position-view', 'nine-reserve-view', 'nine-named-views', 'nine-turn-view', 'motion-replay', 'tilt-replay', 'span-replay', *server.TABLES):
+        for name in ('board', 'nine-region-view', 'nine-adjust-hit', 'nine-adjust-view', 'nine-band-view', 'nine-lower-view', 'nine-box-view', 'nine-high-view', 'nine-position-view', 'nine-reserve-view', 'nine-named-views', 'nine-turn-view', 'motion-replay', 'tilt-replay', 'span-replay', *server.TABLES):
             path = server.DATA / (name + '.json')
             (self.folder / path.name).write_bytes(path.read_bytes())
         override = patch.object(server, 'DATA', self.folder)
@@ -111,6 +111,35 @@ class DeskTests(unittest.TestCase):
             self.assertEqual(sum(b-a for a,b in gaps),r['zeroMs'])
             hits = [t for t in range(0,1000,100) if any(a<=t<b for a,b in gaps)]
             self.assertEqual(hits,[800] if r['stepMs']==.25 else [])
+
+    def test_region_summary(self):
+        result = self.data['regionFit']
+        self.assertEqual([result[k] for k in ('drawings','geometry60','matched60','joint60')],
+                         [128,116,93,89])
+        self.assertEqual(result['joint60']+sum(result[k] for k in
+                         ('missGeometry','missStorage','missStanding')),result['drawings'])
+
+    def test_region_return(self):
+        runs = self.data['regionReturns']
+        self.assertEqual([(r['kg'],r['stepMs']) for r in runs],
+                         [(60,.25),(60,.50),(120,.25),(120,.50)])
+        self.assertEqual([r['freeMs'] for r in runs],[35.25,34.,54.5,53.])
+        for r in runs:
+            self.assertIsNone(r['stop'])
+            self.assertEqual((r['endS'],r['gaps'],round(r['gearKg'],2)),(24,2,28.16))
+            self.assertLess(r['peakL'],self.data['regionLitres'])
+            self.assertEqual(r['beforeN']>r['wallMinN'],r['kg']==60)
+
+    def test_region_overlay(self):
+        asset = json.loads(self.request('/api/region-view')[1])
+        self.assertEqual(set(asset['variants']),{'short','middle','tall'})
+        self.assertEqual(asset['reach']['id'],'adjust-hit')
+        for poses in asset['variants'].values():
+            self.assertEqual([p['id'] for p in poses],['stand','left-turn','right-turn','hand'])
+            for pose in poses+[asset['reach']]:
+                self.assertEqual([m['group'] for m in pose['meshes']],['reserve','reserve'])
+        field = json.loads((self.folder/'nine-region.json').read_bytes())
+        self.assertAlmostEqual(self.data['regionLitres'],len(field['cells'])*field['stepMm']**3/1e6)
 
     def test_reach_transfer(self):
         d = self.data['handTransfer']
