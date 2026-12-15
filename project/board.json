@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The 12 kg figure is shipping weight. The installed brake weight is still unknown.",
-  "brief": "The listed parts would put the rig about 0.9 kg over 30 kg with a reference harness. The catalogue estimate leaves 0.58 kg. Next, reconcile the battery and drive assumptions.",
+  "focus": "Power flowed back toward the battery for 4 to 5 seconds on each simulated return.",
+  "brief": "The priced drive and battery have no matched replay. The controller allowance also covers cooling. Next, check balance with the heavier brake estimates and no assumed weight savings.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 485,
+      "title": "Does the revised frame still balance with heavier brakes?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-power.md",
+      "ask": "",
+      "finding": "The 30 kg moving model used the 7 kg catalogue pair. Technical descriptions suggest 8.46 or 8.56 kg. Neither is an installed measurement.",
+      "next": "Rebuild all nine static cases with the original 7 kg pair as a control. Keep the other allocations fixed and add the mass difference at the two brake boxes. Check contact and balance from standing to full support. Stop if the control changes or after reporting the first failure or completion in each case."
+    },
+    {
       "id": 484,
       "title": "What changes when the priced drive and battery replace the motion assumptions?",
       "owner": 2,
-      "state": "Next",
-      "source": "nine-weights.md",
+      "state": "Done",
+      "source": "nine-power.md",
       "ask": "",
-      "finding": "Motion uses Flipsky parameters and 9 Ah. Pricing assumes integrated drives and 5 Ah. Even the optimistic battery and drive weight savings alone cannot cover the upper gap in the parts scenarios.",
-      "next": "Compare the actual drive, controller and battery model fields with the priced records. Separate known differences from missing response data. Check for controller overlap and quantify its effect without assuming savings. Stop at a defensible matched virtual comparison or the first unsupported substitution."
+      "finding": "All six original traces matched. Reverse flow peaked at 38 to 53 W in the model. The priced drive changes the ratio from 16 to 9 and the pack from 9 to 5 Ah. Its reverse response remains unknown. Removing all 0.8 kg of controller and cooling would still leave a deficit in both parts cases.",
+      "next": "Keep the existing motion as a simulation reference. Revisit priced hardware performance with a matching drive response, cooling and battery acceptance record. No controller savings credited."
     },
     {
       "id": 483,
@@ -4864,6 +4874,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 484,
+      "text": "Replayed six revised returns with signed battery measurements. Power reversed during all six. Kept priced performance unknown and retained the combined controller and cooling mass."
+    },
     {
       "date": "2026-12-15",
       "id": 483,

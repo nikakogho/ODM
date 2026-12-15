@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${returnPower()}
       ${brakeWeights()}
       ${rigLedger()}
       ${expandedReturn()}
@@ -2514,6 +2515,33 @@ function nineDrawings(){
     </div>`;
   }
   return {card,palette};
+}
+function returnPower(){
+  const d=data['nine-power'];
+  if(!d)return '';
+  const desc=r=>r.kg+' kg, '+r.seconds.toFixed(2)+' seconds, peak '+r.peakW.toFixed(1)+' watts';
+  const rows=d.rows.map((r,i)=>{
+    const y=43+31*i;
+    return `<text x="3" y="${y}">${r.kg} kg</text>
+      <rect x="76" y="${y-11}" width="103" height="12" rx="2" fill="#e6eef5"/>
+      <rect x="76" y="${y-11}" width="${103*r.seconds/12}" height="12" rx="2" fill="#147869"/>
+      <text x="231" y="${y}" text-anchor="end">${r.seconds.toFixed(2)} s</text>
+      <text x="328" y="${y}" text-anchor="end" font-weight="bold">${r.peakW.toFixed(1)} W</text>`;
+  }).join('');
+  return `<details id="nine-power" class="source-list">
+    <summary>Where does the energy go on the way down?</summary>
+    <p>In all six simulations, power flowed back toward the battery for part of the descent. The priced battery has no confirmed limit for this in the available records.</p>
+    <figure class="twist-chart">
+      <figcaption>Time with power flowing back and the highest reverse power</figcaption>
+      <svg viewBox="0 0 332 117" role="img" aria-label="${d.rows.map(desc).join('. ')}">
+        <g font-weight="bold"><text x="3" y="16">Wearer</text><text x="76" y="16">Time out of 12 s</text>
+        <text x="328" y="16" text-anchor="end">Peak</text></g>
+        <path d="M2 24H330" stroke="#d9e2ea"/>${rows}
+      </svg>
+    </figure>
+    <p>The model uses a ${d.ratio} to 1 reduction. The priced drive uses ${d.pricedRatio} to 1 and includes its own control electronics. The old ${d.combined} kg allowance also covers cooling, so we kept it in the estimate.</p>
+    ${source('nine-power.md','See the six checks and the equipment differences')}
+  </details>`;
 }
 function brakeWeights(){
   const d=data['nine-weights'];
@@ -3467,6 +3495,7 @@ function jointPanel(){
   return `<section class="card inset wide" id="joint-study">
     <div class="line"><h2>What would the whole project cost?</h2>${source('joint-cost.md','Sources')}</div>
     <p><strong>Prefer ${money(c.target)} or less.</strong> Consider up to about ${money(data['budget-preferences'].stretchTotal)} only for clear benefits. Both figures include ${money(c.paid)} already spent. The full cost is unknown.</p>
+    ${returnPower()}
     ${brakeWeights()}
     ${rigLedger()}
     <p>Two robot actuators and one battery cost <strong>${money(j.pairUsd+j.packUsd)}</strong> at listed prices. Neither the drive nor the battery has been verified for this use.</p>
