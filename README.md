@@ -12,7 +12,7 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The revised pack cleared the frame during a simulated half-metre climb](docs/nine-row-motion.md)** on one short 60 kg model. The feet briefly lost contact twice after landing. Swapping the return lengths between layouts stopped both original-layout runs and nearly doubled the revised layout's initial landing impulse. Keep the layout-specific comparisons separate.
+**[The revised pack cleared the frame during a simulated half-metre climb](docs/nine-row-motion.md)** on a short body model tested at 60 kg and 120 kg, each with 30.51 kg of equipment. The gap dropped from at least 22.67 mm to 14.88 mm. The feet briefly lost contact twice after landing at both weights. The next virtual test will compare ways to slow down near contact.
 
 **[112 of 128 virtual bodies passed the three checks](docs/nine-row-choice.md)** with the [new waist and thigh contours](docs/nine-bands-together.md), revised pack, 30.51 kg of equipment and paired survey weights. The checks cover gear clearance, harness clearance and standing balance. The second pack choice saved only one start in the 60 kg comparison. [Powered motion and the priced equipment](docs/nine-system-gaps.md) still differ.
 

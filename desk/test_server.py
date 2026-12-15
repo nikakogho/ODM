@@ -778,12 +778,14 @@ class DeskTests(unittest.TestCase):
         self.assertAlmostEqual(first['beforeHarnessRoomKg'][0],ledger['allowance']+ledger['unassigned'],6)
         motion = self.data['nine-row-motion']
         self.assertEqual(motion['radius'],10)
-        self.assertEqual(len(motion['rows']),4)
+        self.assertEqual(len(motion['rows']),8)
+        self.assertEqual({r['kg'] for r in motion['rows']},{60,120})
+        self.assertNotIn('nine-row-heavy-gap',self.data)
         self.assertNotIn('nine-row-gap',self.data)
         for row in motion['rows']:
             self.assertIsNone(row['stop'])
             self.assertGreater(row['gap'],motion['radius'])
-            self.assertTrue(505 < row['rise'] < 508)
+            self.assertTrue(505 < row['rise'] < 509)
             self.assertGreater(row['free'],0)
             self.assertTrue(85 < row['low'] < 100)
         bands = self.data['nine-bands-together']

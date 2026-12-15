@@ -2573,17 +2573,21 @@ function rowMotion(){
   if(!d)return '';
   return `<details id="nine-row-motion" class="source-list">
     <summary>Does the frame hit the pack during the climb?</summary>
-    <p>Both layouts stayed clear on one short 60 kg model carrying 30.51 kg. We measured from the centre of the frame tubes and subtracted their ${d.radius} mm radius. The gap excludes padding and flex.</p>
+    <p>Both layouts stayed clear on the short model at both weights. Gear adds 30.51 kg. The gap allows for the ${d.radius} mm frame radius. Padding and flex remain unknown.</p>
+    <div class="heel-select"><label>Wearer weight<select id="motion-weight"><option value="60">60 kg</option><option value="120">120 kg</option></select></label></div>
     <div class="comparison-card"><table>
       <thead><tr><th>Layout</th><th>Gap left</th><th>Off floor</th><th>Lowest support</th></tr></thead>
-      <tbody>${d.rows.map(r=>`<tr><th scope="row">${r.case==='control'?'Old':'New'}<br>${(r.dt*1000).toFixed(2)} ms</th>
-        <td>${(Math.floor((r.gap-d.radius)*10)/10).toFixed(1)} mm</td>
-        <td>${r.free==null?'Unknown':r.free+' ms'}</td>
-        <td>${r.stop?'Stopped':r.low.toFixed(1)+'%'}</td></tr>`).join('')}</tbody>
-    </table></div>
+      <tbody id="motion-comparison" aria-live="polite">${motionRows(60)}</tbody></table></div>
     <p>We ran each layout twice at different time steps. Off floor counts the time the feet lost contact after landing. Support compares the last second with the starting foot load. Both layouts use the earlier simulated drive.</p>
     ${source('nine-row-motion.md','See the return and its limits')}
   </details>`;
+}
+function motionRows(kg){
+  const d=data['nine-row-motion'];
+  return d.rows.filter(r=>r.kg===kg).map(r=>`<tr><th scope="row">${r.case==='control'?'Old':'New'}<br>${(r.dt*1000).toFixed(2)} ms</th>
+        <td>${(Math.floor((r.gap-d.radius)*10)/10).toFixed(1)} mm</td>
+        <td>${r.free==null?'Unknown':r.free+' ms'}</td>
+        <td>${r.stop?'Stopped':r.low.toFixed(1)+'%'}</td></tr>`).join('');
 }
 function combinedFit(){
   const d=data['nine-bands-together'];
@@ -4097,6 +4101,7 @@ function toast(text){
 $('#log').innerHTML=icon('history')+' History';
 $('#log').onclick=()=>{if(b)historyPanel()};
 document.addEventListener('change',e=>{
+  if(e.target.id==='motion-weight')$('#motion-comparison').innerHTML=motionRows(Number(e.target.value));
   if(['row-pack','row-mass'].includes(e.target.id))
     $('#row-result').innerHTML=rowResult($('#row-pack').value,$('#row-mass').value);
   if(['stance-pack','stance-mass'].includes(e.target.id))

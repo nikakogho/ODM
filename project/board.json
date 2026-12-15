@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The pack cleared the frame during a half-metre climb.",
-  "brief": "One short 60 kg model carried 30.51 kg. The new layout left over 22 mm between the frame and pack, but the feet briefly lost contact twice after landing. We are checking the same shape at 120 kg. The simulated drive still differs from the priced one.",
+  "focus": "Both weights completed the climb. Landing is still uneven.",
+  "brief": "The same short body shape carried 30.51 kg of gear at 60 and 120 kg wearer weights. The revised pack cleared the frame by at least 22.67 and 14.88 mm respectively. Both models briefly lost foot contact twice after landing. Other shapes and the priced drive remain untested in this comparison.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,44 @@
   ],
   "tasks": [
     {
-      "id": 515,
-      "title": "Does the short 120 kg model have a valid starting and return pose?",
+      "id": 518,
+      "title": "Can the return respond to contact instead of relying on a preset length?",
       "owner": 2,
       "state": "Next",
       "source": "nine-row-motion.md",
       "ask": "",
-      "finding": "The 60 kg result cannot establish a return at the upper weight.",
-      "next": "Rebuild the mass split and inertia. Check both static directions before trusting a powered return."
+      "finding": "A preset length failed when swapped between layouts. Paying out more shortened the gaps but nearly doubled the initial impulse in one comparison.",
+      "next": "Compare a contact-based slowdown with the matched returns at both weights. Keep the measured timing, impulse, support and peak disagreement. Stop if shorter gaps cost more impulse or the reading fails."
+    },
+    {
+      "id": 517,
+      "title": "How much space remains under the heavier load?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-row-motion.md",
+      "ask": "",
+      "finding": "The old layout kept 12.16 mm and the revised one 14.88 mm beyond the comparison radius. The smallest gap came during the first half second.",
+      "next": "Keep the revised placement for the next virtual check."
+    },
+    {
+      "id": 516,
+      "title": "Can the short 120 kg model complete the same climb?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-row-motion.md",
+      "ask": "",
+      "finding": "Both layouts finished at both time steps. The revised one lost contact for 58.5 to 59 ms. The virtual power supply received energy for about four seconds during the return.",
+      "next": "Compare the clearances through both movements. Keep the priced equipment separate."
+    },
+    {
+      "id": 515,
+      "title": "Does the short 120 kg model have a valid starting and return pose?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-row-motion.md",
+      "ask": "",
+      "finding": "Both 120 kg layouts passed the static return check. Only the reverse approach gave a stationary reading with one usable estimate.",
+      "next": "Verify both layouts in motion with their own return settings."
     },
     {
       "id": 514,
@@ -5174,6 +5204,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 517,
+      "text": "The revised 120 kg model retained at least 14.88 mm after the frame radius. This checks one rigid shape and excludes flex."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 516,
+      "text": "Four 120 kg runs finished with two breaks in contact each. The revised return sent about 139 J back toward the model battery."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 515,
+      "text": "Both 120 kg layouts passed the static reverse reading. The outbound and full-support controls were rejected."
+    },
     {
       "date": "2026-12-15",
       "id": 514,
