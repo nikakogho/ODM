@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[One front and back arrangement passed the first comparison out of 324](docs/nine-groups.md).** It balanced in nine static cases with the remaining upper mass centred and cleared 221 reference drawings. Moving that mass back reduced the count to five. The next test is a replay of both recorded climbs with the split layout.
+**[The front boxes got in the way of the arms and hands during both recorded climbs](docs/nine-replay.md).** The split layout had crossings in 2,807 of 102,830 drawings. Even the smaller shapes inside the round brake outlines had 846 affected drawings. Next, compare narrower placements near the centre of the torso.
+
+[One arrangement out of 324](docs/nine-groups.md) balanced in nine static cases with the remaining upper mass centred and cleared 221 reference drawings. Moving that mass back reduced the count to five.
 
 [Both earlier rear layouts failed balance](docs/nine-balance.md) when the feet stopped carrying weight.
 

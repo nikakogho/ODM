@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${splitReplay()}
       ${frontRear()}
       ${nineBalance()}
       ${boxShift()}
@@ -2482,6 +2483,27 @@ function nineDrawings(){
     </div>`;
   }
   return {card,palette};
+}
+function splitReplay(){
+  const clips=data['nine-replay'];
+  if(!clips)return '';
+  const fmt=n=>n.toLocaleString('en-US');
+  const total=k=>fmt(clips.reduce((sum,r)=>sum+r[k],0));
+  return `<details id="nine-replay" class="source-list">
+    <summary>Where did the front boxes get in the way?</summary>
+    <p>The original split cleared all 221 reference drawings. We then replayed two climbs on 13 virtual bodies. A drawing counts once if any check found a crossing at that moment.</p>
+    <div class="stock-check">
+      <table aria-label="Drawings with crossings in the split equipment layouts">
+        <thead><tr><th scope="col">Clip</th><th scope="col">Checked</th><th scope="col">Split</th><th scope="col">+30 mm</th></tr></thead>
+        <tbody>${clips.map((r,i)=>`<tr><th scope="row">${i+1}</th>
+          <td>${fmt(r.drawings)}</td><td>${fmt(r.split)}</td><td>${fmt(r.extra)}</td></tr>`).join('')}</tbody>
+      </table>
+      <p>Of ${total('split')} affected drawings in the original split, ${total('every')} showed a crossing in every available check. The brake boxes were involved in ${total('brakes')} and the battery in ${total('battery')}. A drawing can involve both.</p>
+      <p>Moving the front group 30 mm farther out cleared ${total('cleared')} earlier cases and added ${total('added')} new ones. Both recordings are from one performer. We excluded 734 incomplete moments.</p>
+    </div>
+    <p>We also checked smaller shapes entirely inside the round brake outlines. Even those crossed an arm or hand in ${fmt(data['nine-core'])} drawings. Rounding the corners alone cannot resolve the problem.</p>
+    ${source('nine-replay.md','Compare both replays')}
+  </details>`;
 }
 function frontRear(){
   const d=data['nine-front'];
