@@ -1,6 +1,6 @@
 # What changes when the waist meets the belt?
 
-**Separate width and length still helped 11 of the 13 drawings after we matched the waist.** The middle drawing tied. On the broad-chest drawing the simpler choice still did better in motion. Keep both choices for a check at the other end of the wearer mass range.
+**Separate width and length still helped 11 of the 13 drawings after we matched the waist.** The middle drawing tied. On the broad-chest drawing the simpler choice still did better in motion. The [endpoint comparison](panel-range.md) kept both choices at 60 and 120 kg.
 
 [Compare drawings on the desk](http://127.0.0.1:8765/#overview) · [Paired results](../project/panel-waist.json) · [Calculation](../scripts/panel_waist.py)
 

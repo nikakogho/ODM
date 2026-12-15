@@ -400,7 +400,22 @@ function panelEndResult(id){
   const note=id==='middle'?'Both choices use the original panel.':
     id==='chest-broad'?'One scale worked better in motion. The upright scores differ by less than 0.001 percentage points.':
     'Separate settings reduced the largest edge error in both poses.';
-  return `<h3>What changed when we joined the waist?</h3>
+  const trials=data['panel-range'];
+  const differences=trials.map(r=>r.errors[id][1]-r.errors[id][0]);
+  const verdict=differences.every(x=>Math.abs(x)<=1e-6)?'Both settings tied in all four replays.':
+    differences.every(x=>x>1e-6)?'One scale gave smaller errors in all four replays.':
+    differences.every(x=>x< -1e-6)?'Separate width and length gave smaller errors in all four replays.':
+    'The result varied between replays.';
+  return `<h3>${verdict}</h3>
+    <div class="stock-check"><table id="panel-range" aria-label="Largest moving edge error by wearer mass and sole">
+      <thead><tr><th scope="col">Wearer · sole</th><th scope="col">One scale</th><th scope="col">Width + length</th></tr></thead>
+      <tbody>${trials.map(r=>`<tr><th scope="row">${r.kg} kg · ${r.profile==='short'?'short':'long'}</th>
+        ${r.errors[id].map(x=>`<td>${x.toFixed(2)}%</td>`).join('')}</tr>`).join('')}</tbody>
+    </table></div>
+    <p>We kept this drawing fixed and applied four simulated torso movements. The sole changes foot geometry only. Each model carries 30 kg of equipment.</p>
+    ${source('panel-range.md','See what the replays tested')}
+    <details id="panel-history"><summary>How joining the waist changed the results</summary>
+    <h3>Matching the belt</h3>
     <p>${note}</p>
     <div class="stock-check"><table aria-label="Largest panel edge errors before and after joining the waist">
       <thead><tr><th scope="col">Edge error</th><th scope="col">One scale</th><th scope="col">Width + length</th></tr></thead>
@@ -421,16 +436,17 @@ function panelEndResult(id){
       <thead><tr><th scope="col">Drawing mm</th><th scope="col">One scale</th><th scope="col">Width + length</th></tr></thead>
       <tbody>${[['Lower bound','bound'],['Largest interior miss','interiorMax']].map(([label,key])=>
         `<tr><th scope="row">${label}</th><td>${row.uniform[key].toFixed(2)}</td><td>${row.separate[key].toFixed(2)}</td></tr>`).join('')}</tbody>
-    </table></div>`;
+    </table></div>
+    ${source('panel-ends.md','Check the geometry and limits')}
+    </details>`;
 }
 function panelEnds(){
   const d=data['panel-ends'];
-  return `<details class="source-list" id="panel-ends"><summary>What happens when the panels meet the belt?</summary>
+  return `<details class="source-list" id="panel-ends"><summary>Which panel settings helped at 60 and 120 kg?</summary>
     <section>
-      <p>We matched the bottom of each panel to the belt and let the top move. The percentages show how far edge lengths in the drawing differ from the chosen panel. Physical fit remains untested.</p>
+      <p>Choose a body shape to compare the panel settings. Smaller percentages mean the panel edges stayed closer to their target lengths during the first three seconds. Physical fit remains untested.</p>
       <label>Drawing <select id="ends-drawing">${d.drawings.map(r=>`<option value="${esc(r.id)}" ${r.id==='chest-broad'?'selected':''}>${esc(r.label)}</option>`).join('')}</select></label>
       <div id="ends-result" aria-live="polite">${panelEndResult('chest-broad')}</div>
-      ${source('panel-ends.md','Check the geometry and limits')}
     </section>
   </details>`;
 }

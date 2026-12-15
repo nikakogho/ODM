@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Matching the waist kept the motion improvement on 11 of 13 drawings](docs/panel-waist.md).** The worst upright error with separate settings rose from 5.06% to 10.11%. The broad-chest drawing still did better in motion with one scale. Next, compare both choices across wearer masses and sole shapes.
+**[The same panel choices helped at 60 and 120 kg](docs/panel-range.md).** With 30 kg of gear, separate width and length settings reduced moving edge errors on 11 of 13 drawings. The broad-chest drawing favoured one scale. Next, test a choice made upright on individual sets of survey measurements.
+
+**[Matching the waist kept the motion improvement on 11 of 13 drawings](docs/panel-waist.md).** The worst upright error with separate settings rose from 5.06% to 10.11%. The broad-chest drawing still did better in motion with one scale. The comparison above checks both wearer masses and two sole shapes.
 
 **[Only the reference drawing lined up exactly at both ends](docs/panel-ends.md).** Separate width and length settings reduced the largest endpoint miss from 12.92 to 3.38 drawing mm across 13 builds. The broad-chest case got worse. The comparison above holds the shared waist points fixed.
 

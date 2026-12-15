@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Matching the waist kept the motion improvement on 11 of 13 drawings.",
-  "brief": "Separate width and length settings still helped most drawings, but the broad-chest example did better with one scale. So far we used movement from a 120 kg model. Next, compare both ends of the wearer range.",
+  "focus": "Panel preferences held at 60 and 120 kg in the simulation.",
+  "brief": "Separate width and length helped 11 of 13 body drawings. One scale worked better for the broader chest. Next, check whether a choice made while standing predicts the better setting in motion on other body shapes.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 414,
+      "title": "Can the upright drawing predict the better setting for motion?",
+      "owner": 2,
+      "state": "Next",
+      "source": "panel-range.md",
+      "ask": "",
+      "finding": "The 13 synthetic drawings combine group medians and do not test individual proportions. The earlier survey comparison has 5,428 paired dimension records. Some of the same records contributed to the medians.",
+      "next": "Freeze the rule before scoring. Choose the smaller upright joined edge error, using one scale on numerical ties. Test a deterministic sample of 64 paired records chosen independently of outcomes against the four fine entry replays. Compare with always choosing each method and quantify losses. Reproduce the 13 controls, retain geometry failures and publish aggregates only. Stop after the pilot or a failed control."
+    },
+    {
       "id": 413,
       "title": "Does the same adjustment help at 60 and 120 kg?",
       "owner": 2,
-      "state": "Next",
-      "source": "panel-waist.md",
+      "state": "Done",
+      "source": "panel-range.md",
       "ask": "",
-      "finding": "The existing ascent records cover both endpoint masses and two sole shapes with 30 kg of equipment. Their saved traces lack the two segment angles. Only the shorter sole at 120 kg supplied the current entry replay.",
-      "next": "Recover the first three seconds of angles for both sole shapes at 60 and 120 kg with the original equipment split. Verify against the existing ascent traces and the 120 kg shorter-sole control. Hold each joined drawing fixed across runs, keep all 13 drawings independent of wearer mass and report any reversals. Stop at a failed control or the paired comparison. Keep this virtual."
+      "finding": "Motion from both wearer masses and both sole shapes gave the same preference on each drawing. Separate settings helped 11, one scale helped the broad-chest drawing and the middle tied. The two-setting peak changed from 11.09% at 60 kg to 18.78% at 120 kg.",
+      "next": "Retain both choices. A smaller upright error predicted the better moving choice on these 13 synthetic examples. The broad-chest margin upright was under 0.001 percentage points. Check this on paired dimensions outside the group medians."
     },
     {
       "id": 412,
@@ -4154,6 +4164,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 413,
+      "text": "Recovered both body angles at 968 sample times across eight virtual entries. All trace and event controls matched. On each of 13 fixed drawings, the same panel choice won or tied at both endpoint wearer masses, both sole shapes and both time steps."
+    },
     {
       "date": "2026-12-15",
       "id": 412,
