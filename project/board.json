@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The boxes clear the body, but one catches the thigh band.",
-  "brief": "The left thigh band crossed the box in seven of 7,910 frames on the tall drawing. Moving the weight back helped the simulated return, but trimming this box would leave too little space for the largest packing estimate.",
+  "focus": "A single reach ruled out all three height settings on 20 drawings.",
+  "brief": "The smaller boxes cleared 58 sample poses. On the next test, the left hand crossed every setting on 20 of the 108 drawings that had passed earlier checks. We are testing how much space remains across the full recordings.",
   "roles": [
     {
       "name": "Project lead",
@@ -31,24 +31,184 @@
   ],
   "tasks": [
     {
+      "id": 624,
+      "owner": 0,
+      "state": "Active",
+      "ask": "",
+      "source": "nine-free-shape.md",
+      "title": "How much space survives the full recordings?",
+      "finding": "The sample leaves room for the three original 10 m estimates. That sample missed the left hand.",
+      "next": "Compare connected space with and without the uncertain cells. Stop if even the smallest estimate fails."
+    },
+    {
+      "id": 621,
+      "owner": 4,
+      "state": "Active",
+      "ask": "",
+      "source": "nine-short-stock.md",
+      "title": "What if unused line stayed at the prepared site?",
+      "finding": "The drive and battery remain on the wearer. A separate mass comparison can isolate the effect of the unused stock.",
+      "next": "Check both weight extremes at two time steps. Keep purchases unchanged and record any excess deployment."
+    },
+    {
+      "id": 622,
+      "owner": 3,
+      "state": "Active",
+      "ask": "",
+      "source": "nine-stock-budget.md",
+      "title": "Can a complete drive and power package fit the budget?",
+      "finding": "The lower subtotal still omits the harness and other costs.",
+      "next": "Compare both replacements together after past spending, harness and storage. Keep missing prices visible."
+    },
+    {
+      "id": 620,
+      "owner": 5,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-free-shape.md",
+      "title": "What if storage could take an irregular shape?",
+      "finding": "On 741 poses the shared connected region leaves 1.410 L per side with mirror symmetry. It excludes uncertain interiors but omits the failing reach.",
+      "next": "Recalculate the entire region over the remaining 7,171 recorded frames."
+    },
+    {
+      "id": 619,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-free-limit.md",
+      "title": "Could we place two boxes anywhere in this region at 32 m?",
+      "finding": "With equal inventory on each side the tall drawing limits two axis-aligned boxes to at most 6.476 L. The lowest 32 m estimate needs 7.036 L.",
+      "next": "Keep the 32 m case as a range comparison. A different region or shape would change this bound."
+    },
+    {
+      "id": 618,
+      "owner": 1,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-band-transfer.md",
+      "title": "Does any height work for every earlier pass?",
+      "finding": "On that one extra frame, the lowest setting cleared 88 of 108. Matching by height cleared 62. Twenty drawings failed every setting.",
+      "next": "Retain this reach in future checks and keep adjustment at donning open."
+    },
+    {
+      "id": 617,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-adjust-hit.md",
+      "title": "Can we see the hand crossing?",
+      "finding": "The viewer highlights the left hand on the tall drawing at frame 3817. Its overlap is below half a millimetre in the model.",
+      "next": "Use the highlighted hand to locate the conflict. The drawing cannot measure physical clearance."
+    },
+    {
+      "id": 616,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-band-inset.md",
+      "title": "Would shrinking both boxes solve the problem?",
+      "finding": "The 1.40 and 1.30 L pairs both failed one frame later. Uniform shrinking at these centres still fails at the smallest 10 m catalogue estimate.",
+      "next": "Stop resizing the same pair."
+    },
+    {
+      "id": 615,
+      "owner": 5,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-adjust-mass.md",
+      "title": "Which empty mass matches the smaller volume?",
+      "finding": "Only the 1.47 kg example leaves room by its own ratio. Static balance passes but the hand crossing remains.",
+      "next": "Skip loaded motion for this rejected layout."
+    },
+    {
+      "id": 614,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-adjust-view.md",
+      "title": "Where do the blue boxes sit?",
+      "finding": "All four display poses clear the adjusted boxes on three drawings. The dashboard shows all twelve combinations.",
+      "next": "Show the separate recorded failure alongside these views."
+    },
+    {
+      "id": 613,
+      "owner": 1,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-band-survey.md",
+      "title": "Can 58 poses distinguish the three settings?",
+      "finding": "All three settings cleared storage on all 128 drawings across 58 poses. This sample alone cannot tell us which height to choose.",
+      "next": "Try the reach that failed in the longer replay."
+    },
+    {
+      "id": 612,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-band-replay.md",
+      "title": "Do the new heights clear a longer replay?",
+      "finding": "The left hand crossed the box on the middle and tall models at frame 3817. Both meshes agreed. The replay stopped with 405 frames left.",
+      "next": "Keep this failure as a control when reducing the volume."
+    },
+    {
+      "id": 611,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-band-adjust.md",
+      "title": "Does adjusting the height recover space?",
+      "finding": "Moving the pair vertically raised its volume from 1.236 to 1.501 L on 741 poses. Only the smallest original 10 m estimate fits.",
+      "next": "Check the chosen heights against the remaining movements."
+    },
+    {
+      "id": 610,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-fit-audit.md",
+      "title": "Did the three drawings already have these conflicts?",
+      "finding": "All three cleared the earlier geometry checks before storage. None exactly matches a record among the 128 survey drawings.",
+      "next": "Report the survey and the three motion references separately."
+    },
+    {
+      "id": 609,
+      "owner": 3,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-small-catalogue.md",
+      "title": "Does a lighter empty bag solve the space problem?",
+      "finding": "One 0.28 kg pair has conflicting 5 and 9 litre labels. Both estimates exceed 751 mL per side. Installed cost and weight remain unknown.",
+      "next": "Keep both estimates until an actual packing record resolves the discrepancy."
+    },
+    {
+      "id": 608,
+      "owner": 4,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-short-stock.md",
+      "title": "Does the short 60 kg model benefit from lighter gear?",
+      "finding": "Both 10 m simulations finished. Floor contact still broke twice and minimum final-second support fell from about 97% to 93% of starting support.",
+      "next": "Keep the original and lighter runs as separate controls."
+    },
+    {
       "id": 606,
       "owner": 1,
-      "state": "Next",
+      "state": "Done",
       "ask": "",
-      "source": "nine-offset-guard.md",
+      "source": "nine-band-pair.md",
       "title": "Is there enough space with the thigh band included?",
-      "finding": "The original 734 poses missed every band crossing. Both meshes identified the same seven frames later.",
-      "next": "Recompute the best shared pair after excluding the band crossings. Test body, harness and equipment together across all valid frames before accepting a new position. Stop if even the smallest 10 m estimate cannot fit."
+      "finding": "Including seven missed frames cut the largest shared pair from 2.119 to 1.236 L. Most new exclusions were uncertain body interiors.",
+      "next": "Test whether the same two boxes can move vertically to recover space."
     },
     {
       "id": 607,
       "owner": 5,
-      "state": "Next",
+      "state": "Done",
       "ask": "",
-      "source": "nine-offset-motion.md",
+      "source": "nine-enclosure-mass.md",
       "title": "What mass can the short-trip comparison actually support?",
-      "finding": "The return comparison included the stored line but no new enclosure mass. The earlier upper cost estimate remains incomplete.",
-      "next": "Account for the packaging mass in the 10 m case. Compare the changed centre and inertia with the 32 m and 50 m controls before starting another replay."
+      "finding": "Adding either 0.93 or 1.47 kg passed the tall 120 kg static return check. Even the lowest 10 m catalogue estimate still exceeds the available volume.",
+      "next": "Check enclosure weight and volume from the same catalogue example before any loaded return."
     },
     {
       "id": 605,
@@ -6102,6 +6262,81 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 620,
+      "text": "On 741 poses the shared connected region leaves 1.410 L per side with mirror symmetry. It excludes uncertain interiors but omits the failing reach."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 619,
+      "text": "With equal inventory on each side the tall drawing limits two axis-aligned boxes to at most 6.476 L. The lowest 32 m estimate needs 7.036 L."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 618,
+      "text": "On that one extra frame, the lowest setting cleared 88 of 108. Matching by height cleared 62. Twenty drawings failed every setting."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 617,
+      "text": "The viewer highlights the left hand on the tall drawing at frame 3817. Its overlap is below half a millimetre in the model."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 616,
+      "text": "The 1.40 and 1.30 L pairs both failed one frame later. Uniform shrinking at these centres still fails at the smallest 10 m catalogue estimate."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 615,
+      "text": "Only the 1.47 kg example leaves room by its own ratio. Static balance passes but the hand crossing remains."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 614,
+      "text": "All four display poses clear the adjusted boxes on three drawings. The dashboard shows all twelve combinations."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 613,
+      "text": "All three settings cleared storage on all 128 drawings across 58 poses. This sample alone cannot tell us which height to choose."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 612,
+      "text": "The left hand crossed the box on the middle and tall models at frame 3817. Both meshes agreed. The replay stopped with 405 frames left."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 611,
+      "text": "Moving the pair vertically raised its volume from 1.236 to 1.501 L on 741 poses. Only the smallest original 10 m estimate fits."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 610,
+      "text": "All three cleared the earlier geometry checks before storage. None exactly matches a record among the 128 survey drawings."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 609,
+      "text": "One 0.28 kg pair has conflicting 5 and 9 litre labels. Both estimates exceed 751 mL per side. Installed cost and weight remain unknown."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 608,
+      "text": "Both 10 m simulations finished. Floor contact still broke twice and minimum final-second support fell from about 97% to 93% of starting support."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 607,
+      "text": "Adding either 0.93 or 1.47 kg passed the tall 120 kg static return check. Even the lowest 10 m catalogue estimate still exceeds the available volume."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 606,
+      "text": "Including seven missed frames cut the largest shared pair from 2.119 to 1.236 L. Most new exclusions were uncertain body interiors."
+    },
     {
       "date": "2026-12-15",
       "id": 605,

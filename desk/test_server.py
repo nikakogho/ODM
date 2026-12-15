@@ -15,7 +15,7 @@ class DeskTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.folder = Path(tmp.name)
-        for name in ('board', 'nine-band-view', 'nine-lower-view', 'nine-box-view', 'nine-high-view', 'nine-position-view', 'nine-reserve-view', 'nine-named-views', 'nine-turn-view', 'motion-replay', 'tilt-replay', 'span-replay', *server.TABLES):
+        for name in ('board', 'nine-adjust-hit', 'nine-adjust-view', 'nine-band-view', 'nine-lower-view', 'nine-box-view', 'nine-high-view', 'nine-position-view', 'nine-reserve-view', 'nine-named-views', 'nine-turn-view', 'motion-replay', 'tilt-replay', 'span-replay', *server.TABLES):
             path = server.DATA / (name + '.json')
             (self.folder / path.name).write_bytes(path.read_bytes())
         override = patch.object(server, 'DATA', self.folder)
@@ -111,6 +111,20 @@ class DeskTests(unittest.TestCase):
             self.assertEqual(sum(b-a for a,b in gaps),r['zeroMs'])
             hits = [t for t in range(0,1000,100) if any(a<=t<b for a,b in gaps)]
             self.assertEqual(hits,[800] if r['stepMs']==.25 else [])
+
+    def test_adjust_conflict(self):
+        raw = json.loads(self.request('/api/adjust-hit')[1])['conflict']
+        self.assertEqual((raw['profile'],raw['clip'],raw['frame']),('tall','01_04',3817))
+        self.assertEqual(sum(m['group']=='reserve' for m in raw['meshes']),2)
+        self.assertEqual(sum(m['group']=='gear' for m in raw['meshes']),9)
+
+    def test_adjust_overlay(self):
+        asset = json.loads(self.request('/api/adjust-view')[1])
+        self.assertEqual(set(asset['variants']),{'short','middle','tall'})
+        for poses in asset['variants'].values():
+            self.assertEqual([p['id'] for p in poses],['stand','left-turn','right-turn','hand'])
+            for pose in poses:
+                self.assertEqual([m['group'] for m in pose['meshes']],['reserve','reserve'])
 
     def test_band_conflict(self):
         raw = json.loads(self.request('/api/band-view')[1])['conflict']

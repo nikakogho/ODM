@@ -12,6 +12,14 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
+**[The adjustable boxes still interfere with the left hand.](docs/nine-band-replay.md)** [Rotate the drawing](http://127.0.0.1:8765/#turn-view) to see the hand in orange and the two boxes in blue. All 128 drawings cleared the storage check in 58 poses. [One additional reach](docs/nine-band-transfer.md) eliminated 20 of the 108 earlier passes at all three settings. [Shrinking the boxes](docs/nine-band-inset.md) moved the crossing to the very next frame.
+
+A separate [short 60 kg comparison](docs/nine-short-stock.md) completed the virtual trip at both time steps, with two interruptions in floor contact after touchdown. It used the original mass location. No simulation has shown a single layout that clears the full-body checks and meets the motion and cost goals together.
+
+For the earlier 32 m assumption, even [two independently positioned boxes](docs/nine-free-limit.md) in this region fall short on the tall drawing with equal shares. The [irregular space comparison](docs/nine-free-shape.md) relaxes the shape constraint. The 10 m case only represents the short simulated trip.
+
+## Earlier fixed-height pair
+
 **[Reject the current boxes behind the hips.](docs/nine-offset-guard.md)** They cleared the body but crossed the tall model's left thigh band in seven frames. [View the strongest clash](http://127.0.0.1:8765/#turn-view) and rotate the drawing. Even [trimming the boxes](docs/nine-offset-cut.md) would leave too little room for the largest of three [short-trip estimates](docs/nine-offset-space.md).
 
 The [shifted-weight model](docs/nine-offset-motion.md) finished the return in both runs with the tall 120 kg wearer. Floor contact broke twice after landing. The simulation held the stored mass constant and did not model the thigh band. The next comparison must check that the body, harness and equipment all clear the same space before running another return.
