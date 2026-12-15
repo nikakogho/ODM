@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The 10 mm shift cleared all 292 earlier conflicts.",
-  "brief": "Both layouts cleared the belt and back panels in every previously affected simulation. We still need to check whether the boxes now catch somewhere else.",
+  "focus": "Neither layout crossed the body or harness in the replay.",
+  "brief": "Moving the boxes 10 mm back cleared all 292 affected drawings and added no new crossings. Flat sticks out less. Stack is narrower. Next, compare how their weight affects balance. Loaded fit remains untested.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 427,
+      "title": "Does either layout put too much weight behind the wearer?",
+      "owner": 1,
+      "state": "Next",
+      "source": "nine-regression.md",
+      "ask": "",
+      "finding": "The earlier balance checks used a different inventory or centred weight. The nine boxes now have distinct positions, with the same 10 mm rear shift. Frame, rollers, line and harness still need space.",
+      "next": "Recover the centred 30 kg control with the current upper and lower split. Match the torso and hip coordinates, then compare Flat and Stack at the same standing settings and wearer masses. Show the effect of unplaced weight separately. Keep the heavier estimate outside the 30 kg comparison where it exceeds the allowance. Stop at a failed control, unresolved coordinate mismatch or paired balance result."
+    },
+    {
       "id": 426,
       "title": "Did moving the boxes back introduce new crossings?",
       "owner": 2,
-      "state": "Next",
-      "source": "nine-recheck.md",
+      "state": "Done",
+      "source": "nine-regression.md",
       "ask": "",
-      "finding": "We have 48,299 previously clear drawings from the first recording and 54,239 from the second. The frozen shift has only been tested on the earlier conflicts and selected poses.",
-      "next": "Run the full first recording with the 10 mm rear shift and both layouts. Recover the 165 paired results and preserve the 504 single-estimate times. Compare against the prior flag sets, separating newly affected surfaces by mesh and waist estimate. Stop at a failed control or complete first recording. Repeat separately for the second recording before assessing the layouts."
+      "finding": "No new equipment crossings in 102,538 previously clear drawings. Both layouts cleared the original 165 and 127 affected drawings in the two clips. Excluded 734 incomplete instants. The same performer and movements informed the choice.",
+      "next": "Keep the 10 mm rear shift for both alternatives. Compare their mass positions in the balance model before choosing one."
     },
     {
       "id": 425,
@@ -4284,6 +4294,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 426,
+      "text": "Replayed both complete pose sets at the frozen offset. Both layouts went from 292 affected drawings to zero across 102,830 drawings. Verified all original results by surface and retained 734 incomplete instants separately. Moved the decision to balance with the shifted mass."
+    },
     {
       "date": "2026-12-15",
       "id": 425,

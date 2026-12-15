@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Moving the virtual boxes 10 mm back cleared all 292 previously affected drawings](docs/nine-recheck.md).** We still need to check the 102,538 previously clear drawings for new conflicts. Neither layout has demonstrated physical fit.
+**[Both equipment layouts went from 292 affected drawings to zero across two recorded climbs](docs/nine-regression.md).** Moving the boxes 10 mm back introduced no new crossings in 102,538 previously clear drawings. Next, compare the layouts with their mass in those positions. The replay cannot establish physical fit or loaded balance.
+
+[Replaying the earlier conflicts](docs/nine-recheck.md) recovered the original box and surface results for all 292 affected drawings.
 
 [Comparing height and depth](docs/nine-shift.md) on five problem moments left 13 drawings with crossings after a 10 mm upward shift and zero after the same shift back. Open “What difference did 10 mm make?” on the overview for the comparison.
 

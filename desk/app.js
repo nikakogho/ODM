@@ -2497,8 +2497,17 @@ function boxShift(){
     </div>
     <p>Flat and Stack gave identical counts. Moving back shifts the mass of all nine boxes farther behind the wearer. These selected moments alone cannot establish clearance through a whole climb.</p>
     ${source('nine-shift.md','Compare the positions and tradeoffs')}
-    <p>We then checked every drawing that had a crossing in either recording. The same shift cleared all 165 in the first and all 127 in the second. We still need to check for new crossings elsewhere.</p>
-    ${source('nine-recheck.md','See how we counted the 292 cases')}
+    <h3>Both recordings</h3>
+    <p>Each drawing is one virtual body at one moment. We counted it once if either layout crossed a modelled surface on any mesh or waist estimate.</p>
+    <div class="stock-check">
+      <table id="nine-regression" aria-label="Equipment crossings before and after moving back 10 mm">
+        <thead><tr><th scope="col">Clip</th><th scope="col">Drawings</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+        <tbody>${data['nine-regression'].map((r,i)=>`<tr><th scope="row">${i+1}</th>
+          <td>${r.drawings.toLocaleString('en-US')}</td><td>${r.original}</td><td>${r.original-r.cleared+r.newEither}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <p>We excluded 734 incomplete moments. The boxes leave out the frame, rollers and line. This replay cannot show how a loaded harness fits or balances.</p>
+    ${source('nine-regression.md','See the full replay')} · ${source('nine-recheck.md','Earlier conflicts')}
   </details>`;
 }
 function secondRecording(){
