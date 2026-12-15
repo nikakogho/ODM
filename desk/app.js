@@ -2193,17 +2193,63 @@ function budgetPosition(total){
   return {preferred:money(Math.abs(delta))+(delta>0?' over':delta<0?' under':' at target'),
           stretch:money(Math.abs(room))+(room<0?' over':' left')};
 }
+function harnessRoom(key,index){
+  const study=data['harness-room'],example=study.examples[index],row=example.costs[key],base=study.base[key];
+  const room=kg=>Math.abs(kg).toFixed(2)+' kg '+(kg<0?'over':'left');
+  const label=example.role==='holding'?'Holding only. This price does not cover stopping a moving load.':'Service example. Performance in this design is unknown.';
+  const gap=row.withPaidUsd==null?null:budgetPosition(row.withPaidUsd);
+  const width=amount=>600*amount/Math.max(study.stretchUsd,row.withPaidUsd);
+  const amounts=[study.paidUsd,base.newUsd,example.pairUsd];
+  const colors=['#657d93','#1b5377','#147869'];
+  let start=0;
+  return `<div id="harness-room" class="system-screen">
+    <div class="room-grid"><div><h3>Before adding a custom harness</h3>
+    <p>${label}</p>
+    ${gap?`<div class="room-summary">
+      <div><b>${money(row.withPaidUsd)}</b> subtotal</div>
+      <div><b>${gap.stretch}</b> ${money(study.stretchUsd)} stretch</div>
+      <svg viewBox="0 0 600 24" aria-hidden="true">
+        <rect x="0" y="3" width="600" height="18" fill="#dbe4e9"/>
+        ${amounts.map((amount,i)=>{
+          const left=start;
+          start+=width(amount);
+          return `<rect x="${left}" y="3" width="${width(amount)}" height="18" fill="${colors[i]}"/>`;
+        }).join('')}
+        <rect x="${width(study.preferredUsd)-2}" y="0" width="4" height="24" fill="#ff692e"/>
+      </svg>
+      <span>Orange mark · ${money(study.preferredUsd)} preferred</span><strong>${gap.preferred}</strong>
+    </div>`:`<p><strong>Subtotal unknown.</strong> The pair has no recorded price. The other priced items already come to ${money(base.withPaidUsd)} including prior spending.</p>`}
+    <div class="line fine"><span class="room-paid">Already spent</span><b>${money(study.paidUsd)}</b></div>
+    <div class="line fine"><span class="room-base">Drives, pack, limiters and line</span><b>${money(base.newUsd)}</b></div>
+    <div class="line fine"><span class="room-pair">Brake pair</span><b>${money(example.pairUsd)}</b></div>
+    <div class="line fine"><span>New costs before harness</span><b>${money(row.newUsd)}</b></div>
+    <p>The harness, integration, independent protection, review and other gaps must share any money left.</p>
+    </div><div><h3>Room within the ${study.trialKg} kg gear assumption</h3>
+    <p>Both brakes count above the waist. The same ${study.carriedM} m of line counts below it. The wearer’s mass is separate.</p>
+    ${Object.entries(example.weights).map(([source,w])=>`<div class="room-mass">
+      <div class="line"><strong>${source==='catalogue'?'Catalogue':'Seller'} weight</strong><b>${w.partialKg.toFixed(2)} kg</b></div>
+      <div class="line fine"><span>Above waist</span><b>${room(w.upperRoomKg)}</b></div>
+      <div class="line fine"><span>Below waist</span><b>${room(w.lowerRoomKg)}</b></div>
+      <div class="line fine"><span>Overall</span><b>${room(w.roomKg)}</b></div>
+    </div>`).join('')}
+    <p>These are partial weights. ${example.weights.listing?'The two sources may weigh different parts of the assembly. ':''}Remaining space must also cover unmeasured equipment.</p>
+    </div></div>
+    ${source('harness-room.md','Check all cost and weight assumptions')}
+  </div>`;
+}
 function jointPanel(){
   const j=data['joint-cost'];
   return `<section class="card inset wide" id="joint-study">
     <div class="line"><h2>What would the whole project cost?</h2>${source('joint-cost.md','Sources')}</div>
     <p><strong>Prefer ${money(c.target)} or less.</strong> Consider up to about ${money(data['budget-preferences'].stretchTotal)} only for clear benefits. Both figures include ${money(c.paid)} already spent. The full cost is unknown.</p>
     <p>Two robot actuators and one battery cost <strong>${money(j.pairUsd+j.packUsd)}</strong> at listed prices. Neither the drive nor the battery has been verified for this use.</p>
-    <label for="joint-harness">Full-body harness reference</label>
-    <select id="joint-harness"><option value="TECHNIC">TECHNIC standard</option><option value="EXPERT">EXPERT 3D standard</option></select>
-    <label for="joint-price">Rope price for the same 50 m inventory</label>
+    <div class="room-picks"><div><label for="joint-harness">Full-body harness reference</label>
+    <select id="joint-harness"><option value="CUSTOM">Custom · cost unknown</option><option value="TECHNIC">TECHNIC standard</option><option value="EXPERT">EXPERT 3D standard</option></select>
+    </div><div><label for="joint-price">Rope price for the same 50 m inventory</label>
     <select id="joint-price"><option value="regular">200 ft · regular</option><option value="sale">200 ft · sale</option><option value="twoShort">2 × 150 ft · earlier</option></select>
-    <div id="joint-result" aria-live="polite">${jointResult('regular')}</div>
+    </div><div id="room-choice"><label for="room-brake">Brake comparison</label>
+      <select id="room-brake">${data['harness-room'].examples.map((item,i)=>`<option value="${i}">${esc(item.name)} · ${item.role==='holding'?'holding only':'service'}</option>`).join('')}</select></div>
+    </div><div id="joint-result" aria-live="polite">${harnessRoom('regular',0)}</div>
     <p>Stopping performance, cooling, integration, protection and review remain open. No purchase proposed.</p>
     ${source('stop-cost.md','Why holding and stopping differ')}
   </section>`;
@@ -2394,8 +2440,10 @@ function render(){
       if($('#window-result'))$('#window-result').innerHTML=driveWindow($('#geared-choice').value,$('#window-share').value);
     };
     if($('#window-share'))$('#window-share').onchange=refreshWindow;
-    $('#joint-price').onchange=$('#joint-harness').onchange=()=>{
-      $('#joint-result').innerHTML=jointResult($('#joint-price').value,$('#joint-harness').value);
+    $('#joint-price').onchange=$('#joint-harness').onchange=$('#room-brake').onchange=()=>{
+      const key=$('#joint-price').value,family=$('#joint-harness').value;
+      $('#room-choice').hidden=family!=='CUSTOM';
+      $('#joint-result').innerHTML=family==='CUSTOM'?harnessRoom(key,$('#room-brake').value):jointResult(key,family);
     };
     $('#geared-choice').onchange=e=>{
       $('#geared-result').innerHTML=gearedResult(e.target.value);

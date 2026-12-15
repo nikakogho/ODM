@@ -4,6 +4,8 @@
 
 [Change rope pricing on the desk](http://127.0.0.1:8765/#budget) · [Inputs](../project/stop-room-inputs.json) · [All 18 cases](../project/stop-room.json)
 
+The [custom harness comparison](harness-room.md) removes these commercial harness prices and the one worn harness from the respective subtotals.
+
 ## What changed
 
 Remove the $299.72 [holding example](stop-cost.md) from the [three-size TECHNIC estimate](technic-budget.md). This leaves $1,721.25 in listed new costs and $2,137.54 including prior spending. That is already $137.54 above the preferred total and leaves $862.46 to about $3,000 for **all** remaining costs.

@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The energy check passed up to the point where the drive model stops.",
-  "brief": "Both revised runs still ended before stable foot support could be confirmed. We are pausing landing calculations to check how much money and carrying capacity remain for the full-body harness.",
+  "focus": "The current equipment example costs $2,485 before the harness.",
+  "brief": "That leaves about $515 to the stretch figure for the custom harness and all other gaps. Even the lighter brake weight leaves just 1.03 kg above the waist. The complete cost and weight are unknown.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 405,
+      "title": "Is there a lighter, lower-cost example for stopping a moving load?",
+      "owner": 3,
+      "state": "Next",
+      "source": "harness-room.md",
+      "ask": "",
+      "finding": "With regular rope, the existing non-brake items leave $387.43 to the preferred total and 8.03 kg above the waist for brakes and all other gaps. The holding-only price cannot answer this question.",
+      "next": "Check existing evidence first, then make one bounded search for a comparable service pair with a documented moving duty, mass and public price. Report conflicts and missing data. Stop after one comparable shortlist or a specific evidence gap. Keep this a virtual cost comparison and leave selection open."
+    },
+    {
       "id": 404,
       "title": "How much money and carrying capacity remain for a custom harness?",
       "owner": 3,
-      "state": "Next",
-      "source": "stop-room.md",
+      "state": "Done",
+      "source": "harness-room.md",
       "ask": "",
-      "finding": "The cost examples include several commercial harness sizes. Only one harness counts toward carried mass. A custom full-body design needs its own cost and mass allowance.",
-      "next": "Remove the priced harnesses and the one worn harness from the current examples. Compare all recorded rope, brake and weight variants. Show upper and lower mass room, additional cash and total costs against the preferred and stretch totals. Preserve unpriced work. Stop after one comparison and identify which equipment assumption matters most."
+      "finding": "With regular rope and the smaller service example, the listed new costs are $2,069.05. Including $416.29 paid gives $2,485.34. The two weight sources put partial gear at 26.86 or 31.86 kg with no harness.",
+      "next": "Check the braking assumption first. The service pair costs $872.77. Even eliminating the entire drive purchase would leave this regular-price subtotal $127 over the preferred total."
     },
     {
       "id": 403,
@@ -4064,6 +4074,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 404,
+      "text": "Removed the commercial harness stock prices and one worn harness from the comparison. Checked 12 price cases and six weight variants. The smaller priced service pair dominates the regular-price subtotal."
+    },
     {
       "date": "2026-12-15",
       "id": 403,
