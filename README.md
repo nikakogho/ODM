@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[A 1.44 m wide virtual frame cleared the arm positions used to choose it but failed on the other climb](docs/nine-ends.md).** Upper supports still blocked some reaches at every tested load level in all nine cases. Next, revisit the support layout before adding more width.
+**[Moving the upper supports helped one climb and hurt the other](docs/nine-branch.md).** None of nine layouts cleared both recordings across all body and mass cases. Before changing the frame again, check whether the motion simulation can reproduce the starting balance of the wider frame.
+
+[Earlier width comparison](docs/nine-ends.md)
 
 [Wider line spacing cleared four held poses](docs/nine-spacing.md). The lower supports still crossed recorded arms.
 

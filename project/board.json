@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Even a 1.44 m wide frame still blocks some reaches.",
-  "brief": "The wider frame cleared the arm positions we used to choose its shape. On the other climb, conflicts fell from 169 to 19 on the tall model. Upper supports still blocked some reaches at all five simulated load levels. Next, test a different support layout before adding more width.",
+  "focus": "Moving the supports helped one climb and blocked more reaches on the other.",
+  "brief": "None of nine layouts cleared both recordings for everyone. So far the torso has been held still for these comparisons. Next, check whether the wider frame can hold its starting position in the motion simulation before testing an ascent and return.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 452,
+      "title": "Can the motion simulation reproduce the starting balance with the wider frame?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-branch.md",
+      "ask": "",
+      "finding": "The earlier motion tests used different mass locations and connections. Neither current comparison has a verified moving start.",
+      "next": "Transfer the two static comparisons to the motion model at full support in all nine cases. Compare the loads, contact state and residual forces and moments, then check drift in a stationary hold. Stop at a mismatch or a reproducible baseline for ascent and return."
+    },
+    {
       "id": 451,
       "title": "Can a different connection keep upper supports out of the arm movements?",
       "owner": 1,
-      "state": "Next",
-      "source": "nine-ends.md",
+      "state": "Done",
+      "source": "nine-branch.md",
       "ask": "",
-      "finding": "The upper links still intersect the first recording. The current drawing assumes they must start at the line origins. The all-rear comparison has little room for extra mass.",
-      "next": "Recover first-clip conflicts on all shapes. Check whether the endpoints themselves lie inside the arms. If clear, compare an alternative upper connection with the direct links without widening the frame. Account for mass and retain both clips and both wall conventions. Stop at a fixed obstruction, a surviving layout or evidence the current model needs a different assumption."
+      "finding": "No tested upper endpoint or line origin was inside an arm in a wall-clear pose. Moving the connection closest to the wall cut conflicts from 237 to 57 in one recording and raised them from 24 to 152 in the other. Every option still failed on the middle and tall models.",
+      "next": "Keep the original and near-wall layouts as comparisons. Check balance and movement before investing in more frame changes."
     },
     {
       "id": 450,
@@ -4534,6 +4544,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 451,
+      "text": "Replayed nine upper support layouts on the same 51,620 arm samples. The lowest combined count hid a large increase on the second climb. Paused further changes to the frame until the motion model catches up."
+    },
     {
       "date": "2026-12-15",
       "id": 450,

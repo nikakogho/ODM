@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${branchReplay()}
       ${endsReplay()}
       ${spacingReplay()}
       ${detourReplay()}
@@ -2495,6 +2496,20 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function branchReplay(){
+  const d=data['nine-branch'];
+  if(!d)return '';
+  const [first,second]=d.clips;
+  return `<details id="nine-branch" class="source-list">
+    <summary>Would moving the upper supports help?</summary>
+    <p>We tried ${d.count} places to connect each upper support. Moving the connection closest to the wall helped on one climb and got in the way on the other.</p>
+    <p><strong>First climb</strong><br>Blocked positions fell from ${first[0]} to ${first[1]}.</p>
+    <p><strong>Second climb</strong><br>Blocked positions rose from ${second[0]} to ${second[1]}.</p>
+    <p>Each comparison uses the same arm positions across nine virtual body and weight combinations. No layout cleared both climbs for everyone.</p>
+    ${source('nine-branch.md','Compare the two climbs')}
+  </details>`;
+}
+
 function endsReplay(){
   const d=data['nine-ends'];
   if(!d)return '';
