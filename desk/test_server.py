@@ -329,6 +329,13 @@ class DeskTests(unittest.TestCase):
         self.assertEqual(len(board['tasks']), len({t['id'] for t in board['tasks']}))
         self.assertTrue(all(t['owner'] in range(len(board['roles'])) for t in board['tasks']))
         budget = self.data['budget']
+        pref = self.data['budget-preferences']
+        self.assertEqual(pref['preferredTotal'],budget['target'])
+        self.assertEqual(pref['currency'],budget['currency'])
+        self.assertTrue(pref['includesPastSpending'])
+        self.assertEqual(pref['stretchTotal']-pref['preferredTotal'],1000)
+        self.assertAlmostEqual(pref['stretchTotal']-budget['paid'],2583.71)
+        self.assertEqual(budget['nextSpend'],0)
         self.assertEqual(self.data['weight-report'],dict(categories=9,designs=19,covered=17100,wearer=60))
         for entry in self.data['rear-start'].values():
             self.assertFalse(entry['ready'])

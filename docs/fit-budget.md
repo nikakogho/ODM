@@ -1,6 +1,8 @@
 # What does broader height coverage cost?
 
-**The least expensive two-size comparison is already $197.56 over the historical $2,000 figure, before braking.** This is a result for the archived examples only. The bigger question is whether the project can cover a broad range of wearers with one adjustable base. The [motion model](mass-trip.md) does not answer it.
+**Prefer a complete project at or below $2,000.** A higher total needs a specific benefit. Treat about $3,000 as a last resort for planning. Both figures count the $416.29 already spent, leaving $1,583.71 before reaching the preference and $2,583.71 before reaching the stretch figure. No spending is authorized.
+
+The [current preference](../project/budget-preferences.json) changes how we compare the December 14 examples. Their recorded prices and the [spending ledger](../project/budget.json) remain unchanged. The bigger question is whether the project can cover a broad range of wearers with one adjustable base. The [motion model](mass-trip.md) does not answer it.
 
 [Change the rope price on the dashboard](http://127.0.0.1:8765/#budget) · [All 18 comparisons](../project/fit-budget.json) · [Height exclusions](harness-height.md) · [Price inputs](joint-cost.md)
 
@@ -21,11 +23,17 @@ The following table uses regular rope pricing. The first two cost columns exclud
 
 The 5,428 records come from a military sample filtered to wearer masses of 60–120 kg. Matching height cannot confirm waist or thigh dimensions, adjustment during donning or fit under load. Even the three-size EXPERT chart excludes 11 heights.
 
+## What the extra money buys
+
+At regular prices, counting the holding pair and prior spending, the first EXPERT size brings the subtotal to $2,232.28. It leaves $767.72 before the stretch figure. A second size costs another $319.99 and reduces height exclusions by 992, leaving $447.73 for missing costs. A third costs another $319.99 and removes 392 more exclusions, leaving only $127.74. None of these subtotals includes a verified solution for all the missing functions.
+
+Keep the second size as a comparison while looking for a cheaper adjustable design. The third size is hard to justify before we know the cost of the other functions. The [dashboard](http://127.0.0.1:8765/#budget) compares all three rope prices.
+
 ## Would reusing the Flipsky parts solve this?
 
 **Changing the drive price alone cannot close the gap for the two-size examples with the holding pair.** Remove the $358.34 actuator pair from the calculation and examine how much the other items cost. With two EXPERT sizes and the sale rope price, those other items alone total $2,138.94 including past spending. At regular pricing they reach $2,193.93. With three EXPERT sizes even the sale case exceeds the comparison by $159.21 before new drive parts or brakes.
 
-This subtraction identifies the cost of the remaining items. It does not assume the owned parts provide a complete drive, assign missing prices a zero value or credit any saving. There is no verified total. The static holding price does not cover demonstrated stopping, and the other incomplete items include protection, cooling, interfaces, site and review. The historical figure is a comparison, not an approved budget.
+This subtraction identifies the cost of the remaining items. It does not assume the owned parts provide a complete drive, assign missing prices a zero value or credit any saving. There is no verified total. The static holding price does not cover demonstrated stopping, and the other incomplete items include protection, cooling, interfaces, site and review. The figures above compare the preferred total. Exceeding it does not automatically rule out a design.
 
 **Next decision.** Check whether another documented adjustable full-body reference materially improves the height and cost tradeoff before spending more simulation time on individual settings. Preserve the separate goal of a design from scratch. No purchase or change in recorded spending.
 

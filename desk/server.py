@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DATA = ROOT / 'project'
 STATES = ['Active', 'Next', 'Blocked', 'Done', 'Parked']
-TABLES = ('harness-chart', 'harness-omit', 'body-step', 'body-balance', 'body-motion', 'body-panels', 'body-sizes', 'harness-height', 'fit', 'fit-forms', 'budget', 'coverage', 'cost-options', 'adjustment', 'body-envelope', 'arm-width', 'arm-reach',
+TABLES = ('harness-chart', 'harness-omit', 'body-step', 'body-balance', 'body-motion', 'body-panels', 'body-sizes', 'harness-height', 'fit', 'fit-forms', 'budget', 'budget-preferences', 'coverage', 'cost-options', 'adjustment', 'body-envelope', 'arm-width', 'arm-reach',
           'mass-evidence', 'mass-bridge', 'adjustment-shortcuts', 'climb-scope', 'site-boundary',
           'rig-poses', 'rig-profiles', 'rig-comparison', 'rig-replay', 'rig-population', 'rig-bands',
           'carried-mass', 'carried-space', 'carried-balance', 'carried-motion', 'fixed-motion', 'fixed-rise', 'fixed-joint',

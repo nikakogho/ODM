@@ -42,13 +42,14 @@ function spend(){
   };
   return `<div class="spend"><div class="line"><h2>Budget</h2><a href="#budget" aria-label="Open budget">${icon('out')}</a></div>
     <div class="amount">${money(c.paid)} <span>spent</span></div>
-    <progress max="${c.target}" value="${c.paid}" aria-label="Spent compared with historical target"></progress>
-    <div class="line fine"><span>Historical target</span><b>${money(c.target)} USD</b></div>
+    <progress max="${c.target}" value="${c.paid}" aria-label="Spent compared with preferred total"></progress>
+    <div class="line fine"><span>Preferred total</span><b>${money(c.target)} USD</b></div>
+    <div class="line fine"><span>Stretch total</span><b>About ${money(data['budget-preferences'].stretchTotal)}</b></div>
     <div class="line fine"><span>Cost to finish</span><b>${money(c.remaining)}</b></div>
     <div class="basket-note"><b>Compact drive examples · 50 m</b>
       <p>${range('twoStockNewUsd')} in priced items, or ${range('twoStockWithPaidUsd')} including past spending.</p>
       <p>These partial estimates include one harness and two stock lengths. Power, controls and other costs remain open.</p>
-      <p>Stocking three harnesses would put every example over the historical target.</p>
+      <p>Stocking three harnesses would put every example over the preferred total.</p>
       <a href="#budget" class="link">See the calculation ${icon('arrow')}</a></div></div>`;
 }
 function surveyChart(grid){
@@ -2125,10 +2126,18 @@ function driveBasket(){
     <p class="fine">A separate, unverified powered ascender listing would cost ${money(p.integrated[1].pairUsd)} for two even if the discount applied twice. Its weight and functions are unknown.</p>
   </section>`;
 }
+function budgetPosition(total){
+  const p=data['budget-preferences'];
+  const delta=Math.round(100*(total-p.preferredTotal))/100;
+  const room=Math.round(100*(p.stretchTotal-total))/100;
+  return {preferred:money(Math.abs(delta))+(delta>0?' over':delta<0?' under':' at target'),
+          stretch:money(Math.abs(room))+(room<0?' over':' left')};
+}
 function jointPanel(){
   const j=data['joint-cost'];
   return `<section class="card inset wide" id="joint-study">
-    <div class="line"><h2>How much is left for the missing parts?</h2>${source('joint-cost.md','Sources')}</div>
+    <div class="line"><h2>What would the whole project cost?</h2>${source('joint-cost.md','Sources')}</div>
+    <p><strong>Prefer ${money(c.target)} or less.</strong> Consider up to about ${money(data['budget-preferences'].stretchTotal)} only for clear benefits. Both figures include ${money(c.paid)} already spent. The full cost is unknown.</p>
     <p>Two robot actuators and one battery cost <strong>${money(j.pairUsd+j.packUsd)}</strong> at listed prices. Neither the drive nor the battery has been verified for this use.</p>
     <label for="joint-price">Rope price for the same 50 m inventory</label>
     <select id="joint-price"><option value="regular">200 ft · regular</option><option value="sale">200 ft · sale</option><option value="twoShort">2 × 150 ft · earlier</option></select>
@@ -2139,13 +2148,19 @@ function jointPanel(){
 }
 function fitBudget(key){
   const rows=data['fit-budget'].rows.filter(r=>r.rope===key&&r.family==='EXPERT');
-  const two=rows.find(r=>r.count===2);
+  const stretch=money(data['budget-preferences'].stretchTotal);
   return `<div class="system-screen" id="fit-budget">
     <h3>What if we need more sizes?</h3>
     <p>The EXPERT harnesses share one drive pair and battery. Prices exclude brakes. “Outside” counts how many of the 5,428 measured heights fall outside all sizes in that row.</p>
     <table><thead><tr><th>Sizes</th><th>Outside</th><th>New</th><th>With paid</th></tr></thead>
     <tbody>${rows.map(r=>`<tr><th scope="row">${r.count}</th><td>${r.outside.toLocaleString('en-US')}</td><td>${money(r.listedNewUsd)}</td><td>${money(r.listedWithPaidUsd)}</td></tr>`).join('')}</tbody></table>
-    <p>With two sizes and the holding brakes above, we are <strong>${money(-two.beforeDriveWithHoldingUsd)} over</strong> the historical comparison even if we remove the new drives from the price. This includes past spending. Fit remains unverified.</p>
+    <h3>Including the holding pair and past spending</h3>
+    <table id="stretch-costs"><thead><tr><th>Sizes</th><th>Subtotal</th><th>vs ${money(c.target)}</th><th>To ${stretch}</th></tr></thead>
+    <tbody>${rows.map(r=>{
+      const gap=budgetPosition(r.withHoldingPaidUsd);
+      return `<tr><th scope="row">${r.count}</th><td>${money(r.withHoldingPaidUsd)}</td><td>${gap.preferred}</td><td>${gap.stretch}</td></tr>`;
+    }).join('')}</tbody></table>
+    <p>Any room left must cover all unpriced work. The extra sizes reduce height exclusions. Fit under load and stopping remain unverified.</p>
     ${source('fit-budget.md','See both harness families and assumptions')}
   </div>`;
 }
@@ -2155,12 +2170,12 @@ function jointResult(key){
   return `<div class="line fine"><span>Rope included below</span><b>${money(r.ropeUsd)}</b></div>
     <div class="line fine"><span>Listed new costs</span><b>${money(r.newUsd)}</b></div>
     <div class="line fine"><span>Including ${money(j.paidUsd)} paid</span><b>${money(r.withPaidUsd)}</b></div>
-    <p><strong>${money(Math.abs(r.roomUsd))} ${r.roomUsd<0?'over':'left against'} the historical ${money(c.target)} comparison.</strong> Counts one example harness and two limiter allowances. Partial weight above ${j.partialOverKg.toFixed(2)} kg.</p>
+    <p><strong>${budgetPosition(r.withPaidUsd).preferred} the preferred total. ${budgetPosition(r.withPaidUsd).stretch} to the stretch figure.</strong> Counts one example harness and two limiter allowances. Partial weight above ${j.partialOverKg.toFixed(2)} kg.</p>
     <h3>What if we add two holding brakes?</h3>
     <div class="line fine"><span>Pair at listed prices</span><b>+${money(price.pairUsd)}</b></div>
     <div class="line fine"><span>Revised new costs</span><b>${money(price.newUsd)}</b></div>
     <div class="line fine"><span>Including prior spending</span><b>${money(price.withPaidUsd)}</b></div>
-    <p><strong>${money(-price.roomUsd)} over.</strong> This adds ${hold.pairKg} kg. The price covers a static rating only. A separate example with a moving load rating adds ${examples.serviceExample.pairKg} kg instead. Its price is unknown.</p>
+    <p><strong>${budgetPosition(price.withPaidUsd).preferred} the preferred total. ${budgetPosition(price.withPaidUsd).stretch} to the stretch figure.</strong> This adds ${hold.pairKg} kg. The price covers a static rating only. A separate example with a moving load rating adds ${examples.serviceExample.pairKg} kg instead. Its price is unknown.</p>
     ${fitBudget(key)}`;
 }
 function budget(){
@@ -2173,7 +2188,7 @@ function budget(){
    <div class="line fine"><span>Already paid plus listed items</span><b>${money(c.paid+o.subtotal)}</b></div>
    <div class="line fine"><span>Gap to old target before missing costs</span><b>${money(c.headroom-o.subtotal)}</b></div>
    ${o.items.map(x=>`<div class="line fine">${link(x.source,x.name)}<b>${x.qty} × ${x.unit.toLocaleString('en-GB',{style:'currency',currency:o.currency})}</b></div>`).join('')}</details>`).join('')}
-   </section><aside class="card">${spend()}<div class="inset"><h3>${money(c.headroom)} left after recorded purchases</h3><p>This excludes unrecorded costs. The apparent $98 advantage of controller reuse could disappear with extra interface or testing costs.</p></div></aside>
+   </section><aside class="card">${spend()}<div class="inset"><h3>${money(c.headroom)} to the preferred total after recorded purchases</h3><p>This excludes unrecorded costs. The apparent $98 advantage of controller reuse could disappear with extra interface or testing costs.</p></div></aside>
    <section class="card inset"><div class="line"><h2>What makes up ${bridge.totalKg.toFixed(3)} kg?</h2>${source('mass-bridge.md','Mass audit')}</div>
    <p>The ${bridge.rows} archived entries exceed the 40 kg trial by ${bridge.gapTo40Kg.toFixed(3)} kg. Setting aside four entries for the earlier stage still leaves ${scope.retainedKg.toFixed(3)} kg. The amount actually carried and the cost of fixed supports remain unknown. ${source('climb-scope.md','Climb-only comparison')}</p>
    ${bridge.basis.map(r=>`<div class="line fine"><span>${esc(r.name)}</span><b>${r.kg.toFixed(3)} kg</b></div>`).join('')}</section>
