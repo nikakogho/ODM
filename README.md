@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Both equipment layouts went from 292 affected drawings to zero across two recorded climbs](docs/nine-regression.md).** Moving the boxes 10 mm back introduced no new crossings in 102,538 previously clear drawings. Next, compare the layouts with their mass in those positions. The replay cannot establish physical fit or loaded balance.
+**[Neither all-rear layout balanced as the feet unloaded](docs/nine-balance.md).** All nine centred controls balanced. With 19.3 kg behind the torso, both layouts missed equilibrium at every tested wearer mass and height. Next, compare ways of distributing that same mass around the wearer.
+
+[Both layouts cleared the recorded motion screen](docs/nine-regression.md) after a 10 mm rear shift. The 292 prior crossings disappeared and none appeared in the 102,538 other drawings. The replay checks geometry separately from balance.
 
 [Replaying the earlier conflicts](docs/nine-recheck.md) recovered the original box and surface results for all 292 affected drawings.
 

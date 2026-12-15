@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${nineBalance()}
       ${boxShift()}
       ${secondRecording()}
       ${chestTurn()}
@@ -2480,6 +2481,31 @@ function nineDrawings(){
     </div>`;
   }
   return {card,palette};
+}
+function nineBalance(){
+  const rows=data['nine-balance'];
+  if(!rows)return '';
+  return `<details id="nine-balance" class="source-list">
+    <summary>Why did both layouts fail the balance check?</summary>
+    <p>The earlier simulation kept the weight centred. Here the nine boxes weigh 19.3 kg and sit behind the torso. We checked the moment the feet stop carrying weight while still touching the floor.</p>
+    <div class="stock-check">
+      <h3>Excess distance behind the wearer</h3>
+      <p>Each range covers three body shapes. It shows how far the boxes’ combined centre of mass sits beyond the last balanced position we found at that height.</p>
+      <table aria-label="Excess rear offset of the nine boxes in millimetres">
+        <thead><tr><th scope="col">Wearer</th><th scope="col">Flat</th><th scope="col">Stack</th></tr></thead>
+        <tbody>${[60,90,120].map(kg=>{
+          const cases=rows.filter(r=>r.kg===kg);
+          const cell=key=>{
+            const gaps=cases.map(r=>r[key]);
+            return `<td>${Math.round(Math.min(...gaps))}–${Math.round(Math.max(...gaps))} mm</td>`;
+          };
+          return `<tr><th scope="row">${kg} kg</th>${cell('flat')}${cell('stack')}</tr>`;
+        }).join('')}</tbody>
+      </table>
+    </div>
+    <p>Both layouts still missed balance when we let one wall contact lose all its load. We need to compare ways of distributing the weight around the wearer. This test covers one static transition.</p>
+    ${source('nine-balance.md','View the balance calculations')}
+  </details>`;
 }
 function boxShift(){
   const rows=data['nine-shift'];

@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Neither layout crossed the body or harness in the replay.",
-  "brief": "Moving the boxes 10 mm back cleared all 292 affected drawings and added no new crossings. Flat sticks out less. Stack is narrower. Next, compare how their weight affects balance. Loaded fit remains untested.",
+  "focus": "Both layouts put too much weight behind the wearer.",
+  "brief": "The boxes cleared the harness, but neither layout balanced in simulation when the feet stopped carrying weight. We will compare ways to spread the same equipment around the torso.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 428,
+      "title": "Which equipment groups need to move to recover balance?",
+      "owner": 1,
+      "state": "Next",
+      "source": "nine-balance.md",
+      "ask": "",
+      "finding": "Both rear arrangements missed the sampled balance range by much more than 10 mm. The drawings still leave the frame, rollers, line and harness without a demonstrated placement.",
+      "next": "Recover the centred and rear controls. Compare matched left and right groups at side and front positions with the same mass and standing settings. Check the signed balance range for 60, 90 and 120 kg across three heights. Preserve failures and separate sensitivity to the unplaced mass. Stop at a shortlist or no admissible grouping. Check body, harness, wall and arm crossings before preferring a layout."
+    },
+    {
       "id": 427,
       "title": "Does either layout put too much weight behind the wearer?",
       "owner": 1,
-      "state": "Next",
-      "source": "nine-regression.md",
+      "state": "Done",
+      "source": "nine-balance.md",
       "ask": "",
-      "finding": "The earlier balance checks used a different inventory or centred weight. The nine boxes now have distinct positions, with the same 10 mm rear shift. Frame, rollers, line and harness still need space.",
-      "next": "Recover the centred 30 kg control with the current upper and lower split. Match the torso and hip coordinates, then compare Flat and Stack at the same standing settings and wearer masses. Show the effect of unplaced weight separately. Keep the heavier estimate outside the 30 kg comparison where it exceeds the allowance. Stop at a failed control, unresolved coordinate mismatch or paired balance result."
+      "finding": "All nine centred controls balanced. Neither all-rear layout balanced at the sampled transition to zero floor force. The 19.30 kg box centres were 138 to 192 mm farther back than the rearmost sampled solutions. Relaxing the wall load split and shifting the remaining upper mass forward still left a moment imbalance.",
+      "next": "Retain the rear layouts as controls. Compare mass distributions that move substantial groups around the torso before spending time on more rear-only geometry."
     },
     {
       "id": 426,
@@ -4294,6 +4304,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 427,
+      "text": "Tested the nine boxes at their actual drawing positions. Neither rear layout balanced as the feet unloaded in 18 static comparisons. Recovered all nine centred controls and checked the limits against the body equations. Redirected the design comparison to mass distribution."
+    },
     {
       "date": "2026-12-15",
       "id": 426,
