@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The lower support blocks the same reaches in all nine layouts.",
-  "brief": "Using both wrist markers and the recorded hand direction, 391 positions on the second climb hit the lower support in every layout. The earlier drawing showed none there. Next, locate where the hands and arms hit the support.",
+  "focus": "Rerouting the supports reduced the worst count from 403 to 130.",
+  "brief": "We tested 60 paths on two recorded climbs. The best one adds about 50 g in the model. It still blocks some reaches, so the next test will change the upper and lower supports separately.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,54 @@
   ],
   "tasks": [
     {
+      "id": 469,
+      "title": "Can separate changes to each support clear more reaches?",
+      "owner": 1,
+      "state": "Next",
+      "source": "nine-bends.md",
+      "ask": "",
+      "finding": "The longer path left 78 lower conflicts and one wall crossing on the second climb with both hand changes. The earlier hand drawing still shows upper conflicts.",
+      "next": "Compare moving the upper connection with a second bend on the lower support. Hold the sample fixed. Stop at a reproducible reduction after balance and mass checks, or identify the obstruction that prevents one."
+    },
+    {
+      "id": 468,
+      "title": "Does a little more frame length help?",
+      "owner": 1,
+      "state": "Done",
+      "source": "nine-bends.md",
+      "ask": "",
+      "finding": "Adding about 50 g in the model reduced the worst combined count to 130 after recalculating balance. Both hand changes together left 79 conflicts including one new wall crossing.",
+      "next": "Use this route as the comparison. At most 0.27 kg remains unassigned within the equipment estimate."
+    },
+    {
+      "id": 467,
+      "title": "Can the shorter path keep the improvement after rebalancing?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-bends.md",
+      "ask": "",
+      "finding": "The shorter path reduced the worst combined count from 403 to 182. With both hand changes it worsened the first climb from 10 to 44 conflicts.",
+      "next": "Compare against the best result without the length restriction."
+    },
+    {
+      "id": 466,
+      "title": "Which bend works best across four hand reconstructions?",
+      "owner": 1,
+      "state": "Done",
+      "source": "nine-bends.md",
+      "ask": "",
+      "finding": "Compared 60 paths at the earlier near-wall stance. Two candidates led with and without a length restriction.",
+      "next": "Recalculate frame mass, centre and stance before using those counts."
+    },
+    {
       "id": 465,
       "title": "Where do the hands and arms hit the lower supports?",
       "owner": 1,
-      "state": "Next",
-      "source": "nine-grip.md",
+      "state": "Done",
+      "source": "nine-bends.md",
       "ask": "",
-      "finding": "The same 391 model positions hit the lower supports across all nine upper connections with both changes on the second climb.",
-      "next": "Locate crossings on each lower segment. Check fixed endpoints, bends and wall projections against the arm meshes. Compare both climbs and all four reconstructions. Stop when it is clear which part must change."
+      "finding": "The lower supports crossed arms between the ends. In the 391 shared positions the long span crossed hands or thumbs roughly 44% to 70% of the way from the bend. Two positions involved the first span.",
+      "next": "Keep both wall endpoint conventions when comparing altered paths."
     },
     {
       "id": 464,
@@ -4674,6 +4714,26 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 468,
+      "text": "Adding about 50 g in the model reduced the worst combined count to 130 after recalculating balance. Both hand changes together left 79 conflicts including one new wall crossing."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 467,
+      "text": "The shorter path reduced the worst combined count from 403 to 182. With both hand changes it worsened the first climb from 10 to 44 conflicts."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 466,
+      "text": "Compared 60 paths at the earlier near-wall stance. Two candidates led with and without a length restriction."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 465,
+      "text": "The lower supports crossed arms between the ends. In the 391 shared positions the long span crossed hands or thumbs roughly 44% to 70% of the way from the bend. Two positions involved the first span."
+    },
     {
       "date": "2026-12-15",
       "id": 464,

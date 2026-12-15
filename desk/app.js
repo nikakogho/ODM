@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${bendsReplay()}
       ${gripReplay()}
       ${elbowReplay()}
       ${biasReplay()}
@@ -2504,6 +2505,31 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function bendsReplay(){
+  const d=data['nine-bends'];
+  if(!d)return '';
+  const labels=['Earlier path','Shorter path','Longer path'];
+  const worst=d.totals.map(x=>Math.max(...x)),peak=Math.max(...worst);
+  const rows=worst.map((n,i)=>{
+    const y=4+33*i;
+    return `<text x="1" y="${y+15}">${labels[i]}</text>
+      <rect x="113" y="${y}" width="173" height="19" rx="2" fill="#dce8ed"/>
+      <rect x="113" y="${y}" width="${173*n/peak}" height="19" rx="2" fill="${i===2?'#11645a':'#486a83'}"/>
+      <text x="330" y="${y+15}" text-anchor="end">${n}</text>`;
+  }).join('');
+  return `<details id="nine-bends" class="source-list">
+    <summary>What changed when the lower supports moved?</summary>
+    <p>The hands and arms crossed the spans between the ends. We compared ${d.options} paths, then recalculated balance for two alternatives.</p>
+    <figure class="twist-chart">
+      <figcaption>Blocked positions across two climbs · worst of four ways to draw the hands</figcaption>
+      <svg viewBox="0 0 332 100" role="img" aria-label="${labels.map((s,i)=>s+' '+worst[i]).join('. ')}">${rows}</svg>
+    </figure>
+    <p>Lower is better. With both wrist markers and the recorded hand direction, the longer path left ${d.both[1][0]} conflicts on the first climb and ${d.both[1][1]} on the second, including one wall crossing.</p>
+    <p>The longer option adds about 50 g in the model. Neither option clears both recordings.</p>
+    ${source('nine-bends.md','See the comparisons and remaining conflicts')}
+  </details>`;
+}
+
 function gripReplay(){
   const d=data['nine-grip'];
   if(!d)return '';
@@ -2524,7 +2550,7 @@ function gripReplay(){
       <svg viewBox="0 0 332 126" role="img" aria-label="${labels.map((s,i)=>s+' '+d.lower[i]).join('. ')}">${rows}</svg>
     </figure>
     <p>The earlier elbow result also depended on the wrist estimate. With both changes, ${d.clear} of ${d.old} previously blocked positions had a clear pose. One crossed the wall and one remained unresolved.</p>
-    <p>These drawings cannot confirm the actual grip. The next comparison looks at the lower support itself.</p>
+    <p>These drawings cannot confirm the actual grip. The lower support comparison follows up on these crossings.</p>
     ${source('nine-grip.md','Compare both climbs and the missing observations')}
   </details>`;
 }

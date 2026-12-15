@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The lower supports blocked the same 391 positions across all nine layouts](docs/nine-grip.md)** on the second climb when using the wrist midpoint and recorded hand direction. Next, locate the crossings along each support.
+**[Rerouting the supports reduced the worst count from 403 to 130](docs/nine-bends.md)** across four ways of drawing the hands. The longer route adds about 50 g to the model. Next, compare separate changes to the two supports.
+
+[The earlier lower supports blocked the same 391 positions across all nine layouts](docs/nine-grip.md) on the second climb when using the wrist midpoint and recorded hand direction.
 
 [Moving the elbows alone left most conflicts in place](docs/nine-elbow.md). This result depends on how the wrist is drawn.
 
