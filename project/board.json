@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Stacking the boxes still blocked the arms.",
-  "brief": "The short virtual body left less than 104 mm between the two brake centres along the middle of the torso. They need 150 mm. Next, check whether moving them sideways leaves enough room.",
+  "focus": "The brakes and battery cannot all fit up front.",
+  "brief": "On the short virtual body, even sliding the three pieces in every direction within the current drawing left too little room. Next, test whether moving the brake weight down to the pelvis could preserve balance.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 435,
+      "title": "Could the wearer balance with more of the weight near the pelvis?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-stagger.md",
+      "ask": "",
+      "finding": "The front group cannot stay together inside its current space. Moving the brake pair changes how much weight each half of the model carries.",
+      "next": "Reproduce the original nine static cases. Move the lighter 7 kg brake pair from upper to lower equipment in the model, retain the 30 kg total, battery forward and six rear positions. Bound the lower mass position needed across the nine cases and vary the remaining 3.69 kg position. Keep the heavier estimate separate. Stop at a failed control, impossible position or a region worth checking against the pelvis and thighs. Leave transmission and installation open."
+    },
+    {
       "id": 434,
       "title": "Is there room for two brakes if we move them sideways?",
       "owner": 1,
-      "state": "Next",
-      "source": "nine-column.md",
+      "state": "Done",
+      "source": "nine-stagger.md",
       "ask": "",
-      "finding": "Both the original side-by-side and the centred stacks failed. Staggered heights with sideways offsets remain untested.",
-      "next": "Within the same width, height and depth limits, bound possible centre separation using arm and waist surfaces. Keep waist estimates separate and recover the centreline control. Stop at a geometric exclusion, a pair for direct replay or a clear limit of the bound. If excluded, reconsider the equipment assumptions."
+      "finding": "Sideways movement left the brake pair alone unresolved. Adding the battery ruled out every fixed placement in this drawing on the short shape. Both battery orientations failed on each mesh and waist estimate across 3,021 recorded moments and 17 reference poses.",
+      "next": "Stop repositioning this trio inside the same space. Test a different distribution of the same mass."
     },
     {
       "id": 433,
@@ -4364,6 +4374,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 434,
+      "text": "Checked sideways offsets across the full front drawing and recovered the midline control four times. The brake pair alone remains unresolved. All eight checks ruled out fitting the pair and battery together on the short shape. Shifted the next test to lower-body balance."
+    },
     {
       "date": "2026-12-15",
       "id": 433,

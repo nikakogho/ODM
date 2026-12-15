@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${staggerReplay()}
       ${columnReplay()}
       ${splitReplay()}
       ${frontRear()}
@@ -2484,6 +2485,17 @@ function nineDrawings(){
     </div>`;
   }
   return {card,palette};
+}
+function staggerReplay(){
+  const d=data['nine-stagger'];
+  if(!d?.excluded)return '';
+  return `<details id="nine-stagger" class="source-list">
+    <summary>Could the brakes and battery fit side by side?</summary>
+    <p>We gave all three pieces freedom to slide sideways, up, down and as much as 30 mm forward. Each setting had to stay fixed through ${d.moments.toLocaleString('en-US')} moments from two climbs on the short virtual body.</p>
+    <p>All ${d.checks} checks ruled out fitting the three together, even with no gaps. This covers both battery orientations, two estimates of waist position and two levels of body detail.</p>
+    <p>The brakes alone might still fit. The next test asks whether the wearer could balance with their weight lower down.</p>
+    ${source('nine-stagger.md','See how the available space was checked')}
+  </details>`;
 }
 function columnReplay(){
   const d=data['nine-column'],h=data['nine-height'];
