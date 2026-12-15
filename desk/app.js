@@ -1683,6 +1683,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#rig-view">Explore earlier harnesses ${icon('arrow')}</a><a class="link" href="#motion">Play the climb ${icon('arrow')}</a><a class="link" href="#budget">Compare costs ${icon('arrow')}</a></div>
+      ${rowMotion()}
       ${combinedFit()}
       <details class="source-list study-library"><summary>Browse earlier simulations and design comparisons</summary>
       <details class="source-list"><summary>Pack fit and standing balance</summary>
@@ -2566,6 +2567,23 @@ function heelComparison(kg,shape,pack='nine-load'){
     </div>
     <p>The ${shape} ${kg} kg model reached full line support in <strong>${complete} of 3</strong> static checks. These checks do not test a moving climb.</p>
     ${flatStop?`<p>The flat-foot failures occurred before the lines took any load. The simulated climb starts with tension already on the lines. The separate ${source('nine-stance.md','balance check under tension')} leaves the transition into that stance untested.</p>`:''}`;
+}
+function rowMotion(){
+  const d=data['nine-row-motion'];
+  if(!d)return '';
+  return `<details id="nine-row-motion" class="source-list">
+    <summary>Does the frame hit the pack during the climb?</summary>
+    <p>Both layouts stayed clear on one short 60 kg model carrying 30.51 kg. We measured from the centre of the frame tubes and subtracted their ${d.radius} mm radius. The gap excludes padding and flex.</p>
+    <div class="comparison-card"><table>
+      <thead><tr><th>Layout</th><th>Gap left</th><th>Off floor</th><th>Lowest support</th></tr></thead>
+      <tbody>${d.rows.map(r=>`<tr><th scope="row">${r.case==='control'?'Old':'New'}<br>${(r.dt*1000).toFixed(2)} ms</th>
+        <td>${(Math.floor((r.gap-d.radius)*10)/10).toFixed(1)} mm</td>
+        <td>${r.free==null?'Unknown':r.free+' ms'}</td>
+        <td>${r.stop?'Stopped':r.low.toFixed(1)+'%'}</td></tr>`).join('')}</tbody>
+    </table></div>
+    <p>We ran each layout twice at different time steps. Off floor counts the time the feet lost contact after landing. Support compares the last second with the starting foot load. Both layouts use the earlier simulated drive.</p>
+    ${source('nine-row-motion.md','See the return and its limits')}
+  </details>`;
 }
 function combinedFit(){
   const d=data['nine-bands-together'];

@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "112 of 128 virtual bodies cleared three checks.",
-  "brief": "With 30.51 kg of gear and each body’s survey weight, 55 of the first 64 and 57 of the next 64 cleared the equipment, harness and standing tests. The heavier estimate still costs eight starts when every body weighs 60 kg. Loaded movement remains untested for this layout.",
+  "focus": "The pack cleared the frame during a half-metre climb.",
+  "brief": "One short 60 kg model carried 30.51 kg. The new layout left over 22 mm between the frame and pack, but the feet briefly lost contact twice after landing. We are checking the same shape at 120 kg. The simulated drive still differs from the priced one.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,44 @@
   ],
   "tasks": [
     {
+      "id": 515,
+      "title": "Does the short 120 kg model have a valid starting and return pose?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-row-motion.md",
+      "ask": "",
+      "finding": "The 60 kg result cannot establish a return at the upper weight.",
+      "next": "Rebuild the mass split and inertia. Check both static directions before trusting a powered return."
+    },
+    {
+      "id": 514,
+      "title": "Can one layout borrow the other return length?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-row-motion.md",
+      "ask": "",
+      "finding": "A 0.217 mm difference left the old model off the floor in both runs. The revised one returned with almost no interruption but nearly double the initial landing impulse.",
+      "next": "Keep individual references as controls. Compare both ends of the wearer mass range."
+    },
+    {
+      "id": 513,
+      "title": "Did the frame hit the pack between the endpoints?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-row-motion.md",
+      "ask": "",
+      "finding": "After subtracting the 10 mm frame radius, the old layout left at least 20.93 mm and the revised one 22.67 mm. This covers rigid geometry on one model.",
+      "next": "Keep the revised layout for the heavier comparison."
+    },
+    {
       "id": 512,
       "owner": 2,
       "title": "Can the revised pack stay clear through a full simulated climb and return?",
-      "source": "nine-system-gaps.md",
+      "source": "nine-row-motion.md",
       "ask": "",
-      "state": "Next",
-      "finding": "The old motion replay and the new layout use different mass centres. The priced hardware also differs from the replay.",
-      "next": "Start with the short 60 kg model and the simpler 10 mm placement. Compare an unchanged motion reference and the revised centres at both time steps. Retain all stops, foot contact losses and minimum frame gaps. Keep the drive mismatch explicit."
+      "state": "Done",
+      "finding": "Both 24-second runs finished at each layout. Minimum foot support during the last second rose from 88% to 97% of starting load. Landing peaks depended on time step.",
+      "next": "Keep the two interruptions visible. Check the frame throughout motion."
     },
     {
       "id": 511,
@@ -5144,6 +5174,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 514,
+      "text": "Swapping the absolute return lengths stopped both original runs. The revised runs finished with nearly twice the initial landing impulse."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 513,
+      "text": "The revised frame retained at least 22.67 mm beyond the comparison radius throughout the recorded pitch range."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 512,
+      "text": "Both layouts finished at both time steps on the short 60 kg model. Neither kept uninterrupted contact."
+    },
     {
       "date": "2026-12-15",
       "id": 511,
