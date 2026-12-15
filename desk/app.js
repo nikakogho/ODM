@@ -2167,6 +2167,23 @@ function fitBudget(rows){
     ${source('fit-budget.md','See the earlier cost assumptions')}
   </div>`;
 }
+function stopRoom(key){
+  const study=data['stop-room'];
+  const [lighter,heavier]=study.examples;
+  const stock=data['technic-budget'].rows.find(r=>r.rope===key&&r.count===3);
+  const summary=example=>example.costs.find(r=>r.rope===key&&r.count===3);
+  const gap=budgetPosition(summary(lighter).totalUsd);
+  const mass=example=>[example.weights.catalogue,example.weights.listing].map(x=>x.partialKg.toFixed(2)).join(' or ');
+  return `<div class="system-screen" id="stop-room">
+    <h3>Three TECHNIC sizes with service brakes</h3>
+    <p>We have ${money(data['budget-preferences'].stretchTotal-stock.listedWithPaidUsd)} and ${study.baseRoomKg.toFixed(2)} kg left for brakes and every other gap in the 30 kg example. Each row replaces the holding pair.</p>
+    <table><thead><tr><th>Pair</th><th>New</th><th>With paid</th></tr></thead>
+    <tbody>${study.examples.map(x=>`<tr><th scope="row">${esc(x.name.split('-').pop())}</th><td>${money(summary(x).newUsd)}</td><td>${money(summary(x).totalUsd)}</td></tr>`).join('')}</tbody></table>
+    <p><strong>The 12N example is ${gap.preferred} the preferred total.</strong> Compared with about ${money(data['budget-preferences'].stretchTotal)}, that’s ${gap.stretch}. Prices are for businesses and exclude shipping.</p>
+    <p>The manufacturer and seller list different weights. With one M/L worn, partial gear comes to <strong>${mass(lighter)} kg</strong> for 12N and ${mass(heavier)} kg for 14N. Neither stop has been verified.</p>
+    ${source('stop-room.md','Check the weight and price differences')}
+  </div>`;
+}
 function jointResult(key,family='TECHNIC'){
   const j=data['joint-cost'],price=data['stop-cost'].options.staticExample.prices[key];
   const examples=data['stop-cost'].options,hold=examples.staticExample;
@@ -2176,6 +2193,7 @@ function jointResult(key,family='TECHNIC'){
   const [r]=rows,kg=j.partialOverKg+(r.wornGrams['M/L']-expert[0].wornGrams['M/L'])/1000;
   const difference=expert[1].withHoldingPaidUsd-tech[2].withHoldingPaidUsd;
   return `<p><strong>Three TECHNIC sizes cost ${money(difference)} less than two EXPERT sizes.</strong> They exclude 11 surveyed heights instead of 403. Actual fit is unknown.</p>
+    ${family==='TECHNIC'?stopRoom(key):''}
     <h3>One ${esc(family)} M/L harness</h3>
     <div class="line fine"><span>Rope included below</span><b>${money(j.rows[key].ropeUsd)}</b></div>
     <div class="line fine"><span>Listed new costs</span><b>${money(r.listedNewUsd)}</b></div>

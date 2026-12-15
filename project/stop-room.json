@@ -1,0 +1,278 @@
+{
+  "sources": {
+    "project/stop-room-inputs.json": "0604dc9ed07442d31585833a3c5521f922e888f94e0dd9aa602ee53b221596ad",
+    "project/technic-budget.json": "d9076ca30c01601bf4599c6608be3c90498465c7dcc8e4bd4f78e233f48e13c8",
+    "project/fit-budget.json": "71f8c149062c4e6d927f2d64b1f203cbdaa2b0b762e1cfd6ef5063d88e2383f9",
+    "project/joint-inputs.json": "71ff0dbf8db2d25855f6e2dc34d463ab554d60bb521eaa3e708f4d389362a6eb",
+    "project/joint-cost.json": "87f41d71488cf88bc79ae4bbe459e499a36be96a5f2ee8373db7f6315212811f",
+    "project/basket-limits.json": "32b364f5e64fcaada1390d74cfb10b45f884edcb3bde21aa17358212411d4216",
+    "project/line-inventory.json": "172f4e7af153af35a020d8f8149f30ca2fcc735e809e8e89050936dddbc8f757",
+    "project/stop-cost.json": "52c44b7a85e56341cb3b770a00ca745a507560550eeeefeb435ccdc22b0a4a2f",
+    "project/budget-preferences.json": "b1702353e4d3f1bd3166a5646547a0ae2a36b8f2ff79b9667c1d1b3f3ba087d2",
+    "scripts/stop_room.py": "010e366c5de80768a71a871d191f6fae35834d008e26996d67b8e7902891eeb6"
+  },
+  "checked": "2026-12-15",
+  "fx": {
+    "date": "2026-12-14",
+    "usdPerEur": "1.0754",
+    "cnyPerEur": "7.1966",
+    "source": "https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261214.pdf"
+  },
+  "paidUsd": 416.29,
+  "trialKg": 30,
+  "carriedKg": {
+    "drivePair": 2.84,
+    "power": 2.5,
+    "electronics": 2.0,
+    "support": 3.45934,
+    "line": 4.1,
+    "limiterPair": 4.96,
+    "harness": 1.725
+  },
+  "baseKg": 21.58434,
+  "lowerKg": 6.625,
+  "upperKg": 14.95934,
+  "lowerRoomKg": 0.385,
+  "baseRoomKg": 8.41566,
+  "baseOverKg": 20.40511711,
+  "windows": [
+    {
+      "dt": 0.00025,
+      "side": "left",
+      "startS": 0.28500000000000003,
+      "workJ": 11.10757968331906,
+      "angleRad": 0.21464520005692092
+    },
+    {
+      "dt": 0.00025,
+      "side": "right",
+      "startS": 0.28500000000000003,
+      "workJ": 11.1075796833177,
+      "angleRad": 0.2146452000568955
+    },
+    {
+      "dt": 0.000125,
+      "side": "left",
+      "startS": 0.28500000000000003,
+      "workJ": 11.093503990194732,
+      "angleRad": 0.21437758888777353
+    },
+    {
+      "dt": 0.000125,
+      "side": "right",
+      "startS": 0.28500000000000003,
+      "workJ": 11.093503990192168,
+      "angleRad": 0.21437758888772568
+    }
+  ],
+  "examples": [
+    {
+      "name": "BFK458-12N",
+      "serviceNm": 32,
+      "pairUsd": 872.77,
+      "gapsJ": [
+        4.23893328149759,
+        4.238933281497045,
+        4.233421145785979,
+        4.233421145784947
+      ],
+      "weights": {
+        "catalogue": {
+          "pairKg": 7.0,
+          "partialKg": 28.58434,
+          "partialOverKg": 27.40511711,
+          "roomKg": 1.41566,
+          "upperRoomKg": 1.03066
+        },
+        "listing": {
+          "pairKg": 12,
+          "partialKg": 33.58434,
+          "partialOverKg": 32.40511711,
+          "roomKg": -3.58434,
+          "upperRoomKg": -3.96934
+        }
+      },
+      "costs": [
+        {
+          "rope": "twoShort",
+          "count": 1,
+          "newUsd": 2388.99,
+          "totalUsd": 2805.28,
+          "preferredRoomUsd": -805.28,
+          "stretchRoomUsd": 194.72
+        },
+        {
+          "rope": "twoShort",
+          "count": 2,
+          "newUsd": 2563.98,
+          "totalUsd": 2980.27,
+          "preferredRoomUsd": -980.27,
+          "stretchRoomUsd": 19.73
+        },
+        {
+          "rope": "twoShort",
+          "count": 3,
+          "newUsd": 2738.97,
+          "totalUsd": 3155.26,
+          "preferredRoomUsd": -1155.26,
+          "stretchRoomUsd": -155.26
+        },
+        {
+          "rope": "regular",
+          "count": 1,
+          "newUsd": 2244.04,
+          "totalUsd": 2660.33,
+          "preferredRoomUsd": -660.33,
+          "stretchRoomUsd": 339.67
+        },
+        {
+          "rope": "regular",
+          "count": 2,
+          "newUsd": 2419.03,
+          "totalUsd": 2835.32,
+          "preferredRoomUsd": -835.32,
+          "stretchRoomUsd": 164.68
+        },
+        {
+          "rope": "regular",
+          "count": 3,
+          "newUsd": 2594.02,
+          "totalUsd": 3010.31,
+          "preferredRoomUsd": -1010.31,
+          "stretchRoomUsd": -10.31
+        },
+        {
+          "rope": "sale",
+          "count": 1,
+          "newUsd": 2189.05,
+          "totalUsd": 2605.34,
+          "preferredRoomUsd": -605.34,
+          "stretchRoomUsd": 394.66
+        },
+        {
+          "rope": "sale",
+          "count": 2,
+          "newUsd": 2364.04,
+          "totalUsd": 2780.33,
+          "preferredRoomUsd": -780.33,
+          "stretchRoomUsd": 219.67
+        },
+        {
+          "rope": "sale",
+          "count": 3,
+          "newUsd": 2539.03,
+          "totalUsd": 2955.32,
+          "preferredRoomUsd": -955.32,
+          "stretchRoomUsd": 44.68
+        }
+      ]
+    },
+    {
+      "name": "BFK458-14N",
+      "serviceNm": 60,
+      "pairUsd": 1304.83,
+      "gapsJ": [
+        -1.7711323200961964,
+        -1.7711323200960294,
+        -1.7691513430716803,
+        -1.769151343071373
+      ],
+      "weights": {
+        "catalogue": {
+          "pairKg": 10.4,
+          "partialKg": 31.98434,
+          "partialOverKg": 30.80511711,
+          "roomKg": -1.98434,
+          "upperRoomKg": -2.36934
+        },
+        "listing": {
+          "pairKg": 14,
+          "partialKg": 35.58434,
+          "partialOverKg": 34.40511711,
+          "roomKg": -5.58434,
+          "upperRoomKg": -5.96934
+        }
+      },
+      "costs": [
+        {
+          "rope": "twoShort",
+          "count": 1,
+          "newUsd": 2821.05,
+          "totalUsd": 3237.34,
+          "preferredRoomUsd": -1237.34,
+          "stretchRoomUsd": -237.34
+        },
+        {
+          "rope": "twoShort",
+          "count": 2,
+          "newUsd": 2996.04,
+          "totalUsd": 3412.33,
+          "preferredRoomUsd": -1412.33,
+          "stretchRoomUsd": -412.33
+        },
+        {
+          "rope": "twoShort",
+          "count": 3,
+          "newUsd": 3171.03,
+          "totalUsd": 3587.32,
+          "preferredRoomUsd": -1587.32,
+          "stretchRoomUsd": -587.32
+        },
+        {
+          "rope": "regular",
+          "count": 1,
+          "newUsd": 2676.1,
+          "totalUsd": 3092.39,
+          "preferredRoomUsd": -1092.39,
+          "stretchRoomUsd": -92.39
+        },
+        {
+          "rope": "regular",
+          "count": 2,
+          "newUsd": 2851.09,
+          "totalUsd": 3267.38,
+          "preferredRoomUsd": -1267.38,
+          "stretchRoomUsd": -267.38
+        },
+        {
+          "rope": "regular",
+          "count": 3,
+          "newUsd": 3026.08,
+          "totalUsd": 3442.37,
+          "preferredRoomUsd": -1442.37,
+          "stretchRoomUsd": -442.37
+        },
+        {
+          "rope": "sale",
+          "count": 1,
+          "newUsd": 2621.11,
+          "totalUsd": 3037.4,
+          "preferredRoomUsd": -1037.4,
+          "stretchRoomUsd": -37.4
+        },
+        {
+          "rope": "sale",
+          "count": 2,
+          "newUsd": 2796.1,
+          "totalUsd": 3212.39,
+          "preferredRoomUsd": -1212.39,
+          "stretchRoomUsd": -212.39
+        },
+        {
+          "rope": "sale",
+          "count": 3,
+          "newUsd": 2971.09,
+          "totalUsd": 3387.38,
+          "preferredRoomUsd": -1387.38,
+          "stretchRoomUsd": -387.38
+        }
+      ]
+    }
+  ],
+  "installedKg": null,
+  "siteKg": null,
+  "protectionUsd": null,
+  "completeNewUsd": null,
+  "completeProjectUsd": null,
+  "verifiedStop": null
+}

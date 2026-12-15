@@ -30,7 +30,7 @@ Singing Rock lists 1.725 kg for TECHNIC M/L. The corresponding EXPERT estimate u
 
 The October sheet gives a 150 kg rating. The cited [EN 813:2008 definition, section 3.9](https://cdn.standards.iteh.ai/samples/21593/569f012ec0934fb2a3f0b6681468c72c/SIST-EN-813-2008.pdf#page=7) and [EN 358:2018 definition, section 3.3](https://preview.sist.si/sist-preview/39249/abd1a90ff8dd419392aae76e6a24a9fc/SIST-EN-358-2019.pdf#page=9) count carried equipment in the mass for the functions they cover. A 120 kg wearer plus all 30 kg of simulated equipment would equal 150 kg. Which moving parts actually load the wearer is unresolved. The figure does not rate the complete system or establish suitability.
 
-**Decision.** Use TECHNIC as the lower price reference for the original full-body design. Keep the two-size comparison visible. Pause further harness price searches and check the remaining mass and cost for stopping, protection and integration. No hardware selected or purchased.
+**Decision.** Use TECHNIC as the lower price reference for the original full-body design. Keep the two-size comparison visible. Pause further harness price searches and check the remaining mass and cost for stopping, protection and integration. No hardware selected or purchased. The [service brake comparison](stop-room.md) tests that remaining budget.
 
 ## Reproduce
 

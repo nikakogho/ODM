@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Three harness sizes cost $115 less than the previous two.",
-  "brief": "That cuts height exclusions from 403 to 11 of 5,428. With regular rope pricing, the holding example and prior spending, the subtotal is $2,437.26. Only $562.74 remains to about $3,000. Actual fit and stopping are open.",
+  "focus": "The smaller service brake pair brings the subtotal to $3,010.",
+  "brief": "That includes three harness sizes and prior spending. Even with sale rope, just $44.68 remains to about $3,000. The two published weights give 28.58 or 33.58 kg before missing parts. Stopping remains unverified.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 394,
+      "title": "Can the virtual descent still stop with a lower output ceiling?",
+      "owner": 2,
+      "state": "Next",
+      "source": "stop-room.md",
+      "ask": "",
+      "finding": "At 120 kg the 32 Nm comparison leaves about 4.23 J per side unexplained in one 50 ms window of the prior motion. A changed response changes the motion.",
+      "next": "Check whether the original interruption can be reproduced from a saved state. Compare the 32 Nm ceiling with the original and 40 Nm cases in the unoccupied model. Stop on numerical failure, a mismatch or the existing time limits. Preserve the earlier fine-grid timeout."
+    },
+    {
       "id": 393,
       "title": "What weight and cost remain for stopping and protection?",
       "owner": 3,
-      "state": "Next",
-      "source": "technic-budget.md",
+      "state": "Done",
+      "source": "stop-room.md",
       "ask": "",
-      "finding": "Removing the holding-only example from the three-size subtotal leaves $862.46 to about $3,000 for stopping and every other omission. The full carried mass is unknown.",
-      "next": "Separate carried and site equipment at 120 kg. Compare the remaining budget and mass in the 30 kg simulation with published moving-load evidence. Stop at a credible comparison or a documented gap after checking up to three distinct alternatives. Keep missing costs open."
+      "finding": "The 12N pair raises the partial three-size total to $3,010.31 at regular pricing or $2,955.32 on sale. The manufacturer and seller weights disagree. The 14N comparison exceeds 30 kg even with the lighter assumptions.",
+      "next": "Pause price searches. Test whether the lower output comparison changes the interruption outcome. Keep independent protection, installed mass and complete cost open."
     },
     {
       "id": 391,
@@ -3954,6 +3964,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 393,
+      "text": "Separated the cost of two service brake pairs from the holding example. Neither establishes a complete stop within the budget. Preserved both conflicting weights."
+    },
     {
       "date": "2026-12-15",
       "id": 391,
