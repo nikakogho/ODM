@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Both virtual climbs finished. The model still misses sideways motion.",
-  "brief": "The short and tall models carried 28.16 kg of gear. Both briefly lost floor contact twice after landing. The simulation assumes equal pulls, but the drawn equipment has more weight on one side.",
+  "focus": "The smaller storage shape helped 21 more drawings pass.",
+  "brief": "On a new group, 99 of 128 drawings passed the fit and standing checks, up from 78. Harness contact now accounts for most failures. The model can balance in a 3D hold. We still need to test how it moves.",
   "roles": [
     {
       "name": "Project lead",
@@ -31,34 +31,194 @@
   ],
   "tasks": [
     {
-      "id": 644,
+      "id": 660,
       "owner": 4,
       "state": "Next",
       "ask": "",
-      "source": "nine-roll-hold.md",
+      "source": "nine-hold-modes.md",
+      "title": "Does the suspended model settle after a sideways disturbance?",
+      "finding": "The 3D estimate so far ignores damping and changes in contact. It uses the earlier larger storage shape.",
+      "next": "Compare centred and mirrored cases at both time steps. Track energy, contact and the return toward balance."
+    },
+    {
+      "id": 661,
+      "owner": 1,
+      "state": "Next",
+      "ask": "",
+      "source": "nine-holdout-joint.md",
+      "title": "Which harness contacts rule out a drawing on their own?",
+      "finding": "The right hip panel hit the thigh in nine new drawings versus one in the first group. Waist conflicts also recur.",
+      "next": "Separate isolated and overlapping contacts. Use the original group for design changes and keep the smaller storage shape fixed."
+    },
+    {
+      "id": 662,
+      "owner": 5,
+      "state": "Next",
+      "ask": "",
+      "source": "nine-region-tensor.md",
+      "title": "Can the 3D model use the smaller shape and the same electronics?",
+      "finding": "The upper mass distribution is uncertain. The 3D hold and the improved fit result still use different storage shapes.",
+      "next": "Bound upper inertia and compare both regions under the same mass assumptions before combining claims."
+    },
+    {
+      "id": 659,
+      "owner": 4,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-hold-modes.md",
+      "title": "How fast can the suspended model oscillate?",
+      "finding": "The slowest and fastest oscillations both involve sideways motion. The existing time steps give at least 75 samples per fastest cycle in the local model.",
+      "next": "Test a small sideways disturbance with damping and contact changes."
+    },
+    {
+      "id": 658,
+      "owner": 5,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-region-tensor.md",
+      "title": "Which parts of the mass model change in 3D?",
+      "finding": "Both storage shapes preserve the earlier forward tilt calculation. The lower model needs a full inertia matrix for coupled rotation.",
+      "next": "Resolve the upper mass distribution and keep the two shapes separate."
+    },
+    {
+      "id": 657,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-flex-tangent.md",
+      "title": "Does a small shift meet a restoring force?",
+      "finding": "All 12 holds showed a local restoring response. The tall model had less resistance to relative forward bending.",
+      "next": "Check the oscillation rates before choosing the time step."
+    },
+    {
+      "id": 656,
+      "owner": 1,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-holdout-joint.md",
+      "title": "How many new drawings pass all three checks?",
+      "finding": "The smaller shape kept all 78 passes and gained 21 on the second group. Of 29 failures, the harness accounted for 23, storage for one more and standing balance for five more.",
+      "next": "Keep the smaller shape fixed and separate overlapping harness conflicts."
+    },
+    {
+      "id": 655,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-holdout-complete.md",
+      "title": "Does the improvement survive all 60 poses?",
+      "finding": "After all 60 poses the storage result held at 121 of 128 for the smaller shape and 91 for the original. Both meshes confirmed the seven remaining conflicts.",
+      "next": "Keep the same drawings and both shapes for the combined check."
+    },
+    {
+      "id": 654,
+      "owner": 5,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-holdout-stance.md",
+      "title": "Do the new drawings balance at both weight extremes?",
+      "finding": "On the new drawings the smaller region raised the combined storage and standing result from 87 to 115 of 128. Standing alone lost one pass.",
+      "next": "Add the harness check on the same drawings."
+    },
+    {
+      "id": 653,
+      "owner": 4,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-flex-hold.md",
+      "title": "Can the upper body balance without locking the joint?",
+      "finding": "All 12 virtual holds balanced with the torso free to turn. Under the assumed offset the short model shifted 0.41 mm and the tall one 0.31 mm.",
+      "next": "Check the response to movement around these poses."
+    },
+    {
+      "id": 652,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-trim-view.md",
+      "title": "Where did we remove space?",
+      "finding": "The viewer separates the shared shape from the 156 removed cells on each side. Both layers reconstruct the original region.",
+      "next": "Use the overlay to compare storage conflicts, not to infer packing."
+    },
+    {
+      "id": 651,
+      "owner": 5,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-trim-mass.md",
+      "title": "Does the trim justify another return simulation?",
+      "finding": "The static heel change from trimming is about a fifth of that from changing the stored mass through a trip. Static outcomes are unchanged.",
+      "next": "Wait for a model that accounts for changing contents or sideways movement."
+    },
+    {
+      "id": 650,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-hold-state.md",
+      "title": "Can we reproduce the exact simulated posture?",
+      "finding": "All four return replays matched the original summaries and floor records exactly. We now have the positions and velocities of both body segments at five moments.",
+      "next": "Use the measured virtual state at 12 seconds as a control."
+    },
+    {
+      "id": 649,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-trim-holdout.md",
+      "title": "Does the storage gain transfer to new drawings?",
+      "finding": "On ten poses the same shape improved storage clearance from 91 to 121 of 128 unseen drawings. Seven still fail and five fail while standing.",
+      "next": "Freeze the result and extend to the original 60 poses without tuning."
+    },
+    {
+      "id": 648,
+      "owner": 1,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-trim-stance.md",
+      "title": "Does the smaller shape improve the combined result?",
+      "finding": "The updated balance check retains all 89 original passes and recovers 20 more. Twelve drawings fail the harness or equipment check and seven more fail standing balance.",
+      "next": "Check the same shape on drawings that did not influence selection."
+    },
+    {
+      "id": 647,
+      "owner": 3,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-scope-cost.md",
+      "title": "Are we paying twice for a function?",
+      "finding": "No duplicate charge was verified. Even crediting every possible overlap puts the lowest one-size integrated comparison at $3,019.23 including prior spending.",
+      "next": "Keep functional coverage and remaining cost gaps visible."
+    },
+    {
+      "id": 644,
+      "owner": 4,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-twist-hold.md",
       "title": "Can the model balance when it is free to twist?",
-      "finding": "The earlier controls could roll but still could not satisfy every wall reaction. The new 28.16 kg returns assume symmetry.",
-      "next": "Start with the suspended hold from both new returns. Solve the coupled wall, line and moment equations with roll and yaw. Require centred and reflected controls before any moving replay."
+      "finding": "The whole model balances at the suspended hold when it can twist. Locking the two segments together leaves about 0.65 N m of unexplained joint torque with the assumed side bias.",
+      "next": "Allow the two segments to move relative to each other at the hold."
     },
     {
       "id": 645,
       "owner": 5,
-      "state": "Next",
+      "state": "Done",
       "ask": "",
-      "source": "nine-region-bias.md",
+      "source": "nine-bias-bounds.md",
       "title": "How much side bias does the equipment estimate really imply?",
-      "finding": "The bias assumes the centre of each electronics box is its mass centre. Actual centres and installed masses are unknown.",
-      "next": "Bound which plausible centre uncertainties can cancel or reverse the result. Preserve the drawn configuration and compare both signs before committing to a new layout."
+      "finding": "Moving the assumed mass centres within the two drawn electronics boxes can reverse the estimated side bias. Their actual centres are unknown.",
+      "next": "Keep centred and mirrored comparisons. Do not treat the drawn bias as a measurement."
     },
     {
       "id": 646,
       "owner": 1,
-      "state": "Next",
+      "state": "Done",
       "ask": "",
-      "source": "nine-region-joint.md",
+      "source": "nine-region-trim.md",
       "title": "Which part of the storage space causes most failures?",
-      "finding": "Storage rules out 23 additional drawings, but the simulation spreads the contents over all 881 cells per side.",
-      "next": "Use the existing 60-pose masks to locate conflicts. Compare one smaller common region against the 338-cell demand before considering any new mass replay."
+      "finding": "Removing 156 of 881 cells per side clears storage on the 128 drawings used for selection. This leaves 1.778 L per side against a nominal 338-cell demand.",
+      "next": "Repeat the standing checks and test the fixed shape on a separate cohort."
     },
     {
       "id": 643,
@@ -6492,6 +6652,86 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 659,
+      "text": "The slowest and fastest oscillations both involve sideways motion. The existing time steps give at least 75 samples per fastest cycle in the local model."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 658,
+      "text": "Both storage shapes preserve the earlier forward tilt calculation. The lower model needs a full inertia matrix for coupled rotation."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 657,
+      "text": "All 12 holds showed a local restoring response. The tall model had less resistance to relative forward bending."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 656,
+      "text": "The smaller shape kept all 78 passes and gained 21 on the second group. Of 29 failures, the harness accounted for 23, storage for one more and standing balance for five more."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 655,
+      "text": "After all 60 poses the storage result held at 121 of 128 for the smaller shape and 91 for the original. Both meshes confirmed the seven remaining conflicts."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 654,
+      "text": "On the new drawings the smaller region raised the combined storage and standing result from 87 to 115 of 128. Standing alone lost one pass."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 653,
+      "text": "All 12 virtual holds balanced with the torso free to turn. Under the assumed offset the short model shifted 0.41 mm and the tall one 0.31 mm."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 650,
+      "text": "All four return replays matched the original summaries and floor records exactly. We now have the positions and velocities of both body segments at five moments."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 652,
+      "text": "The viewer separates the shared shape from the 156 removed cells on each side. Both layers reconstruct the original region."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 651,
+      "text": "The static heel change from trimming is about a fifth of that from changing the stored mass through a trip. Static outcomes are unchanged."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 649,
+      "text": "On ten poses the same shape improved storage clearance from 91 to 121 of 128 unseen drawings. Seven still fail and five fail while standing."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 648,
+      "text": "The updated balance check retains all 89 original passes and recovers 20 more. Twelve drawings fail the harness or equipment check and seven more fail standing balance."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 647,
+      "text": "No duplicate charge was verified. Even crediting every possible overlap puts the lowest one-size integrated comparison at $3,019.23 including prior spending."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 646,
+      "text": "Removing 156 of 881 cells per side clears storage on the 128 drawings used for selection. This leaves 1.778 L per side against a nominal 338-cell demand."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 645,
+      "text": "Moving the assumed mass centres within the two drawn electronics boxes can reverse the estimated side bias. Their actual centres are unknown."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 644,
+      "text": "The whole model balances at the suspended hold when it can twist. Locking the two segments together leaves about 0.65 N m of unexplained joint torque with the assumed side bias."
+    },
     {
       "date": "2026-12-15",
       "id": 643,

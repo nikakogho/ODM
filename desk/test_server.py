@@ -15,7 +15,7 @@ class DeskTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.folder = Path(tmp.name)
-        for name in ('board', 'nine-region-view', 'nine-adjust-hit', 'nine-adjust-view', 'nine-band-view', 'nine-lower-view', 'nine-box-view', 'nine-high-view', 'nine-position-view', 'nine-reserve-view', 'nine-named-views', 'nine-turn-view', 'motion-replay', 'tilt-replay', 'span-replay', *server.TABLES):
+        for name in ('board', 'nine-trim-view', 'nine-region-view', 'nine-adjust-hit', 'nine-adjust-view', 'nine-band-view', 'nine-lower-view', 'nine-box-view', 'nine-high-view', 'nine-position-view', 'nine-reserve-view', 'nine-named-views', 'nine-turn-view', 'motion-replay', 'tilt-replay', 'span-replay', *server.TABLES):
             path = server.DATA / (name + '.json')
             (self.folder / path.name).write_bytes(path.read_bytes())
         override = patch.object(server, 'DATA', self.folder)
@@ -111,6 +111,25 @@ class DeskTests(unittest.TestCase):
             self.assertEqual(sum(b-a for a,b in gaps),r['zeroMs'])
             hits = [t for t in range(0,1000,100) if any(a<=t<b for a,b in gaps)]
             self.assertEqual(hits,[800] if r['stepMs']==.25 else [])
+
+    def test_new_drawings(self):
+        result = self.data['freshFit']
+        saved = json.loads((self.folder/'nine-holdout-joint.json').read_bytes())
+        self.assertEqual([result['before'],result['after']],[r['joint60'] for r in saved['rows']])
+        self.assertEqual(sum(result[k] for k in ('after','geometry','storage','standing')),128)
+        self.assertEqual(self.data['trimPass'],109)
+
+    def test_trimmed_storage(self):
+        asset = json.loads(self.request('/api/trim-view')[1])
+        self.assertEqual((self.data['trimPass'],round(self.data['trimLitres'],3)),(109,1.778))
+        self.assertEqual(set(asset['variants']),{'short','middle','tall'})
+        self.assertEqual(asset['reach']['id'],'adjust-hit')
+        for poses in asset['variants'].values():
+            self.assertEqual([p['id'] for p in poses],['stand','left-turn','right-turn','hand'])
+            for pose in poses+[asset['reach']]:
+                for layer in ('meshes','removed'):
+                    self.assertEqual([m['group'] for m in pose[layer]],['reserve','reserve'])
+                self.assertEqual({m['color'] for m in pose['removed']},{'#d57534'})
 
     def test_region_summary(self):
         result = self.data['regionFit']

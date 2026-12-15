@@ -1,0 +1,80 @@
+{
+  "sources": {
+    "project/nine-trim-holdout.json": "c5a4508215167e966bbe0c4956ca1492f35efe485fa32b56c805fba562b89e11",
+    "project/nine-trim-stance.json": "d4268e8755699dbfea49186fbd3780002bbf48dff02692dee0de296eeac2b1fd",
+    "project/nine-region-stance.json": "d58a80dfd12f8dfa4cd48f0868ef4f0bb019b7eb27f2614d0d5a2f231d6ad8ee",
+    "project/nine-region.json": "5772dc2781cf7e067f9aa78b0d7c11af8467c04f35587374be738740a0c75572",
+    "project/nine-region-trim.json": "867cb8da854d1fd7290fd10b009954c23f605bd26e088e1688888a7ea9d0dadb",
+    "scripts/nine_holdout_stance.py": "df627f683f90c701d423fc36c13a9fe83bfa8be86c799b14770b0f1aea201542",
+    "scripts/nine_trim_holdout.py": "2034e60d04753c6d0c8b82f007733561c8cf44d2fd63236c03aff44efacd8ab3",
+    "scripts/nine_trim_stance.py": "458660a06fcc5aad0c56ba6f0bb8307be2998ac68c4b221d64d9158c48978413",
+    "scripts/nine_region_stance.py": "9458285998ec8ed9f8573e754b9a49319e71615262d07631d6f9afd1d609ccf5",
+    "scripts/nine_boxes.js": "2406b061ca6585be1921629c5d69224a9e9ead3c8cdb365f888d7a59c05f1a00"
+  },
+  "gearKg": 28.161495584,
+  "addedKg": 0.93,
+  "storedKg": [
+    0.2949058529685393,
+    0.2949058540268194,
+    0.32549559218747054,
+    0.32549559272014256
+  ],
+  "wearerKg": [
+    60,
+    120
+  ],
+  "poses": 10,
+  "rows": [
+    {
+      "case": "original",
+      "all128": {
+        "drawings": 128,
+        "pass60": 119,
+        "minimumKg": 74.6,
+        "pairedPass": 128,
+        "worst60Mm": -5.218240954348872,
+        "worstPairedMm": 2.219666869494752
+      },
+      "matched": {
+        "drawings": 91,
+        "pass60": 87,
+        "minimumKg": 61.9,
+        "pairedPass": 91,
+        "worst60Mm": -0.7567350835138456,
+        "worstPairedMm": 2.219666869494752
+      },
+      "missStorage": 37,
+      "missStanding": 4
+    },
+    {
+      "case": "trimmed",
+      "all128": {
+        "drawings": 128,
+        "pass60": 118,
+        "minimumKg": 74.7,
+        "pairedPass": 128,
+        "worst60Mm": -5.242625200664804,
+        "worstPairedMm": 2.1970525437817727
+      },
+      "matched": {
+        "drawings": 121,
+        "pass60": 115,
+        "minimumKg": 74.7,
+        "pairedPass": 121,
+        "worst60Mm": -5.242625200664804,
+        "worstPairedMm": 2.1970525437817727
+      },
+      "missStorage": 7,
+      "missStanding": 6
+    }
+  ],
+  "retained": 87,
+  "lost": 0,
+  "gained": 28,
+  "baseline": null,
+  "physicalFit": null,
+  "actualPacking": null,
+  "adjustmentVerified": null,
+  "loadedMotion": null,
+  "scope": "Separate 128 drawings. Storage checks only ten previously selected poses. Four frozen load cases and nine static templates. No general harness screen."
+}

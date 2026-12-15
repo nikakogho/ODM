@@ -1,0 +1,1002 @@
+{
+  "sources": {
+    "project/nine-boxes.json": "11346dcf47cdb44b85dc7bc5e9ab0cce03bcb5f0e83819d3bd524e655c5ee6e6",
+    "project/nine-lateral.json": "6ab44d8a46c38b99ea04b69c19a5249f6c5adcf8752cfc27ff31c56c29f86960",
+    "project/nine-region-bias.json": "b9a0ffbf51b6a9a5d7dd987734ae744ab12208b9de87f60e28dbf3605d4cfbc9",
+    "project/nine-region-motion.json": "b52b344ab93ebbc8fbb0c964fc5c5a5664a0e41dc301f6bc90643c2d950311f3",
+    "scripts/nine_bias_bounds.py": "8959620c95927ac87ff3efbb812d87cac6c38e30621af37e3608d1acc3ea5774",
+    "scripts/nine_rows.py": "2c033913f48e95996caacdae9164d9af2420cac394e0969e5b20a0fa4497fe25",
+    "scripts/nine_region_bias.py": "1d8c417b66c0def4ba6cc2b8fa088efbd4f4e1580af6b721717bdfcebfabd8d6"
+  },
+  "boxes": [
+    {
+      "key": "limiter",
+      "kg": 2.48,
+      "xMm": -56.5,
+      "halfMm": 55.0
+    },
+    {
+      "key": "limiter",
+      "kg": 2.48,
+      "xMm": 56.5,
+      "halfMm": 55.0
+    },
+    {
+      "key": "controller",
+      "kg": 0.8,
+      "xMm": -164.5,
+      "halfMm": 50.0
+    },
+    {
+      "key": "other",
+      "kg": 1.2,
+      "xMm": 164.5,
+      "halfMm": 50.0
+    },
+    {
+      "key": "power",
+      "kg": 1.4514955840000001,
+      "xMm": 0,
+      "halfMm": 38.1
+    },
+    {
+      "key": "drive",
+      "kg": 1.42,
+      "xMm": -101.1,
+      "halfMm": 60.0
+    },
+    {
+      "key": "drive",
+      "kg": 1.42,
+      "xMm": 101.1,
+      "halfMm": 60.0
+    },
+    {
+      "key": "brake",
+      "kg": 4.28,
+      "xMm": -76.5,
+      "halfMm": 75.0
+    },
+    {
+      "key": "brake",
+      "kg": 4.28,
+      "xMm": 76.5,
+      "halfMm": 75.0
+    }
+  ],
+  "nominalKgMm": 65.80000000000001,
+  "controls": {
+    "sagittalKgMm": 0.0,
+    "nominalKgMm": 65.80000000000001,
+    "reflectedKgMm": -65.80000000000001
+  },
+  "halfSpanMm": 214.5,
+  "groups": {
+    "controller": {
+      "indices": [
+        2
+      ],
+      "maxKgMm": 40.0,
+      "intervalKgMm": [
+        25.80000000000001,
+        105.80000000000001
+      ],
+      "zeroMm": 82.25000000000001,
+      "withinBoxZeroMm": null,
+      "canReverse": false
+    },
+    "other": {
+      "indices": [
+        3
+      ],
+      "maxKgMm": 60.0,
+      "intervalKgMm": [
+        5.800000000000011,
+        125.80000000000001
+      ],
+      "zeroMm": 54.83333333333334,
+      "withinBoxZeroMm": null,
+      "canReverse": false
+    },
+    "electronics": {
+      "indices": [
+        2,
+        3
+      ],
+      "maxKgMm": 100.0,
+      "intervalKgMm": [
+        -34.19999999999999,
+        165.8
+      ],
+      "zeroMm": 32.900000000000006,
+      "withinBoxZeroMm": 32.900000000000006,
+      "canReverse": true
+    },
+    "power": {
+      "indices": [
+        4
+      ],
+      "maxKgMm": 55.3019817504,
+      "intervalKgMm": [
+        10.498018249600008,
+        121.10198175040001
+      ],
+      "zeroMm": 45.332552661765455,
+      "withinBoxZeroMm": null,
+      "canReverse": false
+    },
+    "limiter": {
+      "indices": [
+        0
+      ],
+      "maxKgMm": 136.4,
+      "intervalKgMm": [
+        -70.6,
+        202.20000000000002
+      ],
+      "zeroMm": 26.532258064516135,
+      "withinBoxZeroMm": 26.532258064516135,
+      "canReverse": true
+    },
+    "drive": {
+      "indices": [
+        5
+      ],
+      "maxKgMm": 85.19999999999999,
+      "intervalKgMm": [
+        -19.399999999999977,
+        151.0
+      ],
+      "zeroMm": 46.338028169014095,
+      "withinBoxZeroMm": 46.338028169014095,
+      "canReverse": true
+    },
+    "brake": {
+      "indices": [
+        7
+      ],
+      "maxKgMm": 321.0,
+      "intervalKgMm": [
+        -255.2,
+        386.8
+      ],
+      "zeroMm": 15.373831775700936,
+      "withinBoxZeroMm": 15.373831775700936,
+      "canReverse": true
+    },
+    "pairedLimiters": {
+      "indices": [
+        0,
+        1
+      ],
+      "maxKgMm": 272.8,
+      "intervalKgMm": [
+        -207.0,
+        338.6
+      ],
+      "zeroMm": 13.266129032258068,
+      "withinBoxZeroMm": 13.266129032258068,
+      "canReverse": true
+    },
+    "pairedDrives": {
+      "indices": [
+        5,
+        6
+      ],
+      "maxKgMm": 170.39999999999998,
+      "intervalKgMm": [
+        -104.59999999999997,
+        236.2
+      ],
+      "zeroMm": 23.169014084507047,
+      "withinBoxZeroMm": 23.169014084507047,
+      "canReverse": true
+    },
+    "pairedBrakes": {
+      "indices": [
+        7,
+        8
+      ],
+      "maxKgMm": 642.0,
+      "intervalKgMm": [
+        -576.2,
+        707.8
+      ],
+      "zeroMm": 7.686915887850468,
+      "withinBoxZeroMm": 7.686915887850468,
+      "canReverse": true
+    },
+    "all": {
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "maxKgMm": 1240.5019817504,
+      "intervalKgMm": [
+        -1174.7019817504001,
+        1306.3019817504
+      ],
+      "zeroMm": 3.321304023767942,
+      "withinBoxZeroMm": 3.321304023767942,
+      "canReverse": true
+    }
+  },
+  "rows": [
+    {
+      "kg": 60,
+      "dt": 0.00025,
+      "shape": "short",
+      "gearKg": 28.161495584,
+      "peakKgMm": 58.455117503842565,
+      "remainingKgMm": 7.344882496157446,
+      "withPeak": {
+        "controller": {
+          "indices": [
+            2
+          ],
+          "maxKgMm": 40.0,
+          "intervalKgMm": [
+            -32.655117503842554,
+            164.25511750384257
+          ],
+          "zeroMm": 9.181103120196807,
+          "withinBoxZeroMm": 9.181103120196807,
+          "canReverse": true
+        },
+        "other": {
+          "indices": [
+            3
+          ],
+          "maxKgMm": 60.0,
+          "intervalKgMm": [
+            -52.655117503842554,
+            184.25511750384257
+          ],
+          "zeroMm": 6.120735413464539,
+          "withinBoxZeroMm": 6.120735413464539,
+          "canReverse": true
+        },
+        "electronics": {
+          "indices": [
+            2,
+            3
+          ],
+          "maxKgMm": 100.0,
+          "intervalKgMm": [
+            -92.65511750384255,
+            224.25511750384257
+          ],
+          "zeroMm": 3.672441248078723,
+          "withinBoxZeroMm": 3.672441248078723,
+          "canReverse": true
+        },
+        "power": {
+          "indices": [
+            4
+          ],
+          "maxKgMm": 55.3019817504,
+          "intervalKgMm": [
+            -47.95709925424256,
+            179.5570992542426
+          ],
+          "zeroMm": 5.060216908078065,
+          "withinBoxZeroMm": 5.060216908078065,
+          "canReverse": true
+        },
+        "limiter": {
+          "indices": [
+            0
+          ],
+          "maxKgMm": 136.4,
+          "intervalKgMm": [
+            -129.05511750384255,
+            260.6551175038426
+          ],
+          "zeroMm": 2.9616461678054216,
+          "withinBoxZeroMm": 2.9616461678054216,
+          "canReverse": true
+        },
+        "drive": {
+          "indices": [
+            5
+          ],
+          "maxKgMm": 85.19999999999999,
+          "intervalKgMm": [
+            -77.85511750384254,
+            209.45511750384256
+          ],
+          "zeroMm": 5.172452462082709,
+          "withinBoxZeroMm": 5.172452462082709,
+          "canReverse": true
+        },
+        "brake": {
+          "indices": [
+            7
+          ],
+          "maxKgMm": 321.0,
+          "intervalKgMm": [
+            -313.6551175038426,
+            445.2551175038426
+          ],
+          "zeroMm": 1.7160940411582817,
+          "withinBoxZeroMm": 1.7160940411582817,
+          "canReverse": true
+        },
+        "pairedLimiters": {
+          "indices": [
+            0,
+            1
+          ],
+          "maxKgMm": 272.8,
+          "intervalKgMm": [
+            -265.4551175038426,
+            397.05511750384255
+          ],
+          "zeroMm": 1.4808230839027108,
+          "withinBoxZeroMm": 1.4808230839027108,
+          "canReverse": true
+        },
+        "pairedDrives": {
+          "indices": [
+            5,
+            6
+          ],
+          "maxKgMm": 170.39999999999998,
+          "intervalKgMm": [
+            -163.05511750384252,
+            294.6551175038426
+          ],
+          "zeroMm": 2.5862262310413544,
+          "withinBoxZeroMm": 2.5862262310413544,
+          "canReverse": true
+        },
+        "pairedBrakes": {
+          "indices": [
+            7,
+            8
+          ],
+          "maxKgMm": 642.0,
+          "intervalKgMm": [
+            -634.6551175038426,
+            766.2551175038426
+          ],
+          "zeroMm": 0.8580470205791408,
+          "withinBoxZeroMm": 0.8580470205791408,
+          "canReverse": true
+        },
+        "all": {
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "maxKgMm": 1240.5019817504,
+          "intervalKgMm": [
+            -1233.1570992542427,
+            1364.7570992542426
+          ],
+          "zeroMm": 0.3707384162399764,
+          "withinBoxZeroMm": 0.3707384162399764,
+          "canReverse": true
+        }
+      },
+      "upperKg": 0.1972189248916436,
+      "upperZeroMm": 333.63938088675803,
+      "upperWithPeakZeroMm": 37.24228037544006,
+      "upperAtHalfSpanKgMm": 42.303459389257554,
+      "otherAllowances": {
+        "frame": {
+          "kg": 3.4927810751083577,
+          "zeroMm": 18.83885608202875,
+          "withPeakZeroMm": 2.102875141102161
+        },
+        "rollers": {
+          "kg": 0.8,
+          "zeroMm": 82.25000000000001,
+          "withPeakZeroMm": 9.181103120196807
+        },
+        "harness": {
+          "kg": 2.11,
+          "zeroMm": 31.184834123222757,
+          "withPeakZeroMm": 3.480986965003529
+        },
+        "emptyPair": {
+          "kg": 0.93,
+          "zeroMm": 70.75268817204302,
+          "withPeakZeroMm": 7.897723114147791
+        }
+      }
+    },
+    {
+      "kg": 60,
+      "dt": 0.0005,
+      "shape": "short",
+      "gearKg": 28.161495584,
+      "peakKgMm": 58.45511842872883,
+      "remainingKgMm": 7.344881571271181,
+      "withPeak": {
+        "controller": {
+          "indices": [
+            2
+          ],
+          "maxKgMm": 40.0,
+          "intervalKgMm": [
+            -32.65511842872882,
+            164.25511842872885
+          ],
+          "zeroMm": 9.181101964088976,
+          "withinBoxZeroMm": 9.181101964088976,
+          "canReverse": true
+        },
+        "other": {
+          "indices": [
+            3
+          ],
+          "maxKgMm": 60.0,
+          "intervalKgMm": [
+            -52.65511842872882,
+            184.25511842872885
+          ],
+          "zeroMm": 6.120734642725984,
+          "withinBoxZeroMm": 6.120734642725984,
+          "canReverse": true
+        },
+        "electronics": {
+          "indices": [
+            2,
+            3
+          ],
+          "maxKgMm": 100.0,
+          "intervalKgMm": [
+            -92.65511842872883,
+            224.25511842872885
+          ],
+          "zeroMm": 3.6724407856355903,
+          "withinBoxZeroMm": 3.6724407856355903,
+          "canReverse": true
+        },
+        "power": {
+          "indices": [
+            4
+          ],
+          "maxKgMm": 55.3019817504,
+          "intervalKgMm": [
+            -47.95710017912882,
+            179.55710017912884
+          ],
+          "zeroMm": 5.060216270882695,
+          "withinBoxZeroMm": 5.060216270882695,
+          "canReverse": true
+        },
+        "limiter": {
+          "indices": [
+            0
+          ],
+          "maxKgMm": 136.4,
+          "intervalKgMm": [
+            -129.05511842872883,
+            260.6551184287289
+          ],
+          "zeroMm": 2.9616457948674118,
+          "withinBoxZeroMm": 2.9616457948674118,
+          "canReverse": true
+        },
+        "drive": {
+          "indices": [
+            5
+          ],
+          "maxKgMm": 85.19999999999999,
+          "intervalKgMm": [
+            -77.85511842872882,
+            209.45511842872884
+          ],
+          "zeroMm": 5.172451810754353,
+          "withinBoxZeroMm": 5.172451810754353,
+          "canReverse": true
+        },
+        "brake": {
+          "indices": [
+            7
+          ],
+          "maxKgMm": 321.0,
+          "intervalKgMm": [
+            -313.6551184287288,
+            445.25511842872885
+          ],
+          "zeroMm": 1.71609382506336,
+          "withinBoxZeroMm": 1.71609382506336,
+          "canReverse": true
+        },
+        "pairedLimiters": {
+          "indices": [
+            0,
+            1
+          ],
+          "maxKgMm": 272.8,
+          "intervalKgMm": [
+            -265.45511842872884,
+            397.05511842872886
+          ],
+          "zeroMm": 1.4808228974337059,
+          "withinBoxZeroMm": 1.4808228974337059,
+          "canReverse": true
+        },
+        "pairedDrives": {
+          "indices": [
+            5,
+            6
+          ],
+          "maxKgMm": 170.39999999999998,
+          "intervalKgMm": [
+            -163.0551184287288,
+            294.6551184287288
+          ],
+          "zeroMm": 2.5862259053771766,
+          "withinBoxZeroMm": 2.5862259053771766,
+          "canReverse": true
+        },
+        "pairedBrakes": {
+          "indices": [
+            7,
+            8
+          ],
+          "maxKgMm": 642.0,
+          "intervalKgMm": [
+            -634.6551184287288,
+            766.2551184287288
+          ],
+          "zeroMm": 0.85804691253168,
+          "withinBoxZeroMm": 0.85804691253168,
+          "canReverse": true
+        },
+        "all": {
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "maxKgMm": 1240.5019817504,
+          "intervalKgMm": [
+            -1233.157100179129,
+            1364.7571001791289
+          ],
+          "zeroMm": 0.3707383695556531,
+          "withinBoxZeroMm": 0.3707383695556531,
+          "canReverse": true
+        }
+      },
+      "upperKg": 0.1972189248916436,
+      "upperZeroMm": 333.63938088675803,
+      "upperWithPeakZeroMm": 37.242275685797495,
+      "upperAtHalfSpanKgMm": 42.303459389257554,
+      "otherAllowances": {
+        "frame": {
+          "kg": 3.4927810751083577,
+          "zeroMm": 18.83885608202875,
+          "withPeakZeroMm": 2.1028748763027805
+        },
+        "rollers": {
+          "kg": 0.8,
+          "zeroMm": 82.25000000000001,
+          "withPeakZeroMm": 9.181101964088976
+        },
+        "harness": {
+          "kg": 2.11,
+          "zeroMm": 31.184834123222757,
+          "withPeakZeroMm": 3.480986526668806
+        },
+        "emptyPair": {
+          "kg": 0.93,
+          "zeroMm": 70.75268817204302,
+          "withPeakZeroMm": 7.8977221196464304
+        }
+      }
+    },
+    {
+      "kg": 120,
+      "dt": 0.00025,
+      "shape": "tall",
+      "gearKg": 28.161495584,
+      "peakKgMm": 63.19945037360015,
+      "remainingKgMm": 2.600549626399861,
+      "withPeak": {
+        "controller": {
+          "indices": [
+            2
+          ],
+          "maxKgMm": 40.0,
+          "intervalKgMm": [
+            -37.39945037360014,
+            168.99945037360015
+          ],
+          "zeroMm": 3.250687032999826,
+          "withinBoxZeroMm": 3.250687032999826,
+          "canReverse": true
+        },
+        "other": {
+          "indices": [
+            3
+          ],
+          "maxKgMm": 60.0,
+          "intervalKgMm": [
+            -57.39945037360014,
+            188.99945037360015
+          ],
+          "zeroMm": 2.1671246886665507,
+          "withinBoxZeroMm": 2.1671246886665507,
+          "canReverse": true
+        },
+        "electronics": {
+          "indices": [
+            2,
+            3
+          ],
+          "maxKgMm": 100.0,
+          "intervalKgMm": [
+            -97.39945037360013,
+            228.99945037360015
+          ],
+          "zeroMm": 1.3002748131999304,
+          "withinBoxZeroMm": 1.3002748131999304,
+          "canReverse": true
+        },
+        "power": {
+          "indices": [
+            4
+          ],
+          "maxKgMm": 55.3019817504,
+          "intervalKgMm": [
+            -52.70143212400014,
+            184.30143212400014
+          ],
+          "zeroMm": 1.7916345423754736,
+          "withinBoxZeroMm": 1.7916345423754736,
+          "canReverse": true
+        },
+        "limiter": {
+          "indices": [
+            0
+          ],
+          "maxKgMm": 136.4,
+          "intervalKgMm": [
+            -133.79945037360014,
+            265.3994503736002
+          ],
+          "zeroMm": 1.0486087203225245,
+          "withinBoxZeroMm": 1.0486087203225245,
+          "canReverse": true
+        },
+        "drive": {
+          "indices": [
+            5
+          ],
+          "maxKgMm": 85.19999999999999,
+          "intervalKgMm": [
+            -82.59945037360012,
+            214.19945037360014
+          ],
+          "zeroMm": 1.8313729763379303,
+          "withinBoxZeroMm": 1.8313729763379303,
+          "canReverse": true
+        },
+        "brake": {
+          "indices": [
+            7
+          ],
+          "maxKgMm": 321.0,
+          "intervalKgMm": [
+            -318.39945037360013,
+            449.99945037360015
+          ],
+          "zeroMm": 0.6076050528971637,
+          "withinBoxZeroMm": 0.6076050528971637,
+          "canReverse": true
+        },
+        "pairedLimiters": {
+          "indices": [
+            0,
+            1
+          ],
+          "maxKgMm": 272.8,
+          "intervalKgMm": [
+            -270.19945037360014,
+            401.79945037360017
+          ],
+          "zeroMm": 0.5243043601612623,
+          "withinBoxZeroMm": 0.5243043601612623,
+          "canReverse": true
+        },
+        "pairedDrives": {
+          "indices": [
+            5,
+            6
+          ],
+          "maxKgMm": 170.39999999999998,
+          "intervalKgMm": [
+            -167.7994503736001,
+            299.39945037360013
+          ],
+          "zeroMm": 0.9156864881689651,
+          "withinBoxZeroMm": 0.9156864881689651,
+          "canReverse": true
+        },
+        "pairedBrakes": {
+          "indices": [
+            7,
+            8
+          ],
+          "maxKgMm": 642.0,
+          "intervalKgMm": [
+            -639.3994503736002,
+            770.9994503736002
+          ],
+          "zeroMm": 0.30380252644858186,
+          "withinBoxZeroMm": 0.30380252644858186,
+          "canReverse": true
+        },
+        "all": {
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "maxKgMm": 1240.5019817504,
+          "intervalKgMm": [
+            -1237.9014321240002,
+            1369.5014321240003
+          ],
+          "zeroMm": 0.1312646799113993,
+          "withinBoxZeroMm": 0.1312646799113993,
+          "canReverse": true
+        }
+      },
+      "upperKg": 0.20318368318245916,
+      "upperZeroMm": 323.8449021563978,
+      "upperWithPeakZeroMm": 12.799008196266255,
+      "upperAtHalfSpanKgMm": 43.58290004263749,
+      "otherAllowances": {
+        "frame": {
+          "kg": 3.486816316817529,
+          "zeroMm": 18.871082965464808,
+          "withPeakZeroMm": 0.7458235221215848
+        },
+        "rollers": {
+          "kg": 0.8,
+          "zeroMm": 82.25000000000001,
+          "withPeakZeroMm": 3.250687032999826
+        },
+        "harness": {
+          "kg": 2.11,
+          "zeroMm": 31.184834123222757,
+          "withPeakZeroMm": 1.2324879745970905
+        },
+        "emptyPair": {
+          "kg": 0.93,
+          "zeroMm": 70.75268817204302,
+          "withPeakZeroMm": 2.7962899208600653
+        }
+      }
+    },
+    {
+      "kg": 120,
+      "dt": 0.0005,
+      "shape": "tall",
+      "gearKg": 28.161495584,
+      "peakKgMm": 63.19945139615866,
+      "remainingKgMm": 2.6005486038413537,
+      "withPeak": {
+        "controller": {
+          "indices": [
+            2
+          ],
+          "maxKgMm": 40.0,
+          "intervalKgMm": [
+            -37.399451396158646,
+            168.99945139615866
+          ],
+          "zeroMm": 3.250685754801692,
+          "withinBoxZeroMm": 3.250685754801692,
+          "canReverse": true
+        },
+        "other": {
+          "indices": [
+            3
+          ],
+          "maxKgMm": 60.0,
+          "intervalKgMm": [
+            -57.399451396158646,
+            188.99945139615866
+          ],
+          "zeroMm": 2.1671238365344614,
+          "withinBoxZeroMm": 2.1671238365344614,
+          "canReverse": true
+        },
+        "electronics": {
+          "indices": [
+            2,
+            3
+          ],
+          "maxKgMm": 100.0,
+          "intervalKgMm": [
+            -97.39945139615864,
+            228.99945139615866
+          ],
+          "zeroMm": 1.3002743019206768,
+          "withinBoxZeroMm": 1.3002743019206768,
+          "canReverse": true
+        },
+        "power": {
+          "indices": [
+            4
+          ],
+          "maxKgMm": 55.3019817504,
+          "intervalKgMm": [
+            -52.70143314655865,
+            184.30143314655868
+          ],
+          "zeroMm": 1.791633837889343,
+          "withinBoxZeroMm": 1.791633837889343,
+          "canReverse": true
+        },
+        "limiter": {
+          "indices": [
+            0
+          ],
+          "maxKgMm": 136.4,
+          "intervalKgMm": [
+            -133.79945139615864,
+            265.39945139615867
+          ],
+          "zeroMm": 1.048608308000546,
+          "withinBoxZeroMm": 1.048608308000546,
+          "canReverse": true
+        },
+        "drive": {
+          "indices": [
+            5
+          ],
+          "maxKgMm": 85.19999999999999,
+          "intervalKgMm": [
+            -82.59945139615863,
+            214.19945139615865
+          ],
+          "zeroMm": 1.8313722562263055,
+          "withinBoxZeroMm": 1.8313722562263055,
+          "canReverse": true
+        },
+        "brake": {
+          "indices": [
+            7
+          ],
+          "maxKgMm": 321.0,
+          "intervalKgMm": [
+            -318.39945139615867,
+            449.99945139615863
+          ],
+          "zeroMm": 0.6076048139816247,
+          "withinBoxZeroMm": 0.6076048139816247,
+          "canReverse": true
+        },
+        "pairedLimiters": {
+          "indices": [
+            0,
+            1
+          ],
+          "maxKgMm": 272.8,
+          "intervalKgMm": [
+            -270.1994513961587,
+            401.7994513961587
+          ],
+          "zeroMm": 0.524304154000273,
+          "withinBoxZeroMm": 0.524304154000273,
+          "canReverse": true
+        },
+        "pairedDrives": {
+          "indices": [
+            5,
+            6
+          ],
+          "maxKgMm": 170.39999999999998,
+          "intervalKgMm": [
+            -167.79945139615862,
+            299.3994513961586
+          ],
+          "zeroMm": 0.9156861281131528,
+          "withinBoxZeroMm": 0.9156861281131528,
+          "canReverse": true
+        },
+        "pairedBrakes": {
+          "indices": [
+            7,
+            8
+          ],
+          "maxKgMm": 642.0,
+          "intervalKgMm": [
+            -639.3994513961586,
+            770.9994513961586
+          ],
+          "zeroMm": 0.30380240699081235,
+          "withinBoxZeroMm": 0.30380240699081235,
+          "canReverse": true
+        },
+        "all": {
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "maxKgMm": 1240.5019817504,
+          "intervalKgMm": [
+            -1237.9014331465587,
+            1369.5014331465588
+          ],
+          "zeroMm": 0.1312646282969968,
+          "withinBoxZeroMm": 0.1312646282969968,
+          "canReverse": true
+        }
+      },
+      "upperKg": 0.20318368318245916,
+      "upperZeroMm": 323.8449021563978,
+      "upperWithPeakZeroMm": 12.799003163586017,
+      "upperAtHalfSpanKgMm": 43.58290004263749,
+      "otherAllowances": {
+        "frame": {
+          "kg": 3.486816316817529,
+          "zeroMm": 18.871082965464808,
+          "withPeakZeroMm": 0.7458232288573533
+        },
+        "rollers": {
+          "kg": 0.8,
+          "zeroMm": 82.25000000000001,
+          "withPeakZeroMm": 3.250685754801692
+        },
+        "harness": {
+          "kg": 2.11,
+          "zeroMm": 31.184834123222757,
+          "withPeakZeroMm": 1.2324874899722056
+        },
+        "emptyPair": {
+          "kg": 0.93,
+          "zeroMm": 70.75268817204302,
+          "withPeakZeroMm": 2.7962888213347887
+        }
+      }
+    }
+  ],
+  "equalizingTransferKg": 0.20000000000000004,
+  "measuredOffset": null,
+  "installedMass": null,
+  "dynamicBalance": null,
+  "scope": "Independent box-centre offsets at fixed nominal masses. Peak correction is an outer bound across each entire run, never a measured offset or a simultaneous time sample. Other allowances varied one at a time."
+}

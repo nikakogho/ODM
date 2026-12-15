@@ -12,11 +12,17 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
+**Keep the smaller storage shape for the next virtual comparison.** In a [new group of 128 body drawings](docs/nine-holdout-joint.md), 99 passed all three checks, up from 78 with the original shape. All 78 kept their passes. The harness ruled out 23 drawings, storage one more and standing balance another five. The [first group](docs/nine-trim-stance.md) improved from 89 to 109 and helped select the shape. Both groups use the same poses. Neither establishes physical fit, packing or adjustment when putting the system on.
+
+**Next, check the harness contacts and simulate a sideways disturbance.** The [3D model can balance at a hold](docs/nine-flex-hold.md) with the torso free to turn. Its [fastest and slowest oscillations](docs/nine-hold-modes.md) both involve sideways movement. These estimates use the earlier storage shape. We still need to test the smaller shape in motion and check how the upper equipment mass is distributed.
+
+## Earlier larger storage shape
+
 **[Both virtual returns finished with 28.16 kg of equipment.](docs/nine-region-motion.md)** The short 60 kg and tall 120 kg models climbed half a metre at a prepared site and returned. Both lost floor contact twice after landing at both simulation time steps. These cases use 10 m of line and a 0.93 kg enclosure allowance. They do not establish longer travel or human safety.
 
 **[Only 89 of 128 drawings passed all three checks.](docs/nine-region-joint.md)** On the same 60 poses, 12 drawings had a harness or equipment conflict. Storage ruled out 23 more. Another four could not balance while standing across the whole 60 to 120 kg range. The [teal region in the viewer](http://127.0.0.1:8765/#turn-view) shows the estimated space around the hips. [The full recordings](docs/nine-direct-field.md) cover three separate reference bodies. Actual packing and adjustment at donning remain unverified.
 
-**The next simulation needs to allow twisting.** The drawing puts more weight on one side. Even [moving the stored contents](docs/nine-region-bias.md) cannot offset that estimate with equal inventory and all other masses centred. In an earlier [reduced hold](docs/nine-roll-hold.md), allowing roll still left a turning moment about the vertical axis. The completed returns assume equal pulls.
+**The earlier returns assumed no twisting.** The drawing puts more weight on one side. Even [moving the stored contents](docs/nine-region-bias.md) cannot offset that estimate with equal inventory and all other masses centred. In an earlier [reduced hold](docs/nine-roll-hold.md), allowing roll still left a turning moment about the vertical axis. The completed returns assume equal pulls.
 
 The [two-size comparison](docs/nine-package-room.md) costs $2,483.93 additional, or $2,900.22 including $416.29 already paid, before missing costs. It uses different drive and power assumptions from the simulations. The [cheaper price examples](docs/nine-retained.md) lack evidence of equivalent performance.
 
