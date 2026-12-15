@@ -1080,7 +1080,7 @@ function projectSteps(){
   return `<ol class="roadmap" aria-label="Project milestones">
     <li><b>1 · Fit model</b><span>13 virtual builds. Adjustment under load is unverified.</span></li>
     <li><b>2 · Climb</b><span>The wider frame climbed half a metre on two virtual bodies at 60 and 120 kg with 30 kg of assumed gear.</span></li>
-    <li><b>3 · Return</b><span>The wider design got back to floor level, but most of the weight stayed on the lines.</span></li>
+    <li><b>3 · Return</b><span>The floor took the weight back with exact foot positions in the simulation. Measurement error is still untested.</span></li>
     <li class="now"><b>4 · Next test</b><span>${esc(sorted().find(t=>['Active','Next'].includes(t.state))?.title||'Review remaining constraints')}</span></li>
     <li><b>5 · Decide</b><span>Check carry weight, cost and recovery before choosing a design. No human testing.</span></li>
   </ol>`;
@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${recoveryReplay()}
       ${floorReplay()}
       ${tripReplay()}
       ${riseReplay()}
@@ -2500,6 +2501,34 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function recoveryReplay(){
+  const d=data['nine-recovery'];
+  if(!d)return '';
+  const points=curve=>curve.map(([ms,n])=>((ms-22000)*.128+60).toFixed(2)+','+(156-118*n/d.initial).toFixed(2)).join(' ');
+  return `<details id="nine-recovery" class="source-list">
+    <summary>What changed when we used foot position?</summary>
+    <p>The earlier estimates were ${d.minShort.toFixed(2)} to ${d.maxShort.toFixed(2)} mm short of the line length needed for balance in the model. We tested a new estimate that assumes we know exactly where the feet are.</p>
+    <figure class="twist-chart">
+      <figcaption>Tall 60 kg model · foot support relative to the start</figcaption>
+      <svg viewBox="0 0 332 185" role="img" aria-label="The green line uses exact foot position. The dashed line uses a single line reading. Both follow the same simulated approach.">
+        <text x="60" y="17">Final two seconds</text>
+        <path d="M60 38H316M60 97H316M60 156H316" stroke="#bacbd3"/>
+        <text x="50" y="42" text-anchor="end">100%</text>
+        <text x="50" y="101" text-anchor="end">50%</text>
+        <text x="50" y="160" text-anchor="end">0%</text>
+        <polyline points="${points(d.curves[0])}" stroke="#aa4624" stroke-width="3" stroke-dasharray="6 3" fill="none"/>
+        <polyline points="${points(d.curves[1])}" stroke="#11645a" stroke-width="3" stroke-linejoin="round" fill="none"/>
+        <text x="60" y="177">22 s</text>
+        <text x="188" y="177" text-anchor="middle">23 s</text>
+        <text x="316" y="177" text-anchor="end">24 s</text>
+      </svg>
+    </figure>
+    <p><strong>Solid</strong> uses the simulated foot position. <strong>Dashed</strong> uses a single reading of line length and tension at the same time.</p>
+    <p>With foot position known, support dipped to ${(100*d.low).toFixed(1)}% during the final second in the worst case. All runs in that comparison finished above 99%. This still assumes perfect measurements.</p>
+    ${source('nine-recovery.md','Check the comparison and its limits')}
+  </details>`;
+}
+
 function floorReplay(){
   const d=data['nine-floor'];
   if(!d)return '';
@@ -2515,7 +2544,7 @@ function floorReplay(){
       }).join('')}`;
   }).join('');
   return `<details id="nine-floor" class="source-list">
-    <summary>How much weight did the feet take back?</summary>
+    <summary>How much weight did the earlier estimates put back on the feet?</summary>
     <p>The lines carried most of the weight even after the feet touched down. This floor simulation uses a different movement model from the earlier height check.</p>
     <figure class="twist-chart">
       <figcaption>Foot support at the end, as a share of its starting value</figcaption>

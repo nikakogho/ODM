@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The wider frame left most of the weight on the lines](docs/nine-floor.md).** In a separate simulation with a floor, the feet regained only about a third of their starting support. Next, check whether the final stance can support the original load distribution.
+**[Knowing the exact foot position restored almost all of the starting foot support in the simulation](docs/nine-recovery.md).** That result depends on an ideal measurement. Next, test how much position error changes the outcome.
+
+[The earlier estimate left most of the weight on the lines](docs/nine-floor.md). The feet regained only about a third of their starting support.
 
 [The earlier simulated return ended within 6 mm of the starting height](docs/nine-trip.md). Its floor exerted no force. Arm clearance remains unresolved.
 

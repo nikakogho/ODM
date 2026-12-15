@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The feet touched down, but the lines kept most of the weight.",
-  "brief": "The earlier frame returned almost all the starting load to the feet. With the wider frame the feet took back only about a third. Next, check whether the final stance can support the starting load.",
+  "focus": "Knowing where the feet are changed the simulated return.",
+  "brief": "The wider frame returned over 99% of starting foot support with an exact foot position in the model. Earlier estimates returned about a third. Next, test the effect of measurement error. Brief losses of contact and blocked arm movements remain open.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 459,
+      "title": "How sensitive is the return to foot position error?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-recovery.md",
+      "ask": "",
+      "finding": "The verified runs use the exact simulated sole position. There is no measured accuracy or proven adjustment range.",
+      "next": "Vary reported foot position in both directions, keeping the simulated feet in the same place. Locate changes in the predicted contact edge, missing solutions or lost support. Use paired moving checks on a consequential contrast and stop at a reproducible limit."
+    },
+    {
+      "id": 458,
+      "title": "Does the measured stance work during a moving return?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-recovery.md",
+      "ask": "",
+      "finding": "Using the simulated foot position at 22 seconds recovered more than 99% of the original floor force by the end. The worst run dipped below 92% during the last second. The model still pressed against the wall.",
+      "next": "Keep this result conditional on accurate knowledge of the support edge and foot position."
+    },
+    {
       "id": 457,
       "title": "Can the final stance support the original load distribution?",
       "owner": 2,
-      "state": "Next",
-      "source": "nine-floor.md",
+      "state": "Done",
+      "source": "nine-recovery.md",
       "ask": "",
-      "finding": "The resting length estimate changed between the two readings. The earlier stance calculation assumed a rear pivot. The wider frame finished tilted forward.",
-      "next": "Rebuild the final sole position using the observed contact edge. Check static balance, friction and joint constraints at the original tension before changing the motion request. Compare the estimates with feasible equilibria and retain unbracketed or infeasible cases."
+      "finding": "The old estimates were 0.94 to 1.85 mm short of the calculated resting lengths. All eight final positions had a balance with one wall row loaded, plus a second solution off the wall.",
+      "next": "Check the result in motion using foot position measured before the final hold."
     },
     {
       "id": 456,
@@ -4594,6 +4614,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 458,
+      "text": "Compared the exact virtual stance with estimates from the lines. Final foot support recovered, but there was a transient shortfall and continuing wall pressure."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 457,
+      "text": "Recovered equilibrium at the final sole locations, checking both pivot directions and keeping the solutions that lost wall contact separate."
+    },
     {
       "date": "2026-12-15",
       "id": 456,
