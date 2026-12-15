@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[A 2 mm error in the simulated foot reading stopped one return](docs/nine-bias.md).** The opposite error left the short 120 kg model with 87% of its starting foot support. Keep the ideal estimate for comparison only. Next, check if the elbow can move around the supports while the wrist reaches the same target.
+**[Moving the elbows alone left most conflicts in place](docs/nine-elbow.md).** Every near-wall conflict involved the hand or thumb. Turning the hand could change the grip. Next, check hand direction against the recordings.
+
+[A 2 mm error in the simulated foot reading stopped one return](docs/nine-bias.md). The opposite error left the short 120 kg model with 87% of its starting foot support. Keep the ideal estimate for comparison only.
 
 [Knowing the exact foot position restored almost all of the starting foot support in the simulation](docs/nine-recovery.md).
 

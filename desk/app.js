@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${elbowReplay()}
       ${biasReplay()}
       ${recoveryReplay()}
       ${floorReplay()}
@@ -2502,6 +2503,32 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function elbowReplay(){
+  const d=data['nine-elbow'];
+  if(!d)return '';
+  const rows=d.layouts.map(({branch,blocked,fixed,turned},i)=>{
+    const y=17+i*92;
+    return `<text x="2" y="${y}" font-weight="bold">${branch?'Near wall':'Original'} · ${blocked} blocked positions</text>
+      ${[['Hand fixed',fixed],['Hand turns',turned]].map(([label,n],j)=>{
+        const top=y+12+j*26;
+        return `<text x="2" y="${top+13}">${label}</text>
+          <rect x="104" y="${top}" width="178" height="16" rx="2" fill="#e0e9ee"/>
+          <rect x="104" y="${top}" width="${178*n/blocked}" height="16" rx="2" fill="${j?'#496b86':'#12665b'}"/>
+          <text x="328" y="${top+13}" text-anchor="end">${n}</text>`;
+      }).join('')}`;
+  }).join('');
+  return `<details id="nine-elbow" class="source-list">
+    <summary>Would moving the elbows help?</summary>
+    <p>We kept each shoulder and wrist in place. The first test held the hand still. The second let the hand turn with the arm, which could change the grip.</p>
+    <figure class="twist-chart">
+      <figcaption>Blocked positions that cleared in each test</figcaption>
+      <svg viewBox="0 0 332 172" role="img" aria-label="Moving the elbow with the hand fixed cleared 71 of 261 original positions and none of 209 near the wall. Turning the hand too cleared 231 and 209 respectively.">${rows}</svg>
+    </figure>
+    <p>In ${d.forced} original configurations across ${d.frames} frames, the support cuts through the virtual forearm at every elbow angle. The two tests check individual poses. Neither establishes a usable climbing motion.</p>
+    ${source('nine-elbow.md','See why some positions stay blocked')}
+  </details>`;
+}
+
 function biasReplay(){
   const cases=data['nine-bias'];
   if(!cases)return '';

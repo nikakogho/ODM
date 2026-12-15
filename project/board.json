@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "A 2 mm error stopped one simulated return.",
-  "brief": "Subtracting 2 mm from the foot reading made the short 120 kg model lose too much line tension. Adding 2 mm left the feet carrying 87% of their starting load. Next, check if the arms can reach the same targets around the frame.",
+  "focus": "Moving the elbows alone left most positions blocked.",
+  "brief": "With the hands fixed, moving the elbows cleared 71 of 261 blocked positions on the original layout and none of 209 near the wall. Turning the hand can change the grip. Next, check where the recorded hands actually pointed.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 462,
+      "title": "Do the recorded hand directions change which layout works better?",
+      "owner": 1,
+      "state": "Next",
+      "source": "nine-elbow.md",
+      "ask": "",
+      "finding": "All 209 near-wall conflicts involved only the drawn hands or thumbs. Their orientation followed the forearm.",
+      "next": "Compare the original wrist marker with the midpoint, with and without turning the hand toward its recorded marker. Count new conflicts and changed wall clearance, and repeat without unusual wrist spans. Stop when the layout comparison is resolved or the marker data cannot distinguish it."
+    },
+    {
+      "id": 461,
+      "title": "Can a different elbow angle clear the last 30 wrist targets?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-elbow.md",
+      "ask": "",
+      "finding": "On the short model the original upper link intersects the forearm at every elbow angle for 28 configurations across 13 frames. Both endpoint conventions and three meshes agree. Two cases remain unresolved.",
+      "next": "Keep this bound conditional on the fixed shoulder and wrist positions. Recheck it if the wrist estimate changes."
+    },
+    {
       "id": 460,
       "title": "Can the elbows clear the frame at the same wrist targets?",
       "owner": 1,
-      "state": "Next",
-      "source": "nine-branch.md",
+      "state": "Done",
+      "source": "nine-elbow.md",
       "ask": "",
-      "finding": "The recorded arm paths hit both layouts. That does not tell us whether those wrist positions require an intersection.",
-      "next": "Reproduce the recorded conflicts. Hold shoulder and wrist positions and limb lengths fixed while varying elbow position. Compare both layouts against the wall, lines and supports. Stop at a reproducible remaining obstruction or a clear alternative for each target. Keep isolated geometric poses separate from usable movement."
+      "finding": "The fixed-hand test cleared 71 original conflicts and none near the wall. Turning the entire arm cleared 231 and 209 respectively but could change the grip.",
+      "next": "Keep these isolated poses separate from continuous motion. Check the forearm at every elbow angle for the remaining 30 cases."
     },
     {
       "id": 459,
@@ -4624,6 +4644,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 461,
+      "text": "Bounded the full elbow rotation for 28 original configurations. Preserved the two unresolved cases and the dependence on fixed shoulder and wrist points."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 460,
+      "text": "Repeated the arm conflicts and compared elbow motion with the hand fixed or turning. All near-wall conflicts involved the hand or thumb."
+    },
     {
       "id": 459,
       "date": "2026-12-15",
