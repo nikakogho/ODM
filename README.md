@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Neither all-rear layout balanced as the feet unloaded](docs/nine-balance.md).** All nine centred controls balanced. With 19.3 kg behind the torso, both layouts missed equilibrium at every tested wearer mass and height. Next, compare ways of distributing that same mass around the wearer.
+**[One front and back arrangement passed the first comparison out of 324](docs/nine-groups.md).** It balanced in nine static cases with the remaining upper mass centred and cleared 221 reference drawings. Moving that mass back reduced the count to five. The next test is a replay of both recorded climbs with the split layout.
+
+[Both earlier rear layouts failed balance](docs/nine-balance.md) when the feet stopped carrying weight.
 
 [Both layouts cleared the recorded motion screen](docs/nine-regression.md) after a 10 mm rear shift. The 292 prior crossings disappeared and none appeared in the 102,538 other drawings. The replay checks geometry separately from balance.
 

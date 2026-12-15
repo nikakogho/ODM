@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${frontRear()}
       ${nineBalance()}
       ${boxShift()}
       ${secondRecording()}
@@ -2481,6 +2482,38 @@ function nineDrawings(){
     </div>`;
   }
   return {card,palette};
+}
+function frontRear(){
+  const d=data['nine-front'];
+  if(!d)return '';
+  const [first,second]=d.results;
+  return `<details id="nine-front" class="source-list">
+    <summary>Where did the weight go?</summary>
+    <p>One of ${d.total} arrangements passed the first comparison. It split the same nine boxes between the front and back. The side positions we tried got in the way of the arms or harness.</p>
+    <div class="stock-check">
+      <svg viewBox="0 0 460 172" role="img" aria-label="Schematic side view with 9.8 kilograms behind the torso and 9.5 in front">
+        <rect width="460" height="172" rx="14" fill="#f1f6fa"/>
+        <path d="M199 27 Q230 15 261 27 L273 54 L258 139 Q230 150 202 139 L187 54 Z" fill="#c2d1e1"/>
+        <rect x="151" y="75" width="31" height="36" rx="4" fill="#3669a3"/>
+        <rect x="142" y="114" width="40" height="31" rx="4" fill="#3669a3"/>
+        <rect x="278" y="23" width="29" height="43" rx="4" fill="#148878"/>
+        <rect x="278" y="69" width="37" height="42" rx="4" fill="#148878"/>
+        <g font-size="19" fill="#153454" text-anchor="middle"><text x="74" y="59">Back</text><text x="383" y="59">Front</text>
+          <text font-size="24" font-weight="700" x="74" y="93">9.8 kg</text>
+          <text font-size="24" font-weight="700" x="383" y="93">9.5 kg</text>
+          <text x="230" y="89" font-size="17">Torso</text></g>
+      </svg>
+      <p>Side view, schematic. The brake pair and battery are in front. The drives, limiters and electronics stay behind. Another 3.69 kg above the waist still has no fixed position.</p>
+      <table aria-label="Static balance and crossing tradeoff">
+        <thead><tr><th scope="col">Check</th><th scope="col">Split</th><th scope="col">Front +${second.extraMm} mm</th></tr></thead>
+        <tbody>${[['Centred',r=>r.balanced.centred+' / 9'],['Rear weight',r=>r.balanced.rear+' / 9'],
+          ['Crossings',r=>r.affected+' / 221']].map(([name,value])=>`<tr><th scope="row">${name}</th>
+          <td>${value(first)}</td><td>${value(second)}</td></tr>`).join('')}</tbody>
+      </table>
+      <p>The first two rows count balanced cases with the 3.69 kg centred or behind the torso. Moving the front boxes farther out helped balance but put a box through the virtual left forearm in four drawings.</p>
+    </div>
+    ${source('nine-groups.md','See the tradeoff and limits')}
+  </details>`;
 }
 function nineBalance(){
   const rows=data['nine-balance'];

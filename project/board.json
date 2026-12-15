@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Both layouts put too much weight behind the wearer.",
-  "brief": "The boxes cleared the harness, but neither layout balanced in simulation when the feet stopped carrying weight. We will compare ways to spread the same equipment around the torso.",
+  "focus": "Splitting the weight front and back restored balance in the first test.",
+  "brief": "One of 324 arrangements balanced in nine cases and cleared the reference poses. Its result depends on where the frame sits. Next, replay both recorded climbs with the split layout.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 430,
+      "title": "Does the front group clear both recorded climbs?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-groups.md",
+      "ask": "",
+      "finding": "The split layout cleared 221 reference drawings but has no recorded replay. The old rear-only exclusion would hide collisions in front.",
+      "next": "Recover the four forearm cases with the extra 30 mm shift. Test Flat FBBBF with no extra shift on the first recording using unfiltered surfaces or a proven two-sided exclusion. Preserve the single-marker-estimate cases separately and stop at a failed control or paired result. Repeat for the second clip. Keep the remaining mass placement unresolved."
+    },
+    {
+      "id": 429,
+      "title": "Can a front shift compensate for the remaining weight?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-groups.md",
+      "ask": "",
+      "finding": "Moving the front group another 30 mm restored all nine rear-weight cases but crossed the left forearm in four drawings. With the original split, the tightest modelled rear limit for the 3.69 kg remainder was 83.2 mm.",
+      "next": "Keep the original split as the candidate. Use the four forearm crossings as controls."
+    },
+    {
       "id": 428,
       "title": "Which equipment groups need to move to recover balance?",
       "owner": 1,
-      "state": "Next",
-      "source": "nine-balance.md",
+      "state": "Done",
+      "source": "nine-groups.md",
       "ask": "",
-      "finding": "Both rear arrangements missed the sampled balance range by much more than 10 mm. The drawings still leave the frame, rollers, line and harness without a demonstrated placement.",
-      "next": "Recover the centred and rear controls. Compare matched left and right groups at side and front positions with the same mass and standing settings. Check the signed balance range for 60, 90 and 120 kg across three heights. Preserve failures and separate sensitivity to the unplaced mass. Stop at a shortlist or no admissible grouping. Check body, harness, wall and arm crossings before preferring a layout."
+      "finding": "One of 324 arrangements cleared 221 reference drawings and balanced in all nine baseline cases. Flat with the brake pair and battery in front puts 9.50 kg forward and 9.80 kg behind. Moving the unplaced upper mass rearward left five of nine balanced.",
+      "next": "Check the sensitivity to the remaining 3.69 kg and preserve the single passing layout for recorded motion."
     },
     {
       "id": 427,
@@ -4304,6 +4324,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 429,
+      "text": "Tested the placement of the unassigned upper weight. Moving the front group farther out restored balance but crossed the forearm in four drawings. Kept the original split for motion."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 428,
+      "text": "Compared 324 front, side and rear arrangements. Only one cleared the pose and baseline balance checks. Retained the all-rear results and all failed groupings."
+    },
     {
       "date": "2026-12-15",
       "id": 427,
