@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The front boxes got in the way of the arms and hands during both recorded climbs](docs/nine-replay.md).** The split layout had crossings in 2,807 of 102,830 drawings. Even the smaller shapes inside the round brake outlines had 846 affected drawings. Next, compare narrower placements near the centre of the torso.
+**[Stacking the front boxes still obstructed the arms](docs/nine-column.md).** Even ignoring the battery, the short virtual body left less than 104 mm between possible brake centres along the midline. The two round shapes require 150 mm. Next, check whether moving them sideways can help.
+
+[The side-by-side layout](docs/nine-replay.md) had crossings in 2,807 of 102,830 drawings. Even the smaller shapes inside the round brake outlines had 846 affected drawings.
 
 [One arrangement out of 324](docs/nine-groups.md) balanced in nine static cases with the remaining upper mass centred and cleared 221 reference drawings. Moving that mass back reduced the count to five.
 

@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${columnReplay()}
       ${splitReplay()}
       ${frontRear()}
       ${nineBalance()}
@@ -2483,6 +2484,25 @@ function nineDrawings(){
     </div>`;
   }
   return {card,palette};
+}
+function columnReplay(){
+  const d=data['nine-column'],h=data['nine-height'];
+  if(!d||!h)return '';
+  const fmt=n=>n.toLocaleString('en-US');
+  const slots=[['bottom','Below'],['middle','Between'],['top','Above']];
+  return `<details id="nine-column" class="source-list">
+    <summary>Did stacking the front boxes help?</summary>
+    <p>All six stacks still got in the way. We rechecked only the ${fmt(d.base)} drawings where the original layout had problems. Other positions could have new conflicts.</p>
+    <div class="stock-check">
+      <table aria-label="Previously affected drawings still showing a crossing">
+        <thead><tr><th scope="col">Battery</th><th scope="col">Low stack</th><th scope="col">Raised</th></tr></thead>
+        <tbody>${slots.map(([key,label])=>`<tr><th scope="row">${label}</th><td>${fmt(d[key+'10'])}</td><td>${fmt(d[key+'45'])}</td></tr>`).join('')}</tbody>
+      </table>
+      <p>Raising the stack 35 mm cleared the waist band in the reference poses. The arms still crossed the brake boxes during both climbs.</p>
+    </div>
+    <p>On the short virtual body, two round brakes down the middle need ${h.requiredMm} mm between their centres. The recorded arm motion leaves less than ${Math.ceil(h.boundMm)} mm. Sliding them up or down cannot resolve that gap.</p>
+    ${source('nine-column.md','Check the six layouts and height limit')}
+  </details>`;
 }
 function splitReplay(){
   const clips=data['nine-replay'];

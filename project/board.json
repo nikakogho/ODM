@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The front boxes got in the way of the arms.",
-  "brief": "The split layout cleared the reference poses but failed during both recorded climbs. Moving the boxes farther forward made it worse. Next, compare a narrower arrangement down the middle of the torso.",
+  "focus": "Stacking the boxes still blocked the arms.",
+  "brief": "The short virtual body left less than 104 mm between the two brake centres along the middle of the torso. They need 150 mm. Next, check whether moving them sideways leaves enough room.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 434,
+      "title": "Is there room for two brakes if we move them sideways?",
+      "owner": 1,
+      "state": "Next",
+      "source": "nine-column.md",
+      "ask": "",
+      "finding": "Both the original side-by-side and the centred stacks failed. Staggered heights with sideways offsets remain untested.",
+      "next": "Within the same width, height and depth limits, bound possible centre separation using arm and waist surfaces. Keep waist estimates separate and recover the centreline control. Stop at a geometric exclusion, a pair for direct replay or a clear limit of the bound. If excluded, reconsider the equipment assumptions."
+    },
+    {
+      "id": 433,
+      "title": "Can different heights solve the problem down the middle?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-column.md",
+      "ask": "",
+      "finding": "For the short shape, each of four checks on 133 recorded moments leaves less than 104 mm between possible centres. Two filled round shapes need 150 mm even without the battery. The result holds for forward shifts up to 30 mm within this drawing.",
+      "next": "Stop varying height alone. Leave sideways shifts and different equipment open."
+    },
+    {
       "id": 432,
       "title": "Can a narrower front arrangement preserve balance and arm movement?",
       "owner": 1,
-      "state": "Next",
-      "source": "nine-replay.md",
+      "state": "Done",
+      "source": "nine-column.md",
       "ask": "",
-      "finding": "The two front brake estimates sit side by side and account for nearly all recorded conflicts. Rounding their corners alone cannot clear the arms.",
-      "next": "Keep the same nine boxes, mass ledger, upright adjustments and rear positions. Compare a vertical pair near the torso centre with alternate battery positions. Recover the split control, recalculate balance for changed heights and check wall, waist and arm conflicts on reference and previously affected poses. Stop at a failed control, no surviving layout or a fixed candidate for full replay. Preserve the 3.69 kg sensitivity."
+      "finding": "All six stacks balanced in nine static cases with the remaining 3.69 kg centred and only four or five with it rearward. Raising the stacks cleared the reference poses but left at least 617 of the original 2,807 affected drawings. New crossings remain unknown.",
+      "next": "Check whether any heights along the midline can work before trying more stacks."
     },
     {
       "id": 431,
@@ -4344,6 +4364,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 433,
+      "text": "Ruled out every fixed height pair along the midline within this drawing using the short shape and four separate checks. Left sideways offsets open."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 432,
+      "text": "Replayed six narrower stacks on the reference poses and 2,807 earlier conflicts. None survived both climbs. Recovered the original static balance results and kept the remaining upper mass unresolved."
+    },
     {
       "date": "2026-12-15",
       "id": 431,
