@@ -43,7 +43,7 @@ At 99.9% line support without friction, only the short drawing at 120 kg changed
 
 In the last row the lower angle relative to flat changes from +0.0450° to −0.0048°. Net model foot displacement changes from 10.25 to 11.24 mm over the transfer. This small difference cannot establish a preferred distribution, a loss of balance or the behaviour in motion.
 
-**Next check.** Replay just this pair in the moving model. Recompute each initial equilibrium and inspect whether the support transfer changes before the feet unload. The custom design, installed mass, adjustment across users and stopping behaviour remain open. Virtual work only.
+The [moving comparison](split-motion.md) reproduced the earlier start and repeated this pair with individually calculated adjustments. Both kept the front edge loaded last. The custom design, installed mass, adjustment across users and stopping behaviour remain open. Virtual work only.
 
 ## Reproduce
 

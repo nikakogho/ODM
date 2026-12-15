@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The lighter estimate leaves 1.42 kg after one full-body harness.",
-  "brief": "The seller weight puts the same example 3.58 kg over instead. Moving weight lower changed foot contact just before the feet unloaded in one static case. Next, check whether that matters in motion.",
+  "focus": "Both moving models left the floor from the front of the foot.",
+  "brief": "Shifting 1.03 kg lower changed the last contact in static balance. That difference disappeared in motion. Next, check how the full-body harness drawing changes during lift-off.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 408,
+      "title": "Does lift-off change what the upper panels must accommodate?",
+      "owner": 1,
+      "state": "Next",
+      "source": "split-motion.md",
+      "ask": "",
+      "finding": "The earlier straight ascent comparison skipped the entry from the floor. We now have segment angles for the first three seconds on both weight splits, sampled every 25 ms on two grids.",
+      "next": "Replay relative torso rotation in drawing coordinates on the same 13 profiles used in ascent-panels. Compare the setting chosen in standing and the best fixed edge lengths. Separate the change during entry from the difference between the drawing and the initial simulated stance. Stop after both splits and a grid check, preserving geometry limits."
+    },
+    {
       "id": 407,
       "title": "Does moving weight lower change how the feet unload in motion?",
       "owner": 2,
-      "state": "Next",
-      "source": "layout-split.md",
+      "state": "Done",
+      "source": "split-motion.md",
       "ask": "",
-      "finding": "With friction at 0.30, both splits still used the front edge at 7.35 N of floor support. At 1.47 N the lower-heavy case used the rear edge. The small static change may disappear in motion.",
-      "next": "Compare the 120 kg short drawing at 7.01 and 8.04066 kg below with the same 30 kg total. Recompute initial balance and transfer reference for each. Reproduce the original first, then compare contact, remaining floor load and lift-off across two time steps. Stop after this pair or the first failed model check."
+      "finding": "Both adjusted starts kept the front edge loaded last at 120 kg with the shorter sole. Shifting weight lower advanced sliding by 2 ms on both grids. The first unloaded sample differed by at most one time step.",
+      "next": "Do not choose the distribution on this basis. Retain both motion traces for checking panel geometry. This covers three seconds of symmetric movement only."
     },
     {
       "id": 406,
@@ -4094,6 +4104,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 407,
+      "text": "Reproduced 242 original samples and compared a 1.03066 kg shift down at two time steps. The final floor load came through the front edge in every moving case. Saved the last 25 ms of contact and both segment angles for the panel check."
+    },
     {
       "date": "2026-12-15",
       "id": 406,

@@ -2201,6 +2201,7 @@ function layoutSplit(example,room){
   const rows=ledger.cases.filter(r=>r.name===example.name);
   if(!rows.length)return '';
   const short=trials.filter(r=>r.kg===120&&r.profile==='short');
+  const motion=data['split-motion'].runs.filter(r=>r.dt===.00025);
   return `<details id="layout-split">
     <summary>What changes with a ${ledger.wornKg} kg full-body reference?</summary>
     <p>One TECHNIC M/L is counted below the waist as a weight comparison. Custom weight and fit remain unknown. Prices above still exclude the harness.</p>
@@ -2208,7 +2209,12 @@ function layoutSplit(example,room){
     ${example.name===ledger.cases[0].name?`<h3>Which edge of the foot stays down?</h3>
       <p>Shorter drawing, 120 kg wearer. Without friction, the feet here carry just ${short[0].floor995N.toFixed(2)} N. Only the split of the same 30 kg of gear changes.</p>
       ${short.map(r=>`<div class="line fine"><span>${Number(r.lowerGearKg.toFixed(3))} kg below</span><b>${esc(r.edge995)} edge</b></div>`).join('')}
-      <p>With simulated friction, both the 7.01 and 8.041 kg cases still use the front edge here. They differ when only ${short[0].floor999N.toFixed(2)} N remains on the feet. This is static balance. Motion and actual fit are untested.</p>`:''}
+      <p>With simulated friction, both the 7.01 and 8.041 kg cases still use the front edge here. They differ when only ${short[0].floor999N.toFixed(2)} N remains on the feet.</p>
+      <h3>In motion, both leave from the front</h3>
+      <p>First sample with no floor support for each adjusted start, measured in milliseconds on the finer grid.</p>
+      ${motion.map(r=>`<div class="line fine"><span>${Number(r.lowerKg.toFixed(3))} kg below</span><b>${r.releaseMs} ms</b></div>`).join('')}
+      <p>The difference is one time step. The coarser grid shows no difference. Neither result establishes a better fit.</p>
+      ${source('split-motion.md','Compare the moving starts')} · `:''}
     ${source('layout-split.md','See the full-body weight comparison')}
   </details>`;
 }
