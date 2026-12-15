@@ -2497,6 +2497,8 @@ function boxShift(){
     </div>
     <p>Flat and Stack gave identical counts. Moving back shifts the mass of all nine boxes farther behind the wearer. These selected moments alone cannot establish clearance through a whole climb.</p>
     ${source('nine-shift.md','Compare the positions and tradeoffs')}
+    <p>We then checked every drawing that had a crossing in either recording. The same shift cleared all 165 in the first and all 127 in the second. We still need to check for new crossings elsewhere.</p>
+    ${source('nine-recheck.md','See how we counted the 292 cases')}
   </details>`;
 }
 function secondRecording(){

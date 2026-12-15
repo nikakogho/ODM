@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Moving the virtual boxes 10 mm back cleared the five problem moments](docs/nine-shift.md).** Raising them by the same amount left crossings in 13 drawings. We will hold that rear shift fixed during the full replay. Open “What difference did 10 mm make?” on the overview for the comparison.
+**[Moving the virtual boxes 10 mm back cleared all 292 previously affected drawings](docs/nine-recheck.md).** We still need to check the 102,538 previously clear drawings for new conflicts. Neither layout has demonstrated physical fit.
+
+[Comparing height and depth](docs/nine-shift.md) on five problem moments left 13 drawings with crossings after a 10 mm upward shift and zero after the same shift back. Open “What difference did 10 mm make?” on the overview for the comparison.
 
 [The second recording](docs/nine-second.md) showed the bottom right box crossing the waist belt in all 127 affected drawings under the earlier adjustment.
 

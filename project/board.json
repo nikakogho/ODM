@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Moving the boxes back worked better than raising them.",
-  "brief": "A 10 mm shift back cleared the five problem moments in the simulation. Raising the boxes by the same amount left 13 drawings with crossings. Next, check the rest of both climbs without changing the setting.",
+  "focus": "The 10 mm shift cleared all 292 earlier conflicts.",
+  "brief": "Both layouts cleared the belt and back panels in every previously affected simulation. We still need to check whether the boxes now catch somewhere else.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 426,
+      "title": "Did moving the boxes back introduce new crossings?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-recheck.md",
+      "ask": "",
+      "finding": "We have 48,299 previously clear drawings from the first recording and 54,239 from the second. The frozen shift has only been tested on the earlier conflicts and selected poses.",
+      "next": "Run the full first recording with the 10 mm rear shift and both layouts. Recover the 165 paired results and preserve the 504 single-estimate times. Compare against the prior flag sets, separating newly affected surfaces by mesh and waist estimate. Stop at a failed control or complete first recording. Repeat separately for the second recording before assessing the layouts."
+    },
+    {
       "id": 425,
       "title": "Does the 10 mm shift clear the other recorded conflicts?",
       "owner": 2,
-      "state": "Next",
-      "source": "nine-shift.md",
+      "state": "Done",
+      "source": "nine-recheck.md",
       "ask": "",
-      "finding": "The shifted boxes passed 65 selected drawings and 221 reference poses per layout. The earlier recordings contain other conflicts and gaps in waist marker coverage.",
-      "next": "Use the unchanged left turn and the five selected instants as controls. Compare each prior conflict on both recordings with a fixed 10 mm rear shift and no height change. Keep both meshes and available marker estimates separate. Stop if a control fails or after accounting for all old failures. Test previously clear drawings separately before drawing a conclusion for the full clips."
+      "finding": "Both layouts cleared all 165 previously affected drawings in the first recording and all 127 in the second after moving 10 mm back. The original surface pairs reproduced exactly. We still need to check 102,538 previously clear drawings.",
+      "next": "Replay the frozen placement on previously clear drawings. Count new intersections separately from old ones."
     },
     {
       "id": 424,
@@ -4274,6 +4284,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 425,
+      "text": "Reproduced all 292 earlier affected drawings by box and surface across both recordings. Both layouts cleared all of them after the frozen 10 mm shift. Kept 102,538 previously clear drawings separate for a new-crossing check."
+    },
     {
       "date": "2026-12-15",
       "id": 424,
