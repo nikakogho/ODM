@@ -1684,6 +1684,8 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${riseReplay()}
+      ${holdReplay()}
       ${branchReplay()}
       ${endsReplay()}
       ${spacingReplay()}
@@ -2496,6 +2498,44 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function riseReplay(){
+  const d=data['nine-rise'];
+  if(!d)return '';
+  const seconds=Math.ceil(d.trace.at(-1)[0]/1000);
+  const x=t=>13+305*t/(seconds*1000),y=h=>151-h*.21;
+  const line=d.trace.map(([t,h])=>x(t)+','+y(h)).join(' ');
+  const cm=v=>(v/10).toFixed(1);
+  return `<details id="nine-rise" class="source-list">
+    <summary>What happened on the half-metre climb?</summary>
+    <p><strong>${d.passed} of ${d.total} comparisons passed.</strong> We tried two layouts on two virtual bodies, repeating each with smaller time steps.</p>
+    <figure class="twist-chart">
+      <figcaption>Largest overshoot · ${d.shape} model, ${d.kg} kg · ${d.branch?'near wall':'original'}</figcaption>
+      <svg viewBox="0 0 332 179" role="img" aria-label="The body rose beyond the 50 cm target to ${cm(d.peak)} cm, then settled at ${cm(d.final)} cm.">
+        <text x="13" y="18">Height gained</text>
+        <path d="M13 151H318" stroke="#8498a7"/>
+        <path d="M13 ${y(500)}H318" stroke="#a14c25" stroke-dasharray="5 3" stroke-width="2"/>
+        <text x="13" y="38">50 cm target</text>
+        <polyline points="${line}" fill="none" stroke="#11645a" stroke-linejoin="round" stroke-width="3"/>
+        <text x="13" y="170">0 s</text>
+        <text x="318" y="170" text-anchor="end">${seconds} s</text>
+      </svg>
+    </figure>
+    <p>In this run the body rose ${cm(d.peak)} cm and settled at ${cm(d.final)} cm. The simulation assumes 30 kg of gear and does not move the arms.</p>
+    ${source('nine-rise.md','See all four comparisons')}
+  </details>`;
+}
+
+function holdReplay(){
+  const d=data['nine-hold'];
+  if(!d)return '';
+  return `<details id="nine-hold" class="source-list">
+    <summary>Does the simulation start in balance?</summary>
+    <p><strong>${d.passed} of ${d.runs} runs passed.</strong> We checked ${d.layouts} support layouts on ${d.cases} combinations of body shape and weight, then repeated four runs with smaller time steps.</p>
+    <p>The virtual body started at rest and stayed in place for ${d.seconds} seconds. This tells us we can compare movement from the same starting conditions. Recovery from a push and room for the arms are separate questions.</p>
+    ${source('nine-hold.md','Check the starting balance')}
+  </details>`;
+}
+
 function branchReplay(){
   const d=data['nine-branch'];
   if(!d)return '';

@@ -12,7 +12,11 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Moving the upper supports helped one climb and hurt the other](docs/nine-branch.md).** None of nine layouts cleared both recordings across all body and mass cases. Before changing the frame again, check whether the motion simulation can reproduce the starting balance of the wider frame.
+**[Both layouts completed a half-metre virtual ascent on two body models](docs/nine-rise.md).** They rose 4.3 to 5.8 cm past the target before settling. Next, simulate the return from the same run. The arms are still a separate unsolved problem.
+
+[Both wider frame layouts held still for four seconds in the simulation](docs/nine-hold.md).
+
+[Moving the upper supports helped one climb and hurt the other](docs/nine-branch.md). None of nine layouts cleared both recordings across all body and mass cases.
 
 [Earlier width comparison](docs/nine-ends.md)
 

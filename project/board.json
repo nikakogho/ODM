@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Moving the supports helped one climb and blocked more reaches on the other.",
-  "brief": "None of nine layouts cleared both recordings for everyone. So far the torso has been held still for these comparisons. Next, check whether the wider frame can hold its starting position in the motion simulation before testing an ascent and return.",
+  "focus": "Both layouts climbed half a metre in the simulation.",
+  "brief": "On two virtual bodies the climb went 4.3 to 5.8 cm past the target, then settled within 6 mm of it. We still need to check the trip back down and make room for the arms.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,34 @@
   ],
   "tasks": [
     {
+      "id": 454,
+      "title": "Can the same simulation return to its starting height?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-rise.md",
+      "ask": "",
+      "finding": "The two layouts reached nearly identical heights. The older return used different mass locations and connections.",
+      "next": "Replay a complete outward and return trip without resetting at the top. Start with the larger overshoot. Check that the ascent matches the saved run, preserve all four contact histories, compare step sizes and stop on disagreement or a repeatable return. Treat footing and arm clearance separately."
+    },
+    {
+      "id": 453,
+      "title": "Can both layouts complete a half-metre virtual ascent?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-rise.md",
+      "ask": "",
+      "finding": "Both connections completed the simulated ascent on the tall 60 kg and short 120 kg models. All four comparisons agreed at two time steps. The body rose 4.3 to 5.8 cm past the target before settling.",
+      "next": "Carry the simulated state into the return. Arm movement, footing and the other seven cases remain open."
+    },
+    {
       "id": 452,
       "title": "Can the motion simulation reproduce the starting balance with the wider frame?",
       "owner": 2,
-      "state": "Next",
-      "source": "nine-branch.md",
+      "state": "Done",
+      "source": "nine-hold.md",
       "ask": "",
-      "finding": "The earlier motion tests used different mass locations and connections. Neither current comparison has a verified moving start.",
-      "next": "Transfer the two static comparisons to the motion model at full support in all nine cases. Compare the loads, contact state and residual forces and moments, then check drift in a stationary hold. Stop at a mismatch or a reproducible baseline for ascent and return."
+      "finding": "Both layouts held the starting pose in all nine cases. All 18 four-second simulations and four finer repeats matched the static wall loads without losing a contact.",
+      "next": "Use the verified full-support poses for a short virtual ascent. Keep the blocked reaches open."
     },
     {
       "id": 451,
@@ -4544,6 +4564,16 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 453,
+      "text": "Compared two frame layouts on the tall 60 kg and short 120 kg models. Eight virtual ascents retained contact. Both layouts overshot the target before settling. Added the height trace to the dashboard."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 452,
+      "text": "Transferred the wider frame to the motion simulation. Both layouts held for four seconds in all nine body and weight cases and four smaller-step repeats. Disturbances and moving arm clearance remain open."
+    },
     {
       "date": "2026-12-15",
       "id": 451,
