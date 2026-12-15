@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Wider line spacing cleared four held arm poses but still interfered with recorded reaches](docs/nine-spacing.md).** The lower supports crossed arms more often than the lines. Next, check whether the lower support paths can move outside the arm movements while preserving balance.
+**[A 1.44 m wide virtual frame cleared the arm positions used to choose it but failed on the other climb](docs/nine-ends.md).** Upper supports still blocked some reaches at every tested load level in all nine cases. Next, revisit the support layout before adding more width.
+
+[Wider line spacing cleared four held poses](docs/nine-spacing.md). The lower supports still crossed recorded arms.
 
 [The revised rear supports cleared the equipment and the model balanced through all nine baseline transfers](docs/nine-detour.md). The earlier check used lines of zero thickness.
 

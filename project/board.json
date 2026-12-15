@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Wider spacing helps. The lower supports still block reaches.",
-  "brief": "The lines cleared the four original arm poses. When we tried arm positions from the climbs, the lower supports got in the way more often than the lines. Next, check whether the supports can pass outside those movements without losing balance.",
+  "focus": "Even a 1.44 m wide frame still blocks some reaches.",
+  "brief": "The wider frame cleared the arm positions we used to choose its shape. On the other climb, conflicts fell from 169 to 19 on the tall model. Upper supports still blocked some reaches at all five simulated load levels. Next, test a different support layout before adding more width.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,44 @@
   ],
   "tasks": [
     {
+      "id": 451,
+      "title": "Can a different connection keep upper supports out of the arm movements?",
+      "owner": 1,
+      "state": "Next",
+      "source": "nine-ends.md",
+      "ask": "",
+      "finding": "The upper links still intersect the first recording. The current drawing assumes they must start at the line origins. The all-rear comparison has little room for extra mass.",
+      "next": "Recover first-clip conflicts on all shapes. Check whether the endpoints themselves lie inside the arms. If clear, compare an alternative upper connection with the direct links without widening the frame. Account for mass and retain both clips and both wall conventions. Stop at a fixed obstruction, a surviving layout or evidence the current model needs a different assumption."
+    },
+    {
+      "id": 450,
+      "title": "Does the conflict persist across five levels of support?",
+      "owner": 2,
+      "state": "Done",
+      "source": "nine-ends.md",
+      "ask": "",
+      "finding": "All nine body and mass combinations had arm positions crossing upper supports at every sampled level, after excluding wall intersections. The tall 120 kg case had 17 persistent conflicts in 1,790 paired positions.",
+      "next": "Keep the wide layout as a comparison. Revisit the topology of the upper support before adding mass."
+    },
+    {
+      "id": 449,
+      "title": "Does bending the lower supports clear both recordings?",
+      "owner": 1,
+      "state": "Done",
+      "source": "nine-ends.md",
+      "ask": "",
+      "finding": "One of 18 paths cleared the second clip on the tall model. With the path fixed, the first clip exposed 19 conflicts on the tall shape and 20 on the middle shape. The frame spans 1.44 m and leaves about 0.54 kg unassigned.",
+      "next": "Challenge that result on the short shape and vary the share of weight carried by the lines."
+    },
+    {
       "id": 448,
       "title": "Which support conflicts can a new path actually remove?",
       "owner": 1,
-      "state": "Next",
-      "source": "nine-spacing.md",
+      "state": "Done",
+      "source": "nine-ends.md",
       "ask": "",
-      "finding": "The lower supports still cross arms with either contact convention. Rerouting cannot clear a conflict at an unchanged endpoint.",
-      "next": "Recover the second clip counts. Check arm occupancy at the revised line origins and wall contacts first, separating wall-clear poses and retained line conflicts. Where endpoints are clear, compare alternative virtual support paths and bound extra frame mass against the remaining allowance. Stop at a fixed obstruction, a candidate for a broader test or a failed control."
+      "finding": "The original line origin sat inside an arm in four wall-clear positions. Neither wall tip convention caused endpoint occupancy on the second clip. Moving both origins out removed those conflicts. All nine straight layouts still blocked some reaches.",
+      "next": "Hold the first line spacing that cleared the upper links on the tall shape and test lower paths."
     },
     {
       "id": 447,
@@ -4504,6 +4534,21 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 450,
+      "text": "Repeated the first clip at five support levels. Every body and mass case retained upper support conflicts throughout the sampled range."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 449,
+      "text": "A 1.44 m bent path cleared the clip used to choose it. The other recording exposed upper and lower support crossings."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 448,
+      "text": "Four positions enclosed a line origin. No straight option cleared all recorded arm positions."
+    },
     {
       "date": "2026-12-15",
       "id": 447,

@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${endsReplay()}
       ${spacingReplay()}
       ${detourReplay()}
       ${pullReplay()}
@@ -2494,6 +2495,20 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function endsReplay(){
+  const d=data['nine-ends'];
+  if(!d)return '';
+  const [selection,check]=d.clips;
+  return `<details id="nine-ends" class="source-list">
+    <summary>Why does a wider frame still get in the way?</summary>
+    <p>The previous pull point sat inside the virtual arm in ${d.occupied} positions. We moved the points apart, then tested ${(d.width/1000).toFixed(2)} m wide supports that bend around the arms.</p>
+    <p><strong>Climb used to choose the shape</strong><br>Conflicts fell from ${selection[0]} to ${selection[1]}.</p>
+    <p><strong>Other climb by the same person</strong><br>Conflicts fell from ${check[0]} to ${check[1]}. These counts compare the same arm positions on the tall 120 kg model.</p>
+    <p>In all ${d.affected} body and weight combinations, some reaches hit the upper supports at every load level we checked.</p>
+    ${source('nine-ends.md','See which reaches were blocked')}
+  </details>`;
+}
+
 function spacingReplay(){
   const d=data['nine-spacing'];
   if(!d||!d.eligible.every(v=>v===d.common))return '';
