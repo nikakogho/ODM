@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The simulated stop held up at a finer time step.",
-  "brief": "The 120 kg model dropped 9.6 cm, about 1.8 cm farther than with the original response. The next test includes the floor. In the normal return, the lines still carry load with just 1 cm under the feet.",
+  "focus": "The model lost line tension just after touchdown.",
+  "brief": "We interrupted two descents with the floor present. Both failed the energy check. Near the floor, tension fell to zero before the braking limit took effect. The landing force is still unknown.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 398,
+      "title": "Does the energy error shrink when we halve the time step?",
+      "owner": 2,
+      "state": "Next",
+      "source": "floor-interrupt.md",
+      "ask": "",
+      "finding": "An independent calculation found the energy error first exceeded the limit 234.25 and 128.50 ms after interruption. They appeared in different phases of motion.",
+      "next": "Check matched floor approaches on a finer grid with unchanged energy limits. Keep the 16 s and 20 s interruptions separate. Compare energy before and after contact, preserve early exits, and stop after one refinement or an input mismatch."
+    },
+    {
       "id": 397,
       "title": "How does an interruption change the return near the floor?",
       "owner": 2,
-      "state": "Next",
-      "source": "return-clearance.md",
+      "state": "Done",
+      "source": "floor-interrupt.md",
       "ask": "",
-      "finding": "The active return includes foot contact but no interruption. The separate stopping result has no floor. Neither gives contact forces during recovery.",
-      "next": "Start with the unoccupied 120 kg middle model. Check the drive and energy assumptions against the earlier interruption, then reproduce the active approach before changing it at 16 and 20 seconds. Compare floor contact, motion, wall load and numerical errors. Stop on a mismatch, failed checks or existing time limits."
+      "finding": "Both 120 kg approaches matched the active return. The early case exceeded the energy bound without floor contact. The late case exceeded it 1.75 ms after contact and stopped at zero pull. Only 11.25 ms of the 50 ms impulse window was captured.",
+      "next": "Keep both failed records. Diagnose numerical sensitivity before comparing any landing forces. The late run stopped before the 32 Nm ceiling was reached."
     },
     {
       "id": 396,
@@ -3994,6 +4004,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 397,
+      "text": "Both virtual floor interruptions failed the body energy check. Reproduced the histories with an independent work calculation. The near-floor case ended before the braking limit took effect."
+    },
     {
       "date": "2026-12-15",
       "id": 396,

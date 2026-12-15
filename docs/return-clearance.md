@@ -25,7 +25,7 @@ We used the two-reading returns at both 0.50 and 0.25 ms, with the middle drawin
 - In all 14 records, the largest average downward speed between consecutive samples after 12 seconds and before first touch occurred from 15.9 to 16.0 seconds. At the end of that interval, clearance ranged from 257.52 to 258.14 mm. The instantaneous speed maximum could fall between samples.
 - At 20 seconds, the [return request](../scripts/floor_return.py) reaches the transition between the longer descent and the last approach. The [ascent schedule](../scripts/continuous_climb.py) is traversed in reverse. Clearance ranged from 10.05 to 10.09 mm. The floor carried zero load and the magnitude of average vertical speed over the last sample interval was below 0.1 mm/s in every case.
 
-**Next decision.** Compare these two moments within the same unoccupied floor model, starting with the 120 kg middle case. Require the approach to reproduce the corresponding active return before changing the virtual response. Keep full contact history and numerical failures. The missing outcome is how the simulation transfers load when the floor becomes available during an interruption.
+**Follow-up.** The [two interruption tests](floor-interrupt.md) reproduced the active approach through each event. Both failed the energy check. How load transfers during an interruption remains open.
 
 ## Reproduce
 
