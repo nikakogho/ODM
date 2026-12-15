@@ -1,0 +1,142 @@
+{
+  "sources": {
+    "scripts/nine_lateral.py": "9fea2d4d386836e652d42707aabdfbb7dae21568d9d2700253f3d6ed83b0ec29",
+    "project/nine-row-motion.json": "01fb77fce0d77e5437d2f4050816a32dfb53c84d5a649773e88d4eeb4d0cb1c3",
+    "project/nine-row-heavy-motion.json": "f1f40e6ec5689dc583e9879c467c766288937de1ac4100db5287d53eacbcd1d7",
+    "project/nine-tall-motion.json": "e68d7518f616aea4fc4461b98c9c01ba5c9c3e513670be6fad471a201f4bf279",
+    "project/nine-turn-joint.json": "0df923957c14f754b221b91507c1d4a1c4ebca15023689dd7b6e3f16062e47c8",
+    "project/nine-ledger.json": "8693800de5b7292b69b5e6c51fa618d9f612c05e38f20820718bf1a39a30ca90",
+    "project/nine-rows.json": "4f4c3d5e8b1339c608c8c5d165e75ad6593819ce3bc781121951be61b6cbb4fe",
+    "project/joint-cost.json": "87f41d71488cf88bc79ae4bbe459e499a36be96a5f2ee8373db7f6315212811f",
+    "project/layout-split.json": "5aa9dc4501c879f40a1f8b59242a6380fd0ea7826fa31898db424690024e8d4b",
+    "project/nine-boxes.json": "11346dcf47cdb44b85dc7bc5e9ab0cce03bcb5f0e83819d3bd524e655c5ee6e6",
+    "project/drive-inputs.json": "68540c8e897220ec880ea2054b6c91f540e28d9c74c76c33b70b8f0ea44fa797"
+  },
+  "gearKg": 30.511495584000002,
+  "boxes": [
+    {
+      "key": "limiter",
+      "kg": 2.48,
+      "xMm": -56.5
+    },
+    {
+      "key": "limiter",
+      "kg": 2.48,
+      "xMm": 56.5
+    },
+    {
+      "key": "controller",
+      "kg": 0.8,
+      "xMm": -164.5
+    },
+    {
+      "key": "other",
+      "kg": 1.2,
+      "xMm": 164.5
+    },
+    {
+      "key": "power",
+      "kg": 1.4514955840000001,
+      "xMm": 0
+    },
+    {
+      "key": "drive",
+      "kg": 1.42,
+      "xMm": -101.1
+    },
+    {
+      "key": "drive",
+      "kg": 1.42,
+      "xMm": 101.1
+    },
+    {
+      "key": "brake",
+      "kg": 4.28,
+      "xMm": -76.5
+    },
+    {
+      "key": "brake",
+      "kg": 4.28,
+      "xMm": 76.5
+    }
+  ],
+  "boxedKg": 19.811495584,
+  "lateralKgMm": 65.80000000000001,
+  "boxedXmm": 3.321304023767942,
+  "inventory": {
+    "carriedM": 50.0,
+    "gramsPerM": 82,
+    "lineKg": 4.1,
+    "rollersKg": 0.8,
+    "harnessAllowanceKg": 2.11,
+    "lowerBeforeFrameKg": 7.01,
+    "storedLineCentre": null,
+    "storedLineEnvelope": null
+  },
+  "rows": [
+    {
+      "shape": "tall",
+      "kg": 60,
+      "planeMm": 160,
+      "frameKg": 3.4868167717787504,
+      "upperGearKg": 20.01467881222125,
+      "lowerGearKg": 10.496816771778754,
+      "unassignedUpperKg": 0.20318322822124912,
+      "modelXmm": 0.0,
+      "ifRemainderCentredXmm": 0.7269794800698408,
+      "stops": [
+        null,
+        null
+      ]
+    },
+    {
+      "shape": "short",
+      "kg": 60,
+      "planeMm": 155,
+      "frameKg": 3.4927810751083577,
+      "upperGearKg": 20.008714508891643,
+      "lowerGearKg": 10.50278107510836,
+      "unassignedUpperKg": 0.1972189248916436,
+      "modelXmm": 0.0,
+      "ifRemainderCentredXmm": 0.7269794800698408,
+      "stops": [
+        null,
+        null
+      ]
+    },
+    {
+      "shape": "tall",
+      "kg": 120,
+      "planeMm": 160,
+      "frameKg": 3.486816316817529,
+      "upperGearKg": 20.01467926718246,
+      "lowerGearKg": 10.49681631681753,
+      "unassignedUpperKg": 0.20318368318245916,
+      "modelXmm": 0.0,
+      "ifRemainderCentredXmm": 0.4371759096850994,
+      "stops": [
+        "No unique final equilibrium",
+        "No unique final equilibrium"
+      ]
+    },
+    {
+      "shape": "short",
+      "kg": 120,
+      "planeMm": 155,
+      "frameKg": 3.492780617264013,
+      "upperGearKg": 20.00871496673598,
+      "lowerGearKg": 10.502780617264008,
+      "unassignedUpperKg": 0.19721938273598028,
+      "modelXmm": 0.0,
+      "ifRemainderCentredXmm": 0.4371759096850994,
+      "stops": [
+        null,
+        null
+      ]
+    }
+  ],
+  "actualCentre": null,
+  "lateralBalance": null,
+  "installedMass": null,
+  "physicalFit": null
+}

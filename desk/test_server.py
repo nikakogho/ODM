@@ -15,7 +15,7 @@ class DeskTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.folder = Path(tmp.name)
-        for name in ('board', 'nine-turn-view', 'motion-replay', 'tilt-replay', 'span-replay', *server.TABLES):
+        for name in ('board', 'nine-reserve-view', 'nine-named-views', 'nine-turn-view', 'motion-replay', 'tilt-replay', 'span-replay', *server.TABLES):
             path = server.DATA / (name + '.json')
             (self.folder / path.name).write_bytes(path.read_bytes())
         override = patch.object(server, 'DATA', self.folder)
@@ -65,6 +65,39 @@ class DeskTests(unittest.TestCase):
             self.assertGreater(held['minFloorPercent'],99)
             self.assertEqual(stop['freeMs'],held['freeMs'])
         self.assertEqual({round(r['gearKg'],2) for r in rows},{30.51})
+
+    def test_reserve_view(self):
+        code,body = self.request('/api/reserve-view')
+        self.assertEqual(code,200)
+        views = json.loads(body)
+        self.assertEqual(self.data['nine-reserve'],dict(short=46,middle=45,tall=44))
+        for name in self.data['nine-reserve']:
+            self.assertEqual([p['id'] for p in views[name]],['stand','left-turn','right-turn'])
+            for pose in views[name]:
+                self.assertEqual(len(pose['meshes']),2)
+                for mesh in pose['meshes']:
+                    self.assertEqual(mesh['group'],'reserve')
+                    self.assertEqual(len(mesh['positions']),len(mesh['normals']))
+                    self.assertEqual(len(mesh['indices']),36)
+
+    def test_named_views(self):
+        code,body = self.request('/api/named-views')
+        self.assertEqual(code,200)
+        views = json.loads(body)
+        profiles = self.data['nine-profile-link']
+        self.assertEqual([r['shape'] for r in profiles],['short','middle','tall'])
+        for profile in profiles:
+            name = profile['shape']
+            if name=='middle':
+                self.assertEqual(profile['runs'],[])
+                continue
+            view = views[name]
+            self.assertEqual((name,profile['planeMm']),(view['profile'],view['planeMm']))
+            self.assertEqual([p['id'] for p in view['poses']],['stand','left-turn','right-turn'])
+            for pose in view['poses']:
+                self.assertEqual(sum(m['group']=='gear' for m in pose['meshes']),9)
+                self.assertEqual({m['name'] for m in pose['meshes'] if m['group']=='hip'},{'R hip'})
+        self.assertEqual([(r['shape'],r['kg']) for r in self.data['nine-mid']],[('tall',90)]*2)
 
     def test_turn_view(self):
         for group in ('old','all'):

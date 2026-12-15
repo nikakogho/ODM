@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Three of four models finished with wall support.",
-  "brief": "The tall 120 kg model reached the floor but failed the wall support check. In a separate replay its feet stayed loaded for the final second with no wall pressure. Every model briefly lost floor contact after landing.",
+  "focus": "The model counts the line’s weight but leaves out its storage space.",
+  "brief": "We tested two side blocks to represent about 4.2 litres of stored line. They crossed both arms on all three drawings, even while standing. We ruled out this placement. The next check compares other locations.",
   "roles": [
     {
       "name": "Project lead",
@@ -31,14 +31,124 @@
   ],
   "tasks": [
     {
-      "id": 541,
-      "owner": 4,
+      "id": 551,
+      "owner": 1,
       "state": "Next",
       "ask": "",
-      "source": "nine-return-matrix.md",
+      "source": "nine-reserve.md",
+      "title": "Can another location clear the arms and the rear equipment?",
+      "finding": "The first storage test failed even at rest. Narrower total width alone would not prove clearance.",
+      "next": "Compare a small set of alternative virtual storage shapes and locations at fixed volume. Check standing first, then all poses and both meshes on surviving cases."
+    },
+    {
+      "id": 552,
+      "owner": 5,
+      "state": "Next",
+      "ask": "",
+      "source": "nine-reserve-moment.md",
+      "title": "Would a better storage location still pass the balance check?",
+      "finding": "The present comparison covers only the rejected side blocks.",
+      "next": "Apply the unchanged-mass check to any surviving alternative. Preserve arm, equipment and frame conflicts before another loaded run."
+    },
+    {
+      "id": 550,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-turn-view.md",
+      "title": "Where do the side blocks overlap the drawing?",
+      "finding": "The dashboard now shows the rejected storage blocks on all three drawings. Hide them to compare the earlier layout.",
+      "next": "Keep rejected and untested designs distinct."
+    },
+    {
+      "id": 549,
+      "owner": 5,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-reserve-moment.md",
+      "title": "Does moving the stored mass explain the failed check?",
+      "finding": "At unchanged total mass, relocating the reserve in the model cost at most 0.211 mm of heel margin. All 162 static comparisons remained positive.",
+      "next": "Use geometry to rule out this location. No loaded clearance result follows."
+    },
+    {
+      "id": 548,
+      "owner": 1,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-reserve.md",
+      "title": "Does the missing line volume fit beside the hips?",
+      "finding": "Two equal side blocks crossed both arms while standing and hit the body or equipment in 44 to 46 of 51 poses per drawing.",
+      "next": "Reject this placement and compare alternatives on the same three drawings."
+    },
+    {
+      "id": 547,
+      "owner": 5,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-volume.md",
+      "title": "How much volume does the model omit?",
+      "finding": "The original inventory outside the active spans corresponds to 4.14 to 4.24 litres in the short model, before packing gaps. The nine equipment boxes total 8.05 litres.",
+      "next": "Compare occupied space at the same assumed volume."
+    },
+    {
+      "id": 546,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-turn-view.md",
+      "title": "Can we see the same short and tall drawings?",
+      "finding": "The viewer now switches among three drawings, preserving pose and camera angle and showing motion outcomes separately.",
+      "next": "Keep matching the viewer to each checked geometry."
+    },
+    {
+      "id": 545,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-profile-link.md",
+      "title": "Do the same drawings clear geometry and complete the return?",
+      "finding": "All three named drawings cleared 51 poses without storage. Three of four endpoint weight and shape combinations also cleared the frame and completed the wall-supported return.",
+      "next": "Keep the middle drawing separate from loaded results."
+    },
+    {
+      "id": 544,
+      "owner": 2,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-lateral.md",
+      "title": "What mass is missing from the moving comparison?",
+      "finding": "The 30.51 kg mass reconciles. The model omits the lateral offset of the nine boxes and a separate position for stored line.",
+      "next": "Check storage volume and moments before adding motion cases."
+    },
+    {
+      "id": 543,
+      "owner": 5,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-stock.md",
+      "title": "Does carrying less improve standing balance?",
+      "finding": "The 45.72 m case cut 0.351 kg and kept 108 of 128 passes. The 40 m case lost a pass without reducing that purchase price further.",
+      "next": "Keep inventory mass distinct from active length and volume."
+    },
+    {
+      "id": 542,
+      "owner": 3,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-line-cost.md",
+      "title": "Can a shorter purchase reduce the partial cost?",
+      "finding": "Shorter stock would save $65 only with a smaller inventory. The partial estimate becomes $2,004.05 additional and $2,420.34 including past spending.",
+      "next": "Keep 50 m for comparison. No complete quote or required length is established."
+    },
+    {
+      "id": 541,
+      "owner": 4,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-mid.md",
       "title": "Does the tall model also lose wall support at 90 kg?",
-      "finding": "The tall drawing finished at 60 kg and stopped at 120 kg with the same equipment.",
-      "next": "Check the unchanged return at 90 kg at both time steps. Keep the wall requirement and compare floor and wall contact separately."
+      "finding": "Both tall 90 kg returns finished with about 3.2 N minimum wall pressure in the last second. The feet briefly lost floor contact for 43 to 44 ms after landing.",
+      "next": "Keep the 120 kg stops. Check the storage assumption before extending the loaded comparison."
     },
     {
       "id": 540,
@@ -63,12 +173,12 @@
     {
       "id": 539,
       "owner": 1,
-      "state": "Next",
+      "state": "Done",
       "ask": "",
-      "source": "nine-turn-arm.md",
+      "source": "nine-chest-turn.md",
       "title": "Can reshaping the upper chest band recover three drawings?",
-      "finding": "The remaining chest and arm crossings affect three drawings in the second group.",
-      "next": "Test the affected drawings first. Stop if the change creates a new torso conflict or disrupts a join."
+      "finding": "The chest change removed 12 of 15 crossings but gained only one complete drawing, from 108 to 109 of 128. One mesh edge changed length by 20%.",
+      "next": "Keep the earlier chest for comparisons while storage dominates the fit problem."
     },
     {
       "id": 538,
@@ -5442,6 +5552,61 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 550,
+      "text": "The dashboard now shows the rejected storage blocks on all three drawings. Hide them to compare the earlier layout."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 549,
+      "text": "At unchanged total mass, relocating the reserve in the model cost at most 0.211 mm of heel margin. All 162 static comparisons remained positive."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 548,
+      "text": "Two equal side blocks crossed both arms while standing and hit the body or equipment in 44 to 46 of 51 poses per drawing."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 547,
+      "text": "The original inventory outside the active spans corresponds to 4.14 to 4.24 litres in the short model, before packing gaps. The nine equipment boxes total 8.05 litres."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 546,
+      "text": "The viewer now switches among three drawings, preserving pose and camera angle and showing motion outcomes separately."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 545,
+      "text": "All three named drawings cleared 51 poses without storage. Three of four endpoint weight and shape combinations also cleared the frame and completed the wall-supported return."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 544,
+      "text": "The 30.51 kg mass reconciles. The model omits the lateral offset of the nine boxes and a separate position for stored line."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 543,
+      "text": "The 45.72 m case cut 0.351 kg and kept 108 of 128 passes. The 40 m case lost a pass without reducing that purchase price further."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 542,
+      "text": "Shorter stock would save $65 only with a smaller inventory. The partial estimate becomes $2,004.05 additional and $2,420.34 including past spending."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 541,
+      "text": "Both tall 90 kg returns finished with about 3.2 N minimum wall pressure in the last second. The feet briefly lost floor contact for 43 to 44 ms after landing."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 539,
+      "text": "The chest change removed 12 of 15 crossings but gained only one complete drawing, from 108 to 109 of 128. One mesh edge changed length by 20%."
+    },
     {
       "date": "2026-12-15",
       "id": 540,

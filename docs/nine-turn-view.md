@@ -1,8 +1,10 @@
 # Where the equipment sits during a turn
 
-[Open the model](http://127.0.0.1:8765/#turn-view) and select Standing, Left turn or Right turn. Use Rotate view to look around the body. Hide the equipment to see the back of the harness. The camera angle does not change the simulated pose or the counts.
+[Open the model](http://127.0.0.1:8765/#turn-view) and choose the short, middle or tall drawing. Select Standing, Left turn or Right turn. Use Rotate view to look around the body. Hide the equipment to see the back of the harness. The camera angle does not change the simulated pose or the counts.
 
-The blue surfaces show the harness. Orange highlights the curved right hip panel. The left panel retains its original shape. The nine teal boxes represent space set aside for the carried equipment. The model uses the synthetic middle profile with the revised row order (LBD), the 10 mm shift and a 155 mm rear plane. It illustrates that arrangement on one body. The [comparison](nine-turn-joint.md) covers a separate set of 128 drawings.
+The blue surfaces show the harness. Orange highlights the curved right hip panel. The left panel retains its original shape. The nine teal boxes represent space set aside for the carried equipment. All three synthetic profiles use the revised row order (LBD) and the 10 mm shift. The short and middle drawings use a 155 mm rear plane. The tall drawing uses 160 mm. These settings match the [named profile check](nine-profile-link.md). The nine boxes exclude [line storage](nine-volume.md). The [comparison](nine-turn-joint.md) covers a separate set of 128 drawings.
+
+The red blocks show the [rejected side storage comparison](nine-reserve.md). They represent the same total volume on every drawing. Toggle Show storage test to remove them. The [overlay exporter](../scripts/nine_reserve_view.py) matches the original mesh coordinates and checks that adding the two volumes leaves every earlier surface unchanged. The [standing sensitivity](nine-reserve-moment.md) moves part of the existing line allowance to the same centres.
 
 ## How the poses were chosen
 
@@ -16,5 +18,7 @@ With Node.js and Python available, run from the repository root, using a fresh o
 
 ```powershell
 python -B -m scripts.nine_turn_view --output tmp/repeat-view.json
-python -B -m unittest desk.test_server.DeskTests.test_turn_view
+python -B -m scripts.nine_named_views --output tmp/repeat-named-views.json
+python -B -m scripts.nine_reserve_view --output tmp/repeat-reserve-view.json
+python -B -m unittest desk.test_server.DeskTests.test_turn_view desk.test_server.DeskTests.test_named_views desk.test_server.DeskTests.test_reserve_view
 ```
