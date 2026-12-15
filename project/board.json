@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The gear takes less space on paper, but the brakes need a new layout.",
-  "brief": "The new boxes total 8.05 litres. Each brake box is too wide for the old slots. Next, test where the nine boxes can sit without crossing each other, the body or the harness. The frame, rollers and line still need space.",
+  "focus": "Both layouts cleared standing. One left turn still caught the belt.",
+  "brief": "We adjusted the boxes once for each of 13 virtual bodies. Both layouts cleared 220 of 221 poses. Next, check recorded motion for crossings between those poses. The frame, rollers and line still need space.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 421,
+      "title": "Which equipment crossings return in recorded motion?",
+      "owner": 2,
+      "state": "Next",
+      "source": "nine-boxes.md",
+      "ask": "",
+      "finding": "The same waist crossing survived in Flat and Stack. A prior check with different equipment missed 18 shoulder crossings when it sampled every twelfth frame.",
+      "next": "Recover the earlier missed shoulder cases and preserve the new left-turn failure. Replay both fixed-size arrangements at their frozen standing positions on the current harness, starting with the scheduled turns and missed instants on both meshes. Track body, belt and other harness crossings separately. Time the pilot before extending to the complete recordings. Stop at a reproducible paired comparison or a failed control."
+    },
+    {
       "id": 420,
       "title": "Where can the nine boxes sit without crossing the body or each other?",
       "owner": 1,
-      "state": "Next",
-      "source": "box-audit.md",
+      "state": "Done",
+      "source": "nine-boxes.md",
       "ask": "",
-      "finding": "The two drives fit the old brake spaces individually. The battery fits its earlier slot. The two larger brake bodies have no matching slots. The old layout crossed 12 of 13 synthetic shapes.",
-      "next": "Recover the earlier shape failures. Compare at least two symmetric placements of the same nine fixed-size boxes on the 13 shapes. Count box collisions separately from body and harness crossings, with no scaling of hardware by stature. Stop after the standing and representative pose comparison or a failed control. Keep the unplaced items and both mass estimates explicit before moving to recorded turns."
+      "finding": "Recovered the earlier 12 affected shapes. No box pairs crossed in either layout. A single adjustment at standing reduced equipment crossings from 55 to one of 221 drawings for Flat and from 71 to one for Stack. Both hit the waist belt in the same left turn on both meshes.",
+      "next": "Compare both layouts in recorded motion. Stack is 126 mm narrower but projects 57.9 mm farther back. Both omit the frame, rollers and line, and neither establishes loaded fit."
     },
     {
       "id": 419,
@@ -4224,6 +4234,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 420,
+      "text": "Compared flat and stacked arrangements on 13 virtual bodies in 17 poses. The same standing adjustment cleared all but one waist crossing on both meshes. Kept the greater rear offset of the stack and the unplaced equipment visible."
+    },
     {
       "date": "2026-12-15",
       "id": 419,

@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The current equipment needs a different layout](docs/box-audit.md).** Nine boxes total 8.05 L, down from 10.24 L. Neither brake box fits an old slot in the six axis-aligned orientations. Next, compare new positions while keeping the frame, line, rollers and harness visible as missing space.
+**[Both nine-box layouts still crossed the belt in one left turn](docs/nine-boxes.md).** Adjusting the position once per virtual body reduced crossings from 55 to one for Flat and 71 to one for Stack. Next, check recorded movement. These drawings exclude the frame, rollers, line and harness mass.
+
+[The equipment comparison](docs/box-audit.md) found that neither new brake box fits an old slot in the six axis-aligned orientations.
 
 [Lower thigh bands cut the number of turn samples with issues on both meshes from 90 to 47](docs/band-turn.md). One sample gained a hip crossing. Keep both settings for comparison.
 

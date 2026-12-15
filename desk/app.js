@@ -2426,6 +2426,48 @@ function budgetPosition(total){
 function roomExamples(){
   return [...data['harness-room'].examples,...data['brake-options'].examples];
 }
+function nineBoxes(example){
+  if(example.name!==data['box-audit'].brake)return '';
+  const layouts=data['nine-boxes'];
+  const palette={brake:['Brakes','#3669a3'],drive:['Drives','#148878'],power:['Power','#c67b27'],
+    limiter:['Limiters','#735697'],controller:['Electronics','#697b8e']};
+  function draw(item){
+    const [x,y,z]=item.centre,[w,h,d]=item.mm.map(v=>v/2);
+    const [label,color]=palette[item.key==='other'?'controller':item.key];
+    function point(a,b,c){
+      const u=x+a*w,v=y+b*h,t=z+c*d;
+      return [266+.94*u+.38*t,427+.125*u-.92*v-.30*t].map(k=>k.toFixed(1)).join(',');
+    }
+    const a=point(-1,-1,-1),b=point(1,-1,-1),c=point(1,1,-1),e=point(-1,1,-1);
+    const f=point(-1,1,1),g=point(1,1,1),j=point(1,-1,1);
+    const face=(vertices,fill)=>`<polygon points="${vertices.join(' ')}" fill="${fill}"/>`;
+    return `<g stroke="#f3f7f9" stroke-width="1.4"><title>${label}</title>
+      ${face([a,b,c,e],color)}${face([e,c,g,f],color)}${face([b,j,g,c],color)}
+      <g opacity=".23" stroke="none">${face([e,c,g,f],'white')}${face([b,j,g,c],'#061625')}</g>
+    </g>`;
+  }
+  function card(mode,title){
+    const r=layouts[mode];
+    const distance=({centre:[x,y,z]})=>.38*x+.36*y-z;
+    const ordered=r.items.slice().sort((a,b)=>distance(a)-distance(b));
+    return `<div>
+      <strong>${title}</strong><span>${r.width} wide × ${r.height} high × ${r.depth} deep (mm)</span>
+      <svg viewBox="0 0 510 490" role="img" aria-label="${title} layout seen from behind">
+        ${ordered.map(draw).join('')}
+      </svg>
+      <b>Poses with crossings · ${r.fixed} → ${r.adjusted} of ${r.samples}</b>
+    </div>`;
+  }
+  return `<details id="nine-boxes">
+    <summary>How much space do the two layouts take?</summary>
+    <p>Same nine boxes, shown from behind at the same scale. The stack is narrower and sticks out farther.</p>
+    <div class="box-key">${Object.values(palette).map(([label,color])=>`<span><svg viewBox="0 0 12 12" aria-hidden="true"><rect width="12" height="12" rx="3" fill="${color}"/></svg>${label}</span>`).join('')}</div>
+    <div class="box-faces nine-layouts">${card('flat','Flat')}${card('stack','Stack')}</div>
+    <p>The counts compare one fixed position with an adjustment made once while standing. We checked 13 body shapes in 17 poses each. With the adjustment, both layouts still crossed the waist belt in one left turn.</p>
+    <p>The harness is a thin surface here. The frame, rollers and line still need space. Loaded motion remains untested.</p>
+    ${source('nine-boxes.md','See the adjustment and weight comparison')}
+  </details>`;
+}
 function boxAudit(example){
   const audit=data['box-audit'];
   if(example.name!==audit.brake)return '';
@@ -2519,6 +2561,7 @@ function harnessRoom(key,index){
     </div></div>
     ${example.sellerUnitKg!=null?`<p>Compared with ${esc(data['brake-options'].reference)}, this pair lists for ${money(example.savingUsd)} less and adds ${example.extraKg.toFixed(2)} kg by catalogue weight. The seller’s ${example.sellerUnitKg} kg per brake conflicts with the manufacturer’s table.</p>`:
       index===0?'<p>Two cheaper listings exceed the weight allowance above the waist before adding a harness. Select a BFK457 example to compare.</p>':''}
+    ${nineBoxes(example)}
     ${boxAudit(example)}
     ${layoutSplit(example,room)}
     ${source('brake-options.md','Compare the cheaper listings')} · ${source('harness-room.md','Cost and weight assumptions')}
