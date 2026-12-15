@@ -23,7 +23,7 @@ The first four rows cover the two new combinations. We reran the short 120 kg ex
 
 - **Landing force.** On the middle model, halving the time step changed the largest floor force in the first 50 ms from 374 N to 1,330 N. The integral of that force changed by less than 0.3%, from 1.697 to 1.701 N s. The peak remains unresolved. Both interruptions in each new run preceded the reading.
 - **Ideal observations.** At 22 seconds each new case had one feasible position in the search. At the initial stationary stance each allowed two. The estimate needs a stationary contact check and uses a model of body balance. The floor force value is diagnostic once contact is established. The [earlier error test](nine-revised.md) shows how sensitive the return can be to a wrong position. We have no real sensor accuracy data.
-- **Scope.** Each shape is paired with a different weight. This leaves most combinations untested in motion. The simulation is symmetric and planar. It cannot establish harness fit, full-body clearance or human safety. The assumed 30 kg of equipment is separate from the person. The [revised frame](nine-spans.md) left as little as 0.20 kg unassigned within that allowance.
+- **Scope.** Each shape is paired with a different weight. This leaves most combinations untested in motion. The simulation is symmetric and planar. It cannot establish harness fit, full-body clearance or human safety. The assumed 30 kg of equipment is separate from the person. The [revised frame](nine-spans.md) left as little as 0.20 kg unassigned after reserving 2.11 kg for a harness. The [equipment comparison](nine-ledger.md) found different drives and battery capacities in the motion and price models.
 
 ## What to check next
 

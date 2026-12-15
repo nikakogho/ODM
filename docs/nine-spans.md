@@ -25,7 +25,7 @@ With the connection kept in place, the two hand-turn conflicts were upper suppor
 
 The fixed-tip drawing allows wall compression at the contact points. We checked the intermediate bends and junctions separately. The path with the moved connection crossed the wall at an intermediate point on each of the 90 and 120 kg shapes. Projecting the endpoints onto the wall hid this issue. The minimum distance from the retained interior vertices to the wall was 13.58 mm across the two conventions. That figure says nothing about the clearance of the entire support from a hand or arm.
 
-The retained frame estimate reached 3.49 kg, leaving about 0.20 kg unassigned within the assumed 30 kg equipment total. This estimate scales mass with length and does not price or weigh the extra bends. No equipment box crossed the tested centrelines at the replay stance.
+The retained frame estimate reached 3.49 kg, leaving about 0.20 kg unassigned within the assumed 30 kg equipment total after a [2.11 kg harness allowance](nine-ledger.md). This estimate scales mass with length and does not price or weigh the extra bends. No equipment box crossed the tested centrelines at the replay stance.
 
 ## What the numbers cover
 

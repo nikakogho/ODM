@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${rigLedger()}
       ${expandedReturn()}
       ${pullWarning()}
       ${estimatedReturn()}
@@ -2512,6 +2513,32 @@ function nineDrawings(){
     </div>`;
   }
   return {card,palette};
+}
+function rigLedger(){
+  const d=data['nine-ledger'];
+  if(!d)return '';
+  const [base,seller,reuse]=d.rows;
+  const left=base.beforeHarnessRoomKg[0];
+  const over=Math.abs(seller.beforeHarnessRoomKg[0]);
+  const share=100*d.allowance/left;
+  return `<details id="nine-ledger" class="source-list">
+    <summary>What still fits within 30 kg?</summary>
+    <p>With the lighter brake estimate, <strong>${left.toFixed(2)} kg</strong> is available for the harness and everything missing. The heavier estimate puts the rig ${over.toFixed(2)} kg over before adding a harness.</p>
+    <figure class="twist-chart">
+      <figcaption>Where the ${left.toFixed(2)} kg comes from</figcaption>
+      <svg viewBox="0 0 330 27" role="img" aria-label="${d.allowance} kg reserved for harness plus ${d.unassigned.toFixed(2)} kg unassigned">
+        <rect x="0" y="4" width="330" height="18" fill="#dc8235"/>
+        <rect x="0" y="4" width="${3.3*share}" height="18" fill="#147869"/>
+      </svg>
+      <div class="line fine"><span>Harness already reserved</span><b>${d.allowance.toFixed(2)} kg</b></div>
+      <div class="line fine"><span>Still unassigned</span><b>${d.unassigned.toFixed(2)} kg</b></div>
+    </figure>
+    <p>The motion uses a Flipsky motor model and ${d.motionAh} Ah battery. The price comparison uses RobStride drives and a ${d.pricedAh} Ah battery. Neither combination has been verified.</p>
+    <div class="line fine"><span>Replacement drives</span><b>${money(base.withPaidUsd)}</b></div>
+    <div class="line fine"><span>Reuse with separate gears</span><b>${money(reuse.withPaidUsd)}</b></div>
+    <p>Both subtotals include previous spending and regular line pricing. The harness, frame and other costs are missing. The replacement comparison leaves ${money(base.stretchLeftUsd)} to the stretch figure.</p>
+    ${source('nine-ledger.md','See the cost and weight breakdown')}
+  </details>`;
 }
 function expandedReturn(){
   const d=data['nine-expand'];
@@ -3401,7 +3428,8 @@ function harnessRoom(key,index){
     <div class="line fine"><span class="room-pair">Brake pair</span><b>${money(example.pairUsd)}</b></div>
     <div class="line fine"><span>New costs before harness</span><b>${money(row.newUsd)}</b></div>
     <p>The harness, integration, independent protection, review and other gaps must share any money left.</p>
-    </div><div><h3>Room within the ${study.trialKg} kg gear assumption</h3>
+    </div><div><h3>Earlier frame · ${study.trialKg} kg gear assumption</h3>
+    <p>This comparison uses the earlier 2.66 kg frame. The revised frame weighs about ${data['nine-ledger'].frame.toFixed(2)} kg in the model. ${source('nine-ledger.md','See revised figures')}</p>
     <p>Both brakes count above the waist. The same ${study.carriedM} m of line counts below it. The wearer’s mass is separate.</p>
     ${Object.entries(example.weights).map(([source,w])=>`<div class="room-mass">
       <div class="line"><strong>${source==='catalogue'?'Catalogue':'Seller'} weight</strong><b>${w.partialKg.toFixed(2)} kg</b></div>
@@ -3424,6 +3452,7 @@ function jointPanel(){
   return `<section class="card inset wide" id="joint-study">
     <div class="line"><h2>What would the whole project cost?</h2>${source('joint-cost.md','Sources')}</div>
     <p><strong>Prefer ${money(c.target)} or less.</strong> Consider up to about ${money(data['budget-preferences'].stretchTotal)} only for clear benefits. Both figures include ${money(c.paid)} already spent. The full cost is unknown.</p>
+    ${rigLedger()}
     <p>Two robot actuators and one battery cost <strong>${money(j.pairUsd+j.packUsd)}</strong> at listed prices. Neither the drive nor the battery has been verified for this use.</p>
     <div class="room-picks"><div><label for="joint-harness">Full-body harness reference</label>
     <select id="joint-harness"><option value="CUSTOM">Custom · cost unknown</option><option value="TECHNIC">TECHNIC standard</option><option value="EXPERT">EXPERT 3D standard</option></select>

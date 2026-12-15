@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Three simulated bodies rose half a metre and returned nearly all the weight to their feet.",
-  "brief": "All three briefly lost floor contact after landing. Next, check whether the full harness and equipment fit the same 30 kg allowance and budget.",
+  "focus": "The simulation and the budget use different motors and batteries.",
+  "brief": "The lighter brake estimate leaves 2.31 kg for the harness and other gaps. The heavier one puts us 2.69 kg over before the harness. Next, check what each weight includes.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 483,
+      "title": "Do both brake weights count the same parts?",
+      "owner": 3,
+      "state": "Next",
+      "source": "nine-ledger.md",
+      "ask": "",
+      "finding": "The 7 kg and 12 kg figures for a pair give opposite conclusions. On the heaviest frame the upper allocation allows 7.197 kg, or 7.582 kg overall with one reference harness and no other omissions.",
+      "next": "Check public manufacturer parts tables and seller records for the exact 12N variant, included assemblies and net versus packed weight. Compare any matched estimate to both limits. If scope stays ambiguous, preserve both branches and move to the drive and battery mismatch."
+    },
+    {
       "id": 482,
       "title": "Do the simulated equipment and budget describe the same rig?",
       "owner": 3,
-      "state": "Next",
-      "source": "nine-expand.md",
+      "state": "Done",
+      "source": "nine-ledger.md",
       "ask": "",
-      "finding": "The revised frame leaves as little as 0.20 kg unassigned within 30 kg. The priced comparisons exclude the custom harness and other work.",
-      "next": "Match the current mass and cost records item by item. Separate missing items from overlaps and mismatched variants. Report what remains for the harness under 30 kg and at $2,000 and $3,000 including prior spending. Stop at the first irreconcilable assumption or a complete accounting."
+      "finding": "The model already reserves 2.11 kg for a harness. Its Flipsky and 9 Ah assumptions differ from the $2,485.34 RobStride and 5 Ah comparison. Reusing the motors with separate gear estimates costs $121.64 more and exceeds 30 kg before a harness.",
+      "next": "Keep the virtual returns separate from the priced hardware. Resolve the 5 kg brake disagreement first, then compare power and drive assumptions before extending the motion study."
     },
     {
       "id": 481,
@@ -4844,6 +4854,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 482,
+      "text": "Rebuilt three motion inputs and reconciled nine frame estimates with two drive budgets. About 0.20 kg remains beyond the 2.11 kg harness allowance on the light branch. Neither partial budget describes a verified moving configuration."
+    },
     {
       "date": "2026-12-15",
       "id": 481,

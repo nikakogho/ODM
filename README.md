@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Three simulated bodies rose about half a metre and returned nearly all the starting load to their feet](docs/nine-expand.md).** All three temporarily lost contact after landing. The next check is whether the full harness and equipment can fit the assumed 30 kg and the budget together.
+**[The simulation and the partial budget use different drives and batteries](docs/nine-ledger.md).** The lighter brake estimate leaves 2.31 kg for a harness and other gaps. The heavier estimate exceeds 30 kg before a harness. The $2,485.34 subtotal leaves $514.66 for every unpriced item at the stretch figure.
+
+[Three simulated bodies rose about half a metre and returned nearly all the starting load to their feet](docs/nine-expand.md). All three temporarily lost contact after landing.
 
 [A drop in line pull separated stops from completed returns only on the short 120 kg model](docs/nine-warning.md). The tall 60 kg model completed a return with a larger drop.
 
