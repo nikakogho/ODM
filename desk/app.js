@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${pullWarning()}
       ${estimatedReturn()}
       ${revisedReturn()}
       ${bothHands()}
@@ -2511,6 +2512,33 @@ function nineDrawings(){
   }
   return {card,palette};
 }
+function pullWarning(){
+  const d=data['nine-warning'];
+  if(!d)return '';
+  const labels=['Original','Earlier','Revised','Tall model'];
+  const pct=x=>(100*x).toFixed(1)+'%';
+  const rows=d.map(({drops,final,stop},i)=>{
+    const y=43+i*29;
+    return `<text x="3" y="${y}">${labels[i]}</text>
+      <text x="156" y="${y}" text-anchor="end">${pct(drops[0])}</text>
+      <text x="232" y="${y}" text-anchor="end">${pct(drops[1])}</text>
+      <text x="326" y="${y}" text-anchor="end" font-weight="bold">${stop?'Stopped':pct(final)}</text>`;
+  }).join('');
+  return `<details id="nine-warning" class="source-list">
+    <summary>Can line pull warn us before a return stops?</summary>
+    <p>The first three simulations asked for the same change in line length on the short 120 kg model. The pull readings looked similar at first, then diverged.</p>
+    <figure class="twist-chart">
+      <figcaption>Drop in line pull since 22 seconds and final foot support</figcaption>
+      <svg viewBox="0 0 332 145" role="img" aria-label="${d.map((v,i)=>labels[i]+' pull dropped '+v.drops.map(pct).join(' then ')+', '+(v.stop?'stopped':pct(v.final)+' foot support')).join('. ')}">
+        <g text-anchor="end" font-weight="bold"><text x="156" y="16">22.6 s</text><text x="232" y="16">22.7 s</text><text x="326" y="16">Support</text></g>
+        <path d="M2 25H330M2 54H330M2 83H330" stroke="#d9e2ea"/>${rows}
+      </svg>
+    </figure>
+    <p>The tall 60 kg comparison finished with nearly all its starting foot support despite a sharp drop in pull. A single cutoff would misclassify some runs.</p>
+    ${source('nine-warning.md','See the timing and counterexamples')}
+  </details>`;
+}
+
 function estimatedReturn(){
   const d=data['nine-observe'];
   if(!d)return '';

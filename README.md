@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The short 120 kg model recovered 99.70% of its starting foot support without a direct foot reading](docs/nine-observe.md).** The calculation depends on line length. A simulated +0.3 mm reading error moved the foot estimate by over 2 mm. Next, compare changes in line pull during successful and stopped returns.
+**[A drop in line pull separated stops from completed returns only on the short 120 kg model](docs/nine-warning.md).** The tall 60 kg model completed a return with a larger drop. Next, test the revised frame and stance estimate on the tall 60 kg and middle 90 kg models.
+
+[The short 120 kg model recovered 99.70% of starting foot support without a direct foot reading](docs/nine-observe.md). Small line length errors still matter.
 
 [The revised frame still fails the simulated return with a 2 mm foot reading error](docs/nine-revised.md).
 
