@@ -1682,7 +1682,7 @@ function overview(){
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
-      <div class="motion-links"><a class="link" href="#chest-space">See the space left ${icon('arrow')}</a><a class="link" href="#turn-view">Compare storage on the body ${icon('arrow')}</a><a class="link" href="#rig-view">Explore earlier harnesses ${icon('arrow')}</a><a class="link" href="#motion">Play the climb ${icon('arrow')}</a><a class="link" href="#budget">Compare costs ${icon('arrow')}</a></div>
+      <div class="motion-links"><a class="link" href="#chest-space">See the space left ${icon('arrow')}</a><a class="link" href="#turn-view">See the thigh band conflict ${icon('arrow')}</a><a class="link" href="#rig-view">Explore earlier harnesses ${icon('arrow')}</a><a class="link" href="#motion">Play the climb ${icon('arrow')}</a><a class="link" href="#budget">Compare costs ${icon('arrow')}</a></div>
       ${stockMotion()}
       ${transferView()}
       ${returnMatrix()}
@@ -2635,7 +2635,7 @@ function turnPreview(){
     <div>
       <div class="eyebrow">Full-body model &middot; Fit study</div>
       <h2 id="turn-heading">Where could the line go?</h2>
-      <p>The two gold boxes sit behind the hips. Select the missed reach to see why the earlier chest box failed.</p>
+      <p>Compare the gold boxes behind the hips with the earlier chest box. Select a conflict to see the part that crossed into storage.</p>
       <label class="turn-profile">Storage test
         <select id="turn-position">
           <option value="lower">Behind hips · 1.90 L</option>
@@ -2650,15 +2650,16 @@ function turnPreview(){
       </label>
       <label class="turn-profile">Body drawing
         <select id="turn-shape">${data['nine-profile-link'].map(p=>
-          `<option value="${p.shape}" ${p.shape==='short'?'selected':''}>${p.shape[0].toUpperCase()+p.shape.slice(1)} · ${p.statureMm/10} cm</option>`).join('')}
+          `<option value="${p.shape}" ${p.shape==='tall'?'selected':''}>${p.shape[0].toUpperCase()+p.shape.slice(1)} · ${p.statureMm/10} cm</option>`).join('')}
         </select>
       </label>
       <div class="turn-poses" role="group" aria-label="Model pose">
-        ${['Standing','Left turn','Right turn','Reach'].map((label,i)=>`<button type="button" data-pose="${i}" aria-pressed="${i===0}">${label}</button>`).join('')}
+        ${['Standing','Left turn','Right turn','Reach'].map((label,i)=>`<button type="button" data-pose="${i}" aria-pressed="false">${label}</button>`).join('')}
       </div>
-      <button class="missed-reach" type="button" data-pose="4" aria-pressed="false">Missed reach · short model</button>
+      <button class="missed-reach" type="button" data-pose="4" aria-pressed="false">Hand conflict · short model</button>
+      <button class="missed-reach" type="button" data-pose="5" aria-pressed="true">Thigh band conflict · tall model</button>
       <div class="turn-controls">
-        <label>Rotate view <input type="range" min="-180" max="180" value="20" aria-label="Rotate view in degrees"></label>
+        <label>Rotate view <input type="range" min="-180" max="180" value="30" aria-label="Rotate view in degrees"></label>
         <label><input id="turn-equipment" type="checkbox" checked> Show equipment</label>
         <label><input id="turn-reserve" type="checkbox" checked> Show storage test</label>
       </div>
@@ -2679,7 +2680,7 @@ function turnPreview(){
       <p>We added 24 right-turn poses to the original checks. Each drawing must clear every pose and pass the standing balance test at both gear weights.</p>
       <p>A separate chest change recovered one more drawing. It remains experimental. ${source('nine-chest-turn.md','Chest study')}</p>
       ${source('nine-turn-joint.md','Compare panel shapes')}</details>
-      <div class="motion-links">${source('nine-lower-view.md','About the gold boxes')}${source('nine-location-link.md','Earlier storage tests')}</div>
+      <div class="motion-links">${source('nine-band-view.md','About this view')}${source('nine-location-link.md','Earlier storage tests')}</div>
     </div>
   </section>`;
 }
@@ -2695,21 +2696,21 @@ async function mountTurnPreview(){
     const shape=section.querySelector('#turn-shape');
     const reading=section.querySelector('#turn-reading'),where=section.querySelector('#turn-position');
     const notice=section.querySelector('#turn-clash');
-    turnAssets??=Promise.all(['/api/turn-view','/api/named-views','/api/reserve-view','/api/position-view','/api/high-view','/api/box-view','/api/lower-view'].map(async url=>{
+    turnAssets??=Promise.all(['/api/turn-view','/api/named-views','/api/reserve-view','/api/position-view','/api/high-view','/api/box-view','/api/lower-view','/api/band-view'].map(async url=>{
       const r=await fetch(url);
       if(!r.ok)throw new Error('Unavailable turn data');
       return r.json();
     }));
-    const [middle,others,storage,layouts,raised,small,lower]=await turnAssets;
+    const [middle,others,storage,layouts,raised,small,lower,band]=await turnAssets;
     const variants={sides:storage,...layouts.variants,raised,small:small.variants,lower:lower.variants};
     const views={middle,...others};
     if(!section.isConnected)return;
-    let selected=0;
+    let selected=5;
     function paint(){
       const reach=raised[shape.value][3],key=where.value;
-      const pose=selected===4?small.conflict:selected===3?reach:views[shape.value].poses[selected],w=canvas.width,h=canvas.height;
+      const pose=selected===5?band.conflict:selected===4?small.conflict:selected===3?reach:views[shape.value].poses[selected],w=canvas.width,h=canvas.height;
       const meshes=pose.meshes.filter(m=>m.group!=='reserve'&&(gear.checked||m.group!=='gear'));
-      const blocks=selected===4?pose.meshes.filter(m=>m.group==='reserve'):
+      const blocks=selected>=4?pose.meshes.filter(m=>m.group==='reserve'):
         selected!==3||key==='small'||key==='lower'?variants[key][shape.value][selected].meshes:
         key==='raised'?reach.meshes.filter(m=>m.group==='reserve'):reach.alternatives[key];
       if(reserve.checked)meshes.push(...blocks);
@@ -2720,6 +2721,7 @@ async function mountTurnPreview(){
                           ', storage test '+(reserve.checked?'visible':'hidden'));
     }
     function changeShape(){
+      if(selected===5&&(where.value!=='lower'||shape.value!=='tall'))selected=0;
       if(selected===4&&(where.value!=='small'||shape.value!=='short'))selected=3;
       buttons.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.pose)===selected)));
       const p=data['nine-profile-link'].find(r=>r.shape===shape.value);
@@ -2735,9 +2737,12 @@ async function mountTurnPreview(){
         return `<tr><th scope="row">${kg} kg wearer</th><td class="${runs.every(r=>r.combined)?'finished':'stopped'}">${result}</td></tr>`;
       }).join('');
       if(where.value==='lower'){
+        const result=selected===5?
+          '<strong>The left thigh band crosses the gold box</strong><br>Frame 1318 shows the strongest overlap. The entire band is highlighted.':
+          '<strong>Two boxes, 1.90 litres in total</strong><br>The boxes cleared the body, but a thigh band crossed the left box in seven frames on the tall drawing.';
         notice.innerHTML=reserve.checked?
-          '<strong>Two boxes, 1.90 litres in total</strong><br>The boxes cleared the body in 7,910 recorded frames. Their centre sits 14 cm behind the original weight position. '+source('nine-lower-offset.md','See the movement check'):
-          'Storage is hidden. The weight comparison is unchanged.';
+          result+' '+source('nine-offset-guard.md','Check the seven frames'):
+          'Storage is hidden. The thigh band conflict still counts.';
       }else if(where.value==='small'){
         const explanation=selected===4?
           '<strong>Right hand and thumb overlap the box</strong><br>Frame 790 fell between the original samples. The wall does not explain this overlap.':
@@ -2774,6 +2779,11 @@ async function mountTurnPreview(){
         where.value='small';
         reserve.checked=true;
         angle.value=160;
+      }else if(selected===5){
+        shape.value='tall';
+        where.value='lower';
+        reserve.checked=true;
+        angle.value=30;
       }
       changeShape();
     });
@@ -2810,7 +2820,7 @@ function transferView(){
     <div class="transfer-key"><span>Positive force</span><span>Zero force</span><span>Log sample</span></div>
     ${data.wallTransfer.map(row).join('')}
     <div class="transfer-axis"><span>22.7 s</span><span>22.8 s</span><span>22.9 s</span></div>
-    <p>The log saved one reading every 100 ms. It caught the middle break in the first run at 22.8 s and missed all three in the second. Zero force alone does not tell us if a gap opened.</p>
+    <p>The log saved one reading every 100 ms. It caught the middle break in the first run at 22.8 s and missed all three in the second. Zero force alone does not tell us if a gap opened. In the ${source('nine-light-landing.md','10 m comparison')}, wall force stayed positive after landing.</p>
     ${source('nine-range-landing.md','Full replay')} · ${source('nine-wall-hold.md','Check the log')}
   </details>`;
 }
@@ -2828,7 +2838,7 @@ function stockMotion(){
     <summary>What changed for the tall 120 kg model?</summary>
     <p>We ran the same half-metre climb twice at each equipment weight. For completed returns, the last number shows the lowest wall force in the final second.</p>
     <ul class="return-results">${groups.map(metric).join('')}</ul>
-    <p>Finishing still included two brief losses of floor contact. The model carries line mass on the lower body. None of the ${source('nine-lower-match.md','storage positions tested')} match that assumption.</p>
+    <p>Finishing still included two brief losses of floor contact. These original runs keep the line weight in one place. ${source('nine-offset-motion.md','Compare the shifted weight')} for the boxes behind the hips.</p>
     ${source('nine-range-motion.md','32 m comparison')} · ${source('nine-stock-motion.md','10 m comparison')} · ${source('nine-stock-return.md','Landing check')}
   </details>`;
 }

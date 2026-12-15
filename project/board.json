@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "Two small boxes behind the hips cleared every recorded body pose.",
-  "brief": "The boxes represent 1.90 litres in total. We checked 7,910 frames from one performer on three body drawings. The weight moves 14 cm farther back, so we are rerunning the return with that change. Actual packing and fit remain open.",
+  "focus": "The boxes clear the body, but one catches the thigh band.",
+  "brief": "The left thigh band crossed the box in seven of 7,910 frames on the tall drawing. Moving the weight back helped the simulated return, but trimming this box would leave too little space for the largest packing estimate.",
   "roles": [
     {
       "name": "Project lead",
@@ -31,44 +31,84 @@
   ],
   "tasks": [
     {
+      "id": 606,
+      "owner": 1,
+      "state": "Next",
+      "ask": "",
+      "source": "nine-offset-guard.md",
+      "title": "Is there enough space with the thigh band included?",
+      "finding": "The original 734 poses missed every band crossing. Both meshes identified the same seven frames later.",
+      "next": "Recompute the best shared pair after excluding the band crossings. Test body, harness and equipment together across all valid frames before accepting a new position. Stop if even the smallest 10 m estimate cannot fit."
+    },
+    {
+      "id": 607,
+      "owner": 5,
+      "state": "Next",
+      "ask": "",
+      "source": "nine-offset-motion.md",
+      "title": "What mass can the short-trip comparison actually support?",
+      "finding": "The return comparison included the stored line but no new enclosure mass. The earlier upper cost estimate remains incomplete.",
+      "next": "Account for the packaging mass in the 10 m case. Compare the changed centre and inertia with the 32 m and 50 m controls before starting another replay."
+    },
+    {
+      "id": 605,
+      "owner": 1,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-offset-cut.md",
+      "title": "Could we trim the box around the band?",
+      "finding": "Even keeping the full right box, trimming the left box leaves at least 67 mL too little for the largest estimate. The smaller estimates remain open.",
+      "next": "Keep the rejected pair as a control. Check the entire region against the band before choosing another pair."
+    },
+    {
+      "id": 604,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "nine-band-view.md",
+      "title": "Where did the band cross the box?",
+      "finding": "Frame 1318 shows the strongest clash on the tall drawing. The dashboard highlights the band and shows both boxes.",
+      "next": "Keep this pose as a regression test."
+    },
+    {
       "id": 602,
       "owner": 5,
-      "state": "Active",
+      "state": "Done",
       "ask": "",
-      "source": "nine-offset-shift.md",
+      "source": "nine-offset-motion.md",
       "title": "Does the return still finish with the boxes behind the hips?",
-      "finding": "The lighter model finished with the mass at its earlier position.",
-      "next": "Move only the stored portion in the virtual model. Check the original gates and the transition in both runs."
+      "finding": "With the stored weight moved behind the hips, both tall 120 kg runs finished and retained wall pressure after landing. The feet still lost contact twice.",
+      "next": "Keep the motion comparison separate from the rejected storage placement."
     },
     {
       "id": 601,
       "owner": 2,
-      "state": "Active",
+      "state": "Done",
       "ask": "",
-      "source": "nine-lower-offset.md",
+      "source": "nine-offset-guard.md",
       "title": "Do the boxes clear the harness and equipment?",
-      "finding": "The original 734 poses include the gear. The extra 7,178 frames still need a separate check.",
-      "next": "Test the additional frames with the same boxes and gear."
+      "finding": "The left thigh band intersects the left box in seven frames on the tall drawing. Neither mesh showed other equipment crossings.",
+      "next": "Reject the placement. Show the strongest overlap in the viewer."
     },
     {
       "id": 600,
       "owner": 4,
-      "state": "Active",
+      "state": "Done",
       "ask": "",
-      "source": "nine-range-landing.md",
+      "source": "nine-light-landing.md",
       "title": "Does the 10 m case also lose wall pressure?",
-      "finding": "The earlier log is too sparse to settle this.",
-      "next": "Reproduce both runs with force recorded on every solver tick."
+      "finding": "The 10 m case retained positive wall force after landing at both time steps. Both still lost floor contact twice.",
+      "next": "Compare the same inventory with the stored weight moved."
     },
     {
       "id": 603,
       "owner": 3,
-      "state": "Active",
+      "state": "Done",
       "ask": "",
-      "source": "nine-stock-scope.md",
+      "source": "nine-offset-space.md",
       "title": "How much space remains for the enclosure?",
-      "finding": "The largest 10 m estimate almost fills 1.90 litres.",
-      "next": "Compare the remaining space on each side and retain the unknown reserve."
+      "finding": "The tightest 10 m catalogue estimate leaves just 1.76 mL per side before packaging. Actual dimensions are unknown.",
+      "next": "Check whether removing the clash costs more volume than this."
     },
     {
       "id": 599,
@@ -6062,6 +6102,36 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 605,
+      "text": "Even keeping the full right box, trimming the left box leaves at least 67 mL too little for the largest estimate. The smaller estimates remain open."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 604,
+      "text": "Frame 1318 shows the strongest clash on the tall drawing. The dashboard highlights the band and shows both boxes."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 602,
+      "text": "With the stored weight moved behind the hips, both tall 120 kg runs finished and retained wall pressure after landing. The feet still lost contact twice."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 603,
+      "text": "The tightest 10 m catalogue estimate leaves just 1.76 mL per side before packaging. Actual dimensions are unknown."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 601,
+      "text": "The left thigh band intersects the left box in seven frames on the tall drawing. Neither mesh showed other equipment crossings."
+    },
+    {
+      "date": "2026-12-15",
+      "id": 600,
+      "text": "The 10 m case retained positive wall force after landing at both time steps. Both still lost floor contact twice."
+    },
     {
       "date": "2026-12-15",
       "id": 599,

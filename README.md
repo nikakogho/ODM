@@ -12,7 +12,13 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[Two small volumes behind the hips cleared the body in all 7,910 valid recorded frames.](docs/nine-lower-offset.md)** [Rotate the drawing](http://127.0.0.1:8765/#turn-view) to see both gold boxes. The three drawings use the same performer's movements. The pair totals 1.90 L and sits 14 cm behind the weight position used in the earlier climb. Its [mass and inertia](docs/nine-offset-shift.md) need their own return simulation.
+**[Reject the current boxes behind the hips.](docs/nine-offset-guard.md)** They cleared the body but crossed the tall model's left thigh band in seven frames. [View the strongest clash](http://127.0.0.1:8765/#turn-view) and rotate the drawing. Even [trimming the boxes](docs/nine-offset-cut.md) would leave too little room for the largest of three [short-trip estimates](docs/nine-offset-space.md).
+
+The [shifted-weight model](docs/nine-offset-motion.md) finished the return in both runs with the tall 120 kg wearer. Floor contact broke twice after landing. The simulation held the stored mass constant and did not model the thigh band. The next comparison must check that the body, harness and equipment all clear the same space before running another return.
+
+## Earlier body-only check
+
+**[Two small volumes behind the hips cleared the body in all 7,910 valid recorded frames.](docs/nine-lower-offset.md)** [Rotate the drawing](http://127.0.0.1:8765/#turn-view) to see both gold boxes. The three drawings use the same performer's movements. The pair totals 1.90 L and sits 14 cm behind the weight position used in the earlier climb. That changed its [mass distribution and inertia](docs/nine-offset-shift.md).
 
 The [32 m return](docs/nine-range-landing.md) lost wall pressure three times while the feet took the weight. Pressure recovered before the final second. The [100 ms log](docs/nine-wall-hold.md) missed all three interruptions on one run. Completion alone cannot establish continuous contact.
 

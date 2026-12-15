@@ -26,7 +26,7 @@ The envelopes only define a sensitivity. Actual packing density and centre, the 
 
 ## First virtual comparison
 
-The [extra body check](../project/nine-lower-offset.json) found no crossings across 7,178 additional frames on three drawings. It did not check harness or equipment in those extra frames. Any confirmed overlap would still reject the placement.
+The [extra body check](../project/nine-lower-offset.json) found no crossings across 7,178 additional frames on three drawings. The [later harness and equipment check](nine-offset-guard.md) rejected this placement. The [return comparison](nine-offset-motion.md) below isolates the mass change.
 
 Compare the existing tall 120 kg, 10 m return with one change. Freeze the stored mass at each time step's archived 22 second reading and transfer it to the uniform pair throughout that virtual run. Keep the segment-relative landmarks fixed to the same hinge, include the new pitch inertia, and preserve the original return criteria at both steps. This isolates a fixed change of mass distribution. It cannot establish how moving contents behave.
 

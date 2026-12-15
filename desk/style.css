@@ -451,4 +451,4 @@ summary span{display:block;float:none}
 .transfer-axis{margin-top:4px;gap:0;color:var(--muted)}
 .transfer-axis span{flex:1;text-align:center}
 #turn-clash:has(strong){overflow-wrap:anywhere}
-#turn-view:has(#turn-position option[value=lower]:checked) #turn-clash{border-color:#9d6916;background:#fff9e9;color:#634815}
+#turn-view:has(#turn-position option[value=lower]:checked):not(:has([data-pose="5"][aria-pressed=true])) #turn-clash{border-color:#9d6916;background:#fff9e9;color:#634815}

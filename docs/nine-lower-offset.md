@@ -1,6 +1,6 @@
 # Does the space change if the pair can sit behind the hips?
 
-**The 1.90 L pair behind the hips cleared the body checks on all 7,910 valid recorded frames across three drawings.** Moving the pair changed the assumed mass centre. The loaded motion and the remaining harness and equipment checks still need separate evidence.
+**The 1.90 L pair behind the hips cleared the body checks on all 7,910 valid recorded frames across three drawings.** Moving the pair changed the assumed mass centre. The [later harness check](nine-offset-guard.md) rejected this placement. The [return comparison](nine-offset-motion.md) measures the effect of moving the mass.
 
 [Comparison and frame results](../project/nine-lower-offset.json) | [Calculation](../scripts/nine_lower_offset.py) | [Body replay](../scripts/nine_lower_offset.js) | [Original lower field](nine-lower-map.md)
 
