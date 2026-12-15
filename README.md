@@ -12,7 +12,9 @@ On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-ba
 
 ## Current decision
 
-**[The first recording revealed nine crossings that every-twelfth-frame sampling missed](docs/nine-clip.md).** Both layouts showed them at five instants under both waist estimates. Next, check the second recording with its available markers.
+**[The bottom right box crossed the waist belt in all 127 affected drawings in the second recording](docs/nine-second.md).** Both equipment layouts had the same problem. Next, compare changes in height and rear position. Open “Which boxes caught the harness?” on the overview to see the two layouts.
+
+[The first recording](docs/nine-clip.md) revealed nine crossings missed by the earlier sampling. Both layouts showed them at five instants under both waist estimates.
 
 [The earlier sample](docs/nine-motion.md) covered 662 instants across both recordings.
 

@@ -1684,6 +1684,7 @@ function overview(){
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
       <div class="motion-links"><a class="link" href="#budget">Compare updated costs ${icon('arrow')}</a><a class="link" href="#carried">Earlier equipment overlaps ${icon('arrow')}</a></div>
+      ${secondRecording()}
       ${chestTurn()}
       ${chestEntry()}
       ${panelChest()}
@@ -2445,15 +2446,13 @@ function nineClip(){
     ${source('nine-clip.md','See the first recording and missed crossings')}
   </div>`;
 }
-function nineBoxes(example){
-  if(example.name!==data['box-audit'].brake)return '';
-  const layouts=data['nine-boxes'],motion=data['nine-motion'],axes=data['nine-axes'];
-  const checks=[['Scheduled','scheduled'],['Of those, left turns','turn'],['Earlier misses','missed']];
+function nineDrawings(){
   const palette={brake:['Brakes','#3669a3'],drive:['Drives','#148878'],power:['Power','#c67b27'],
     limiter:['Limiters','#735697'],controller:['Electronics','#697b8e']};
-  function draw(item){
+  function draw(item,marked){
     const [x,y,z]=item.centre,[w,h,d]=item.mm.map(v=>v/2);
-    const [label,color]=palette[item.key==='other'?'controller':item.key];
+    const [label,baseColor]=palette[item.key==='other'?'controller':item.key];
+    const color=marked?(marked.includes(item.index)?'#ca481c':'#93adbf'):baseColor;
     function point(a,b,c){
       const u=x+a*w,v=y+b*h,t=z+c*d;
       return [266+.94*u+.38*t,427+.125*u-.92*v-.30*t].map(k=>k.toFixed(1)).join(',');
@@ -2466,18 +2465,46 @@ function nineBoxes(example){
       <g opacity=".23" stroke="none">${face([e,c,g,f],'white')}${face([b,j,g,c],'#061625')}</g>
     </g>`;
   }
-  function card(mode,title){
-    const r=layouts[mode];
+  function card(mode,title,recording){
+    const r=data['nine-boxes'][mode];
     const distance=({centre:[x,y,z]})=>.38*x+.36*y-z;
     const ordered=r.items.slice().sort((a,b)=>distance(a)-distance(b));
     return `<div>
       <strong>${title}</strong><span>${r.width} wide × ${r.height} high × ${r.depth} deep (mm)</span>
       <svg viewBox="0 0 510 490" role="img" aria-label="${title} layout seen from behind">
-        ${ordered.map(draw).join('')}
+        ${ordered.map(item=>draw(item,recording?.boxes)).join('')}
       </svg>
-      <b>Poses with crossings · ${r.fixed} → ${r.adjusted} of ${r.samples}</b>
+      ${recording?`<b>${recording.drawings} drawings with crossings</b><span>${recording.times} recorded instants</span>`:
+        `<b>Poses with crossings · ${r.fixed} → ${r.adjusted} of ${r.samples}</b>`}
     </div>`;
   }
+  return {card,palette};
+}
+function secondRecording(){
+  const r=data['nine-second'];
+  if(!r)return '';
+  const {card}=nineDrawings();
+  const rows=[['Every twelfth frame','sampled'],['Between samples','between'],['Unique to this layout','exclusive']];
+  return `<details id="nine-second" class="source-list">
+    <summary>Which boxes caught the harness?</summary>
+    <p>Orange marks the two boxes that crossed the waist belt in the second recording. The right box crossed it in all 127 affected drawings. The left box crossed it in ten. Both views are from behind at the same scale.</p>
+    <div class="box-faces nine-layouts">${card('flat','Flat',r.flat)}${card('stack','Stack',r.stack)}</div>
+    <div class="stock-check">
+      <p>We checked 4,182 instants on 13 virtual shapes. Each drawing counts once when both meshes show a crossing.</p>
+      <table aria-label="Drawings with crossings in the second recording">
+        <thead><tr><th scope="col">Selection</th><th scope="col">Flat</th><th scope="col">Stack</th></tr></thead>
+        <tbody>${rows.map(([label,k])=>`<tr><th scope="row">${label}</th>
+          <td>${r.flat[k]}</td><td>${r.stack[k]}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <p>We excluded 116 incomplete instants. This recording supports only one estimate of waist movement. The first recording showed how much that estimate matters.</p>
+    ${source('nine-second.md','See the second recording')} · ${source('nine-clip.md','Compare the first')}
+  </details>`;
+}
+function nineBoxes(example){
+  if(example.name!==data['box-audit'].brake)return '';
+  const {card,palette}=nineDrawings(),motion=data['nine-motion'],axes=data['nine-axes'];
+  const checks=[['Scheduled','scheduled'],['Of those, left turns','turn'],['Earlier misses','missed']];
   return `<details id="nine-boxes">
     <summary>How much space do the two layouts take?</summary>
     <p>Same nine boxes, shown from behind at the same scale. The stack is narrower and sticks out farther.</p>

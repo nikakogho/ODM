@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-15",
   "mission": "Contact-assisted climbing",
-  "focus": "The earlier sample missed nine equipment crossings.",
-  "brief": "Both layouts caught the harness at five instants in the first recording. Checking every twelfth frame missed these conflicts. Next, replay the second recording, where only one waist estimate is available.",
+  "focus": "Both layouts caught the belt in the same place.",
+  "brief": "In the second recording, the bottom right box crossed the waist belt in all 127 affected drawings. Next, compare moving the boxes up with moving them farther behind the wearer.",
   "roles": [
     {
       "name": "Project lead",
@@ -23,14 +23,24 @@
   ],
   "tasks": [
     {
+      "id": 424,
+      "title": "Does raising the boxes help more than moving them back?",
+      "owner": 1,
+      "state": "Next",
+      "source": "nine-second.md",
+      "ask": "",
+      "finding": "The first recording has nine conflicts at five instants under both waist estimates. Both layouts also caught the belt in the second recording.",
+      "next": "Compare the unchanged layouts with 5 and 10 mm shifts up or back. Keep the upright settings and gaps fixed. Use all 13 shapes at the five instants with both waist estimates, plus the 17 reference poses on both meshes. Track new conflicts, rear projection and the shift in equipment mass. Stop at a failed control or a paired result. Freeze a candidate before replaying both clips."
+    },
+    {
       "id": 423,
       "title": "Does the second recording distinguish the equipment layouts?",
       "owner": 2,
-      "state": "Next",
-      "source": "nine-clip.md",
+      "state": "Done",
+      "source": "nine-second.md",
       "ask": "",
-      "finding": "The first recording gave neither layout a clearance advantage. The second has 4,182 complete instants and lacks the fourth waist marker.",
-      "next": "Recover the scheduled counts for both recordings using the first clip results and the second clip schedule. Replay all complete times in the second clip on both meshes with identical upright settings. Keep its 116 incomplete instants separate. Stop after paired counts by layout and part or a failed control. Use the strongest surviving conflicts to choose the next placement comparison."
+      "finding": "Both layouts crossed the waist belt in the same 127 of 54,366 drawings at 73 instants. The bottom right box crossed it in every case. The old sample caught 17 and missed 110. Both meshes agreed. Only one waist estimate was available. The 116 incomplete instants remain unknown.",
+      "next": "Compare height and rear position on the conflicts that persisted under both waist estimates in the first recording."
     },
     {
       "id": 422,
@@ -4254,6 +4264,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-15",
+      "id": 423,
+      "text": "Reproduced the earlier 25 sampled conflicts across both recordings. In the second recording the same 127 drawings flagged the bottom right box against the belt in both layouts. The earlier schedule missed 110. Kept incomplete times and the unavailable fourth marker separate."
+    },
     {
       "date": "2026-12-15",
       "id": 422,
