@@ -4,6 +4,10 @@
 
 [Rotate the model locally](http://127.0.0.1:8765/cad/index.html) · [Design inputs](../cad/design.json) · [Measurements and item costs](../cad/report.json) · [Remaining decisions](../cad/plan.json)
 
+## What the video changes
+
+The [frame-by-frame comparison](reference-weight.md) separates the rear drive from the point where each line pulls. R1 shows external spans and equipment boxes. Their connection is unresolved. Carry that distinction into the carrier review. The wide wall frame is a project assumption. JLaser used his hands and feet against the wall.
+
 ## What would have to connect
 
 | Interface | What is present | What is missing |

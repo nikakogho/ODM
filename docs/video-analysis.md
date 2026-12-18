@@ -1,5 +1,7 @@
 # Reference Video Engineering Analysis
 
+See the [direct frame and caption review](reference-weight.md) for the corrected drive identification, harness changes, integrated trials and R1 comparison. The earlier study below includes secondary observations.
+
 ## Scope and evidence quality
 
 Reference: [JLaservideo, “I Built Real ODM Gear! - Attack On Titan”](https://www.youtube.com/watch?v=8ouS7G6k04A),
@@ -50,11 +52,11 @@ line tension rather than treating the motors as unrestricted speed sources.
 | [04:14](https://www.youtube.com/watch?v=8ouS7G6k04A&t=254) | The launcher is changed to two darts per hip, four total, with paired darts sharing a loop. | Video-analysis report; high | Redundancy does not guarantee equal dynamic load sharing. Each anchor and loop segment would require its own state and capacity. |
 | [04:34](https://www.youtube.com/watch?v=8ouS7G6k04A&t=274) | A metal spring/striker arrangement triggers paired CO2 chambers. | Video-analysis report; medium-high | Relevant only if launcher simulation is later authorized. |
 | [05:01](https://www.youtube.com/watch?v=8ouS7G6k04A&t=301) | Anchor charges fire prematurely under launch acceleration. | Video-analysis report; high | Shows that launch inertial loads can activate an impact mechanism; deployment and attachment cannot be assumed independent. |
-| [05:40](https://www.youtube.com/watch?v=8ouS7G6k04A&t=340) | Two motors and lateral winch spools are fitted to a rear/hip frame. | Video plus still; high | Establishes a bilateral winch reference architecture, not a requirement. |
-| [06:09](https://www.youtube.com/watch?v=8ouS7G6k04A&t=369) | An abrupt “all or nothing” motor test breaks a spool or its mount. | Video-analysis report; high | Controller slew rate, drivetrain compliance, inertia, slack pickup, and structural peak load must be modeled. |
-| [06:17](https://www.youtube.com/watch?v=8ouS7G6k04A&t=377) | Inline gearboxes are added. An on-screen still explicitly labels them **3:1**. | Video-derived still; high | Ratio is a force/speed trade, not proof that 3:1 is correct for our motors, drum, voltage, or task. |
-| [06:45](https://www.youtube.com/watch?v=8ouS7G6k04A&t=405) | Rear line exit/load routing pitches the wearer forward. | Video-analysis report; high | Harness exit point and body centre of mass must be separate geometric inputs in 2D/3D. |
-| [07:33](https://www.youtube.com/watch?v=8ouS7G6k04A&t=453) | Front pulleys reroute the resultant line force closer to the illustrated centre-of-mass line. | Video plus still; high | Pulley reactions and the complete frame-to-harness load path must be modeled; moving the exit point does not remove those internal loads. |
+| [05:57](https://www.youtube.com/watch?v=8ouS7G6k04A&t=357s) | Two new motors appear in the comparison graphic marked Flipsky 80100 130KV. The next close-up shows two motors on a waist frame. | Frames checked 18 December 2026 | The owned 63100 140KV pair differs. Final installed motor identity is unconfirmed. |
+| [06:18](https://www.youtube.com/watch?v=8ouS7G6k04A&t=378s) | The first reel test is abrupt. A bent drive assembly is shown. | Frame and captions checked 18 December 2026 | The first failed part and exact cause are unresolved. |
+| [06:22](https://www.youtube.com/watch?v=8ouS7G6k04A&t=382s) | The gearbox graphic specifies 3:1. A planetary reducer is visible at 11:08. | Frames checked 18 December 2026 | The graphic does not verify final gearing or performance under load. |
+| [07:06](https://www.youtube.com/watch?v=8ouS7G6k04A&t=426s) | He attributes the forward pitch to the pull behind his centre of mass. | Frames and captions checked 18 December 2026 | Keep exit positions and wearer mass distribution separate. |
+| [07:44](https://www.youtube.com/watch?v=8ouS7G6k04A&t=464s) | He rejects foot straps because bending the leg loses tension. He illustrates a forward redirect at 7:50 and hangs with knees bent at 7:57. | Frames and captions checked 18 December 2026 | The body geometry changes during movement. The illustrated centre is unmeasured. |
 | [10:45](https://www.youtube.com/watch?v=8ouS7G6k04A&t=645) | Multiple aiming lasers and a rangefinder are added. | Video-analysis report; medium-high | Aiming aids do not establish anchor capacity or reliable attachment. Not part of the initial model. |
 | [11:07](https://www.youtube.com/watch?v=8ouS7G6k04A&t=667) | Approximately 60 ft of line and a 35 ft test distance are claimed. | Video-analysis report; medium-high | Spool capacity and changing effective radius matter. Exact usable loaded length remains unknown. |
 | [12:46](https://www.youtube.com/watch?v=8ouS7G6k04A&t=766) | The wearer attempts to use the moving line for physical balance. | Video-analysis report; high | Human-in-the-loop commands, bracing, and hand clearance are coupled; raw handheld throttles are a weak control interface for this task. |
@@ -66,10 +68,10 @@ line tension rather than treating the motors as unrestricted speed sources.
 
 | Subsystem | What can be established | What remains unknown |
 | --- | --- | --- |
-| Motors | Two large electric motors drive two lateral winches. | Manufacturer, KV, resistance, torque curve, thermal limits, and whether they match our 63100 motors. |
-| Gearboxes | Inline planetary-looking units; the video still labels **3:1**. | Efficiency, backlash, inertia, torque rating, and durability. |
+| Motors | Flipsky 80100 130KV visible in the new-motor comparison at 5:57. | Final installed model, resistance, torque curve and thermal limits. |
+| Gearboxes | The 6:22 graphic states 3:1. A planetary reducer is visible at 11:08. | Installed ratio, efficiency, backlash, inertia, torque rating and durability. |
 | Drums | Custom lateral spools. | Core/flange radii, width, inertia, winding quality, and layer count. |
-| Line | Label visible as 60 ft/16 m braided yellow Kevlar, MBS 2,000 lb, WLL 400 lb; video reports doubled/twisted line. | Exact product, diameter, stiffness, termination efficiency, bend derating, fatigue, and actual paired-line sharing. |
+| Line | Emma Kites braided yellow Kevlar label at 2:30, MBS 2,000 lb and WLL 400 lb. The presenter describes doubling the line. | Exact installed length, diameter, stiffness, termination, bend losses and tension sharing. |
 | Launcher | CO2 barrel/quick-dump valve; paired dart launchers. | Pressure history, projectile mass/speed, recoil, reliability, and containment. |
 | Anchor | Impact/powder-actuated spike mechanism demonstrated in prepared wood. | Capacity for any other substrate, edge effects, cyclic/dynamic capacity, and reliable proof-load state. |
 | Frame | Rigid bilateral rear/hip assembly. | Material, joints, mass properties, fatigue capacity, and certified load paths. |
