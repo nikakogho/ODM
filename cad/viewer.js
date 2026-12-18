@@ -2,14 +2,24 @@
 // Minimal reader for the two local, uncompressed GLB files emitted by build.py.
 const $=id=>document.getElementById(id);
 const canvas=document.querySelector('canvas'), gl=canvas.getContext('webgl2',{antialias:true});
-const groups=[
+const previous=[
  ['garment','Full-body harness'],['drive','Drive pair'],['power','Battery'],
  ['brake limiter','Brakes and limiters'],['controller other','Electronics'],
  ['storage','Line storage'],['frame contact','Frame and contacts'],['body','Body reference'],
  ['lines','External lines']
 ];
+const compact=[
+ ['garment','Full-body harness'],['carrier wing','Hip carrier'],['drive','Drive pair'],
+ ['storage','Side storage'],['exit turn corridor','Line exit space'],['power','Battery'],
+ ['brake limiter','Brakes and limiters'],['controller other','Electronics'],['body','Body reference']
+];
 const hidden=new Set(['lines']);
-let angle=.6, pitch=.13, scale=1, meshes=[], program, active='short';
+let hips=true, detail=true, request=0;
+function resetView(){
+  scale=1;pitch=-.2;angle=.53;
+  $('focus').textContent=detail?'Full body':'Hip detail';
+}
+let angle=.55, pitch=.23, scale=1, meshes=[], program, active='short';
 function setup(){
   if(!gl)throw Error('This viewer requires WebGL 2. Download the 3D model below.');
   program=gl.createProgram();
@@ -78,10 +88,14 @@ function draw(){
   let left=Infinity,right=-Infinity,top=-Infinity,bottom=Infinity;
   for(const {xyz,layer} of meshes){
     if(layer==='lines'&&hidden.has(layer))continue;
+    if(detail && ['body','garment','lines','contact','frame'].includes(layer))continue;
     for(let i=0;i<xyz.length;i+=3){
       let x=c*xyz[i]-s*xyz[i+2],y=u*xyz[i+1]-v*(s*xyz[i]+c*xyz[i+2]);
       left=Math.min(left,x);right=Math.max(right,x);top=Math.max(top,y);bottom=Math.min(bottom,y);
     }
+  }
+  if(detail){
+    left=Math.min(left,-.4);right=Math.max(right,.4);top=Math.max(top,.23);bottom=Math.min(bottom,-.39);
   }
   const k=Math.min((w-38)/(right-left),(h-154)/(top-bottom))*scale;
   gl.uniform3f(uniform('factor'),2*k/w,2*k/h,.16);
@@ -94,25 +108,43 @@ function draw(){
 }
 async function load(id){
   active=id;
+  const ticket=++request, dir=hips?'':'r1/';
+  $('old').setAttribute('aria-pressed',!hips);$('hip').setAttribute('aria-pressed',hips);
   for(const key of ['short','tall'])$(key).setAttribute('aria-pressed',id===key);
-  for(const ext of ['glb','step'])$(ext).href=id+'.'+ext;
-  const r=await fetch(id+'.glb'), bytes=await r.arrayBuffer();
-  if(!r.ok)throw Error('Model unavailable');
-  if(id!==active)return;
+  const [r,meta]=await Promise.all([fetch(dir+id+'.glb'),fetch(dir+'report.json')]);
+  if(!r.ok||!meta.ok)throw Error('Model unavailable');
+  const bytes=await r.arrayBuffer(), report=await meta.json();
+  if(ticket!==request)return;
+  $('step').hidden=!hips;$('step').href=id+'.step';
+  $('glb').href=dir+id+'.glb';$('data').href=dir+'report.json';
+  $('revision').textContent=hips?'R2   /   HIP LAYOUT':'R1   /   ARCHIVE';
+  $('heading').textContent=hips?'Compact hip assembly':'Wall frame assembly';
   for(const m of meshes){gl.deleteVertexArray(m.vao);m.buffers.forEach(b=>gl.deleteBuffer(b))}
   meshes=unpack(bytes);
   const info=report[id];
-  $('dims').textContent=info.planeMm+' mm pack offset · '+(info.equipmentBoundsMm[0]/1000).toFixed(2)+' m overall equipment width';
+  $('size').textContent=info.equipmentBoundsMm.map(Math.round).join(' × ')+' mm · width, height, depth';
+  const flags=Object.values(info.poseHits||{}).filter(h=>h.length).length;
+  $('dims').textContent=hips?Object.keys(info.poseHits).length+' poses checked · '+flags+' flagged at '+info.marginMm+' mm':'Earlier geometry · standing view only';
+  $('notice').textContent=hips?'Balance and wall support unresolved. No fabrication or human use.':'Previous concept only. No fabrication or human use.';
+  layers();
   $('error').hidden=true;draw();
 }
 function fail(e){$('error').hidden=false;$('error').textContent=e.message}
-let report;
 async function init(){
   if(location.protocol==='file:'){
     location.replace('http://127.0.0.1:8765/cad/index.html');return;
   }
-  setup();report=await (await fetch('report.json')).json();await load('short');
-  for(const [keys,title] of groups){
+  setup();resetView();await load('short');
+  for(const id of ['hip','old'])$(id).onclick=()=>{
+    hips=id==='hip';detail=hips;resetView();
+    hidden.clear();hidden.add('lines');load(active).catch(fail);
+  };
+  $('focus').onclick=()=>{detail=!detail;resetView();draw()};
+  controls();
+}
+function layers(){
+  $('layers').replaceChildren();
+  for(const [keys,title] of (hips?compact:previous)){
     const layers=keys.split(' '),label=document.createElement('label');
     const box=document.createElement('input'), dot=document.createElement('i');
     dot.style.backgroundColor='rgb('+meshes.find(m=>m.layer===layers[0]).rgb.map(v=>Math.round(255*v)).join(',')+')';
@@ -120,9 +152,11 @@ async function init(){
     box.onchange=()=>{for(const l of layers)box.checked?hidden.delete(l):hidden.add(l);draw()};
     label.append(dot,title,box);$('layers').append(label);
   }
+}
+function controls(){
   for(const id of ['short','tall'])$(id).onclick=()=>load(id).catch(fail);
   document.querySelectorAll('[data-angle]').forEach(btn=>btn.onclick=()=>{
-    angle=Number(btn.dataset.angle);pitch=angle===.6?.13:0;scale=1;draw();
+    resetView();if(btn.dataset.angle!=='0.6'){angle=Number(btn.dataset.angle);pitch=0}draw();
   });
   const zoom=d=>{scale=Math.min(4,Math.max(.6,scale*d));draw()};
   $('zoom').onclick=()=>zoom(1.2);$('out').onclick=()=>zoom(1/1.2);

@@ -1,8 +1,8 @@
 {
   "updated": "2026-12-18",
   "mission": "Contact-assisted climbing",
-  "focus": "One full-body design, two virtual fittings",
-  "brief": "JLaser improved balance by moving where the lines pulled. Our rear equipment sits 35 to 38 mm from the frame. The next drawing needs to show where the carrier fits and where the lines leave it.",
+  "focus": "R2 moves the equipment to the hips",
+  "brief": "The equipment envelope is 54.5% narrower. Moving the line exits forward brought back forearm conflicts. The carrier still needs an adjustable connection to the waist.",
   "roles": [
     {
       "name": "Project lead",
@@ -31,44 +31,84 @@
   ],
   "tasks": [
     {
+      "id": 692,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "assembly.md",
+      "title": "Place carried equipment around the hips and recheck arm and leg clearance",
+      "finding": "664 mm width. Both STEP exports reopened. The first layout flagged arm conflicts on both drawings. Moving pods and exits back 65 mm cleared all 34 samples with a 5 mm margin. The wall frame is absent and its supporting function remains unresolved.",
+      "next": "Assess attachment and adjustment space. Retain balance, recovery and protection as unresolved requirements."
+    },
+    {
+      "id": 693,
+      "owner": 1,
+      "state": "Next",
+      "ask": "",
+      "source": "assembly.md",
+      "title": "Can one adjustable carrier bridge the measured gap to both waist surfaces?",
+      "finding": "The rear waist surface is 10.85 mm from the plate on the shorter body and 6.38 mm on the taller one at the closest depth.",
+      "next": "Compare the rear waist contour and carrier face in both fittings. Mark the space an adjustment would need on the existing hip model. Check the same 34 poses, list intended garment contacts separately and preserve arm conflicts. No structural or suspension claims."
+    },
+    {
+      "id": 694,
+      "owner": 5,
+      "state": "Next",
+      "ask": "",
+      "source": "assembly.md",
+      "title": "Do the hip volumes cover winding and stopping hardware as well as the drives?",
+      "finding": "The two pods reserve space. Line inventory, drum size, protection and actual operating loads still need reconciliation.",
+      "next": "Reconcile the existing drive, brake and line inventory against space on each side. Identify any double counting or missing winding volume. Keep protection requirements and unknown prices explicit. Do not transfer R1 motion results."
+    },
+    {
+      "id": 695,
+      "owner": 0,
+      "state": "Next",
+      "ask": "",
+      "source": "assembly.md",
+      "title": "Should this hip layout be retained, revised or shelved?",
+      "finding": "",
+      "next": "Check both exports, harness and carrier interfaces, unresolved balance and protection, cost and weight. Report one recommendation with the strongest counterexample. Pause the schedule."
+    },
+    {
       "id": 688,
       "owner": 0,
       "state": "Done",
       "ask": "",
       "source": "assembly.md",
-      "title": "Combine the harness, frame, storage and equipment in one CAD assembly",
+      "title": "R1 archive · Combine the harness, frame, storage and equipment in one CAD assembly",
       "finding": "Both standing models reopened with 33 solids each. The frame is 1.46 m wide. The two storage volumes touch. The pack has no designed connection to the frame.",
-      "next": "Check space for the carrier and adjustment in both fittings."
+      "next": "Use R1 for geometry comparison only. R2 takes over the carrier study."
     },
     {
       "id": 689,
       "owner": 1,
-      "state": "Next",
+      "state": "Parked",
       "ask": "",
       "source": "assembly.md",
       "title": "Is there room for the missing carrier and adjustment travel in both fittings?",
       "finding": "JLaser changed where the lines pulled while keeping the reels behind his waist. R1 has no internal line path. Keep the drive and line exit positions distinct in the carrier review.",
-      "next": "Add a visible, explicitly provisional carrier clearance volume and check it against the existing frame, body, harness, storage and pack in both standing fittings. Retain collisions. Leave unknown dimensions open if there is no basis for a volume."
+      "next": "R1 archived. See the R2 review for the current decision. Add a visible, explicitly provisional carrier clearance volume and check it against the existing frame, body, harness, storage and pack in both standing fittings. Retain collisions. Leave unknown dimensions open if there is no basis for a volume."
     },
     {
       "id": 690,
       "owner": 5,
-      "state": "Next",
+      "state": "Parked",
       "ask": "",
       "source": "assembly.md",
       "title": "Which single drive and supply combination can the drawings and ledger support?",
       "finding": "The video shows an 80100 130KV pair. Our inventory, earlier motion model and R1 equipment assumptions differ.",
-      "next": "Compare the existing dimensions, mass, electrical assumptions and price for the same equipment. Use only existing sources. Keep or reject the combination and make the effect on CAD or cost explicit. Do not carry over motion results."
+      "next": "R1 archived. See the R2 review for the current decision. Compare the existing dimensions, mass, electrical assumptions and price for the same equipment. Use only existing sources. Keep or reject the combination and make the effect on CAD or cost explicit. Do not carry over motion results."
     },
     {
       "id": 691,
       "owner": 0,
-      "state": "Next",
+      "state": "Parked",
       "ask": "",
       "source": "assembly.md",
       "title": "Does one coherent layout remain worth developing?",
       "finding": "",
-      "next": "Reopen both exports, verify the changed interfaces and missing costs. Record one recommendation to retain, revise or shelve the layout with the strongest reason. Stop automation."
+      "next": "R1 archived. See the R2 review for the current decision. Reopen both exports, verify the changed interfaces and missing costs. Record one recommendation to retain, revise or shelve the layout with the strongest reason. Stop automation."
     },
     {
       "id": 679,
@@ -6942,6 +6982,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-18",
+      "id": 692,
+      "text": "Made the compact hip assembly R2 the active design. Retained the full-body harness and nine equipment envelopes. Retired R1 wall contact and motion assumptions. Reassigned the three unspent scheduled attempts to R2."
+    },
     {
       "date": "2026-12-18",
       "id": 284,

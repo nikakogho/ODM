@@ -44,11 +44,11 @@ function spend(){
     <progress max="${preferredTotal}" value="${c.paid}" aria-label="Spent compared with preferred total"></progress>
     <div class="line fine"><span>Preferred total</span><b>${money(preferredTotal)} USD</b></div>
     <div class="line fine"><span>Stretch for planning</span><b>About ${money(stretchTotal)}</b></div>
-    <div class="basket-note"><b>Short trip &middot; two harness sizes</b>
+    <div class="basket-note"><b>Earlier price comparison &middot; two harness sizes</b>
       <div class="line fine"><span>Additional priced items</span><b>${money(extra)}</b></div>
       <div class="line fine"><span>Including past spending</span><b>${money(total)}</b></div>
       <p>With the 5 Ah battery estimate, ${money(stretchTotal-total)} remains before the stretch figure. Several costs are still missing.</p>
-      <p>With a 9 Ah battery, the lowest of the two subtotals is <strong>${money(plan.larger)}</strong>. Neither battery fits the drawing. The simulated trip drew under 0.2% of that capacity.</p>
+      <p>With a 9 Ah battery, the lowest of the two subtotals is <strong>${money(plan.larger)}</strong>. Neither 9 Ah example fits the earlier battery space. R2 has no validated power model.</p>
       ${source('nine-trim-cost.md','Compare batteries')} ${source('nine-package-room.md','What the estimate covers')}
     </div></div>`;
 }
@@ -1079,10 +1079,10 @@ function mountReturn(){
 function projectSteps(){
   const next=b.tasks.find(t=>['Active','Next'].includes(t.state));
   return `<div class="motion-links"><a class="primary" href="/cad/index.html">Open 3D assembly ${icon('arrow')}</a>${source('assembly.md','Design notes')}</div>
-    <a href="/cad/index.html"><img width="100%" src="/cad/preview.png" alt="Explore the equipment and full-body harness in 3D"></a>
+    <a href="/cad/index.html"><img width="100%" src="/cad/preview.png" alt="Inspect the rear hip carrier and compare R2 with the previous frame"></a>
     <ol class="roadmap" aria-label="Project milestones">
-      <li><b>R1 assembly</b><span>Two standing examples. The frame is 1.46 m wide. The wearer carries the power and drives. The wearer still needs a way to adjust the harness when putting it on.</span></li>
-      <li><b>Weight and cost</b><span>The 28.16 kg estimate includes allowances. Priced items add up to $2,900.22 including past spending. Mounts, controls and other costs remain open.</span></li>
+      <li><b>R2 hip assembly</b><span>The equipment is 664 mm wide, down from 1,459 mm. The new layout clears the body and garment in 34 sampled poses. Balance and wall support are unresolved.</span></li>
+      <li><b>Weight and cost</b><span>The retained estimates add up to 23.67 kg before the new carrier and line hardware. The $2,900.22 comparison includes past spending. Installed cost is unknown.</span></li>
       <li class="now"><b>Next</b><span>${esc(next?.title||'Scheduled design review stopped')}</span></li>
     </ol>`;
 }

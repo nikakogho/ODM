@@ -1,82 +1,25 @@
-"""Generate R1 packaging solids and garment surfaces. No human use or fabrication."""
+"""Generate R2 hip packaging solids and garment surfaces. No human use or fabrication."""
 import argparse
 from collections import Counter
 import json
 from pathlib import Path
-import subprocess
+from itertools import combinations
 import struct
 
 import cadquery as cq
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-HERE = ROOT/'cad'
-def read(name):
-    return json.loads((ROOT/'project'/(name+'.json')).read_bytes())
+from layout import DESIGN, HERE, arrange, poses, read, screen
 
-DESIGN = json.loads((HERE/'design.json').read_bytes())
-COLORS = dict(body='C4CFD8', garment='22496B', frame='506679', contact='F49355',
-              brake='EF7041', limiter='C3502C', drive='047C80', controller='416A8B',
-              other='416A8B', power='EEAD32', storage='18A79A', lines='3697C1')
+COLORS = dict(body='C4CFD8', garment='203D5A', carrier='34485E', wing='34485E',
+              brake='C46043', limiter='C46043', drive='137479', controller='5C7290',
+              other='5C7290', power='ECAF45', storage='25A69E', exit='FD803E',
+              turn='FDA760', corridor='FDA760')
 
 
 def check(ok, msg):
     if not ok:
         raise ValueError(msg)
-
-
-def equipment(plane):
-    # Reproduce the LBD rows in scripts/nine_rows.py directly from the box record.
-    settings = DESIGN['layout']
-    items = read('nine-boxes')['layouts']['flat']['items']
-    rows = {'limiter':items[:4], 'brake':items[7:], 'drive':items[4:7]}
-    bottom = 10.
-    for key in settings['rows']:
-        group = rows[key]
-        low = min(b['centre'][1]-b['mm'][1]/2 for b in group)
-        high = max(b['centre'][1]+b['mm'][1]/2 for b in group)
-        for b in group:
-            b['centre'][1] += bottom-low
-            b['centre'][2] += (settings['offsetMm'] if key!='limiter' else 0)-plane
-        bottom += high-low+settings['spacingMm']
-    return items
-
-
-def tile_boxes(grid):
-    """Exact rectangular decomposition of one half of the retained cell union."""
-    left = set(map(tuple,grid['cells']))
-    while left:
-        root = min(left)
-        end = list(root)
-        for axis in (2,1,0):
-            while True:
-                nxt = end[axis]+1
-                a,b = (axis+1)%3,(axis+2)%3
-                slab = set()
-                for i in range(root[a],end[a]+1):
-                    for j in range(root[b],end[b]+1):
-                        v = list(root)
-                        v[axis],v[a],v[b] = nxt,i,j
-                        slab.add(tuple(v))
-                if not slab<=left:
-                    break
-                end[axis] = nxt
-        low = np.array(root)
-        size = np.array(end)-low+1
-        for delta in np.ndindex(tuple(size)):
-            left.remove(tuple(low+delta))
-        pitch = grid['stepMm']
-        yield cq.Solid.makeBox(*(size*pitch),pnt=tuple(np.array(grid['originMm'])+
-                               (low+grid['offsets'])*pitch))
-
-
-def regions():
-    grid = read('nine-region-trim')
-    cells = list(tile_boxes(grid))
-    left = cells[0].fuse(*cells[1:]).clean()
-    check(left.isValid() and len(left.Solids())==1 and
-          abs(left.Volume()-1e6*grid['perSideL'])<1e-4,'Storage volume')
-    return left,left.mirror('YZ')
 
 
 def sheet(points,faces):
@@ -88,62 +31,6 @@ def sheet(points,faces):
     sewn = cq.Shell.makeShell(surfaces)
     check(len(sewn.Faces())==len(faces) and sewn.isValid(),'Panel topology')
     return sewn
-
-
-def envelope(a,b,r):
-    v = np.array(b)-a
-    return cq.Solid.makeCylinder(r,float(np.linalg.norm(v)),tuple(a),tuple(v))
-
-
-def inputs(profile):
-    shape,kg = profile['name'],profile['frameCaseKg']
-    surface = json.loads(subprocess.check_output(['node','cad/reference.js',shape],cwd=ROOT))
-    def select(records):
-        row, = [r for r in records if (r['shape'],r['kg'])==(shape,kg) and r.get('dt',.00025)==.00025]
-        return row
-    frame = select(read('nine-frame-store')['frames'])
-    check(surface['plane']==frame['planeMm'] and surface['stature']==frame['statureMm']
-          and np.allclose(surface['origin'],frame['originMm']),'Incompatible frames')
-    path, = [r['model'] for r in read('posture-path')['cases'] if (r['profile'],r['kg'])==(shape,kg)]
-    trial = select(read('nine-region-motion')['rows'])['trial']
-    start = select(read('nine-hold-state')['rows'])['samples']['start']
-    hold = select(read('nine-flex-hold')['rows'])['frozen']
-    # Register external span endpoints at the original standing state.
-    rot = np.array(frame['rotation'])
-    check(abs(start['q'][2]-path['flat'])<1e-10,'Unexpected lower pitch')
-    joint = np.array([0,*start['q'][:2]]) + rot.T@trial['body']['lowerCentre']
-    anchors = [1000*(np.array([a[0],*path['anchor']])-joint) for a in hold['anchors']]
-    spans = np.asarray(frame['segmentsMm'])
-    ext = [(spans[i,1],anchor) for i,anchor in zip([2,10],anchors,strict=True)]
-    lengths = [np.linalg.norm(a-b) for a,b in ext]
-    check(abs(lengths[0]-lengths[1])<1e-6 and abs(lengths[0]-1000*start['paidM'])<10,
-          'Unmatched exterior lines '+str(lengths))
-    return surface,spans,ext,select(read('nine-ledger')['frames'])
-
-
-def ledger(weights):
-    cost,ledger = read('nine-trim-cost'), read('nine-ledger')
-    priced = next(x for x in ledger['comparisons'] if x['drive']=='replacement' and x['brakeSource']=='catalogue')
-    shared = ledger['shared']
-    groups = [('drive','Drive pair',priced['driveNewUsd']),('brake','Brake pair',priced['brakeUsd']),
-              ('limiter','Limiter pair',shared['limiterPair']['newUsd']),('power','Power',cost['priorPackUsd']),
-              ('controller','Controller',None),('other','Other electronics',None),
-              ('garment','Harness allowance',349.98),('frame','Wall support frame',None),
-              ('contact','Wall contacts',None),('storage','Empty storage pair',cost['storagePairUsd']),
-              ('lines','Line inventory',cost['lineUsd'])]
-    mass = {k:sum(x['kg'] for x in read('nine-lateral')['boxes'] if x['key']==k)
-            for k,_,_ in groups[:6]}
-    mass.update(garment=ledger['harnessAllowanceKg'],frame=weights['frameKg'],
-                contact=shared['rollers']['kg'],storage=read('nine-trim-stance')['addedKg'],lines=.82)
-    reserve = cost['gearKg']-sum(mass.values())
-    check(abs(reserve-weights['unassignedUpperKg'])<1e-8,'Mass does not reconcile')
-    subtotal = round(sum(x[2] or 0 for x in groups),2)
-    check(abs(subtotal+cost['paidUsd']-cost['otherWithPaidUsd']-cost['priorPackUsd'])<1e-6,
-          'Estimate changed')
-    return dict(rows=[dict(layer=k,label=l,kg=round(mass[k],6),usd=price) for k,l,price in groups],
-                unassignedKg=round(reserve,6),modelKg=cost['gearKg'],paidUsd=cost['paidUsd'],
-                pricedNewUsd=subtotal,withPaidUsd=round(subtotal+cost['paidUsd'],2),
-                installedKg=None,completeUsd=None)
 
 
 def glb(meshes, dest):
@@ -183,10 +70,55 @@ def glb(meshes, dest):
                      +head+struct.pack('<I4s',len(data),b'BIN\x00')+data)
 
 
-def build(profile,storage,out):
-    tag = profile['name']
-    surface,spans,ext,weights = inputs(profile)
-    budget = ledger(weights)
+def ledger(tag):
+    prior = json.loads((HERE/'r1/report.json').read_bytes())[tag]['ledger']
+    rows = [dict(row) for row in prior['rows'] if row['layer'] not in ('frame','contact')]
+    for row in rows:
+        row['basis'] = 'R1 comparison'
+    rows.append(dict(layer='carrier',label='Carrier, wings and line interfaces',
+                     kg=None,usd=None,basis='unpriced'))
+    kg = sum(r['kg'] for r in rows if r['kg'] is not None)
+    usd = round(sum(r['usd'] for r in rows if r['usd'] is not None),2)
+    check(usd==prior['pricedNewUsd'] and prior['paidUsd']==read('budget')['paid'],'Price drift')
+    return dict(rows=rows,assignedReferenceKg=round(kg,6),installedKg=None,
+                paidUsd=prior['paidUsd'],pricedNewUsd=usd,
+                withPaidUsd=round(usd+prior['paidUsd'],2),completeUsd=None)
+
+
+def rounded(size, radius):
+    return cq.Workplane().box(*size).edges().fillet(radius).val()
+
+
+def shape(part):
+    """Round the visual envelopes. The full unrounded boxes govern every pose check."""
+    size,layer = part['sizeMm'],part['layer']
+    radius = dict(drive=28,brake=30,limiter=18,controller=11,other=11,power=13,
+                  carrier=24,storage=DESIGN['layout']['podRadiusMm'])
+    if layer in radius and layer!='storage':
+        axis = 'X' if layer=='drive' else 'Z'
+        work = cq.Workplane().box(*size).edges('|'+axis).fillet(radius[layer])
+        solid = work.edges('not |'+axis).fillet(3 if layer=='carrier' else 5).val()
+    else:
+        solid = rounded(size,dict(wing=2,corridor=5,turn=5,exit=10).get(layer,radius['storage']))
+    return solid.translate(tuple(part['centreMm']))
+
+
+def storage_check():
+    layout = DESIGN['layout']
+    inset,radius = layout['trialInsetMm'],layout['podRadiusMm']
+    gross = rounded(layout['podMm'],radius).Volume()/1e6
+    interior = rounded(np.array(layout['podMm'])-2*inset,radius-inset).Volume()/1e6
+    return dict(grossPerSideL=round(gross,5),trialInsetMm=inset,
+                insetPerSideL=round(interior,5),oldProjectionL=read('nine-trim-space')['perSideL'],
+                usableCapacityL=None)
+
+
+def build(tag,out):
+    scenes = poses(tag)
+    surface = scenes[0]
+    layout = DESIGN['layout']
+    parts = arrange(surface,layout['setbackMm'])
+    budget = ledger(tag)
     model = cq.Assembly(name='ODM_'+DESIGN['revision']+'_'+tag)
     meshes,hard = [],{}
     def add(name,layer,obj):
@@ -206,40 +138,30 @@ def build(profile,storage,out):
                 meshes.append((name,'body',v,f))
             else:
                 add(name,'garment',sheet(v,f))
-    for box in equipment(surface['plane']):
-        size = np.array(box['mm'])
-        add(box['key']+'_'+str(box['index']),box['key'],
-            cq.Solid.makeBox(*size,pnt=tuple(box['centre']-size/2)))
-    for side,region in zip(('minusX','plusX'),storage,strict=True):
-        add('storage_'+side,'storage',region)
-    package = list(hard)
-    for i,(a,b) in enumerate(spans):
-        add('frame_'+str(i+1),'frame',envelope(a,b,DESIGN['layout']['serviceRadiusMm']))
-        if i%8 in (5,7):
-            add('tip_'+str(i+1),'contact',cq.Solid.makeSphere(
-                DESIGN['layout']['contactMarkerMm'],tuple(b),angleDegrees1=-90))
+    for part in parts:
+        add(part['name'],part['layer'],shape(part))
     bounds = cq.Compound.makeCompound(list(hard.values())).BoundingBox()
-    for i,(a,b) in enumerate(ext):
-        add('line_'+str(i+1),'lines',envelope(a,b,5.5))
-    # No internal frame pairs. They meet at the same nominal nodes.
-    pairs = [(k,j) for i,k in enumerate(package) for j in list(hard)[i+1:]]
-    gaps = sorted((hard[k].distance(hard[j]),k,j) for k,j in pairs)
+    pairs = list(combinations(hard,2))
     hits = []
-    for gap,k,j in gaps:
-        if gap>1e-5:
-            break
-        hits.append(dict(parts=[k,j],overlapMm3=round(hard[k].intersect(hard[j]).Volume(),3)))
+    for k,j in pairs:
+        if hard[k].distance(hard[j])<1e-5:
+            volume = hard[k].intersect(hard[j]).Volume()
+            hits.append(dict(parts=[k,j],overlapMm3=round(volume,4)))
+            check(volume < 1e-4, 'Solid overlap '+k+' / '+j)
     path = out/(tag+'.step')
     model.export(str(path))
     imported = cq.importers.importStep(str(path)).val()
     check(imported.isValid() and len(imported.Solids())==len(hard),'STEP round trip')
     glb(meshes,out/(tag+'.glb'))
-    print(tag,len(hard),'solids',len(hits),'contacts',flush=True)
-    return dict(statureMm=surface['stature'],planeMm=surface['plane'],
-        layers=dict(Counter(m[1] for m in meshes)),stepSolids=len(hard),
+    margin = layout['checkMarginMm']
+    initial = screen(scenes,arrange(surface))
+    final = screen(scenes,parts,margin)
+    print(tag,len(hard),'solids',sum(bool(h) for h in final.values()),'flagged poses',flush=True)
+    return dict(revision=DESIGN['revision'],statureMm=surface['stature'],planeMm=surface['plane'],
+        layers=dict(Counter(m[1] for m in meshes)),stepSolids=len(hard),parts=parts,
         equipmentBoundsMm=[round(x,2) for x in (bounds.xlen,bounds.ylen,bounds.zlen)],
-        packagePairsChecked=len(pairs),touchOrOverlap=hits,
-        nearestFramePair=next(dict(mm=round(d,3),parts=[k,j]) for d,k,j in gaps if j.startswith('frame_')),
+        packagePairsChecked=len(pairs),touchOrOverlap=hits,storage=storage_check(),
+        setbackMm=layout['setbackMm'],originalHits=initial,marginMm=margin,poseHits=final,
         ledger=budget)
 
 
@@ -248,6 +170,5 @@ if __name__=='__main__':
     parser.add_argument('--out',type=Path,default=HERE)
     out = parser.parse_args().out
     out.mkdir(parents=True,exist_ok=True)
-    storage = regions()
-    report = {p['name']:build(p,storage,out) for p in DESIGN['profiles']}
+    report = {tag:build(tag,out) for tag in DESIGN['profiles']}
     (out/'report.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n',encoding='utf8')

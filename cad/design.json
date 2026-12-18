@@ -1,47 +1,34 @@
 {
-  "revision": "R1",
-  "scope": "Unoccupied full-body packaging study",
+  "revision": "R2",
+  "scope": "Virtual hip packaging only",
   "units": "mm",
-  "axes": "X right, Y up, Z toward wall. Origin at the virtual lower torso joint.",
+  "axes": "Pelvis frame, X right, Y up, Z forward, origin at virtual lower torso joint.",
   "profiles": [
-    {
-      "name": "short",
-      "frameCaseKg": 60
-    },
-    {
-      "name": "tall",
-      "frameCaseKg": 120
-    }
+    "short",
+    "tall"
   ],
   "wearerRangeKg": [
     60,
     120
   ],
-  "architecture": "Prepared wall, twin external line paths, carried pair of drives, shared supply, rear equipment, split hip storage, separate torso and leg surfaces.",
+  "architecture": "Full-body harness concept, rear waist carrier, bilateral drives, side storage, separate line exit regions. No rigid wall frame or contact model.",
   "layout": {
-    "rows": [
-      "limiter",
-      "brake",
-      "drive"
+    "podMm": [
+      74,
+      238,
+      110
     ],
-    "offsetMm": 10,
-    "spacingMm": 3,
-    "serviceRadiusMm": 10,
-    "contactMarkerMm": 16
-  },
-  "choices": {
-    "drive": "Two RS04 size and price references",
-    "power": "5 Ah reference envelope",
-    "support": "Sixteen existing support spans with four contact markers",
-    "harness": "Individual pack depth and body-specific chest, waist, shoulder and thigh surfaces",
-    "line": "10 m carried stock, two equal storage regions"
+    "podForwardMm": 21,
+    "podRadiusMm": 16,
+    "trialInsetMm": 6,
+    "setbackMm": 65,
+    "checkMarginMm": 5
   },
   "unknowns": [
-    "Harness construction and adjustment hardware",
-    "Frame joints, pack mounts and installed storage",
-    "Line retention, internal paths and anchors",
-    "Controller compatibility, reverse power and cooling",
-    "Recovery and independent protection",
-    "Assembly, verification, shipping and tax"
+    "Structural interfaces and put-on adjustment",
+    "Winding volume, line path, friction and payout",
+    "Installed drive, stopping, power and thermal behaviour",
+    "Body contact, dynamic stability, protection and recovery",
+    "Installed mass and total cost"
   ]
 }

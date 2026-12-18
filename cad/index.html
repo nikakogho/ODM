@@ -1,27 +1,30 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ODM • Full-body assembly</title><link rel="stylesheet" href="viewer.css">
+<title>ODM • Hip assembly</title><link rel="stylesheet" href="viewer.css">
 <script defer src="viewer.js"></script></head>
 <body>
 <header><strong>ODM</strong><span>Design review</span><a href="/#overview">Project dashboard ↗</a></header>
 <main>
 <section aria-label="Assembly viewport">
-<div class="caption"><small>R1 &nbsp; / &nbsp; STANDING</small><h1>Full-body assembly</h1></div>
+<div class="caption"><small id="revision">R2 &nbsp; / &nbsp; STANDING</small><h1 id="heading">Hip assembly</h1></div>
 <canvas aria-label="Drag to rotate the assembly. Use the view buttons below." tabindex="0"></canvas>
 <div id="error" role="status">Opening model…</div>
-<div class="views"><button data-angle="0.6">Overview</button><button data-angle="0">Rear</button><button data-angle="1.57">Side</button><button data-angle="3.14">Front</button><button id="zoom" aria-label="Zoom in">＋</button><button id="out" aria-label="Zoom out">−</button></div>
+<div class="views"><button id="focus">Full body</button><button data-angle="0.6">Reset</button><button data-angle="0">Rear</button><button data-angle="1.57">Side</button><button data-angle="3.14">Front</button><button id="zoom" aria-label="Zoom in">＋</button><button id="out" aria-label="Zoom out">−</button></div>
 </section>
 <aside>
-<small>01 &nbsp; / &nbsp; BODY REFERENCE</small>
+<small>01 &nbsp; / &nbsp; COMPARE LAYOUTS</small>
+<div class="toggle"><button id="hip" aria-pressed="true">R2 · Hips</button><button id="old" aria-pressed="false">R1 · Frame</button></div>
+<p id="size"></p>
+<small>02 &nbsp; / &nbsp; BODY REFERENCE</small>
 <div class="toggle"><button id="short" aria-pressed="true">Short · 1.56 m</button><button id="tall" aria-pressed="false">Tall · 1.88 m</button></div>
 <p id="dims"></p>
-<small>02 &nbsp; / &nbsp; SHOW COMPONENTS</small>
+<small>03 &nbsp; / &nbsp; SHOW COMPONENTS</small>
 <div id="layers"></div>
 <details><summary>What does this show?</summary><p>Drag to rotate. Scroll to zoom. These are two separate fittings. The body is a visual guide. The coloured shapes reserve space. Connections and adjustments still need design.</p></details>
 <footer>
-<b>Concept only</b><p>Unverified equipment and harness. No fabrication or human use.</p>
-<div class="downloads"><a id="step" download>STEP ↓</a><a id="glb" download>3D model ↓</a><a href="report.json" download>Data ↓</a></div>
+<b>Concept only</b><p id="notice">Clearance study only. No fabrication or human use.</p>
+<div class="downloads"><a id="step" download>STEP ↓</a><a id="glb" download>3D model ↓</a><a id="data" href="report.json" download>Data ↓</a></div>
 </footer>
 </aside></main>
 </body></html>

@@ -26,6 +26,8 @@ CAD_FILES = {
     'report.json': 'application/json', 'preview.png': 'image/png',
     'short.glb': 'model/gltf-binary', 'tall.glb': 'model/gltf-binary',
     'short.step': 'model/step', 'tall.step': 'model/step',
+    'r1/short.glb': 'model/gltf-binary', 'r1/tall.glb': 'model/gltf-binary',
+    'r1/report.json': 'application/json',
 }
 SOURCES = ['assembly.md', 'nine-trim-descent.md', 'nine-spatial-sole.md', 'nine-hold-decay.md', 'nine-contact-groups.md', 'nine-upper-tensor.md', 'nine-fit-change.md', 'nine-trim-hold-3d.md', 'nine-trim-cost.md', 'nine-third-group.md', 'nine-trim-space.md', 'nine-donning-range.md', 'nine-support-gap.md', 'nine-descent-input.md', 'nine-trip-charge.md', 'nine-descent-replay.md', 'nine-span-transfer.md', 'nine-three-settings.md', 'nine-decay-sensitivity.md',
            'nine-region-tensor.md', 'nine-hold-modes.md', 'nine-twist-hold.md', 'nine-bias-bounds.md', 'nine-region-trim.md', 'nine-scope-cost.md', 'nine-trim-stance.md', 'nine-trim-holdout.md', 'nine-hold-state.md', 'nine-trim-mass.md', 'nine-trim-view.md', 'nine-flex-hold.md', 'nine-holdout-stance.md', 'nine-holdout-complete.md', 'nine-holdout-joint.md', 'nine-flex-tangent.md',

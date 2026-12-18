@@ -1,43 +1,522 @@
 {
   "short": {
+    "revision": "R2",
     "statureMm": 1563,
     "planeMm": 155,
     "layers": {
       "body": 18,
       "garment": 12,
-      "limiter": 2,
-      "controller": 1,
-      "other": 1,
+      "carrier": 1,
       "power": 1,
+      "limiter": 2,
       "drive": 2,
       "brake": 2,
+      "controller": 1,
       "storage": 2,
-      "frame": 16,
-      "contact": 4,
-      "lines": 2
+      "wing": 2,
+      "corridor": 2,
+      "turn": 2,
+      "exit": 2,
+      "other": 1
     },
-    "stepSolids": 33,
-    "equipmentBoundsMm": [
-      1458.67,
-      902.74,
-      994.94
+    "stepSolids": 20,
+    "parts": [
+      {
+        "name": "carrier",
+        "layer": "carrier",
+        "sizeMm": [
+          504,
+          288,
+          10
+        ],
+        "centreMm": [
+          0,
+          -75.42,
+          -150
+        ]
+      },
+      {
+        "name": "power",
+        "layer": "power",
+        "sizeMm": [
+          152.4,
+          76.2,
+          71.12
+        ],
+        "centreMm": [
+          0,
+          -2.42,
+          -190.56
+        ]
+      },
+      {
+        "name": "limiter_L",
+        "layer": "limiter",
+        "sizeMm": [
+          110.0,
+          110.0,
+          80.0
+        ],
+        "centreMm": [
+          -135.2,
+          -2.42,
+          -195.0
+        ]
+      },
+      {
+        "name": "drive_L",
+        "layer": "drive",
+        "sizeMm": [
+          56,
+          120,
+          120
+        ],
+        "centreMm": [
+          -222.2,
+          -2.42,
+          -215.0
+        ]
+      },
+      {
+        "name": "brake_L",
+        "layer": "brake",
+        "sizeMm": [
+          150,
+          150,
+          54.9
+        ],
+        "centreMm": [
+          -183,
+          -141.42,
+          -182.45
+        ]
+      },
+      {
+        "name": "controller_L",
+        "layer": "controller",
+        "sizeMm": [
+          100,
+          100,
+          60
+        ],
+        "centreMm": [
+          -52,
+          -141.42,
+          -185.0
+        ]
+      },
+      {
+        "name": "storage_L",
+        "layer": "storage",
+        "sizeMm": [
+          74,
+          238,
+          110
+        ],
+        "centreMm": [
+          -295,
+          -78.42,
+          -199
+        ]
+      },
+      {
+        "name": "wing_L",
+        "layer": "wing",
+        "sizeMm": [
+          6,
+          72,
+          80
+        ],
+        "centreMm": [
+          -255,
+          -24.42,
+          -185
+        ]
+      },
+      {
+        "name": "corridor_L",
+        "layer": "corridor",
+        "sizeMm": [
+          74,
+          16,
+          18
+        ],
+        "centreMm": [
+          -253,
+          65.58,
+          -215
+        ]
+      },
+      {
+        "name": "turn_L",
+        "layer": "turn",
+        "sizeMm": [
+          18,
+          16,
+          45
+        ],
+        "centreMm": [
+          -281,
+          65.58,
+          -183.5
+        ]
+      },
+      {
+        "name": "exit_L",
+        "layer": "exit",
+        "sizeMm": [
+          34,
+          26,
+          34
+        ],
+        "centreMm": [
+          -281,
+          65.58,
+          -144
+        ]
+      },
+      {
+        "name": "limiter_R",
+        "layer": "limiter",
+        "sizeMm": [
+          110.0,
+          110.0,
+          80.0
+        ],
+        "centreMm": [
+          135.2,
+          -2.42,
+          -195.0
+        ]
+      },
+      {
+        "name": "drive_R",
+        "layer": "drive",
+        "sizeMm": [
+          56,
+          120,
+          120
+        ],
+        "centreMm": [
+          222.2,
+          -2.42,
+          -215.0
+        ]
+      },
+      {
+        "name": "brake_R",
+        "layer": "brake",
+        "sizeMm": [
+          150,
+          150,
+          54.9
+        ],
+        "centreMm": [
+          183,
+          -141.42,
+          -182.45
+        ]
+      },
+      {
+        "name": "other_R",
+        "layer": "other",
+        "sizeMm": [
+          100,
+          100,
+          60
+        ],
+        "centreMm": [
+          52,
+          -141.42,
+          -185.0
+        ]
+      },
+      {
+        "name": "storage_R",
+        "layer": "storage",
+        "sizeMm": [
+          74,
+          238,
+          110
+        ],
+        "centreMm": [
+          295,
+          -78.42,
+          -199
+        ]
+      },
+      {
+        "name": "wing_R",
+        "layer": "wing",
+        "sizeMm": [
+          6,
+          72,
+          80
+        ],
+        "centreMm": [
+          255,
+          -24.42,
+          -185
+        ]
+      },
+      {
+        "name": "corridor_R",
+        "layer": "corridor",
+        "sizeMm": [
+          74,
+          16,
+          18
+        ],
+        "centreMm": [
+          253,
+          65.58,
+          -215
+        ]
+      },
+      {
+        "name": "turn_R",
+        "layer": "turn",
+        "sizeMm": [
+          18,
+          16,
+          45
+        ],
+        "centreMm": [
+          281,
+          65.58,
+          -183.5
+        ]
+      },
+      {
+        "name": "exit_R",
+        "layer": "exit",
+        "sizeMm": [
+          34,
+          26,
+          34
+        ],
+        "centreMm": [
+          281,
+          65.58,
+          -144
+        ]
+      }
     ],
-    "packagePairsChecked": 297,
+    "equipmentBoundsMm": [
+      664.21,
+      298.11,
+      148.13
+    ],
+    "packagePairsChecked": 190,
     "touchOrOverlap": [
       {
         "parts": [
-          "storage_minusX",
-          "storage_plusX"
+          "carrier",
+          "power"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "carrier",
+          "limiter_L"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "carrier",
+          "drive_L"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "carrier",
+          "brake_L"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "carrier",
+          "controller_L"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "carrier",
+          "wing_L"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "carrier",
+          "limiter_R"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "carrier",
+          "drive_R"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "carrier",
+          "brake_R"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "carrier",
+          "other_R"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "carrier",
+          "wing_R"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "drive_L",
+          "corridor_L"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "brake_L",
+          "storage_L"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "storage_L",
+          "wing_L"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "corridor_L",
+          "turn_L"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "turn_L",
+          "exit_L"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "drive_R",
+          "corridor_R"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "brake_R",
+          "storage_R"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "storage_R",
+          "wing_R"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "corridor_R",
+          "turn_R"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "turn_R",
+          "exit_R"
         ],
         "overlapMm3": 0.0
       }
     ],
-    "nearestFramePair": {
-      "mm": 34.753,
-      "parts": [
-        "controller_2",
-        "frame_1"
-      ]
+    "storage": {
+      "grossPerSideL": 1.85007,
+      "trialInsetMm": 6,
+      "insetPerSideL": 1.34138,
+      "oldProjectionL": 0.828349298949045,
+      "usableCapacityL": null
+    },
+    "setbackMm": 65,
+    "originalHits": {
+      "standing": [],
+      "arms-low": [],
+      "left-step": [],
+      "right-step": [],
+      "forward-lean": [],
+      "left-tuck": [],
+      "left-forward": [],
+      "left-bent": [
+        [
+          "exit_R",
+          "R arm"
+        ],
+        [
+          "exit_R",
+          "R forearm"
+        ]
+      ],
+      "left-reach": [],
+      "right-reach": [],
+      "right-bent": [],
+      "both-up": [],
+      "elbows-high": [],
+      "hands-in": [],
+      "both-forward": [],
+      "left-turn": [
+        [
+          "exit_L",
+          "L forearm"
+        ]
+      ],
+      "right-turn": []
+    },
+    "marginMm": 5,
+    "poseHits": {
+      "standing": [],
+      "arms-low": [],
+      "left-step": [],
+      "right-step": [],
+      "forward-lean": [],
+      "left-tuck": [],
+      "left-forward": [],
+      "left-bent": [],
+      "left-reach": [],
+      "right-reach": [],
+      "right-bent": [],
+      "both-up": [],
+      "elbows-high": [],
+      "hands-in": [],
+      "both-forward": [],
+      "left-turn": [],
+      "right-turn": []
     },
     "ledger": {
       "rows": [
@@ -45,117 +524,619 @@
           "layer": "drive",
           "label": "Drive pair",
           "kg": 2.84,
-          "usd": 358.34
+          "usd": 358.34,
+          "basis": "R1 comparison"
         },
         {
           "layer": "brake",
           "label": "Brake pair",
           "kg": 8.56,
-          "usd": 872.77
+          "usd": 872.77,
+          "basis": "R1 comparison"
         },
         {
           "layer": "limiter",
           "label": "Limiter pair",
           "kg": 4.96,
-          "usd": 258.0
+          "usd": 258.0,
+          "basis": "R1 comparison"
         },
         {
           "layer": "power",
           "label": "Power",
           "kg": 1.451496,
-          "usd": 304.99
+          "usd": 304.99,
+          "basis": "R1 comparison"
         },
         {
           "layer": "controller",
           "label": "Controller",
           "kg": 0.8,
-          "usd": null
+          "usd": null,
+          "basis": "R1 comparison"
         },
         {
           "layer": "other",
           "label": "Other electronics",
           "kg": 1.2,
-          "usd": null
+          "usd": null,
+          "basis": "R1 comparison"
         },
         {
           "layer": "garment",
           "label": "Harness allowance",
           "kg": 2.11,
-          "usd": 349.98
-        },
-        {
-          "layer": "frame",
-          "label": "Wall support frame",
-          "kg": 3.492781,
-          "usd": null
-        },
-        {
-          "layer": "contact",
-          "label": "Wall contacts",
-          "kg": 0.8,
-          "usd": null
+          "usd": 349.98,
+          "basis": "R1 comparison"
         },
         {
           "layer": "storage",
           "label": "Empty storage pair",
           "kg": 0.93,
-          "usd": 129.9
+          "usd": 129.9,
+          "basis": "R1 comparison"
         },
         {
           "layer": "lines",
           "label": "Line inventory",
           "kg": 0.82,
-          "usd": 209.95
+          "usd": 209.95,
+          "basis": "R1 comparison"
+        },
+        {
+          "layer": "carrier",
+          "label": "Carrier, wings and line interfaces",
+          "kg": null,
+          "usd": null,
+          "basis": "unpriced"
         }
       ],
-      "unassignedKg": 0.197219,
-      "modelKg": 28.161495584,
+      "assignedReferenceKg": 23.671496,
+      "installedKg": null,
       "paidUsd": 416.29,
       "pricedNewUsd": 2483.93,
       "withPaidUsd": 2900.22,
-      "installedKg": null,
       "completeUsd": null
     }
   },
   "tall": {
+    "revision": "R2",
     "statureMm": 1879,
     "planeMm": 160,
     "layers": {
       "body": 18,
       "garment": 12,
-      "limiter": 2,
-      "controller": 1,
-      "other": 1,
+      "carrier": 1,
       "power": 1,
+      "limiter": 2,
       "drive": 2,
       "brake": 2,
+      "controller": 1,
       "storage": 2,
-      "frame": 16,
-      "contact": 4,
-      "lines": 2
+      "wing": 2,
+      "corridor": 2,
+      "turn": 2,
+      "exit": 2,
+      "other": 1
     },
-    "stepSolids": 33,
-    "equipmentBoundsMm": [
-      1458.67,
-      902.74,
-      994.94
+    "stepSolids": 20,
+    "parts": [
+      {
+        "name": "carrier",
+        "layer": "carrier",
+        "sizeMm": [
+          504,
+          288,
+          10
+        ],
+        "centreMm": [
+          0,
+          -80.36,
+          -155
+        ]
+      },
+      {
+        "name": "power",
+        "layer": "power",
+        "sizeMm": [
+          152.4,
+          76.2,
+          71.12
+        ],
+        "centreMm": [
+          0,
+          -7.36,
+          -195.56
+        ]
+      },
+      {
+        "name": "limiter_L",
+        "layer": "limiter",
+        "sizeMm": [
+          110.0,
+          110.0,
+          80.0
+        ],
+        "centreMm": [
+          -135.2,
+          -7.36,
+          -200.0
+        ]
+      },
+      {
+        "name": "drive_L",
+        "layer": "drive",
+        "sizeMm": [
+          56,
+          120,
+          120
+        ],
+        "centreMm": [
+          -222.2,
+          -7.36,
+          -220.0
+        ]
+      },
+      {
+        "name": "brake_L",
+        "layer": "brake",
+        "sizeMm": [
+          150,
+          150,
+          54.9
+        ],
+        "centreMm": [
+          -183,
+          -146.36,
+          -187.45
+        ]
+      },
+      {
+        "name": "controller_L",
+        "layer": "controller",
+        "sizeMm": [
+          100,
+          100,
+          60
+        ],
+        "centreMm": [
+          -52,
+          -146.36,
+          -190.0
+        ]
+      },
+      {
+        "name": "storage_L",
+        "layer": "storage",
+        "sizeMm": [
+          74,
+          238,
+          110
+        ],
+        "centreMm": [
+          -295,
+          -83.36,
+          -204
+        ]
+      },
+      {
+        "name": "wing_L",
+        "layer": "wing",
+        "sizeMm": [
+          6,
+          72,
+          80
+        ],
+        "centreMm": [
+          -255,
+          -29.36,
+          -190
+        ]
+      },
+      {
+        "name": "corridor_L",
+        "layer": "corridor",
+        "sizeMm": [
+          74,
+          16,
+          18
+        ],
+        "centreMm": [
+          -253,
+          60.64,
+          -220
+        ]
+      },
+      {
+        "name": "turn_L",
+        "layer": "turn",
+        "sizeMm": [
+          18,
+          16,
+          45
+        ],
+        "centreMm": [
+          -281,
+          60.64,
+          -188.5
+        ]
+      },
+      {
+        "name": "exit_L",
+        "layer": "exit",
+        "sizeMm": [
+          34,
+          26,
+          34
+        ],
+        "centreMm": [
+          -281,
+          60.64,
+          -149
+        ]
+      },
+      {
+        "name": "limiter_R",
+        "layer": "limiter",
+        "sizeMm": [
+          110.0,
+          110.0,
+          80.0
+        ],
+        "centreMm": [
+          135.2,
+          -7.36,
+          -200.0
+        ]
+      },
+      {
+        "name": "drive_R",
+        "layer": "drive",
+        "sizeMm": [
+          56,
+          120,
+          120
+        ],
+        "centreMm": [
+          222.2,
+          -7.36,
+          -220.0
+        ]
+      },
+      {
+        "name": "brake_R",
+        "layer": "brake",
+        "sizeMm": [
+          150,
+          150,
+          54.9
+        ],
+        "centreMm": [
+          183,
+          -146.36,
+          -187.45
+        ]
+      },
+      {
+        "name": "other_R",
+        "layer": "other",
+        "sizeMm": [
+          100,
+          100,
+          60
+        ],
+        "centreMm": [
+          52,
+          -146.36,
+          -190.0
+        ]
+      },
+      {
+        "name": "storage_R",
+        "layer": "storage",
+        "sizeMm": [
+          74,
+          238,
+          110
+        ],
+        "centreMm": [
+          295,
+          -83.36,
+          -204
+        ]
+      },
+      {
+        "name": "wing_R",
+        "layer": "wing",
+        "sizeMm": [
+          6,
+          72,
+          80
+        ],
+        "centreMm": [
+          255,
+          -29.36,
+          -190
+        ]
+      },
+      {
+        "name": "corridor_R",
+        "layer": "corridor",
+        "sizeMm": [
+          74,
+          16,
+          18
+        ],
+        "centreMm": [
+          253,
+          60.64,
+          -220
+        ]
+      },
+      {
+        "name": "turn_R",
+        "layer": "turn",
+        "sizeMm": [
+          18,
+          16,
+          45
+        ],
+        "centreMm": [
+          281,
+          60.64,
+          -188.5
+        ]
+      },
+      {
+        "name": "exit_R",
+        "layer": "exit",
+        "sizeMm": [
+          34,
+          26,
+          34
+        ],
+        "centreMm": [
+          281,
+          60.64,
+          -149
+        ]
+      }
     ],
-    "packagePairsChecked": 297,
+    "equipmentBoundsMm": [
+      664.21,
+      298.11,
+      148.13
+    ],
+    "packagePairsChecked": 190,
     "touchOrOverlap": [
       {
         "parts": [
-          "storage_minusX",
-          "storage_plusX"
+          "carrier",
+          "power"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "carrier",
+          "limiter_L"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "carrier",
+          "drive_L"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "carrier",
+          "brake_L"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "carrier",
+          "controller_L"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "carrier",
+          "wing_L"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "carrier",
+          "limiter_R"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "carrier",
+          "drive_R"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "carrier",
+          "brake_R"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "carrier",
+          "other_R"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "carrier",
+          "wing_R"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "drive_L",
+          "corridor_L"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "brake_L",
+          "storage_L"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "storage_L",
+          "wing_L"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "corridor_L",
+          "turn_L"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "turn_L",
+          "exit_L"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "drive_R",
+          "corridor_R"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "brake_R",
+          "storage_R"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "storage_R",
+          "wing_R"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "corridor_R",
+          "turn_R"
+        ],
+        "overlapMm3": 0.0
+      },
+      {
+        "parts": [
+          "turn_R",
+          "exit_R"
         ],
         "overlapMm3": 0.0
       }
     ],
-    "nearestFramePair": {
-      "mm": 38.448,
-      "parts": [
-        "controller_2",
-        "frame_1"
-      ]
+    "storage": {
+      "grossPerSideL": 1.85007,
+      "trialInsetMm": 6,
+      "insetPerSideL": 1.34138,
+      "oldProjectionL": 0.828349298949045,
+      "usableCapacityL": null
+    },
+    "setbackMm": 65,
+    "originalHits": {
+      "standing": [],
+      "arms-low": [],
+      "left-step": [],
+      "right-step": [],
+      "forward-lean": [],
+      "left-tuck": [],
+      "left-forward": [],
+      "left-bent": [
+        [
+          "storage_R",
+          "R arm"
+        ],
+        [
+          "turn_R",
+          "R arm"
+        ],
+        [
+          "exit_R",
+          "R arm"
+        ],
+        [
+          "storage_R",
+          "R forearm"
+        ],
+        [
+          "turn_R",
+          "R forearm"
+        ],
+        [
+          "exit_R",
+          "R forearm"
+        ]
+      ],
+      "left-reach": [],
+      "right-reach": [],
+      "right-bent": [],
+      "both-up": [],
+      "elbows-high": [],
+      "hands-in": [],
+      "both-forward": [],
+      "left-turn": [
+        [
+          "turn_L",
+          "L forearm"
+        ],
+        [
+          "exit_L",
+          "L forearm"
+        ]
+      ],
+      "right-turn": []
+    },
+    "marginMm": 5,
+    "poseHits": {
+      "standing": [],
+      "arms-low": [],
+      "left-step": [],
+      "right-step": [],
+      "forward-lean": [],
+      "left-tuck": [],
+      "left-forward": [],
+      "left-bent": [],
+      "left-reach": [],
+      "right-reach": [],
+      "right-bent": [],
+      "both-up": [],
+      "elbows-high": [],
+      "hands-in": [],
+      "both-forward": [],
+      "left-turn": [],
+      "right-turn": []
     },
     "ledger": {
       "rows": [
@@ -163,75 +1144,78 @@
           "layer": "drive",
           "label": "Drive pair",
           "kg": 2.84,
-          "usd": 358.34
+          "usd": 358.34,
+          "basis": "R1 comparison"
         },
         {
           "layer": "brake",
           "label": "Brake pair",
           "kg": 8.56,
-          "usd": 872.77
+          "usd": 872.77,
+          "basis": "R1 comparison"
         },
         {
           "layer": "limiter",
           "label": "Limiter pair",
           "kg": 4.96,
-          "usd": 258.0
+          "usd": 258.0,
+          "basis": "R1 comparison"
         },
         {
           "layer": "power",
           "label": "Power",
           "kg": 1.451496,
-          "usd": 304.99
+          "usd": 304.99,
+          "basis": "R1 comparison"
         },
         {
           "layer": "controller",
           "label": "Controller",
           "kg": 0.8,
-          "usd": null
+          "usd": null,
+          "basis": "R1 comparison"
         },
         {
           "layer": "other",
           "label": "Other electronics",
           "kg": 1.2,
-          "usd": null
+          "usd": null,
+          "basis": "R1 comparison"
         },
         {
           "layer": "garment",
           "label": "Harness allowance",
           "kg": 2.11,
-          "usd": 349.98
-        },
-        {
-          "layer": "frame",
-          "label": "Wall support frame",
-          "kg": 3.486816,
-          "usd": null
-        },
-        {
-          "layer": "contact",
-          "label": "Wall contacts",
-          "kg": 0.8,
-          "usd": null
+          "usd": 349.98,
+          "basis": "R1 comparison"
         },
         {
           "layer": "storage",
           "label": "Empty storage pair",
           "kg": 0.93,
-          "usd": 129.9
+          "usd": 129.9,
+          "basis": "R1 comparison"
         },
         {
           "layer": "lines",
           "label": "Line inventory",
           "kg": 0.82,
-          "usd": 209.95
+          "usd": 209.95,
+          "basis": "R1 comparison"
+        },
+        {
+          "layer": "carrier",
+          "label": "Carrier, wings and line interfaces",
+          "kg": null,
+          "usd": null,
+          "basis": "unpriced"
         }
       ],
-      "unassignedKg": 0.203184,
-      "modelKg": 28.161495584,
+      "assignedReferenceKg": 23.671496,
+      "installedKg": null,
       "paidUsd": 416.29,
       "pricedNewUsd": 2483.93,
       "withPaidUsd": 2900.22,
-      "installedKg": null,
       "completeUsd": null
     }
   }

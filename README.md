@@ -6,11 +6,13 @@ The goal is a low-cost, full-body system for contact-assisted climbing. A wearer
 
 ![The full-body equipment assembly in the CAD viewer](cad/preview.png)
 
-## R1 · One assembly under review
+## R2 · Compact hip layout
 
 Download the standing studies for the [short reference](cad/short.step) or [tall reference](cad/tall.step). [The source](cad/build.py) generates both from one layout. To rotate the models locally, run `python -B desk/server.py --open` from the repository root and select **Open 3D assembly**.
 
-The rear pack has no designed connection to the frame. Even the closest equipment is 35–38 mm away. The immediate question is whether both fittings leave space for a carrier and adjustment. Estimated equipment mass is 28.16 kg. Priced items total $2,900.22 including past purchases, with several parts unpriced. The complete installed weight and cost remain unknown.
+The equipment is now 664 mm wide. Choose **R1 · Frame** to compare the earlier 1,459 mm frame. The new outlets cleared both body drawings in 17 sampled poses each, but moving them forward brought back forearm conflicts. The next question is how the carrier interfaces with the waist. Balance and wall support remain unresolved.
+
+The carried items retained from R1 add up to 23.67 kg before the new carrier and line hardware. The $2,900.22 price comparison includes past purchases. Installed weight and total cost are unknown.
 
 **Concept only.** These are space reservations and open garment surfaces. The adjustment hardware, power match and protection system are unresolved. No fabrication or human use.
 
