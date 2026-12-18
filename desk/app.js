@@ -1077,13 +1077,14 @@ function mountReturn(){
   update();
 }
 function projectSteps(){
-  return `<ol class="roadmap" aria-label="Project milestones">
-    <li><b>Fit goal</b><span>Keep individual adjustment. Choosing the nearest of ${source('nine-three-settings.md','three pack positions')} lost four of 99 previous passes. ${source('nine-support-gap.md','Arm clearance')} is still unresolved.</span></li>
-    <li><b>Climb</b><span>Earlier models climbed half a metre at 60, 90 and 120 kg. The simulation assumes a prepared site with both lines already attached.</span></li>
-    <li><b>Return</b><span>We can now compare ${source('nine-trim-descent.md','both feet in 3D')} before landing. Both earlier 2D models lost floor contact twice after landing.</span></li>
-    <li><b>Equipment</b><span>The 28.16 kg equipment model sends ${source('nine-trip-charge.md','power back')} during descent. We have yet to match that behaviour with the priced drive and battery.</span></li>
-    <li class="now"><b>Next</b><span>${esc(sorted().find(t=>['Active','Next'].includes(t.state))?.title||'Review remaining constraints')}</span></li>
-  </ol>`;
+  const next=b.tasks.find(t=>['Active','Next'].includes(t.state));
+  return `<div class="motion-links"><a class="primary" href="/cad/index.html">Open 3D assembly ${icon('arrow')}</a>${source('assembly.md','Design notes')}</div>
+    <a href="/cad/index.html"><img width="100%" src="/cad/preview.png" alt="Explore the equipment and full-body harness in 3D"></a>
+    <ol class="roadmap" aria-label="Project milestones">
+      <li><b>R1 assembly</b><span>Two standing examples. The frame is 1.46 m wide. The wearer carries the power and drives. The wearer still needs a way to adjust the harness when putting it on.</span></li>
+      <li><b>Weight and cost</b><span>The 28.16 kg estimate includes allowances. Priced items add up to $2,900.22 including past spending. Mounts, controls and other costs remain open.</span></li>
+      <li class="now"><b>Next</b><span>${esc(next?.title||'Scheduled design review stopped')}</span></li>
+    </ol>`;
 }
 function turnChart(key){
   const v=data['turn-travel'].matched[key];
@@ -1683,11 +1684,12 @@ function overview(){
       <h2>${esc(b.focus)}</h2>
       <p>${esc(b.brief)}</p>
       ${projectSteps()}
-      <div class="motion-links"><a class="link" href="#turn-view">Compare storage shapes ${icon('arrow')}</a><a class="link" href="#motion">Play the climb ${icon('arrow')}</a><a class="link" href="#budget">Compare costs ${icon('arrow')}</a></div>
+      <div class="motion-links"><a class="link" href="#budget">Compare costs ${icon('arrow')}</a></div>
+      <details class="source-list study-library" id="earlier-work"><summary>Earlier simulations and comparisons</summary>
+      <div class="motion-links"><a class="link" href="#turn-view">Compare storage shapes ${icon('arrow')}</a><a class="link" href="#motion">Play the climb ${icon('arrow')}</a><a class="link" href="#budget">Earlier costs ${icon('arrow')}</a></div>
       ${fitComparison()}
       ${swayComparison()}
       ${regionReturns()}
-      <details class="source-list study-library" id="earlier-work"><summary>Earlier simulations and comparisons</summary>
       <div class="motion-links"><a class="link" href="#chest-space">Earlier chest study ${icon('arrow')}</a><a class="link" href="#rig-view">Explore earlier harnesses ${icon('arrow')}</a></div>
       ${regionSurvey()}
       ${reachTransfer()}
@@ -4344,7 +4346,8 @@ function team(){
       <div class="department-links"><button class="link" data-role="${i}">All work (${work.length})</button>
       ${task?.source?source(task.source,'Evidence'):''}</div></article>`;
   };
-  return `<div class="line"><h2>Department decisions</h2>${source('operating-model.md','How we work')}</div>
+  return `<div class="line"><h2>Design responsibilities</h2>${source('operating-model.md','How we work')}</div>
+    <p>One agent works on one assembly decision per run. These roles show responsibility and past results. Scheduled work stops after three attempts or sooner if blocked.</p>
     <div class="departments">${[4,1,3,5].map(department).join('')}</div>
     <section class="card inset"><h2>Direction and review</h2>
     ${[0,2].map(i=>`<button data-role="${i}" class="role">${avatar(i)}<span><b>${esc(b.roles[i].name)}</b><span class="role-brief">${esc(b.roles[i].brief)}</span></span>${icon('right')}</button>`).join('')}

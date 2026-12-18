@@ -2,6 +2,7 @@
 
 Read [the board](project/board.json) and [operating model](docs/operating-model.md) before planning work. Follow the user's latest direction. Use the October handoffs as history. The project lead owns priorities and keeps the board current.
 
+- Converge on the [current CAD assembly](docs/assembly.md). Scheduled runs must use the [finite plan](cad/plan.json) and follow the claim and stop rules in the operating model. Use one agent and one decision per run. No automatic extensions.
 - Choose work that changes the current decision. Assign a single accountable owner, a question, a stopping condition and the files the assignee owns. Use temporary specialists only where useful. Review claims against their source.
 - Keep wearer mass, body measurements and equipment mass separate. The goal includes adjustment when putting the rig on. Preserve failures and missing data. Simulations and software tests cannot authorise human use.
 - Treat Flipsky inventory as optional. Track additional cash and total cost separately in [budget.json](project/budget.json). Follow [budget preferences](project/budget-preferences.json). Prefer USD 2,000 or less including past spending. Justify each increase by the benefit it buys. About USD 3,000 is a stretch for planning only. Never count missing prices as free.

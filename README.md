@@ -2,15 +2,21 @@
 
 The goal is a low-cost, full-body system for contact-assisted climbing. A wearer in the 60–120 kg range should be able to adjust it when putting it on. **The wearer carries both the drive and its power supply.** Equipment mass is separate. Owned parts are optional.
 
-**[Open the dashboard](http://127.0.0.1:8765/#overview)** · [Departments and decisions](http://127.0.0.1:8765/#team) · [Whole project](docs/system-scope.md) · [Full-body evidence](docs/full-body-evidence.md) · [Compare harnesses](docs/full-body-catalogue.md)
+**[Open the interactive assembly](http://127.0.0.1:8765/cad/index.html)** · [Dashboard](http://127.0.0.1:8765/#overview) · [Design decisions and limits](docs/assembly.md) · [Three scheduled decisions](cad/plan.json)
 
-![One step comparing torso motion, panel motion with an overlap in red, and panel rotation alone](concepts/fixed-motion.png)
+![The full-body equipment assembly in the CAD viewer](cad/preview.png)
 
-The same step with three ways of moving the blocks. From left to right, **Torso**, **Panels** and **Turn only**. Select a thumbnail in the viewer to compare.
+## R1 · One assembly under review
 
-On the dashboard, turn the mannequin and compare [four band layouts](docs/rig-bands.md) and the [earlier panel designs](docs/rig-comparison.md) on [13 builds](docs/rig-profiles.md) in [16 poses](docs/rig-poses.md). Play previews a synthetic transition from standing. The earlier [step comparison](docs/body-motion.md) is still available below the climb replay. The [climb simulation](docs/body-balance.md) models two moving segments separately. Neither simulation validates a load-bearing design.
+Download the standing studies for the [short reference](cad/short.step) or [tall reference](cad/tall.step). [The source](cad/build.py) generates both from one layout. To rotate the models locally, run `python -B desk/server.py --open` from the repository root and select **Open 3D assembly**.
 
-## Current decision
+The rear pack has no designed connection to the frame. Even the closest equipment is 35–38 mm away. The immediate question is whether both fittings leave space for a carrier and adjustment. Estimated equipment mass is 28.16 kg. Priced items total $2,900.22 including past purchases, with several parts unpriced. The complete installed weight and cost remain unknown.
+
+**Concept only.** These are space reservations and open garment surfaces. The adjustment hardware, power match and protection system are unresolved. No fabrication or human use.
+
+## Earlier simulation archive
+
+### Storage and pack adjustment
 
 **Keep the smaller storage shape and individual pack adjustment in the virtual model.** The smaller shape helped 39 more drawings pass across two follow-up groups. Every earlier pass was retained.
 

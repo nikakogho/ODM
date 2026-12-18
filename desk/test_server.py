@@ -45,6 +45,14 @@ class DeskTests(unittest.TestCase):
         return self.request('/api/task', dict(revision=self.data['revision'], task=self.task),
                             **kwargs)[0]
 
+    def test_cad_release(self):
+        for name in server.CAD_FILES:
+            status, body = self.request('/cad/' + name)
+            self.assertEqual(status, 200, name)
+            self.assertEqual(body, (server.ROOT / 'cad' / name).read_bytes())
+        for path in ('/cad/build.py', '/cad/../AGENTS.md', '/cad/plan.json'):
+            self.assertEqual(self.request(path)[0], 404)
+
     def test_return_matrix(self):
         rows = self.data['nine-return-matrix']['rows']
         self.assertEqual(len(rows),10)

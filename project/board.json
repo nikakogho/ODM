@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-18",
   "mission": "Contact-assisted climbing",
-  "focus": "The smaller shape improved fit. Landing is next.",
-  "brief": "The smaller storage shape helped 39 more body drawings pass, bringing the total to 200 of 256 across two follow-up groups. We kept individual adjustment. All 28 simulated 3D descents stopped just above the floor.",
+  "focus": "One full-body design, two virtual fittings",
+  "brief": "The rear equipment sits 35 to 38 mm away from the frame at its nearest point. We need to account for the connection and adjustment space before this design can progress.",
   "roles": [
     {
       "name": "Project lead",
@@ -31,44 +31,134 @@
   ],
   "tasks": [
     {
+      "id": 688,
+      "owner": 0,
+      "state": "Done",
+      "ask": "",
+      "source": "assembly.md",
+      "title": "Combine the harness, frame, storage and equipment in one CAD assembly",
+      "finding": "Both standing models reopened with 33 solids each. The frame is 1.46 m wide. The two storage volumes touch. The pack has no designed connection to the frame.",
+      "next": "Check space for the carrier and adjustment in both fittings."
+    },
+    {
+      "id": 689,
+      "owner": 1,
+      "state": "Next",
+      "ask": "",
+      "source": "assembly.md",
+      "title": "Is there room for the missing carrier and adjustment travel in both fittings?",
+      "finding": "",
+      "next": "Add a visible, explicitly provisional carrier clearance volume and check it against the existing frame, body, harness, storage and pack in both standing fittings. Retain collisions. Leave unknown dimensions open if there is no basis for a volume."
+    },
+    {
+      "id": 690,
+      "owner": 5,
+      "state": "Next",
+      "ask": "",
+      "source": "assembly.md",
+      "title": "Which single drive and supply combination can the drawings and ledger support?",
+      "finding": "",
+      "next": "Compare the existing dimensions, mass, electrical assumptions and price for the same equipment. Use only existing sources. Keep or reject the combination and make the effect on CAD or cost explicit. Do not carry over motion results."
+    },
+    {
+      "id": 691,
+      "owner": 0,
+      "state": "Next",
+      "ask": "",
+      "source": "assembly.md",
+      "title": "Does one coherent layout remain worth developing?",
+      "finding": "",
+      "next": "Reopen both exports, verify the changed interfaces and missing costs. Record one recommendation to retain, revise or shelve the layout with the strongest reason. Stop automation."
+    },
+    {
       "id": 679,
       "owner": 4,
-      "state": "Next",
+      "state": "Parked",
       "ask": "",
       "source": "nine-trim-descent.md",
       "title": "What happens when the first foot touches down?",
       "finding": "The 3D comparisons stop before contact. Both earlier 2D models lost floor contact twice after landing.",
-      "next": "Reproduce the centred reaction with both feet. Then check energy, slip and load transfer with mirrored offsets and both time steps."
+      "next": "Reopen only if the assembly depends on this result. Previous proposal was to reproduce the centred reaction with both feet. Then check energy, slip and load transfer with mirrored offsets and both time steps."
     },
     {
       "id": 680,
       "owner": 1,
-      "state": "Next",
+      "state": "Parked",
       "ask": "",
       "source": "nine-three-settings.md",
       "title": "Can we simplify adjustment without losing fits in another group?",
       "finding": "Restoring positions above the three-setting range recovered one loss in the group that suggested the change.",
-      "next": "Compare the frozen rule and original settings on the third group. Preserve losses in standing and moving poses."
+      "next": "Reopen only if the assembly depends on this result. Previous proposal was to compare the frozen rule and original settings on the third group. Preserve losses in standing and moving poses."
     },
     {
       "id": 681,
       "owner": 5,
-      "state": "Next",
+      "state": "Parked",
       "ask": "",
       "source": "nine-trim-mass.md",
       "title": "Do the storage and drive assumptions still agree near landing?",
       "finding": "The 3D descent holds the contents fixed. The changing amount carried in storage has a larger static effect than trimming.",
-      "next": "Use synchronized line histories to bound the effect on landing inputs before changing the contact model."
+      "next": "Reopen only if the assembly depends on this result. Previous proposal was to use synchronized line histories to bound the effect on landing inputs before changing the contact model."
+    },
+    {
+      "id": 684,
+      "owner": 3,
+      "state": "Parked",
+      "ask": "",
+      "source": "nine-trip-charge.md",
+      "title": "Can a priced supply accept the returning current?",
+      "finding": "The half-metre trip uses little of the nominal capacity but reverses current on both models.",
+      "next": "Reopen only if the assembly depends on this result. Previous proposal was to check the documentation against the simulated current and voltage ranges."
     },
     {
       "id": 682,
       "owner": 2,
-      "state": "Next",
+      "state": "Parked",
       "ask": "",
       "source": "nine-spatial-sole.md",
       "title": "Can we tell contact timing from a numerical stop?",
       "finding": "The first planar force appears at a small positive input gap. The spatial stop is only a conservative cutoff.",
-      "next": "Check the contact clock, bilateral force balance and convergence against the archived centred case."
+      "next": "Reopen only if the assembly depends on this result. Previous proposal was to check the contact clock, bilateral force balance and convergence against the archived centred case."
+    },
+    {
+      "id": 683,
+      "owner": 1,
+      "state": "Parked",
+      "ask": "",
+      "source": "nine-contact-groups.md",
+      "title": "Can a waist change clear forearms and thighs together?",
+      "finding": "At most three drawings in each of two groups could recover by changing the waist alone.",
+      "next": "Reopen only if the assembly depends on this result. Previous proposal was to compare one fixed contour on the development drawings, preserving the joins and reporting any new conflicts."
+    },
+    {
+      "id": 685,
+      "owner": 2,
+      "state": "Parked",
+      "ask": "",
+      "source": "nine-spatial-sole.md",
+      "title": "Does the floor calculation miss any part of the sole?",
+      "finding": "The proposed landing calculation uses the front and rear of each foot.",
+      "next": "Reopen only if the assembly depends on this result. Previous proposal was to compare these points with continuous ellipses as each foot tilts."
+    },
+    {
+      "id": 686,
+      "owner": 2,
+      "state": "Parked",
+      "ask": "",
+      "source": "nine-fit-audit.md",
+      "title": "Do the motion models clear a longer set of recorded poses?",
+      "finding": "The full harness and equipment comparison on the three reference drawings covered 58 poses.",
+      "next": "Reopen only if the assembly depends on this result. Previous proposal was to match the original checks and extend to the storage study poses."
+    },
+    {
+      "id": 687,
+      "owner": 0,
+      "state": "Parked",
+      "ask": "",
+      "source": "nine-trim-cost.md",
+      "title": "How much does extra battery weight change standing balance?",
+      "finding": "The two priced 9 Ah examples are heavier than the pack allowance. Their dimensions also differ.",
+      "next": "Reopen only if the assembly depends on this result. Previous proposal was to separate weight from size. Recheck balance at the original centre on both follow-up groups."
     },
     {
       "id": 678,
@@ -6852,6 +6942,11 @@
     }
   ],
   "history": [
+    {
+      "date": "2026-12-18",
+      "id": 688,
+      "text": "Combined two standing fittings in CAD. Parked nine open investigations and limited scheduled work to three decisions about this assembly. The pack connection, power match and complete installed cost remain open."
+    },
     {
       "date": "2026-12-15",
       "id": 678,

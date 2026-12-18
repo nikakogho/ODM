@@ -13,26 +13,19 @@ The project lead runs the work. The user owns the goal and the money. Start each
 | Evidence | Check which existing results apply to each concept. Run a new comparison only when the result could change the choice. | A reproducible result, assumptions, failure cases and what remains untested |
 | Cost & sourcing | Compare reuse of owned Flipsky parts with alternatives on the same scope. Keep cash already spent, remaining cash and whole-project cost distinct. | Dated, sourced costs and explicit unknowns. Use the [current budget preferences](../project/budget-preferences.json). Prefer USD 2,000 or less including past spending. Show the added value of each increase and the room left to about USD 3,000 for unpriced work. Spending needs separate approval. |
 
-These are responsibilities. One agent can cover several. The lead brings in a separate reviewer when a conclusion would commit money, discard a plausible alternative or expand a claim. The reviewer checks the source and strongest counterexample, then hands back the finding. An unresolved objection stays visible. Agents cannot approve human use or certify hardware.
+These are responsibilities. One agent can cover several. During scheduled work, flag consequential commitments and expanded claims for later independent review. Check the source and strongest counterexample before reporting any result. An unresolved objection stays visible. Agents cannot approve human use or certify hardware.
 
-## Parallel departments
+## One design at a time
 
-Motion, Fit & design, Cost & sourcing and Systems integration work concurrently whenever each has a decision to change. Each department has one working lead. That lead takes part in the work, assigns separate files to specialists, checks their output and returns one result. Evidence independently challenges the strongest combined claim. The project lead reconciles conflicts and owns the board, dashboard and public repository.
+[The assembly](assembly.md) is the working design. The lead owns integration, the board and public release. The roles above are areas of responsibility. Scheduled work uses a single agent and no departments running in parallel. Earlier research and unfinished experiments stay available for reference. Resume an experiment only when a specific assembly decision requires its result.
 
-Count leads and specialists together against the available slots, up to 20 subagents. A typical first wave gives each busy lead an implementer and an independent tester. Start long runs first. Split additional cases when they are independent and the machine has room. Share recorded runs. Keep each worker's output separate. If a lead cannot delegate, the project lead assigns its specialists directly. Release or reassign people when their check is finished.
+Each change must improve the same assembly, identify a conflict that rules something out, or resolve an important uncertainty about its equipment, mass or cost. A new simulation needs a named part or geometry change and a result that would reverse the decision. Stop once that question is answered.
 
-Show each department's current question and latest finding on the [Team page](http://127.0.0.1:8765/#team). A work item's state describes the decision. It does not indicate a live process count. Keep physical work unassigned.
+## Bounded scheduled work
 
-## One work cycle
+The current allocation is three daily attempts, one decision per attempt. No automatic extensions. The limit counts attempts. Credit use per attempt can vary. Keep to the first open question in [the plan](../cad/plan.json). The dashboard lists owners, not active agent counts.
 
-1. **Plan the milestone.** Name the decision, the evidence that could change it and the longest dependency. Start that work first. In parallel, assign independent questions to specialists with separate files, agreed inputs and a stopping condition. A second team can prepare the next comparison or test an assumption while the first runs. The lead owns integration and the board. Reassign available agents to useful work as results arrive, without waiting for the next scheduled check.
-2. **Check existing work first.** The [October comparison](contact-first-decision-2026-10-23.md) supports a conditional motion baseline. Its seven mass samples leave adjustment and body shape open. The [free-suspension investigation](n11-coupled-suspension.md) stays parked until a live choice depends on it. Preserve failed cases so they can rule out repeating a dead end.
-3. **Stop when the decision is clear or blocked.** If an investigation hits its limit, record what remains unknown and the smallest useful check. Reopen it only with a changed assumption, new evidence or a changed goal. Keep [existing simulation time limits](engineering-model-reset.md) for exploratory runs.
-4. **Close the loop.** The lead checks the evidence, updates the board and gives the user the change, next step and any decision needed. Ask only for consequential tradeoffs, external commitments or missing facts only the user can supply. Bundle requests and continue independent work.
-
-Use the same short handoff on the work item each time. Link the supporting file instead of writing another status report.
-
-- **Owner and decision**
-- **Finding** with a source and its limit
-- **Next action** with an owner and a stopping condition
-- **User decision** only if needed, with a recommendation
+1. Check for overlapping edits. Run `python -B cad/claim.py` once before doing scheduled work. A refusal means pause. A claim spends the attempt even if the process is interrupted. Never clear a claim or refill the plan automatically.
+2. The scheduled owner may update the affected files in `cad/`, the assembly note and the corresponding dashboard entry. Use existing evidence. Avoid other worktrees, dependencies, extra searches and simulation batches. Aim for 8 minutes and 12 tool calls or fewer. Stop on a second failed check.
+3. Mark the claimed milestone `done` or `blocked` and record the outcome with its attempt. Update the board, check affected exports and links and publish only reviewed changes. Leave the rest of the workspace alone.
+4. Pause the automation on an interruption, missing evidence, blocked work, no gain, end of plan or the third attempt. Do not silently start a new design. Human use requires independent qualified engineering review and validation beyond these studies.
